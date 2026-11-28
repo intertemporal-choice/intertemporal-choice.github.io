@@ -106,13 +106,13 @@ A good choice today requires knowing what each possible level of resources tomor
 ```{math}
 :label: eq:UR-vEnd
 
-\vEndFunc_{t}(\aNrm) = \DiscFac\,\Ex_{t}[\vFunc_{t+1}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
+\vFunc_{\cntn,t}(\aNrm) = \DiscFac\,\Ex_{t}[\vFunc_{t+1}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
 ```
 
 where the tilde marks income that is not yet known in period {math}`t`. The value function for period {math}`t` is the value of the best division of {math}`\mNrm_{t}` between consumption and assets,
 
 ```{math}
-\vFunc_{t}(\mNrm_{t}) = \max_{\cNrm}\left\{\uFunc(\cNrm)+\vEndFunc_{t}(\mNrm_{t}-\cNrm)\right\},
+\vFunc_{t}(\mNrm_{t}) = \max_{\cNrm}\left\{\uFunc(\cNrm)+\vFunc_{\cntn,t}(\mNrm_{t}-\cNrm)\right\},
 ```
 
 and under standard assumptions the best division equates the marginal utility of consumption to the marginal value of assets:
@@ -120,7 +120,7 @@ and under standard assumptions the best division equates the marginal utility of
 ```{math}
 :label: eq:UR-FOC
 
-\uP(\mNrm_{t}-\aNrm_{t}) = \vEndFunc_{t}^{\prime}(\aNrm_{t}).
+\uP(\mNrm_{t}-\aNrm_{t}) = \vFunc_{\cntn,t}^{\prime}(\aNrm_{t}).
 ```
 
 If the two sides differed, moving a little of the resources from consumption to assets, or back, would raise value.
@@ -131,13 +131,13 @@ If the two sides differed, moving a little of the resources from consumption to 
 :name: fig:EquateMargUtils
 :align: center
 
-Marginal utility of consumption and marginal value of end-of-period assets. With risky income, {math}`\vEndFunc_{t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]`; with income certain at its mean, it is {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])`. Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+Marginal utility of consumption and marginal value of end-of-period assets. With risky income, {math}`\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]`; with income certain at its mean, it is {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])`. Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
 :::
 
 Why does the risk raise the marginal value of assets? Differentiating {eq}`eq:UR-vEnd` gives
 
 ```{math}
-\vEndFunc_{t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
+\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
 ```
 
 an expectation of a marginal value, which is exactly the kind of object the precautionary premium was built from. If {math}`\vFunc_{t+1}^{\prime}` is convex, that is, if the value function is prudent, a mean-zero risk raises the expectation, and the whole curve shifts up and to the right. {cite:t}`kimball:smallandlarge` shows that the value function's absolute prudence, {math}`-\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, and its relative prudence, {math}`-\mNrm\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, measure how far a risk of a given size shifts the curve. When the value function has constant relative risk aversion, its relative prudence is relative risk aversion plus one, as for CRRA utility above.
