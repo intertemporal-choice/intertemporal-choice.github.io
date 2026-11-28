@@ -10,9 +10,9 @@ The intertemporal budget constraint for an infinite-horizon representative agent
 \end{aligned}
 ```
 
-where {math}`\BNrm_{t}` is the consumer's beginning-of-period stock of physical assets, {math}`\HNrm_{t}` is human wealth, and {math}`\ONrm_{t}` is total wealth, human and nonhuman.
+where {math}`\BNrm_{t}` is the consumer's beginning-of-period stock of physical assets, {math}`\HNrm_{t}` is human wealth, and {math}`\ONrm_{t}` is overall wealth, human and nonhuman.
 
-{math}`\Rfree_{t+1}` is the riskless, but time-varying, return factor at {math}`t+1`, and so we can define the dynamic budget constraint for total wealth as
+{math}`\Rfree_{t+1}` is the riskless, but time-varying, return factor at {math}`t+1`, and so we can define the dynamic budget constraint for overall wealth as
 
 ```{math}
 :label: eq:CM-dbc
@@ -29,7 +29,7 @@ where {math}`\BNrm_{t}` is the consumer's beginning-of-period stock of physical 
 \end{aligned}
 ```
 
-where the lower-case variables represent the logarithms of their upper-case equivalents. Define {math}`x_{t} \equiv c_{t}-\oNrm_{t}` and assume that any variations in interest rates over time are stationary, {math}`\lim_{n \rightarrow \infty} \Ex_{t}[\Rfree_{t+n}] = \Rfree`. In this case, the ratio of consumption to total wealth {math}`x_{t}` will be a stationary variable. It seems reasonable, therefore, to consider a Taylor expansion of the DBC around the steady-state value for {math}`c_{t}-\oNrm_{t}`, which we will designate as {math}`x`
+where the lower-case variables represent the logarithms of their upper-case equivalents. Define {math}`x_{t} \equiv c_{t}-\oNrm_{t}` and assume that any variations in interest rates over time are stationary, {math}`\lim_{n \rightarrow \infty} \Ex_{t}[\Rfree_{t+n}] = \Rfree`. In this case, the ratio of consumption to overall wealth {math}`x_{t}` will be a stationary variable. It seems reasonable, therefore, to consider a Taylor expansion of the DBC around the steady-state value for {math}`c_{t}-\oNrm_{t}`, which we will designate as {math}`x`
 
 ```{math}
 \begin{aligned}
@@ -119,4 +119,4 @@ All of these results were derived under the assumption of perfect foresight: Int
 \end{aligned}
 ```
 
-{cite:t}`summersCapTax` showed that a permanent change in interest rates has an enormous effect on the value of human wealth. In a model with stochastic interest rates, there is still a large human wealth effect even if interest rates eventually return to some "natural" rate following a shock. Thus, a proper analysis of the effect of changes in interest rates must take account of the effect of that change not only on the expectations of future interest rates on the RHS of {eq}`eq:cw` but also on the level of total wealth {math}`\oNrm_{t}` on the LHS of that equation.
+{cite:t}`summersCapTax` showed that a permanent change in interest rates has an enormous effect on the value of human wealth. In a model with stochastic interest rates, there is still a large human wealth effect even if interest rates eventually return to some "natural" rate following a shock. Thus, a proper analysis of the effect of changes in interest rates must take account of the effect of that change not only on the expectations of future interest rates on the RHS of {eq}`eq:cw` but also on the level of overall wealth {math}`\oNrm_{t}` on the LHS of that equation.
