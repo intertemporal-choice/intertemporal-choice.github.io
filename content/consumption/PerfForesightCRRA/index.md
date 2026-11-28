@@ -149,18 +149,18 @@ We can solve the model by combining {eq}`eq:cfin` and {eq}`eq:PFCRRA-yfin` using
 
 where {math}`\MPC_{t}` is the marginal propensity to consume (MPC) out of **o**verall (human plus nonhuman) wealth {math}`\oLvl_{t}`.
 
-[Human wealth](#eq:PFCRRA-yfin) includes the current period's income: its sum starts at {math}`n=0`. End-of-period human wealth {math}`\hNrmEnd_{t}`, a ratio to {math}`\pLvl_{\tNow}`, leaves it out:
+[Human wealth](#eq:PFCRRA-yfin) includes the current period's income: its sum starts at {math}`n=0`. End-of-period human wealth {math}`\hNrm_{\cntn,t}`, a ratio to {math}`\pLvl_{\tNow}`, leaves it out:
 
 ```{math}
 :label: eq:PFCRRA-hEnd
 
-\hNrmEnd_{t} \equiv \hNrm_{t}-1 = \sum_{n=1}^{\TEnd-\tNow} ({\PermGroFac}/\Rfree)^{n} = ({\PermGroFac}/\Rfree)\left(\frac{1-({\PermGroFac}/\Rfree)^{\TEnd-\tNow}}{1-({\PermGroFac}/\Rfree)}\right),
+\hNrm_{\cntn,t} \equiv \hNrm_{t}-1 = \sum_{n=1}^{\TEnd-\tNow} ({\PermGroFac}/\Rfree)^{n} = ({\PermGroFac}/\Rfree)\left(\frac{1-({\PermGroFac}/\Rfree)^{\TEnd-\tNow}}{1-({\PermGroFac}/\Rfree)}\right),
 ```
 
 which approaches {math}`({\PermGroFac}/\Rfree)/(1-{\PermGroFac}/\Rfree)` as {math}`\TEnd \rightarrow \infty` when the [finite human wealth condition](#eq:FHWCPF) below holds.
 
 :::{margin}
-The closed forms divide by zero in two cases; the sums give the answer. If {math}`(\Rfree\DiscFac)^{1/\CRRA}=\Rfree`, every term of the sum in [the PDV of consumption](#eq:cfin) is 1, so {math}`\MPC_{t}=1/(\TEnd-\tNow+1)`. If {math}`\PermGroFac=\Rfree`, every term of the human wealth sum is 1, so {math}`\hNrm_{t}=\TEnd-\tNow+1` and {math}`\hNrmEnd_{t}=\TEnd-\tNow`.
+The closed forms divide by zero in two cases; the sums give the answer. If {math}`(\Rfree\DiscFac)^{1/\CRRA}=\Rfree`, every term of the sum in [the PDV of consumption](#eq:cfin) is 1, so {math}`\MPC_{t}=1/(\TEnd-\tNow+1)`. If {math}`\PermGroFac=\Rfree`, every term of the human wealth sum is 1, so {math}`\hNrm_{t}=\TEnd-\tNow+1` and {math}`\hNrm_{\cntn,t}=\TEnd-\tNow`.
 :::
 
 To apply [InfSum](#fact:infsum) as {math}`\TEnd \rightarrow \infty`, we need
