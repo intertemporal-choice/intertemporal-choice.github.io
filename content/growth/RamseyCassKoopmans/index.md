@@ -17,7 +17,7 @@ States and controls are functions of time; time subscripts appear only where cla
 
 ```{math}
 \begin{gathered}\begin{aligned}
-                   \YLvl & =  \FFunc(\KLvl,\PtyLab \LLvl) = \KLvl^{\kapShare}(\PtyLab \LLvl)^{1-\kapShare}
+                   \yLvl & =  \FFunc(\kLvl,\PtyLab \NLvl) = \kLvl^{\kapShare}(\PtyLab \NLvl)^{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 
@@ -30,10 +30,10 @@ to produce output using capital and labor. Under perfect competition firms must 
 ```{math}
 :label: eq:RCK-outputExhausted
 
-\YLvl = \FFunc_{\KLvl}\KLvl + \FFunc_{\LLvl}\LLvl , \qquad \FFunc_{\KLvl} \equiv \partial\YLvl/\partial\KLvl , \quad \FFunc_{\LLvl} \equiv \partial\YLvl/\partial\LLvl .
+\yLvl = \FFunc_{\kLvl}\kLvl + \FFunc_{\NLvl}\NLvl , \qquad \FFunc_{\kLvl} \equiv \partial\yLvl/\partial\kLvl , \quad \FFunc_{\NLvl} \equiv \partial\yLvl/\partial\NLvl .
 ```
 
-Labor hours (the same as population) increase exogenously at a constant rate
+Labor supply is inelastic, so labor hours are the population, {math}`\NLvl`, which increases exogenously at a constant rate
 
 :::{margin}
 The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` is the population's growth factor and {math}`\lnat` is the natural log, so {math}`\PopnGroRte = \log \PopnGroFac`.
@@ -41,14 +41,14 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\LLvl}/\LLvl & =  \PopnGroRte ,
+  \dot{\NLvl}/\NLvl & =  \PopnGroRte ,
 \end{aligned}\end{gathered}
 ```
 
 and {math}`\PtyLab` is an index of labor productivity that grows at rate
 
 :::{margin}
-This is "labor-augmenting" (Harrod-neutral) productivity growth: {math}`\PtyLab` multiplies labor, {math}`\FFunc(\KLvl,\PtyLab \LLvl)`. The alternative is productivity {math}`\PtyAgg` that multiplies total output, {math}`\PtyAgg \FFunc(\KLvl,\LLvl)` ("Hicks-neutral"). With any production function other than Cobb-Douglas, a steady state with constant growth rates requires progress to be labor-augmenting {cite:p}`uzawaNeutral`.
+This is "labor-augmenting" (Harrod-neutral) productivity growth: {math}`\PtyLab` multiplies labor, {math}`\FFunc(\kLvl,\PtyLab \NLvl)`. The alternative is productivity {math}`\PtyAgg` that multiplies total output, {math}`\PtyAgg \FFunc(\kLvl,\NLvl)` ("Hicks-neutral"). With any production function other than Cobb-Douglas, a steady state with constant growth rates requires progress to be labor-augmenting {cite:p}`uzawaNeutral`.
 :::
 
 ```{math}
@@ -59,7 +59,7 @@ This is "labor-augmenting" (Harrod-neutral) productivity growth: {math}`\PtyLab`
 
 Technological progress thus lets each worker produce ever more with the same physical capital.
 
-The quantity {math}`\PtyLab \LLvl` is the number of "efficiency units" of labor.
+The quantity {math}`\PtyLab \NLvl` is the number of "efficiency units" of labor.
 
 Aggregate capital accumulates according to
 
@@ -67,21 +67,21 @@ Aggregate capital accumulates according to
 :label: eq:Kdotlevel
 
 \begin{gathered}\begin{aligned}
-  \dot{\KLvl} & =  \YLvl - \CLvl - \deprRte \KLvl .
+  \dot{\kLvl} & =  \yLvl - \cLvl - \deprRte \kLvl .
 \end{aligned}\end{gathered}
 ```
 
-Lower case variables are the upper case version divided by efficiency units, so {math}`\yNrm = \YLvl/(\PtyLab \LLvl) = (\KLvl/(\PtyLab \LLvl))^{\kapShare} = \kNrm^{\kapShare}`. Since {math}`\kNrm = \KLvl/(\PtyLab \LLvl)`,
+A plain letter is its bold level divided by efficiency units, so {math}`\yNrm = \yLvl/(\PtyLab \NLvl) = (\kLvl/(\PtyLab \NLvl))^{\kapShare} = \kNrm^{\kapShare}`. Since {math}`\kNrm = \kLvl/(\PtyLab \NLvl)`,
 
 :::{margin}
 NOT per capita; this makes the "[balanced growth](#sec:RCK-SteadyState)" path a steady state.
 :::
 
 ```{math}
-\dot{\kNrm}/\kNrm = \dot{\KLvl}/\KLvl - \dot{\PtyLab}/\PtyLab - \dot{\LLvl}/\LLvl = \dot{\KLvl}/\KLvl - (\PtyGroRte +\PopnGroRte),
+\dot{\kNrm}/\kNrm = \dot{\kLvl}/\kLvl - \dot{\PtyLab}/\PtyLab - \dot{\NLvl}/\NLvl = \dot{\kLvl}/\kLvl - (\PtyGroRte +\PopnGroRte),
 ```
 
-so dividing {eq}`eq:Kdotlevel` by {math}`\PtyLab \LLvl` and using it gives
+so dividing {eq}`eq:Kdotlevel` by {math}`\PtyLab \NLvl` and using it gives
 
 ```{math}
 :label: eq:RCK-kdot
@@ -135,10 +135,10 @@ This objective counts each date's per capita utility once, as {cite:t}`blanchard
 ```{math}
 :label: eq:RCK-maxprob
 
-\max \int_{0}^{\infty} \left(\frac{(\CLvl/\LLvl)^{1-\CRRA}}{1-\CRRA}\right) e^{-\discRte  t}\,dt .
+\max \int_{0}^{\infty} \left(\frac{(\cLvl/\NLvl)^{1-\CRRA}}{1-\CRRA}\right) e^{-\discRte  t}\,dt .
 ```
 
-But {math}`\CLvl/\LLvl = \PtyLab (\CLvl/(\PtyLab \LLvl))= \PtyLab \cNrm`. Recall that for a variable growing at rate {math}`\PtyGroRte`,
+But {math}`\cLvl/\NLvl = \PtyLab (\cLvl/(\PtyLab \NLvl))= \PtyLab \cNrm`. Recall that for a variable growing at rate {math}`\PtyGroRte`,
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -152,7 +152,7 @@ so if productivity at date 0 is {math}`\PtyLab_{0}`, at date {math}`t`
 :label: eq:cRat
 
 \begin{gathered}\begin{aligned}
-  \CLvl/\LLvl & =  \cNrm\PtyLab   \\
+  \cLvl/\NLvl & =  \cNrm\PtyLab   \\
                & =  \cNrm\PtyLab _{0}e^{\PtyGroRte t}. 
 \end{aligned}\end{gathered}
 ```
@@ -253,7 +253,7 @@ This Euler equation is called the "Keynes-Ramsey rule," because Ramsey derived i
 with an explanation attributed to Keynes.
 Apart from the {math}`-\PtyGroRte`, which comes from measuring consumption per efficiency unit, it is like [the Euler equation in the perfect foresight CRRA model](#eq:PFCRRA-cgrow) in continuous time, with two differences: the return that matters is {math}`\rfree-\PopnGroRte` rather than {math}`\rfree`, because population growth dilutes each person's capital, and that return varies over time as {math}`\fFunc^{\prime}(\kNrm)` does.
 
-Since per capita consumption is {math}`\CLvl/\LLvl = \cNrm \PtyLab`, it grows at {math}`\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)`: the same formula, as a function of {math}`\kNrm`, as in the model with no productivity growth, the [Euler equation](#eq:cdotOc) with {math}`\PtyGroRte=0`. Productivity growth matters only through {math}`\kNrm`.
+Since per capita consumption is {math}`\cLvl/\NLvl = \cNrm \PtyLab`, it grows at {math}`\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)`: the same formula, as a function of {math}`\kNrm`, as in the model with no productivity growth, the [Euler equation](#eq:cdotOc) with {math}`\PtyGroRte=0`. Productivity growth matters only through {math}`\kNrm`.
 
 (sec:RCK-SteadyState)=
 ## The Steady State
@@ -419,7 +419,7 @@ More patient households give up consumption now to build capital, and are repaid
 | depreciation rate | {math}`\deprRte` | none | {math}`\delta` |
 | capital per efficiency unit | {math}`\kNrm` | {math}`k` | {math}`k` |
 | consumption per efficiency unit | {math}`\cNrm` | {math}`c` | {math}`c` |
-| consumption per person | {math}`\CLvl/\LLvl` | {math}`C` | {math}`\tilde{c}` |
+| consumption per person | {math}`\cLvl/\NLvl` | {math}`C` | {math}`\tilde{c}` |
 | rate that discounts {math}`\uFunc(\cNrm)` | {math}`\discRte-(1-\CRRA)\PtyGroRte` | {math}`\rho-n-(1-\theta)g` | {math}`\rho-n-(1-\theta)g` |
 
 Romer assumes no depreciation. The last row differs because both books weight each date's utility by the size of the population, which this chapter does not.

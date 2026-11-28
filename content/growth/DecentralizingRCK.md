@@ -84,10 +84,10 @@ With constant returns to scale, a firm's size is indeterminate and the number of
 :::
 
 ```{math}
-\max_{\KLvl_{t},\,\LLvl_{t}}\ \FFunc(\KLvl_{t},\LLvl_{t}) - \Wage_{t}\LLvl_{t} - \kapRent_{t}\KLvl_{t},
+\max_{\kLvl_{t},\,\NLvl_{t}}\ \FFunc(\kLvl_{t},\NLvl_{t}) - \Wage_{t}\NLvl_{t} - \kapRent_{t}\kLvl_{t},
 ```
 
-the Hall-Jorgenson firm's problem with labor added. With {math}`\kNrm = \KLvl/\LLvl` and {math}`\fFunc(\kNrm) = \FFunc(\KLvl,\LLvl)/\LLvl = \kNrm^{\kapShare}`, its first-order conditions, [the Hall-Jorgenson firm's](#eq:khj) with a wage added, set each price to a marginal product,
+the Hall-Jorgenson firm's problem with labor added. With {math}`\kNrm = \kLvl/\NLvl` and {math}`\fFunc(\kNrm) = \FFunc(\kLvl,\NLvl)/\NLvl = \kNrm^{\kapShare}`, its first-order conditions, [the Hall-Jorgenson firm's](#eq:khj) with a wage added, set each price to a marginal product,
 
 ```{math}
 :label: eq:DecRCK-prices
@@ -127,7 +127,7 @@ A perfect foresight equilibrium is a path of capital {math}`\{\kNrm_{t}\}_{0}^{\
 
 ## The Equilibrium Is the Planner's Solution
 
-Write {math}`\cNrm_{t} \equiv \int_{0}^{1}\cNrm_{i,t}\,di` for aggregate consumption, which grows at the rate every household's does. Integrating the households' budget constraints over {math}`i` and substituting market clearing and the prices into them and into the Euler equation gives
+Write {math}`\CNrm_{t} \equiv \int_{0}^{1}\cNrm_{i,t}\,di` for aggregate consumption, which grows at the rate every household's does; it is a capital to tell it from the household's own {math}`\cNrm_{i,t}`. Integrating the households' budget constraints over {math}`i` and substituting market clearing and the prices into them and into the Euler equation gives
 
 :::{margin}
 Only one set of expectations is self-fulfilling here: from a given {math}`\kNrm_{0}`, only the [saddle path](#fig:RamseySaddlePlot) satisfies the equilibrium conditions and the [transversality condition](#eq:tvc). In other models several paths can each be self-fulfilling; Wikipedia's article on [sunspots](https://en.wikipedia.org/wiki/Sunspots_\(economics\)#Sunspots_and_the_Indeterminacy_School_in_Macroeconomics) discusses such multiple equilibria.
@@ -137,14 +137,14 @@ Only one set of expectations is self-fulfilling here: from a given {math}`\kNrm_
 :label: eq:DecRCK-aggkdot
 
 \begin{gathered}\begin{aligned}
-  \dot{\kNrm}_{t} & =  \rfree_{t}\kNrm_{t} + \Wage_{t} - \cNrm_{t}
-\\ & = (\fFunc^{\prime}(\kNrm_{t})-\deprRte)\kNrm_{t} + \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}) - \cNrm_{t}
-\\ & = \fFunc(\kNrm_{t}) - \deprRte\kNrm_{t} - \cNrm_{t}
-\\ \dot{\cNrm}_{t}/\cNrm_{t} & = \CRRA^{-1}(\fFunc^{\prime}(\kNrm_{t})-\deprRte-\discRte),
+  \dot{\kNrm}_{t} & =  \rfree_{t}\kNrm_{t} + \Wage_{t} - \CNrm_{t}
+\\ & = (\fFunc^{\prime}(\kNrm_{t})-\deprRte)\kNrm_{t} + \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}) - \CNrm_{t}
+\\ & = \fFunc(\kNrm_{t}) - \deprRte\kNrm_{t} - \CNrm_{t}
+\\ \dot{\CNrm}_{t}/\CNrm_{t} & = \CRRA^{-1}(\fFunc^{\prime}(\kNrm_{t})-\deprRte-\discRte),
 \end{aligned}\end{gathered}
 ```
 
-the planner's [accumulation equation](#eq:RCK-kdot) and [Keynes-Ramsey rule](#eq:cdotOc) with {math}`\PopnGroRte=\PtyGroRte=0`. With {math}`\NetWorth_{t}=\kNrm_{t}`, the household's transversality condition is the planner's [transversality condition](#eq:tvc). The same two differential equations, from the same {math}`\kNrm_{0}` and with the same condition at infinity, select the same path: the economy follows the planner's [saddle path](#fig:RamseySaddlePlot) to the [modified golden rule](#eq:RCK-modGoldenRule), where the interest rate equals the time preference rate, {math}`\rfree = \discRte`.
+the planner's [accumulation equation](#eq:RCK-kdot) and [Keynes-Ramsey rule](#eq:cdotOc) with {math}`\PopnGroRte=\PtyGroRte=0`, aggregate consumption {math}`\CNrm_{t}` in the place of the planner's {math}`\cNrm_{t}`. With {math}`\NetWorth_{t}=\kNrm_{t}`, the household's transversality condition is the planner's [transversality condition](#eq:tvc). The same two differential equations, from the same {math}`\kNrm_{0}` and with the same condition at infinity, select the same path: the economy follows the planner's [saddle path](#fig:RamseySaddlePlot) to the [modified golden rule](#eq:RCK-modGoldenRule), where the interest rate equals the time preference rate, {math}`\rfree = \discRte`.
 
 :::{margin}
 So human wealth is finite, and the economy cannot save too much: its interest rate exceeds its growth rate, zero. With population and productivity growth, the steady-state interest rate exceeds the growth rate {math}`\PopnGroRte+\PtyGroRte` by {math}`\discRte-(1-\CRRA)\PtyGroRte`, which is positive under the condition that keeps [the planner's objective](#eq:maxprobmod) finite. The competitive economy is therefore dynamically efficient, which the [Diamond OLG economy](#sec:OLGModel) need not be.
