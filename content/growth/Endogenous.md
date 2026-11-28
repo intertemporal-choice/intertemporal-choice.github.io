@@ -17,7 +17,7 @@ are the simplest existing models of firm behavior, with
 well-understood implications.
 
 :::{margin}
-In a framework with constant returns to scale, perfect competition, and no externalities, it is impossible to incorporate an economic theory of {math}`\PtyGroRte`, the growth rate of labor-augmenting productivity in the [RCK model](#sec:RamseyCassKoopmans), because all income is exhausted by payments to {math}`\KLvl` and {math}`\LLvl`.
+In a framework with constant returns to scale, perfect competition, and no externalities, it is impossible to incorporate an economic theory of {math}`\PtyGroRte`, the growth rate of labor-augmenting productivity in the [RCK model](#sec:RamseyCassKoopmans), because all income is exhausted by payments to {math}`\kLvl` and {math}`\NLvl`.
 :::
 
 But models with perfect competition require
@@ -29,7 +29,7 @@ exhausts all output, as in the [RCK model](#eq:RCK-outputExhausted):
 :label: eq:EulersTheorem
 
 \begin{gathered}\begin{aligned}
-  \YLvl & =  \FFunc_{\KLvl} \KLvl + \FFunc_{\LLvl} \LLvl.
+  \yLvl & =  \FFunc_{\kLvl} \kLvl + \FFunc_{\NLvl} \NLvl.
 \end{aligned}\end{gathered}
 ```
 
@@ -61,7 +61,7 @@ with a Cobb-Douglas aggregate production function in capital and labor:
 :label: eq:prodfn
 
 \begin{gathered}\begin{aligned}
-  \YLvl_t & =  \PtyAgg \KLvl_t^\kapShare \LLvl_t^\labShare ,
+  \yLvl_t & =  \PtyAgg \kLvl_t^\kapShare \NLvl_t^\labShare ,
 \end{aligned}\end{gathered}
 ```
 
@@ -77,17 +77,17 @@ In continuous time, the growth of the capital stock is given by
 :label: eq:Endo-dbc
 
 \begin{gathered}\begin{aligned}
-  \dot{\KLvl}_t & =  \savRte \PtyAgg \KLvl_t^\kapShare \LLvl_t^\labShare - \deprRte \KLvl_t.
+  \dot{\kLvl}_t & =  \savRte \PtyAgg \kLvl_t^\kapShare \NLvl_t^\labShare - \deprRte \kLvl_t.
 \end{aligned}\end{gathered}
 ```
 
-Everyone supplies one unit of labor inelastically, so labor {math}`\LLvl_t` is also the population. Suppose further that population growth is constant at
+Everyone supplies one unit of labor inelastically, so labor is the population, {math}`\NLvl_t`. Suppose further that population growth is constant at
 
 ```{math}
 :label: eq:Endo-popGro
 
 \begin{gathered}\begin{aligned}
-  \dot{\LLvl}_t/\LLvl_t & =  \PopnGroRte,
+  \dot{\NLvl}_t/\NLvl_t & =  \PopnGroRte,
 \end{aligned}\end{gathered}
 ```
 
@@ -96,15 +96,15 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 :::
 
 and as usual define per capita variables as the aggregate normalized
-by population, e.g. {math}`\kNrm_t = \KLvl_t/\LLvl_t`. Then the aggregate per capita accumulation
+by population, a plain letter for its bold level, e.g. {math}`\kNrm_t = \kLvl_t/\NLvl_t`. Then the aggregate per capita accumulation
 equation can be rewritten
 
 ```{math}
 :label: eq:dbcpc
 
 \begin{gathered}\begin{aligned}
-  \dot{\kNrm}_t & =  \savRte \PtyAgg \kNrm_t^\kapShare \LLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte) \kNrm_t
-\\ \dot{\kNrm}_{t}/\kNrm_{t} & =  \savRte \PtyAgg \kNrm_{t}^{\kapShare-1} \LLvl^{\labShare+\kapShare-1}_{t}-(\deprRte+\PopnGroRte) .  
+  \dot{\kNrm}_t & =  \savRte \PtyAgg \kNrm_t^\kapShare \NLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte) \kNrm_t
+\\ \dot{\kNrm}_{t}/\kNrm_{t} & =  \savRte \PtyAgg \kNrm_{t}^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}_{t}-(\deprRte+\PopnGroRte) .  
 \end{aligned}\end{gathered}
 ```
 
@@ -129,7 +129,7 @@ that
 :label: eq:gdyn
 
 \begin{gathered}\begin{aligned}
-  \balGroEndog & =  \savRte \kNrm_t^{\kapShare-1} \LLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte). 
+  \balGroEndog & =  \savRte \kNrm_t^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte). 
 \end{aligned}\end{gathered}
 ```
 
@@ -139,9 +139,9 @@ Take the time derivative of this equation to obtain
 :label: eq:AKeqn
 
 \begin{gathered}\begin{aligned}
-  0 & =  \savRte\left((\kapShare-1)\kNrm_t^{\kapShare-2}\dot{\kNrm}_t \LLvl_t^{\labShare+\kapShare-1}+\kNrm_t^{\kapShare-1}(\labShare+\kapShare-1)\dot{\LLvl}_t \LLvl_t^{\labShare+\kapShare-2}\right)
-\\  & =  \savRte \kNrm_{t}^{\kapShare-1}\LLvl_{t}^{\labShare+\kapShare-1}\left((\kapShare-1)\dot{\kNrm}_t/\kNrm_{t} +(\labShare+\kapShare-1)(\dot{\LLvl}_t/\LLvl_t)\right)
-\\ 0 & =  (\kapShare-1) \dot{\kNrm}_t/\kNrm_t + (\dot{\LLvl}_t/\LLvl_t) (\labShare+\kapShare-1)
+  0 & =  \savRte\left((\kapShare-1)\kNrm_t^{\kapShare-2}\dot{\kNrm}_t \NLvl_t^{\labShare+\kapShare-1}+\kNrm_t^{\kapShare-1}(\labShare+\kapShare-1)\dot{\NLvl}_t \NLvl_t^{\labShare+\kapShare-2}\right)
+\\  & =  \savRte \kNrm_{t}^{\kapShare-1}\NLvl_{t}^{\labShare+\kapShare-1}\left((\kapShare-1)\dot{\kNrm}_t/\kNrm_{t} +(\labShare+\kapShare-1)(\dot{\NLvl}_t/\NLvl_t)\right)
+\\ 0 & =  (\kapShare-1) \dot{\kNrm}_t/\kNrm_t + (\dot{\NLvl}_t/\NLvl_t) (\labShare+\kapShare-1)
 \\   & =  (\kapShare-1) \balGroEndog + \PopnGroRte (\labShare+\kapShare-1). 
 \end{aligned}\end{gathered}
 ```
@@ -160,7 +160,7 @@ be different from zero endogenously.
         In the Solow case {math}`\kapShare = 1-\labShare`, so the second term in {eq}`eq:AKeqn` vanishes.
         :::
 
-    2.  {math}`\labShare = 0, \kapShare = 1`: {cite:t}`rebelo:long` [{math}`\PtyAgg\KLvl` growth model](#sec:RebeloAK)
+    2.  {math}`\labShare = 0, \kapShare = 1`: {cite:t}`rebelo:long` [{math}`\PtyAgg\kLvl` growth model](#sec:RebeloAK)
 
 2.  {math}`\labShare+\kapShare > 1` (Increasing Returns Models)
 
@@ -189,7 +189,7 @@ The catalog leaves out three cases: decreasing returns, {math}`\labShare+\kapSha
 So whatever the details of endogenous growth models may be, in the end
 any model that generates steady-state growth without exogenous
 technological progress or a shrinking population must be mathematically reducible to a form like
-that of either the Rebelo {math}`\PtyAgg\KLvl` model, increasing returns with {math}`\kapShare < 1` and a growing population, or increasing returns with {math}`\kapShare = 1` and a constant population.
+that of either the Rebelo {math}`\PtyAgg\kLvl` model, increasing returns with {math}`\kapShare < 1` and a growing population, or increasing returns with {math}`\kapShare = 1` and a constant population.
 
 It is worth delving a bit further into why the Solow case cannot
 generate perpetual growth. The answer can be understood using
@@ -204,7 +204,7 @@ can sustain growth only so long.
 
 The bottom line is that there are only two configurations of the model
 that are capable of generating perpetual growth in a way that makes any
-sense: the Rebelo {math}`\PtyAgg\KLvl` model, and increasing returns with {math}`\kapShare = 1` and a constant population.
+sense: the Rebelo {math}`\PtyAgg\kLvl` model, and increasing returns with {math}`\kapShare = 1` and a constant population.
 
 :::{margin}
 Increasing returns with {math}`\kapShare = 1` and a constant population is taken up in the [Romer (1986) model](#sec:Romer86) chapter. There this chapter's {math}`\kapShare`, the exponent on aggregate capital, is capital's share of income plus the elasticity of a knowledge externality, Romer's {math}`\kapShare+\extElas`, which balanced growth requires to be one.

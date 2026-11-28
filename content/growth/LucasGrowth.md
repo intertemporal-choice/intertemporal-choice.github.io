@@ -6,14 +6,14 @@
 ```{math}
 :label: eq:aggY
 
-\YLvl = \PtyAgg \KLvl^{\kapShare} (\labor \hCap \LLvl)^{1-\kapShare} ,
+\yLvl = \PtyAgg \kLvl^{\kapShare} (\labor \hCap \NLvl)^{1-\kapShare} ,
 ```
 
-where {math}`\YLvl`, {math}`\PtyAgg`, {math}`\KLvl` and {math}`\LLvl` are as usually defined, {math}`0 < \kapShare < 1`, {math}`\labor` is the proportion of total labor time
+where {math}`\yLvl`, {math}`\PtyAgg`, {math}`\kLvl` and the population {math}`\NLvl` are as usually defined, {math}`0 < \kapShare < 1`, {math}`\labor` is the proportion of total labor time
 spent working, and {math}`\hCap` is what Lucas calls the stock of "human
 capital."
 
-The production function can be rewritten in per capita terms as
+The production function can be rewritten in per capita terms, a plain letter for its bold level divided by {math}`\NLvl`, as
 
 ```{math}
 :label: eq:pcy
@@ -151,10 +151,10 @@ the model becomes
 
 So if {math}`\labor` is constant and if {math}`\kNrm` and {math}`\hCap` are growing at the same rate,
 then the exponent on "broad capital" is 1, and we are effectively back
-at the usual [Rebelo {math}`\PtyAgg \KLvl` model](#sec:RebeloAK).
+at the usual [Rebelo {math}`\PtyAgg \kLvl` model](#sec:RebeloAK).
 
 The key assumption that permits this to work is the accumulation
-equation for human capital, which is itself like an {math}`\PtyAgg \KLvl` model, in the
+equation for human capital, which is itself like an {math}`\PtyAgg \kLvl` model, in the
 sense that the exponent on human capital in the accumulation equation
 for human capital is one. Human capital can be accumulated without
 bound and without diminishing returns.
