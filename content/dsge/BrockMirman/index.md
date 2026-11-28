@@ -6,7 +6,7 @@
 The social planner's goal is to solve the problem:
 
 ```{math}
-\max ~~ \Ex\left[ \sum_{n=0}^{\infty} \DiscFac^{n} \log \Cons_{t+n}\right]
+\max ~~ \Ex\left[ \sum_{n=0}^{\infty} \DiscFac^{n} \log \cNrm_{t+n}\right]
 ```
 
 ```{math}
@@ -14,29 +14,29 @@ The social planner's goal is to solve the problem:
 
 \begin{gathered}\begin{aligned}
          & \text{s.t.}
-\\      \Kap_{t+1} & =  \Inc_{t}-\Cons_{t}
-  \\  \Inc_{t+1}   & =  \PtyAgg_{t+1} \Kap_{t+1}^{\kapShare}
+\\      \kNrm_{t+1} & =  \yNrm_{t}-\cNrm_{t}
+  \\  \yNrm_{t+1}   & =  \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare}
 \end{aligned}\end{gathered}
 ```
 
 where {math}`\PtyAgg_{t}` is the level of productivity in period {math}`t`, which is now allowed to be stochastic (alternative assumptions about the nature of productivity shocks are explored below). Note the key assumption
-that the depreciation rate on capital is 100 percent.
+that the depreciation rate on capital is 100 percent. Nothing here is divided by population or by productivity: the normalizer is 1, so capital, output and consumption are written as plain letters, {math}`\kNrm`, {math}`\yNrm` and {math}`\cNrm`.
 
-In this model the capital stock is not useful as a state variable: Because capital has a 100 percent depreciation rate, all that matters to the consumer when choosing how much to consume is how much income they have now, and not how that income breaks down into a part due to {math}`\Kap` and a part due to {math}`\PtyAgg`.
+In this model the capital stock is not useful as a state variable: Because capital has a 100 percent depreciation rate, all that matters to the consumer when choosing how much to consume is how much income they have now, and not how that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`.
 
 The first step is to rewrite the problem in Bellman equation form
 
 ```{math}
-\VFunc_{t}(\Inc_{t}) = \max_{\Cons_{t}} ~~ \log \Cons_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\Inc_{t+1})]
+\VFunc_{t}(\yNrm_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\yNrm_{t+1})]
 ```
 
 and take the first order condition:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \uP(\Cons_{t}) & =  \DiscFac \Ex_{t}\left[\PtyAgg_{t+1} \kapShare \Kap_{t+1}^{\kapShare-1} \uP(\Cons_{t+1})\right]  \\
-        \frac{1}{\Cons_{t}} & =  \DiscFac \Ex_{t}\left[\frac{\PtyAgg_{t+1} \kapShare \Kap_{t+1}^{\kapShare-1}}{\Cons_{t+1}}\right]  \\
-        1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \Kap_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\Cons_{t}}{\Cons_{t+1}}\right]
+        \uP(\cNrm_{t}) & =  \DiscFac \Ex_{t}\left[\PtyAgg_{t+1} \kapShare \kNrm_{t+1}^{\kapShare-1} \uP(\cNrm_{t+1})\right]  \\
+        \frac{1}{\cNrm_{t}} & =  \DiscFac \Ex_{t}\left[\frac{\PtyAgg_{t+1} \kapShare \kNrm_{t+1}^{\kapShare-1}}{\cNrm_{t+1}}\right]  \\
+        1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\cNrm_{t}}{\cNrm_{t+1}}\right]
 \end{aligned}\end{gathered}
 ```
 
@@ -44,18 +44,18 @@ where our definition of {math}`\Risky_{t+1}` helps clarify the relationship of t
 to the usual consumption Euler equation (and you should think about why this is the
 right definition of the interest factor in this model).
 
-Now we show that this FOC is satisfied by the consumption function {math}`\Cons_{t} = \MPC \Inc_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note
-first that the proposed consumption rule implies that {math}`\Kap_{t+1} = (1-\MPC) \Inc_{t}`.
+Now we show that this FOC is satisfied by the consumption function {math}`\cNrm_{t} = \MPC \yNrm_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note
+first that the proposed consumption rule implies that {math}`\kNrm_{t+1} = (1-\MPC) \yNrm_{t}`.
 
 The first order condition says
 
 ```{math}
 \begin{gathered}\begin{aligned}
-1  & =  \DiscFac \Ex_{t} \left[\kapShare \frac{\PtyAgg_{t+1} \Kap_{t+1}^{\kapShare}}{\Kap_{t+1}}\frac{\MPC \Inc_{t}}{\MPC \Inc_{t+1}}\right]
-\\  & =  \DiscFac \Ex_{t} \left[\kapShare \frac{\Inc_{t+1}}{\Kap_{t+1}}\frac{\MPC \Inc_{t}}{\MPC \Inc_{t+1}}\right]
-\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\Inc_{t}}{\Kap_{t+1}}\right]
-\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\Inc_{t}}{\Inc_{t}-\Cons_{t}}\right]
-\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\Inc_{t}}{\Inc_{t}(1-\MPC)}\right]
+1  & =  \DiscFac \Ex_{t} \left[\kapShare \frac{\PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare}}{\kNrm_{t+1}}\frac{\MPC \yNrm_{t}}{\MPC \yNrm_{t+1}}\right]
+\\  & =  \DiscFac \Ex_{t} \left[\kapShare \frac{\yNrm_{t+1}}{\kNrm_{t+1}}\frac{\MPC \yNrm_{t}}{\MPC \yNrm_{t+1}}\right]
+\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\kNrm_{t+1}}\right]
+\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\yNrm_{t}-\cNrm_{t}}\right]
+\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\yNrm_{t}(1-\MPC)}\right]
 \\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{1}{(1-\MPC)}\right]
 \\ (1-\MPC) & =  \kapShare \DiscFac
 \\ \MPC     & =  1-\kapShare \DiscFac.
@@ -64,16 +64,16 @@ The first order condition says
 
 An important way of judging a macroeconomic
 model and deciding whether it makes sense is to examine the model's
-implications for the dynamics of aggregate variables. Writing {math}`\lnat` for the natural log, so that {math}`\lnat\Kap` is the log of {math}`\Kap`,
+implications for the dynamics of aggregate variables. Writing {math}`\lnat` for the natural log, so that {math}`\lnat\kNrm` is the log of {math}`\kNrm`,
 this model says that the dynamics of the capital stock are given by
 
 ```{math}
 :label: eq:BM-kDyn
 
 \begin{gathered}\begin{aligned}
-   \Kap_{t+1} & =  (1-\MPC) \Inc_{t}
-\\ & =  \kapShare\DiscFac \PtyAgg_{t}\Kap_{t}^{\kapShare}
-\\ \lnat\Kap_{t+1} & =  \log \kapShare\DiscFac + \lPtyAgg_{t} + \kapShare \lnat\Kap_{t}
+   \kNrm_{t+1} & =  (1-\MPC) \yNrm_{t}
+\\ & =  \kapShare\DiscFac \PtyAgg_{t}\kNrm_{t}^{\kapShare}
+\\ \lnat\kNrm_{t+1} & =  \log \kapShare\DiscFac + \lPtyAgg_{t} + \kapShare \lnat\kNrm_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -83,15 +83,15 @@ to the aggregate production technology; the other
 is serially correlated with coefficient {math}`\kapShare` equal
 to capital's share in output.
 
-Similarly, since log output is simply {math}`\lnat\Inc = \lPtyAgg + \kapShare \lnat\Kap`, the dynamics
+Similarly, since log output is simply {math}`\lnat\yNrm = \lPtyAgg + \kapShare \lnat\kNrm`, the dynamics
 of output can be obtained from
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \lnat\Inc_{t+1} & =  \lPtyAgg_{t+1} + \kapShare \lnat\Kap_{t+1}
-\\ & =  \kapShare \lnat\Kap_{t+1} + \lPtyAgg_{t+1}
-\\ & =  \kapShare (\log \kapShare \DiscFac \Inc_{t}) + \lPtyAgg_{t+1}
-\\ & =  \kapShare (\lnat\Inc_{t} + \log \kapShare \DiscFac ) + \lPtyAgg_{t+1}
+  \lnat\yNrm_{t+1} & =  \lPtyAgg_{t+1} + \kapShare \lnat\kNrm_{t+1}
+\\ & =  \kapShare \lnat\kNrm_{t+1} + \lPtyAgg_{t+1}
+\\ & =  \kapShare (\log \kapShare \DiscFac \yNrm_{t}) + \lPtyAgg_{t+1}
+\\ & =  \kapShare (\lnat\yNrm_{t} + \log \kapShare \DiscFac ) + \lPtyAgg_{t+1}
 \end{aligned}\end{gathered}
 ```
 
@@ -111,15 +111,15 @@ is that its log follows a random walk:
 Under this assumption, consider the dynamic effects on the level of
 output from a unit positive shock to
 the log of technology in period {math}`t` (that is, {math}`\epsilon_{t+1}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t+1`). Suppose that
-the economy had been at its original steady-state log output {math}`\lnat\TargetNrm{\Inc}`
+the economy had been at its original steady-state log output {math}`\lnat\TargetNrm{\yNrm}`
 in the prior period. Then the expected dynamics of output would be given
 by
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \lnat\Inc_{t} & =  \lnat\TargetNrm{\Inc} + \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\Inc_{t+1}] & =  \lnat\TargetNrm{\Inc}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\Inc_{t+2}] & =  \lnat\TargetNrm{\Inc}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}+\kapShare^{2} \lPtyAgg_{t}
+  \lnat\yNrm_{t} & =  \lnat\TargetNrm{\yNrm} + \lPtyAgg_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+1}] & =  \lnat\TargetNrm{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+2}] & =  \lnat\TargetNrm{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}+\kapShare^{2} \lPtyAgg_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -157,12 +157,12 @@ with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. The consumption Euler equation is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \frac{\Cons_{t+1}}{\Cons_{t}} & =  (\DiscFac \Rfree_{t+1})^{1/\CRRA}  \\
+        \frac{\cNrm_{t+1}}{\cNrm_{t}} & =  (\DiscFac \Rfree_{t+1})^{1/\CRRA}  \\
 \end{aligned}\end{gathered}
 ```
 
 But this is an economy with no technological progress, so the steady-state
-interest rate must take on the value such that {math}`\Cons_{t+1}/\Cons_{t}=1`. Thus we
+interest rate must take on the value such that {math}`\cNrm_{t+1}/\cNrm_{t}=1`. Thus we
 must have {math}`\DiscFac \Rfree = 1` or {math}`\Rfree = 1/\DiscFac`.
 
 We can further derive the steady state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
@@ -172,9 +172,9 @@ from {eq}`eq:BM-kDyn`:
 :label: eq:BM-kSS
 
 \begin{gathered}\begin{aligned}
-  \lnat\Kap & =  \log \kapShare\DiscFac  + \lPtyAgg + \kapShare \lnat\Kap
-  \\ (1-\kapShare) \lnat\Kap & =  \log \kapShare\DiscFac + \lPtyAgg
-\\ \lnat\Kap & =  \frac{\log \kapShare\DiscFac + \lPtyAgg}{1-\kapShare}
+  \lnat\kNrm & =  \log \kapShare\DiscFac  + \lPtyAgg + \kapShare \lnat\kNrm
+  \\ (1-\kapShare) \lnat\kNrm & =  \log \kapShare\DiscFac + \lPtyAgg
+\\ \lnat\kNrm & =  \frac{\log \kapShare\DiscFac + \lPtyAgg}{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 
@@ -182,28 +182,28 @@ The nonstochastic version of the model is of course not very interesting, except
 
 *   The location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}~\forall~t` (even if in every period agents *expect* that shocks will occur)
 
-*   The mean value of some variable in the model (say, {math}`\Kap`)
+*   The mean value of some variable in the model (say, {math}`\kNrm`)
 
-*   The value of some state variable, say {math}`\TargetNrm{\Kap}`, such that {math}`\Ex_{t}[\Kap_{t+1}] = \Kap_{t}` if {math}`\Kap_{t}=\TargetNrm{\Kap}`.
+*   The value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
 
-We consider here the last of these, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\Kap_{t+1}=\Kap_{t}`. To see this, rewrite the Euler equation as:
+We consider here the last of these, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \Kap_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\Cons_{t}}{\Cons_{t+1}}\right]
-  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \Kap_{t+1}^{\kapShare-1}\frac{\Inc_{t}}{\Inc_{t+1}}\right]
-  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \Kap_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \Kap_{t}^{\kapShare}}{\PtyAgg_{t+1} \Kap_{t+1}^{\kapShare}}\right]
-  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \Kap_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \Kap_{t}^{\kapShare}}{\Kap_{t+1}^{\kapShare}}\right]
-  \\   1 & =  \DiscFac \left[\kapShare \Kap_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \Kap_{t}^{\kapShare}}{\Kap_{t+1}^{\kapShare}}\right]
+  1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\cNrm_{t}}{\cNrm_{t+1}}\right]
+  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}\frac{\yNrm_{t}}{\yNrm_{t+1}}\right]
+  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare}}\right]
+  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right]
+  \\   1 & =  \DiscFac \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right]
 \end{aligned}\end{gathered}
 ```
 
-where the expectations operator disappears because no variables are stochastic (the {math}`\PtyAgg_{t+1}` terms in the numerator and denominator cancel, and {math}`\Kap_{t+1}` is directly chosen in {math}`t` so is known). For any given {math}`\PtyAgg_{t}`, the steady state where {math}`\Kap_{t+1}=\Kap_{t}=\TargetNrm{\Kap}` is then where
+where the expectations operator disappears because no variables are stochastic (the {math}`\PtyAgg_{t+1}` terms in the numerator and denominator cancel, and {math}`\kNrm_{t+1}` is directly chosen in {math}`t` so is known). For any given {math}`\PtyAgg_{t}`, the steady state where {math}`\kNrm_{t+1}=\kNrm_{t}=\TargetNrm{\kNrm}` is then where
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  1 & =  \DiscFac \kapShare \PtyAgg_{t} \TargetNrm{\Kap}_{t}^{\kapShare-1}
-\\ \lnat\TargetNrm{\Kap} & =  \frac{\log \DiscFac \kapShare + \lPtyAgg_{t}}{1-\kapShare}
+  1 & =  \DiscFac \kapShare \PtyAgg_{t} \TargetNrm{\kNrm}_{t}^{\kapShare-1}
+\\ \lnat\TargetNrm{\kNrm} & =  \frac{\log \DiscFac \kapShare + \lPtyAgg_{t}}{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 

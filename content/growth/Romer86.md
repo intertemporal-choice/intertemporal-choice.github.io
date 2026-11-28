@@ -46,6 +46,7 @@ importantly, there is no population growth). Thus, aggregate investment is, e.g.
 \end{aligned}\end{gathered}
 ```
 
+A capital marks an aggregate, to tell it from firm {math}`j`'s own value in lower case.
 Romer assumes that the aggregate stock of knowledge in the economy is
 proportional to the cumulative sum of past aggregate investment. Measured in units that make the factor of proportionality one,
 
@@ -87,17 +88,17 @@ Aggregate output is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \YLvl & =  {\KLvl}^\kapShare \LLvl^{1-\kapShare} \Knwl^{\extElas} = \KLvl^{\kapShare+\extElas} \LLvl^{1-\kapShare} .
+  \YLvl & =  {\KLvl}^\kapShare \NLvl^{1-\kapShare} \Knwl^{\extElas} = \KLvl^{\kapShare+\extElas} \NLvl^{1-\kapShare} .
 \end{aligned}\end{gathered}
 ```
 
 With {math}`\Knwl = \KLvl`, its exponents sum to {math}`1+\extElas`, so the economy has increasing returns to scale, and its population is constant: with {math}`\kapShare+\extElas` as its exponent on capital, it is the case of increasing returns with a constant population in the [generic analysis of endogenous growth](#sec:Endogenous), where steady-state growth requires the exponent on capital to be one.
 
-Dividing by the size of the labor force {math}`\LLvl` (or, equivalently, normalizing to {math}`\LLvl=1`), we have
+Labor supply is inelastic, so the labor force is the population, {math}`\NLvl`. Dividing by it (or, equivalently, normalizing to {math}`\NLvl=1`), we have output and capital per person, plain capitals for the bold aggregates divided by {math}`\NLvl`:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \yNrm & =  \kNrm^{\kapShare}\Knwl^{\extElas}.
+  \YNrm & =  \KNrm^{\kapShare}\Knwl^{\extElas}.
 \end{aligned}\end{gathered}
 ```
 
@@ -107,7 +108,7 @@ decision has on aggregate knowledge. Thus from the individual
 firm/consumer's perspective, the marginal product of capital is
 {math}`\kapShare \kNrm_{j,t}^{\kapShare-1}
  \labor_{j,t}^{1-\kapShare}\Knwl_{t}^{\extElas}`. If we normalize the model by
-assuming that the aggregate quantity of labor adds up to {math}`\LLvl_{t}=1`,
+assuming that the aggregate quantity of labor adds up to {math}`\NLvl_{t}=1`,
 we can set up and solve the Hamiltonian to obtain
 
 ```{math}
@@ -117,12 +118,12 @@ we can set up and solve the Hamiltonian to obtain
 ```
 
 But if all households are identical and {math}`\Knwl_{t}=\KLvl_{t}`, this means that aggregate consumption
-per capita evolves according to
+per capita, {math}`\CNrm_{t}`, evolves according to
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\cNrm}_{t}/\cNrm_{t} & =  \CRRA^{-1}(\kapShare \kNrm_{t}^{\kapShare-1}\Knwl_{t}^{\extElas}  - \discRte)
-\\  & =  \CRRA^{-1}(\kapShare \kNrm_{t}^{\kapShare+\extElas-1}  - \discRte).
+  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare \KNrm_{t}^{\kapShare-1}\Knwl_{t}^{\extElas}  - \discRte)
+\\  & =  \CRRA^{-1}(\kapShare \KNrm_{t}^{\kapShare+\extElas-1}  - \discRte).
 \end{aligned}\end{gathered}
 ```
 
@@ -130,7 +131,7 @@ A balanced growth path can occur in this economy if {math}`\kapShare+\extElas=1`
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\cNrm}_{t}/\cNrm_{t} & =  \CRRA^{-1}(\kapShare  - \discRte) ,
+  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare  - \discRte) ,
 \end{aligned}\end{gathered}
 ```
 
@@ -142,7 +143,7 @@ social planner is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\cNrm}_{t}/\cNrm_{t} & =  \CRRA^{-1}(\kapShare +\extElas - \discRte),
+  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare +\extElas - \discRte),
 \end{aligned}\end{gathered}
 ```
 

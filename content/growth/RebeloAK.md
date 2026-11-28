@@ -2,12 +2,12 @@
 # The Rebelo (1991) AK Model
 
 {cite:t}`rebelo:long` examines a model in which a social planner maximizes the discounted sum of utility
-in an economy with an {math}`\PtyAgg\KLvl` production function:
+in an economy with an {math}`\PtyAgg\kLvl` production function:
 
 ```{math}
 :label: eq:Rebelo-maxutil
 
-\max_{\{\CLvl\}_{0}^{\infty}} \int_0^{\infty} \uFunc(\CLvl) e^{-\discRte t} dt
+\max_{\{\cLvl\}_{0}^{\infty}} \int_0^{\infty} \uFunc(\cLvl) e^{-\discRte t} dt
 ```
 
 subject to
@@ -15,7 +15,7 @@ subject to
 ```{math}
 :label: eq:Rebelo-kdot
 
-\dot{\KLvl} = \PtyAgg\KLvl - \CLvl,
+\dot{\kLvl} = \PtyAgg\kLvl - \cLvl,
 ```
 
 where we have assumed zero population growth and zero depreciation
@@ -30,7 +30,7 @@ requires
 :label: eq:Rebelo-cgrow
 
 \begin{gathered}\begin{aligned}
-  \dot{\CLvl}/\CLvl & =  \CRRA^{-1}(\PtyAgg - \discRte).
+  \dot{\cLvl}/\cLvl & =  \CRRA^{-1}(\PtyAgg - \discRte).
 \end{aligned}\end{gathered}
 ```
 
@@ -47,18 +47,18 @@ steady-state growth rate:
 :label: eq:Rebelo-ssg
 
 \begin{gathered}\begin{aligned}
-  \dot{\KLvl}/\KLvl & =  \PtyAgg - \CLvl/\KLvl.
+  \dot{\kLvl}/\kLvl & =  \PtyAgg - \cLvl/\kLvl.
 \end{aligned}\end{gathered}
 ```
 
-If the model has a steady-state growth rate of {math}`\balGroEndog = \dot{\KLvl}/\KLvl`,
+If the model has a steady-state growth rate of {math}`\balGroEndog = \dot{\kLvl}/\kLvl`,
 this equation implies that
 
 ```{math}
 :label: eq:Rebelo-CKRatio
 
 \begin{gathered}\begin{aligned}
-  \CLvl/\KLvl & =  \PtyAgg - \balGroEndog.
+  \cLvl/\kLvl & =  \PtyAgg - \balGroEndog.
 \end{aligned}\end{gathered}
 ```
 
@@ -68,15 +68,15 @@ This is a model with a constant saving rate, because
 :label: eq:Rebelo-savRte
 
 \begin{gathered}\begin{aligned}
-  \SLvl/\PtyAgg\KLvl & =  (\PtyAgg\KLvl - \CLvl)/\PtyAgg\KLvl
-\\ & =  1 - \PtyAgg^{-1} (\CLvl/\KLvl)
+  \sLvl/\PtyAgg\kLvl & =  (\PtyAgg\kLvl - \cLvl)/\PtyAgg\kLvl
+\\ & =  1 - \PtyAgg^{-1} (\cLvl/\kLvl)
 \\ & =  \balGroEndog/\PtyAgg
-\\ \balGroEndog & =  \PtyAgg (\SLvl/\PtyAgg\KLvl).
+\\ \balGroEndog & =  \PtyAgg (\sLvl/\PtyAgg\kLvl).
 \end{aligned}\end{gathered}
 ```
 
 Thus, the steady-state growth rate in a Rebelo economy is
-directly proportional to the saving rate. A Rebelo economy is the constant-returns {math}`\PtyAgg\KLvl` case of the [generic analysis of endogenous growth](#sec:Endogenous), which assumed a constant saving rate; here the planner chooses the saving rate, and it is constant.
+directly proportional to the saving rate. A Rebelo economy is the constant-returns {math}`\PtyAgg\kLvl` case of the [generic analysis of endogenous growth](#sec:Endogenous), which assumed a constant saving rate; here the planner chooses the saving rate, and it is constant.
 
 A further requirement for the Rebelo model to have a well-defined
 solution is that
@@ -93,7 +93,7 @@ Recalling that {math}`\PtyAgg` is effectively the real interest rate
 in this model, this equation can be interpreted as the
 [return impatience condition](#eq:PatR) that we imposed in the infinite
 horizon perfect foresight consumption model. Since consumption and capital grow at the same rate in the steady state, {math}`\balGroEndog = \CRRA^{-1}(\PtyAgg-\discRte)`, it is also the requirement that the economy grow more slowly than the interest rate, {math}`\balGroEndog < \rfree`, which keeps consumption positive and is what the [transversality condition](#eq:tvc) requires. In fact,
-the Rebelo {math}`\PtyAgg\KLvl` model is essentially just a way of
+the Rebelo {math}`\PtyAgg\kLvl` model is essentially just a way of
 reinterpreting the [perfect foresight infinite horizon
 consumption problem](#sec:PerfForesightCRRA) as a model for economic growth.
 

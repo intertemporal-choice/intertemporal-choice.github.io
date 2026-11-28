@@ -44,7 +44,7 @@ Since the time endowment is one, resources are {math}`\Wage_{t} \cdot 1`.
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \yNrm_{t} & =  \Wage_{t}.
+        x_{t} & =  \Wage_{t}.
 \end{aligned}\end{gathered}
 ```
 
@@ -85,12 +85,12 @@ To see this, note that the consumer's goal is to
 \max_{\{\cNrm_{t},\leisure_{t}\}} \uFunc(\cNrm_{t},\leisure_{t})     .
 ```
 
-Suppose the consumer has decided to spend a given amount {math}`\chi_{t}` in period {math}`t`
+Suppose the consumer has decided to spend a given amount {math}`x_{t}` in period {math}`t`
 on a combination of consumption and leisure,
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \cNrm_{t}+\Wage_{t}\leisure_{t} & =  \chi_{t}
+        \cNrm_{t}+\Wage_{t}\leisure_{t} & =  x_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -99,7 +99,7 @@ Then {eq}`eq:RBC-intramax` becomes
 ```{math}
 :label: eq:RBC-intramax2
 
-\max_{\{ \leisure_{t} \}} \uFunc(\chi_{t}-\Wage_{t}\leisure_{t},\leisure_{t})
+\max_{\{ \leisure_{t} \}} \uFunc(x_{t}-\Wage_{t}\leisure_{t},\leisure_{t})
 ```
 
 for which the FOC is
@@ -161,20 +161,20 @@ The aggregate production function is assumed to be Cobb-Douglas,
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \Kap_{t+1} & =  \overbrace{\daleth}^{1-\deprRte} \Kap_{t}+\Inc_{t}-\Cons_{t}  \\
-        \Inc_{t} & =  \PtyAgg_{t}\Kap_{t}^{1-\labShare}\Labor_{t}^{\labShare}
+        \kLvl_{t+1} & =  \overbrace{\daleth}^{1-\deprRte} \kLvl_{t}+\yLvl_{t}-\cLvl_{t}  \\
+        \yLvl_{t} & =  \PtyAgg_{t}\kLvl_{t}^{1-\labShare}\lLvl_{t}^{\labShare}
 \end{aligned}\end{gathered}
 ```
 
 where {math}`\labor_{t} = 1-\leisure_{t}` is labor supply per member of the working
-population and {math}`\Labor_{t} = \labor_{t}\Hours_{t}` is aggregate labor input, and where
-{math}`\Hours_{t}=\sum_{i} \hours_{i}` is the aggregate amount of
-hours available to members of the working population. Constant income
+population and {math}`\lLvl_{t} = \labor_{t}\NLvl_{t}` is aggregate labor input, and where
+{math}`\NLvl_{t}` is the working population; since each member's time endowment is 1, {math}`\NLvl_{t}` is also the aggregate amount of
+hours available to members of the working population. Per member of the working population, capital and consumption are the plain letters {math}`\kNrm = \kLvl/\NLvl` and {math}`\cNrm = \cLvl/\NLvl`. Constant income
 shares and perfect competition imply
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \FFunc_{\Labor}\Labor/\Inc & =  \labShare \PtyAgg_{t}\Kap_{t}^{1-\labShare}\Labor^{\labShare-1}\Labor_{t}/\Inc_{t}  \\
+        \FFunc_{\lLvl}\lLvl/\yLvl & =  \labShare \PtyAgg_{t}\kLvl_{t}^{1-\labShare}\lLvl^{\labShare-1}\lLvl_{t}/\yLvl_{t}  \\
          & =  \labShare
 \end{aligned}\end{gathered}
 ```
@@ -198,7 +198,7 @@ which implies from the production function that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \hat{\PtyAgg}_{t} & \approx  \hat{\Inc}_{t}-\labShare \hat{\Labor}_{t} - (1-\labShare)\hat{\Kap}_{t}.
+        \hat{\PtyAgg}_{t} & \approx  \hat{\yLvl}_{t}-\labShare \hat{\lLvl}_{t} - (1-\labShare)\hat{\kLvl}_{t}.
 \end{aligned}\end{gathered}
 ```
 
@@ -228,7 +228,7 @@ subject to
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \kap_{t+1} & =  \daleth \kap_{t}+\PtyAgg_{t}\kap_{t}^{1-\labShare}\labor_{t}^{\labShare} - \cNrm_{t}  \\
+        \kNrm_{t+1} & =  \daleth \kNrm_{t}+\PtyAgg_{t}\kNrm_{t}^{1-\labShare}\labor_{t}^{\labShare} - \cNrm_{t}  \\
         \hat{\PtyAgg}_{t} & =  \ptyGroRte + \epsilon_{t}.
 \end{aligned}\end{gathered}
 ```
@@ -242,9 +242,9 @@ key variables. He produces a table that argues it does:
 :name: tab:PrescottMoments
 
 *   -
-    -   {math}`\sigma_{\leisure}`
+    -   {math}`\sigma_{\epsilon}`
     -   {math}`\sigma_{y}`
-    -   {math}`\sigma_{n}`
+    -   {math}`\sigma_{\labor}`
 *   -   US Data
     -   0.76
     -   1.76

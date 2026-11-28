@@ -91,12 +91,12 @@ The [perfect foresight](#sec:PerfForesightCRRA) conditions carry over. [Return i
 
 ## Firms and Factor Prices
 
-Competitive firms produce with {math}`Y = \KLev^{\kapShare}L^{1-\kapShare}`, and capital depreciates at rate {math}`\deprRte`. As in the [decentralized Ramsey model](#sec:decentralizingrck), the interest rate households earn is the marginal product of capital net of depreciation, and the wage is the [marginal product](#eq:rEqfp) of labor; with [aggregate](#sec:Aggregation) labor {math}`L`,
+Competitive firms produce with {math}`Y = \KNrm^{\kapShare}L^{1-\kapShare}`, and capital depreciates at rate {math}`\deprRte`. As in the [decentralized Ramsey model](#sec:decentralizingrck), the interest rate households earn is the marginal product of capital net of depreciation, and the wage is the [marginal product](#eq:rEqfp) of labor; with [aggregate](#sec:Aggregation) labor {math}`L`,
 
 ```{math}
 :label: eq:Aiyagari-Prices
 
-\rfree = \kapShare(\KLev/L)^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)(\KLev/L)^{\kapShare}.
+\rfree = \kapShare(\KNrm/L)^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)(\KNrm/L)^{\kapShare}.
 ```
 
 Inverting the first gives the capital firms want at each interest rate,
@@ -104,7 +104,7 @@ Inverting the first gives the capital firms want at each interest rate,
 ```{math}
 :label: eq:Aiyagari-CapitalDemand
 
-\KLev(\rfree) = L\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
+\KNrm(\rfree) = L\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
 ```
 
 a downward-sloping demand curve. The wage moves with the interest rate, so the interest rate affects saving both directly and through the wage.
@@ -120,7 +120,7 @@ A stationary equilibrium is an interest rate, a wage, consumption functions and 
 1. Given {math}`\rfree` and {math}`\Wage`, the consumption functions {math}`\cFunc(\mNrm,\labor)` solve the household's problem.
 2. {math}`\rfree` and {math}`\Wage` satisfy the [firms' first-order conditions](#eq:Aiyagari-Prices).
 3. The distribution of households over {math}`(\aNrm,\labor)` is stationary under the consumption functions, the [budget constraint](#eq:Aiyagari-mtp1) and the Markov chain for {math}`\labor`.
-4. Aggregate assets equal the capital stock: {math}`\KLev = \Ex[\aNrm]`.
+4. Aggregate assets equal the capital stock: {math}`\KNrm = \Ex[\aNrm]`.
 :::
 
 Each household's circumstances keep changing; only the distribution is constant. Write {math}`\Ex\aNrm(\rfree)` for mean assets in the stationary distribution at the interest rate {math}`\rfree` and the wage it implies.
@@ -134,7 +134,7 @@ The steady-state interest rate equates the capital that households supply to the
 ```{math}
 :label: eq:Aiyagari-Equilibrium
 
-\Ex\aNrm(\rfree) = \KLev(\rfree).
+\Ex\aNrm(\rfree) = \KNrm(\rfree).
 ```
 :::
 
@@ -161,14 +161,14 @@ In [the capital supply and demand figure](#fig:CapitalSupplyDemand), supply rise
 :name: fig:CapitalSupplyDemand
 :align: center
 
-Steady-state supply and demand for capital, with the wage moving with the interest rate. With complete markets the supply of capital is horizontal at the time preference rate {math}`\discRte`, and the capital stock is {math}`\KLev^{\discRte}`; with uninsured idiosyncratic risk it is {math}`\KLev^{*}`. Baseline parameters as in [the consumption functions figure](#fig:ConsFuncByIncomeState). Drawn by the chapter's [notebook](Aiyagari.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Aiyagari/Aiyagari.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Aiyagari/Aiyagari.ipynb) to run it without installing anything.
+Steady-state supply and demand for capital, with the wage moving with the interest rate. With complete markets the supply of capital is horizontal at the time preference rate {math}`\discRte`, and the capital stock is {math}`\KNrm^{\discRte}`; with uninsured idiosyncratic risk it is {math}`\KNrm^{*}`. Baseline parameters as in [the consumption functions figure](#fig:ConsFuncByIncomeState). Drawn by the chapter's [notebook](Aiyagari.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Aiyagari/Aiyagari.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Aiyagari/Aiyagari.ipynb) to run it without installing anything.
 :::
 
 Nothing guarantees that supply slopes up everywhere, so the equilibrium need not be unique ({cite:t}`acikgozExistence`); {cite:t}`lightUniqueness` and {cite:t}`achdouHACT` prove uniqueness only under conditions that include relative risk aversion no greater than one.
 
 ## Gross Saving and Net Saving
 
-Aiyagari measured saving gross. Investment, including the replacement of worn-out capital, is divided by output measured before depreciation, so capital's income in the denominator is {math}`(\rfree+\deprRte)\KLev`. In a steady state without growth, investment just replaces depreciation:
+Aiyagari measured saving gross. Investment, including the replacement of worn-out capital, is divided by output measured before depreciation, so capital's income in the denominator is {math}`(\rfree+\deprRte)\KNrm`. In a steady state without growth, investment just replaces depreciation:
 
 :::{prf:proposition} Saving rate in a no-growth Cobb-Douglas steady state
 :label: res:aiyagari-saving-rate
@@ -179,7 +179,7 @@ In a steady state with no growth the saving rate is replacement investment over 
 ```{math}
 :label: eq:Aiyagari-SavingRate
 
-s = \frac{\deprRte\KLev}{Y} = \frac{\deprRte\kapShare}{\rfree+\deprRte}.
+s = \frac{\deprRte\KNrm}{Y} = \frac{\deprRte\kapShare}{\rfree+\deprRte}.
 ```
 :::
 
@@ -191,7 +191,7 @@ Aiyagari's algorithm repeats three steps until the interest rate settles down:
 
 1. Guess an interest rate {math}`\rfree < \discRte`, and compute the wage from the [firms' first-order conditions](#eq:Aiyagari-Prices).
 2. Solve the household's problem at those prices, and simulate one household for many periods (Aiyagari used 10,000) to find mean assets {math}`\Ex\aNrm(\rfree)`.
-3. If {math}`\Ex\aNrm(\rfree)` exceeds {math}`\KLev(\rfree)`, lower the guess; if it falls short, raise it.
+3. If {math}`\Ex\aNrm(\rfree)` exceeds {math}`\KNrm(\rfree)`, lower the guess; if it falls short, raise it.
 
 The [notebook](Aiyagari.ipynb) carries out these steps with the code of the Aiyagari1994QJE REMARK, which builds the households with HARK and, like Aiyagari, simulates them; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Aiyagari/Aiyagari.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Aiyagari/Aiyagari.ipynb) to run it without installing anything.
 
