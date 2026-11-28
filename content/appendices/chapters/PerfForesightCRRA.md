@@ -12,7 +12,7 @@ Consider first a circumstance in which the RIC holds ({math}`\RPFac<1`). In this
 
 ### When the RIC Fails
 
-The alternative case is when the RIC fails ({math}`\RPFac>1`). Here, the only way to make sense of the model is to think about the limit of the finite horizon model as the horizon extends to infinity. This is because behavior reflects a competition between two pathologies that characterize the infinite horizon solution: It exhibits a limiting MPC of zero out of total wealth, which includes human wealth, which approaches infinity. A limiting solution of {math}`\cFunc(\mNrm) = 0 \times \infty` is even less useful than {math}`\cFunc(\mNrm) = \infty`!
+The alternative case is when the RIC fails ({math}`\RPFac>1`). Here, the only way to make sense of the model is to think about the limit of the finite horizon model as the horizon extends to infinity. This is because behavior reflects a competition between two pathologies that characterize the infinite horizon solution: It exhibits a limiting MPC of zero out of overall wealth, which includes human wealth, which approaches infinity. A limiting solution of {math}`\cFunc(\mNrm) = 0 \times \infty` is even less useful than {math}`\cFunc(\mNrm) = \infty`!
 
 It turns out that the limiting solution is not ambiguous, however. When the end of life is {math}`n` periods in the future, the MPC is {math}`\MPC_{n} = (1-\RPFac)/(1-\RPFac^{n+1})` and human wealth is {math}`\hNrm_{n} = (1-(\Rfree^{-1}\PermGroFac)^{n+1})/(1-\Rfree^{-1}\PermGroFac)`, so consumption out of human wealth is
 
@@ -85,10 +85,7 @@ but since {math}`\DiscFac \APFac^{1-\CRRA} = \RPFac`, this reduces to
 :::{margin}
 ```{math}
 \begin{aligned}
-  \DiscFac \APFac^{1-\CRRA} & =  \DiscFac (\Rfree \DiscFac)^{\frac{1-\CRRA}{\CRRA}}
-  \\ & =                               \DiscFac (\Rfree \DiscFac)^{1/\CRRA-1}
-  \\ & =             (\Rfree \DiscFac)^{1/\CRRA} / \Rfree
-           \\ & =  \RPFac
+  \DiscFac \APFac^{1-\CRRA} & =  \DiscFac (\Rfree \DiscFac)^{\frac{1-\CRRA}{\CRRA}} = \DiscFac (\Rfree \DiscFac)^{1/\CRRA-1} = (\Rfree \DiscFac)^{1/\CRRA} / \Rfree = \RPFac
 \end{aligned}
 ```
 :::
@@ -106,9 +103,7 @@ This sum is the sum in [the MPC recursion](#eq:MPCrecursiveSum), so {math}`\PDV_
 
 ```{math}
 \begin{aligned}
-  \vLvl_{t} & =  \uFunc(\cLvl_{t})\MPC^{-1}_{t}
-  \\ & =  \left(\frac{(\oLvl_{t}\MPC_{t})^{1-\CRRA}}{1-\CRRA}\right)\MPC_{t}^{-1}
-\\ & =  \uFunc(\oLvl_{t})\MPC_{t}^{-\CRRA}
+  \vLvl_{t} & =  \uFunc(\cLvl_{t})\MPC^{-1}_{t} = \left(\frac{(\oLvl_{t}\MPC_{t})^{1-\CRRA}}{1-\CRRA}\right)\MPC_{t}^{-1} = \uFunc(\oLvl_{t})\MPC_{t}^{-\CRRA}
 \end{aligned}
 ```
 
@@ -116,8 +111,7 @@ Now define the utility-inverse of the value function, {math}`\vInv \equiv \left(
 
 ```{math}
 \begin{aligned}
-  \vInv_{t}(m) &= \MPC_{t}(\mNrm_{t}-\underline{m}_{t}) \MPC_{t}^{-1/(1-\CRRA)}
-  \\ & = (m - \underline{m})\MPC^{((1-\CRRA)/(1-\CRRA)-1/(1-\CRRA))}
+  \vInv_{t}(m) &= \MPC_{t}(\mNrm_{t}-\underline{m}_{t}) \MPC_{t}^{-1/(1-\CRRA)} = (m - \underline{m})\MPC^{((1-\CRRA)/(1-\CRRA)-1/(1-\CRRA))}
   \\ & = (m - \underline{m})\MPC^{-\CRRA/(1-\CRRA)}
 \end{aligned}
 ```

@@ -54,7 +54,7 @@ To see Muth's point clearly, suppose that the labor income process is
 
 where {math}`\theta` is a white noise variable representing a transitory shock to labor income and {math}`\psi` is a white noise variable representing a shock to permanent labor income, {math}`\Ex_{t}[\theta_{t+n}]= \Ex_{t}[\psi_{t+n}]= 0~\forall~n>0`.
 
-We can solve for the level of consumption using the Intertemporal Budget Constraint, which says that the expected PDV of consumption must equal the expected PDV of total wealth, human and nonhuman:
+We can solve for the level of consumption using the Intertemporal Budget Constraint, which says that the expected PDV of consumption must equal the expected PDV of overall wealth, human and nonhuman:
 
 ```{math}
 \left[\sum_{n=0}^{\infty} \Rfree^{n} \cNrm_{\tNow+n}\right] = \bNrm_{t} + \left[\sum_{n=0}^{\infty} \Rfree^{n}\yNrm_{\tNow+n}\right]

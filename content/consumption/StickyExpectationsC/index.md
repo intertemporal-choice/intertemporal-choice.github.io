@@ -43,7 +43,7 @@ We will assume that the consumer behaves according to the consumption rule
 \cLev_{t} = \underbrace{(\bLev_{t}+(\tranShkEmp_{t}-1)\pLvl_{t}+\hLev_{t})}_{\equiv \wAllLev_{t}}\underbrace{(\rfree/\Rfree)}_{\equiv \MPC},
 ```
 
-where {math}`\MPC` is the "marginal propensity to consume" out of total wealth {math}`\wAllLev`.
+where {math}`\MPC` is the "marginal propensity to consume" out of overall wealth {math}`\wAllLev`.
 
 :::{margin}
 This is the optimal consumption function, with {math}`\Rfree \DiscFac = 1`, for a consumer with quadratic utility ({cite:t}`hallRandomWalk`) or with CRRA utility and perfect foresight who anticipates {math}`\tranShkEmp_{t+n}=\permShkInd_{t+n}=1~\forall~n>0`. The [consumption function](#sec:ConsumptionFunction) section derives it under quadratic utility, and the [perfect foresight CRRA](#sec:PerfForesightCRRA) section in the CRRA case. {cite:t}`deatonUnderstandingC` argues that the "Permanent Income Hypothesis" should be **defined** as the hypothesis that consumption is determined according to {eq}`eq:DeatonPIH`; but this differs sharply from {cite:t}`friedmanATheory`'s definition, and has not become universally accepted.

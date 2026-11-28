@@ -148,7 +148,7 @@ and the intertemporal budget constraint becomes the consumption function
 The interest rate still moves consumption, through human wealth: the [human wealth effect](#eq:dlogcdr) of the perfect foresight model.
 :::
 
-With logarithmic utility, the consumer spends a constant fraction of total wealth, net worth plus human wealth, whatever the path of interest rates, as in the [perfect foresight model](#eq:PFCRRA-cOfw) with logarithmic utility, whose marginal propensity to consume out of total wealth does not depend on the interest rate either. Here the fraction is the survival-inclusive time preference rate {math}`\discRteEff`: the shorter the horizon, the larger the share of wealth the consumer spends.
+With logarithmic utility, the consumer spends a constant fraction of overall wealth, net worth plus human wealth, whatever the path of interest rates, as in the [perfect foresight model](#eq:PFCRRA-cOfw) with logarithmic utility, whose marginal propensity to consume out of overall wealth does not depend on the interest rate either. Here the fraction is the survival-inclusive time preference rate {math}`\discRteEff`: the shorter the horizon, the larger the share of wealth the consumer spends.
 
 (sec:BFH-Aggregation)=
 ## Aggregation
@@ -161,7 +161,7 @@ An aggregate sums a variable over the cohorts alive. The cohort born at {math}`s
 
 and aggregate net worth {math}`\NetWorth(t)`, human wealth {math}`\HNrm(t)` and noncapital income {math}`\Wage(t)` are defined in the same way. Since the population is one, each aggregate is also the average per person, and since nothing in this model grows, aggregates are not bold.
 
-Every consumer spends the same fraction {math}`\discRteEff` of total wealth, so the consumption function {eq}`eq:BFH-cFunc` aggregates exactly:
+Every consumer spends the same fraction {math}`\discRteEff` of overall wealth, so the consumption function {eq}`eq:BFH-cFunc` aggregates exactly:
 
 ```{math}
 :label: eq:BFH-cagg
@@ -373,7 +373,7 @@ and aggregating it in the same way gives
 
 As {cite:t}`blanchardFinite` shows, falling income is equivalent to discounting future noncapital income at a rate higher by {math}`-\PermGroRte`: at {math}`\rfree+\diePrb-\PermGroRte`, the perfect foresight model's {math}`\rfree-\PermGroRte` with death added. Human wealth is finite when {math}`\rfree+\diePrb > \PermGroRte`, the [finite human wealth condition](#eq:FHWCPF) with death added, which holds whenever {math}`\rfree+\diePrb > 0`, since {math}`\PermGroRte < 0`.
 
-Every consumer still spends {math}`\discRteEff` of total wealth, and newborns still have no net worth, so the aggregate consumption function {eq}`eq:BFH-cagg` and the accumulation of net worth, {math}`\dot{\NetWorth} = \rfree\NetWorth + \Wage - \CNrm`, are unchanged; only {math}`\dot{\HNrm}` is different. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\rfreeEff-\PermGroRte` for {math}`\rfreeEff` in {math}`\dot{\HNrm}`, and with {math}`\NetWorth = \KNrm`, now give
+Every consumer still spends {math}`\discRteEff` of overall wealth, and newborns still have no net worth, so the aggregate consumption function {eq}`eq:BFH-cagg` and the accumulation of net worth, {math}`\dot{\NetWorth} = \rfree\NetWorth + \Wage - \CNrm`, are unchanged; only {math}`\dot{\HNrm}` is different. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\rfreeEff-\PermGroRte` for {math}`\rfreeEff` in {math}`\dot{\HNrm}`, and with {math}`\NetWorth = \KNrm`, now give
 
 ```{math}
 :label: eq:BFH-fallingDynamics

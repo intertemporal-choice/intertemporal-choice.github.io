@@ -64,7 +64,7 @@ Since the costate equation gives {math}`e^{-\discRte t}\vk_{i,t} = \vk_{i,0}e^{-
 where [human wealth](#eq:PFCRRA-yfin), the present discounted value of labor income,
 
 :::{margin}
-Human wealth depends on the whole path of interest rates. Its response to them is the [human wealth effect](#eq:dlogcdr) of the perfect foresight model, separate from the income and substitution effects, which work through the share of total wealth the household spends.
+Human wealth depends on the whole path of interest rates. Its response to them is the [human wealth effect](#eq:dlogcdr) of the perfect foresight model, separate from the income and substitution effects, which work through the share of overall wealth the household spends.
 :::
 
 ```{math}
@@ -110,7 +110,7 @@ Households own the capital and rent it to firms. A unit of capital earns {math}`
 the [Hall-Jorgenson](#eq:ctarb) no-arbitrage condition with the price of capital fixed at one, since output turns into capital one for one; with the wage, it gives the [Aiyagari model's prices](#eq:Aiyagari-Prices).
 
 :::{margin}
-Differences in wealth across households would change no aggregate. With CRRA utility, perfect foresight and perfect capital markets, every household spends the same fraction of its total wealth, net worth plus human wealth, a fraction that depends only on the path of interest rates, so aggregate consumption depends only on aggregate wealth {cite:p}`gorman1953community`. Uninsurable income risk and liquidity constraints break this, because they make consumption a concave function of wealth, as in the [Aiyagari model](#sec:Aiyagari). How much the distribution of wealth then matters for aggregates is a quantitative question: {cite:t}`ksHetero` find that its mean almost suffices, and {cite:t}`carrollRequiem` that it does not when the model matches microeconomic facts; see also {cite:t}`carroll:brookings`.
+Differences in wealth across households would change no aggregate. With CRRA utility, perfect foresight and perfect capital markets, every household spends the same fraction of its overall wealth, net worth plus human wealth, a fraction that depends only on the path of interest rates, so aggregate consumption depends only on aggregate wealth {cite:p}`gorman1953community`. Uninsurable income risk and liquidity constraints break this, because they make consumption a concave function of wealth, as in the [Aiyagari model](#sec:Aiyagari). How much the distribution of wealth then matters for aggregates is a quantitative question: {cite:t}`ksHetero` find that its mean almost suffices, and {cite:t}`carrollRequiem` that it does not when the model matches microeconomic facts; see also {cite:t}`carroll:brookings`.
 :::
 
 Firms employ the one unit of labor that households supply. In a closed economy with no government, every household's debt is another household's asset, so loans net out and aggregate net worth is the capital stock,

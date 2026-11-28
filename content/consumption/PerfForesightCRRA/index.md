@@ -113,15 +113,14 @@ Combining the constraints from {math}`\tNow` to {math}`\TEnd` with {math}`\aLvl_
 The PDV of labor income, "human wealth" {math}`\hLvl_{\tNow}`, is
 
 :::{margin}
-The last line follows from the middle one by Fact [FinSum](#fact:finsum), the formula for a finite geometric sum.
+The second line follows from the first by Fact [FinSum](#fact:finsum), the formula for a finite geometric sum.
 :::
 
 ```{math}
 :label: eq:PFCRRA-yfin
 
 \begin{aligned}
-        \hLvl_{\tNow} = \PDV_{\tNow}^{\TEnd}(\pLvl) & =  \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\pLvl_{\tNow+n}
-\\       & =  \pLvl_{\tNow}\sum_{n=0}^{\TEnd-\tNow} \overbrace{\Rfree^{-n}{\PermGroFac}^{n}}^{=({\PermGroFac}/\Rfree)^{n}}
+        \hLvl_{\tNow} = \PDV_{\tNow}^{\TEnd}(\pLvl) & =  \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\pLvl_{\tNow+n} = \pLvl_{\tNow}\sum_{n=0}^{\TEnd-\tNow} \overbrace{\Rfree^{-n}{\PermGroFac}^{n}}^{=({\PermGroFac}/\Rfree)^{n}}
 \\   & =  \pLvl_{\tNow}\left(\frac{1-({\PermGroFac}/\Rfree)^{\TEnd-\tNow+1}}{1-({\PermGroFac}/\Rfree)}\right)
 \end{aligned}
 ```
@@ -132,14 +131,17 @@ while, using [the Euler equation for consumption](#eq:PFCRRA-cgrow), the PDV of 
 :label: eq:cfin
 
 \begin{aligned}
-        \PDV_{\tNow}^{\TEnd}(\cLvl) & =  \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\cLvl_{\tNow+n}
-\\       & =  \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\cLvl_{\tNow}((\Rfree\DiscFac)^{1/\CRRA})^{n} = \cLvl_{\tNow} \sum_{n=0}^{\TEnd-\tNow} [\overbrace{\Rfree^{-1}(\Rfree\DiscFac)^{1/\CRRA}}^{\equiv \RPFac}]^{n}
-\\   & =  \cLvl_{\tNow}\left(\frac{1-\RPFac^{\TEnd-\tNow+1}}{1-\RPFac}\right).
+        \PDV_{\tNow}^{\TEnd}(\cLvl) & =  \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\cLvl_{\tNow+n} = \sum_{n=0}^{\TEnd-\tNow} \Rfree^{-n}\cLvl_{\tNow}((\Rfree\DiscFac)^{1/\CRRA})^{n}
+\\       & =  \cLvl_{\tNow} \sum_{n=0}^{\TEnd-\tNow} [\overbrace{\Rfree^{-1}(\Rfree\DiscFac)^{1/\CRRA}}^{\equiv \RPFac}]^{n} = \cLvl_{\tNow}\left(\frac{1-\RPFac^{\TEnd-\tNow+1}}{1-\RPFac}\right).
 \end{aligned}
 ```
 
 (cFuncAnalytical)=
 We can solve the model by combining {eq}`eq:cfin` and {eq}`eq:PFCRRA-yfin` using {eq}`eq:PFCRRA-ibc`:
+
+:::{margin}
+See [MathFacts/FinSum](#fact:finsum).
+:::
 
 ```{math}
 :label: eq:PFCRRA-cfinhoriz
@@ -216,18 +218,17 @@ Substituting these zeros into {eq}`eq:PFCRRA-cfinhoriz` yields
 
 \begin{aligned}
         \cLvl_{\tNow} & =  \left(1-\Rfree^{-1}(\Rfree\DiscFac)^{1/\CRRA}\right)\left[\bLvl_{\tNow}+\left(\frac{\pLvl_{\tNow}}{1-({\PermGroFac}/\Rfree)}\right)\right]
-\\      & =  \left(1-\Rfree^{-1}(\Rfree\DiscFac)^{1/\CRRA}\right)\left(\mLvl_{\tNow}-\pLvl_{\tNow}+\hLvl_{\tNow}\right)
-\\      & =  \underbrace{\left(\frac{\Rfree -(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)}_{ \equiv \MPC} \oLvl_{\tNow}
+\\      & =  \left(1-\Rfree^{-1}(\Rfree\DiscFac)^{1/\CRRA}\right)\left(\mLvl_{\tNow}-\pLvl_{\tNow}+\hLvl_{\tNow}\right) = \underbrace{\left(\frac{\Rfree -(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)}_{ \equiv \MPC} \oLvl_{\tNow}
 \end{aligned}
 ```
 
-where {math}`\oLvl_{\tNow}` is total wealth and {math}`\MPC` is the infinite-horizon MPC.
+where {math}`\oLvl_{\tNow}` is overall wealth and {math}`\MPC` is the infinite-horizon MPC.
 
-What level of {math}`\cLvl_{\tNow}` leaves total wealth intact, so the same consumption is possible forever ({math}`\cLvl_{\tNow+n}=\cLvl_{\tNow}~\forall~n>0`)?
+What level of {math}`\cLvl_{\tNow}` leaves overall wealth intact, so the same consumption is possible forever ({math}`\cLvl_{\tNow+n}=\cLvl_{\tNow}~\forall~n>0`)?
 
-Intuitively, the (properly conceived) interest earnings on total wealth: the "sustainable" level of consumption. The literature of the 1970s and 80s called it "permanent income," a term reserved here for {math}`\pLvl`. Wealth in this framework behaves exactly like an asset that pays {math}`\pLvl` each period.
+Intuitively, the (properly conceived) interest earnings on overall wealth: the "sustainable" level of consumption. The literature of the 1970s and 80s called it "permanent income," a term reserved here for {math}`\pLvl`. Wealth in this framework behaves exactly like an asset that pays {math}`\pLvl` each period.
 
-Under PF, human wealth is like any other wealth, so we can work with total wealth {math}`\oLvl` to find the sustainable level of spending. If the consumer spends fraction {math}`\PIHMPC` of total wealth each period, the {math}`\PIHMPC` that leaves wealth intact solves
+Under PF, human wealth is like any other wealth, so we can work with overall wealth {math}`\oLvl` to find the sustainable level of spending. If the consumer spends fraction {math}`\PIHMPC` of overall wealth each period, the {math}`\PIHMPC` that leaves wealth intact solves
 
 ```{math}
 :label: eq:PIHMPC
@@ -242,7 +243,7 @@ Under PF, human wealth is like any other wealth, so we can work with total wealt
 
 Thus, the consumer can spend only the interest earnings {math}`\rfree` on wealth, divided by the return factor {math}`\Rfree`. (The division by {math}`\Rfree` reflects the interest that today's spending forgoes.)
 
-The coefficient on total wealth in {eq}`eq:PFCRRA-cOfw` is also divided by {math}`\Rfree`. Thus, whether the consumer is spending more than the sustainable amount, exactly the sustainable amount, or less than the sustainable amount depends upon whether the numerator in {eq}`eq:PFCRRA-cOfw` is greater than, equal to, or less than {math}`\rfree`. As noted before, the consumer will be "absolutely impatient" if
+The coefficient on overall wealth in {eq}`eq:PFCRRA-cOfw` is also divided by {math}`\Rfree`. Thus, whether the consumer is spending more than the sustainable amount, exactly the sustainable amount, or less than the sustainable amount depends upon whether the numerator in {eq}`eq:PFCRRA-cOfw` is greater than, equal to, or less than {math}`\rfree`. As noted before, the consumer will be "absolutely impatient" if
 
 ```{math}
 \begin{aligned}
@@ -256,15 +257,14 @@ Finally, if {math}`\Rfree\DiscFac=1`, the interest rate exactly offsets the time
 
 The two conditions do different work: return impatience guarantees a positive MPC, absolute impatience a falling level of consumption. Whenever {math}`\rfree > 0`, return impatience holds even for a consumer who is poised with respect to absolute patience.
 
-(The consumer will be impatient, spending more than income, if {math}`\Rfree\DiscFac<1`, and patient, spending less than income, if {math}`\Rfree\DiscFac>1`. Income here means income inclusive of the interest earnings on total wealth.)
+(The consumer will be impatient, spending more than income, if {math}`\Rfree\DiscFac<1`, and patient, spending less than income, if {math}`\Rfree\DiscFac>1`. Income here means income inclusive of the interest earnings on overall wealth.)
 
 Approximations make {eq}`eq:PFCRRA-cOfw` easier to handle. If {math}`\DiscFac = 1/(1+\discRte)`, facts from the [MathFacts section](#fact:mathfactslist) give
 
 ```{math}
 \begin{aligned}
       \log (\Rfree\DiscFac)^{1/\CRRA}/\Rfree & =  (1/\CRRA) (\log \Rfree + \log [1/(1+\discRte) ]) - \log \Rfree  \\
-     & =  (1/\CRRA) (\log(1+\rfree) + \log 1 - \log (1+\discRte) ) - \log \Rfree  \\
-         & \approx  \CRRA^{-1}(\rfree -\discRte)  - \rfree
+     & =  (1/\CRRA) (\log(1+\rfree) + \log 1 - \log (1+\discRte) ) - \log \Rfree \approx  \CRRA^{-1}(\rfree -\discRte)  - \rfree
 \\      (\Rfree\DiscFac)^{1/\CRRA}/\Rfree & \approx  1+(\CRRA^{-1}(\rfree-\discRte)-\rfree).
 \end{aligned}
 ```
@@ -295,10 +295,8 @@ Now a brief digression on what "income" means in this model. Suppose for simplic
 
 ```{math}
 \begin{aligned}
-        \hLvl_{\tNow} & = \pLvl+\pLvl/\Rfree+\pLvl/\Rfree^{2}+\ldots  \\
-         & = \pLvl(1+1/\Rfree+1/\Rfree^{2}+\ldots)  \\
-         & = \pLvl\left(\frac{1}{1-1/\Rfree}\right)
-\\   & = \pLvl\left(\frac{\Rfree}{\Rfree -1}\right) = \pLvl\left(\frac{\Rfree}{\rfree}\right).
+        \hLvl_{\tNow} & = \pLvl+\pLvl/\Rfree+\pLvl/\Rfree^{2}+\ldots = \pLvl(1+1/\Rfree+1/\Rfree^{2}+\ldots)
+\\   & = \pLvl\left(\frac{1}{1-1/\Rfree}\right) = \pLvl\left(\frac{\Rfree}{\Rfree -1}\right) = \pLvl\left(\frac{\Rfree}{\rfree}\right).
 \end{aligned}
 ```
 
@@ -306,10 +304,7 @@ We found in equation {eq}`eq:PIHMPC` that the level of consumption that leaves "
 
 ```{math}
 \begin{aligned}
-        \cLvl_{\tNow} & =  \left(\frac{\rfree}{\Rfree}\right) \oLvl_{\tNow}  \\
-         & =  \left(\frac{\rfree}{\Rfree}\right) (\underbrace{\bLvl_{\tNow}}_{=0}+\hLvl_{\tNow}) \\
-                        & =  \left(\frac{\rfree}{\Rfree}\right)     \pLvl \left(\frac{\Rfree}{\rfree}\right)\\
-                        & =  \pLvl.
+        \cLvl_{\tNow} & =  \left(\frac{\rfree}{\Rfree}\right) \oLvl_{\tNow} = \left(\frac{\rfree}{\Rfree}\right) (\underbrace{\bLvl_{\tNow}}_{=0}+\hLvl_{\tNow}) = \left(\frac{\rfree}{\Rfree}\right) \pLvl \left(\frac{\Rfree}{\rfree}\right) = \pLvl.
 \end{aligned}
 ```
 
@@ -321,9 +316,9 @@ With constant {math}`\pLvl` we can rewrite {eq}`eq:PFCRRA-capprox` as
 \cLvl_{\tNow} \approx \left(\rfree-\CRRA^{-1}(\rfree-\discRte)\right)\left(\bLvl_{\tNow}+ \pLvl\left(\frac{\Rfree}{\rfree}\right)\right).
 ```
 
-{math}`\rfree` appears in three expressions of this equation. In order, the three are the income effect, the substitution effect and the human wealth effect, as the [two-period model](#sec:2PeriodLCModel) defines them. The first two are inside the MPC out of total wealth, so they are the effects of {math}`\rfree` on consumption for a given total wealth {math}`\bLvl_{\tNow}+\hLvl_{\tNow}`. An increase in the first {math}`\rfree` raises the payout rate on total wealth (set {math}`\pLvl = 0` and use {eq}`eq:PIHMPC` for {math}`\PIHMPC`, with {math}`\rfree/\Rfree \approx \rfree` for small {math}`\rfree`): this is the income effect. The second is the substitution effect, as its dependence on the intertemporal elasticity of substitution {math}`\CRRA^{-1}` shows. The third, in {math}`\pLvl(\Rfree/\rfree)`, is the human wealth effect: the effect of {math}`\rfree` on human wealth itself, which comes from the budget constraint and involves no preference parameter.
+{math}`\rfree` appears in three expressions of this equation. In order, the three are the income effect, the substitution effect and the human wealth effect, as the [two-period model](#sec:2PeriodLCModel) defines them. The first two are inside the MPC out of overall wealth, so they are the effects of {math}`\rfree` on consumption for a given overall wealth {math}`\bLvl_{\tNow}+\hLvl_{\tNow}`. An increase in the first {math}`\rfree` raises the payout rate on overall wealth (set {math}`\pLvl = 0` and use {eq}`eq:PIHMPC` for {math}`\PIHMPC`, with {math}`\rfree/\Rfree \approx \rfree` for small {math}`\rfree`): this is the income effect. The second is the substitution effect, as its dependence on the intertemporal elasticity of substitution {math}`\CRRA^{-1}` shows. The third, in {math}`\pLvl(\Rfree/\rfree)`, is the human wealth effect: the effect of {math}`\rfree` on human wealth itself, which comes from the budget constraint and involves no preference parameter.
 
-Bank balances {math}`\bLvl_{\tNow}` are in none of the three; they are part of the total wealth that the MPC applies to. Because consumption depends on {math}`\bLvl_{\tNow}` and {math}`\hLvl_{\tNow}` only through their sum, this formula, like the two-period model, assumes the consumer can borrow against future income at no penalty. [How Large is the Human Wealth Effect?](#subsec:HWEffect) measures what the human wealth effect does to consumption under that assumption.
+Bank balances {math}`\bLvl_{\tNow}` are in none of the three; they are part of the overall wealth that the MPC applies to. Because consumption depends on {math}`\bLvl_{\tNow}` and {math}`\hLvl_{\tNow}` only through their sum, this formula, like the two-period model, assumes the consumer can borrow against future income at no penalty. [How Large is the Human Wealth Effect?](#subsec:HWEffect) measures what the human wealth effect does to consumption under that assumption.
 
 ## Normalizing By {math}`\pLvl`
 
@@ -331,9 +326,7 @@ Dividing the problem through by permanent income before solving simplifies it. H
 
 ```{math}
 \begin{aligned}
-        \uFunc(\cLvl_{\tNow+n}) & =  \frac{\cLvl_{\tNow+n}^{1-\CRRA}}{1-\CRRA}  \\
-         & =  \frac{(\cNrm_{\tNow+n}\pLvl_{\tNow+n})^{1-\CRRA}}{1-\CRRA}  \\
-         & =  (\pLvl_{\tNow}{\PermGroFac}^{n})^{1-\CRRA}\frac{\cNrm_{\tNow+n}^{1-\CRRA}}{1-\CRRA}
+        \uFunc(\cLvl_{\tNow+n}) & =  \frac{\cLvl_{\tNow+n}^{1-\CRRA}}{1-\CRRA} = \frac{(\cNrm_{\tNow+n}\pLvl_{\tNow+n})^{1-\CRRA}}{1-\CRRA} = (\pLvl_{\tNow}{\PermGroFac}^{n})^{1-\CRRA}\uFunc(\cNrm_{\tNow+n})
 \end{aligned}
 ```
 
@@ -342,18 +335,18 @@ which means that
 ```{math}
 :label: eq:PFCRRA-maxc2
 
-\sum_{n=0}^{\TEnd-\tNow} \DiscFac^{n}\frac{\cLvl_{\tNow+n}^{1-\CRRA}}{1-\CRRA} = \pLvl_{\tNow}^{1-\CRRA}\sum_{n=0}^{\TEnd-\tNow} ({\PermGroFac}^{1-\CRRA}\DiscFac)^{n} \frac{\cNrm_{\tNow+n}^{1-\CRRA}}{1-\CRRA}.
+\sum_{n=0}^{\TEnd-\tNow} \DiscFac^{n}\uFunc(\cLvl_{\tNow+n}) = \pLvl_{\tNow}^{1-\CRRA}\sum_{n=0}^{\TEnd-\tNow} ({\PermGroFac}^{1-\CRRA}\DiscFac)^{n} \uFunc(\cNrm_{\tNow+n}).
 ```
 
 Furthermore, the accumulation equations can be rewritten by dividing both sides by {math}`\pLvl_{\tNow+1}`:
 
 ```{math}
 \begin{aligned}
-        \bLvl_{\tNow+1}/\pLvl_{\tNow+1} & =  \frac{(\mLvl_{\tNow}-\cLvl_{\tNow})\Rfree}{\pLvl_{\tNow+1}}  \\
-        \bNrm_{\tNow+1} & =   \left(\frac{(\mLvl_{\tNow}-\cLvl_{\tNow})\Rfree}{\pLvl_{\tNow}}\right)\left(\frac{\pLvl_{\tNow}}{\pLvl_{\tNow+1}}\right) \\
-         & =  (\mNrm_{\tNow}-\cNrm_{\tNow})(\Rfree/{\PermGroFac})
+        \bLvl_{\tNow+1}/\pLvl_{\tNow+1} & =  \frac{(\mLvl_{\tNow}-\cLvl_{\tNow})\Rfree}{\pLvl_{\tNow+1}} = \left(\frac{(\mLvl_{\tNow}-\cLvl_{\tNow})\Rfree}{\pLvl_{\tNow}}\right)\left(\frac{\pLvl_{\tNow}}{\pLvl_{\tNow+1}}\right) = (\mNrm_{\tNow}-\cNrm_{\tNow})(\Rfree/{\PermGroFac}) = \bNrm_{\tNow+1}
 \end{aligned}
 ```
+
+while the normalized version of {math}`\mLvl` is simpler:
 
 ```{math}
 \begin{aligned}
@@ -392,8 +385,7 @@ subject to the FHWC
 
 ```{math}
 \begin{aligned}
-        {1} & <  \RNrmByG
-\\  1 & <  \Rfree/\PermGroFac
+        {1} & <  \RNrmByG = \Rfree/\PermGroFac
 \end{aligned}
 ```
 
@@ -401,8 +393,7 @@ which is the same condition {eq}`eq:FHWCPF` as above, and also subject to the RI
 
 ```{math}
 \begin{aligned}
-                (\RNrmByG\DiscAlt)^{1/\CRRA} & <  \RNrmByG
-\\              \left(\frac{\Rfree}{{\PermGroFac}}\DiscFac {\PermGroFac}^{1-\CRRA}\right)^{1/\CRRA} & <  \Rfree/{\PermGroFac}
+                (\RNrmByG\DiscAlt)^{1/\CRRA} = \left(\frac{\Rfree}{{\PermGroFac}}\DiscFac {\PermGroFac}^{1-\CRRA}\right)^{1/\CRRA} & <  \RNrmByG = \Rfree/{\PermGroFac}
 \\              (\Rfree\DiscFac)^{1/\CRRA} & <  \Rfree
 \end{aligned}
 ```
@@ -413,12 +404,11 @@ The [normalized solution](#eq:normC) can be rewritten
 
 ```{math}
 \begin{aligned}
-        \cNrm_{\tNow} & =  \left(\frac{\RNrmByG-(\RNrmByG\DiscAlt)^{1/\CRRA}}{\RNrmByG}\right)\oNrm_{\tNow}
-\\ & =  \underbrace{(1 - \RPFac)}_{\equiv \MPC} \oNrm_{\tNow}
+        \cNrm_{\tNow} & =  \left(\frac{\RNrmByG-(\RNrmByG\DiscAlt)^{1/\CRRA}}{\RNrmByG}\right)\oNrm_{\tNow} = \underbrace{(1 - \RPFac)}_{\equiv \MPC} \oNrm_{\tNow}
 \end{aligned}
 ```
 
-where {math}`\oNrm_{\tNow}` is the consumer's total wealth-to-permanent-labor-income ratio, and {math}`\MPC` is the MPC out of wealth.
+where {math}`\oNrm_{\tNow}` is the consumer's overall wealth-to-permanent-labor-income ratio, and {math}`\MPC` is the MPC out of wealth.
 
 As before, whether {math}`\oNrm` is rising or falling depends upon the relationship between {math}`\RNrmByG-1` and {math}`\RNrmByG-(\RNrmByG\DiscAlt)^{1/\CRRA}`. A consumer will be drawing down the wealth-to-income ratio if
 
@@ -436,13 +426,11 @@ Now substituting the definitions of {math}`\RNrmByG` and {math}`\DiscAlt` we see
 :label: eq:PatWGroCond
 
 \begin{aligned}
-        1 & >  (\frac{\Rfree}{{\PermGroFac}}\DiscFac {\PermGroFac}^{1-\CRRA})^{1/\CRRA}
-\\  1 & >  (\Rfree\DiscFac {\PermGroFac}^{-\CRRA})^{1/\CRRA}
-\\  1 & >  \underbrace{\left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\PermGroFac}\right)}_{\GPFac},
+        1 & >  (\frac{\Rfree}{{\PermGroFac}}\DiscFac {\PermGroFac}^{1-\CRRA})^{1/\CRRA} = (\Rfree\DiscFac {\PermGroFac}^{-\CRRA})^{1/\CRRA} = \underbrace{\left(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\PermGroFac}\right)}_{\GPFac},
 \end{aligned}
 ```
 
-where {math}`\GPFac` is the "growth patience factor." We call {eq}`eq:PatWGroCond` the "growth impatience condition" (GIC), and we say that the consumer is "growth impatient" if {eq}`eq:PatWGroCond` holds.
+where {math}`\GPFac` is the "growth patience factor." We call the distillation of {eq}`eq:PatWGroCond`, {math}`\GPFac < 1`, the "growth impatience condition" (GIC), and we say that the consumer is "growth impatient" if {eq}`eq:PatWGroCond` holds.
 
 :::{margin}
 Or, GIC-PF if we want to highlight that this is the condition for the PF model.
@@ -452,7 +440,7 @@ In this sense the wealth-to-income *ratio* falls when income grows faster than c
 
 For intuition, take a consumer with no nonhuman wealth, {math}`\bNrm_{\tNow}=0`: consumption grows by {math}`\APFac` and income by {math}`\PermGroFac`, and their PDVs are equal. If income grows faster, consumption must start above income: the consumer is impatient, spending more than income. Growth impatience is therefore the condition under which consumers with no assets borrow.
 
-The condition also decides where the consumer ends up. Total wealth relative to permanent income evolves as {math}`\oNrm_{\tNow+1} = (\oNrm_{\tNow}-\cNrm_{\tNow})\RNrmByG = (1-\MPC)\RNrmByG\,\oNrm_{\tNow}`, and since {math}`(1-\MPC)\RNrmByG = \RPFac\Rfree/\PermGroFac = \GPFac`,
+The condition also decides where the consumer ends up. Overall wealth relative to permanent income evolves as {math}`\oNrm_{\tNow+1} = (\oNrm_{\tNow}-\cNrm_{\tNow})\RNrmByG = (1-\MPC)\RNrmByG\,\oNrm_{\tNow}`, and since {math}`(1-\MPC)\RNrmByG = \RPFac\Rfree/\PermGroFac = \GPFac`,
 
 ```{math}
 :label: eq:oNrmPath
@@ -460,7 +448,7 @@ The condition also decides where the consumer ends up. Total wealth relative to 
 \oNrm_{\tNow+1} = \GPFac\,\oNrm_{\tNow}.
 ```
 
-A growth impatient consumer's total wealth therefore shrinks toward zero relative to income. Consumption relative to permanent income falls toward zero, and market resources approach {math}`-\hNrmEnd`, minus end-of-period human wealth: the consumer ends up owing the present value of all future income, the most that could ever be repaid. A consumer whose GIC fails instead accumulates wealth relative to income without bound. [The figure of the paths](#fig:PathsGIC) shows both. Neither end is plausible, which is one reason later chapters add uncertainty and liquidity constraints.
+A growth impatient consumer's overall wealth therefore shrinks toward zero relative to income. Consumption relative to permanent income falls toward zero, and market resources approach {math}`-\hNrmEnd`, minus end-of-period human wealth: the consumer ends up owing the present value of all future income, the most that could ever be repaid. A consumer whose GIC fails instead accumulates wealth relative to income without bound. [The figure of the paths](#fig:PathsGIC) shows both. Neither end is plausible, which is one reason later chapters add uncertainty and liquidity constraints.
 
 :::{figure} figures/PerfForesightPathsGIC.png
 :name: fig:PathsGIC
@@ -484,8 +472,7 @@ For simplicity, assume that {math}`\bNrm_{\tNow} = 0`. Then the original version
 :label: eq:PFCRRA-cofw2
 
 \begin{aligned}
-        \cLvl_{\tNow} & \approx  \left(\rfree - \CRRA^{-1}(\rfree-\discRte)\right)\left(\frac{\pLvl_{\tNow}}{1-{\PermGroFac}/\Rfree}\right)  \\
-         & \approx  \left(\rfree - \CRRA^{-1}(\rfree-\discRte)\right)\left(\frac{\pLvl_{\tNow}}{\rfree-\PermGroRte}\right).
+        \cLvl_{\tNow} & \approx  \left(\rfree - \CRRA^{-1}(\rfree-\discRte)\right)\left(\frac{\pLvl_{\tNow}}{1-{\PermGroFac}/\Rfree}\right) \approx  \left(\rfree - \CRRA^{-1}(\rfree-\discRte)\right)\left(\frac{\pLvl_{\tNow}}{\rfree-\PermGroRte}\right).
 \end{aligned}
 ```
 
@@ -503,8 +490,7 @@ so we can write this as
 :label: eq:CvsP
 
 \begin{aligned}
-        \cLvl_{\tNow} & \approx  \pLvl_{\tNow} \left(\frac{\rfree - (\PermGroRte+\GPRte)}{\rfree-\PermGroRte}\right)
-\\ & =  \pLvl_{\tNow} \left(1 - \GPRte/(\rfree - \PermGroRte)\right).
+        \cLvl_{\tNow} & \approx  \pLvl_{\tNow} \left(\frac{\rfree - (\PermGroRte+\GPRte)}{\rfree-\PermGroRte}\right) = \pLvl_{\tNow} \left(1 - \GPRte/(\rfree - \PermGroRte)\right).
 \end{aligned}
 ```
 
@@ -514,8 +500,7 @@ Now suppose we choose plausible values for {math}`(\rfree, \discRte, \PermGroRte
 
 ```{math}
 \begin{aligned}
-        \cLvl_{\tNow} & \approx  0.04 (\pLvl_{\tNow}/0.02) \\
-         & =  2 \pLvl_{\tNow}.
+        \cLvl_{\tNow} & \approx  0.04 (\pLvl_{\tNow}/0.02) = 2 \pLvl_{\tNow}.
 \end{aligned}
 ```
 
@@ -523,8 +508,7 @@ Now suppose the interest rate changes to {math}`\rfree=0.03`, while all other pa
 
 ```{math}
 \begin{aligned}
-        \cLvl_{\tNow} & \approx  0.035 (\pLvl_{\tNow}/0.01)  \\
-         & =  3.5 \pLvl_{\tNow}.
+        \cLvl_{\tNow} & \approx  0.035 (\pLvl_{\tNow}/0.01) = 3.5 \pLvl_{\tNow}.
 \end{aligned}
 ```
 
@@ -582,8 +566,7 @@ this can be rewritten as
 \begin{aligned}
  \sLvl_{\tNow} & \approx  \rfree \aLvl_{\tNow-1} + \pLvl_{\tNow}- \pLvl_{\tNow} \left(1 - \GPRte/(\rfree - \PermGroRte)\right) + \patr\Rfree \aLvl_{\tNow-1}
 \\ & =  \rfree \aLvl_{\tNow-1} + \pLvl_{\tNow} \GPRte/(\rfree - \PermGroRte) + \patr\Rfree\aLvl_{\tNow-1}
-\\ \sNrm_{\tNow} & \approx  \rfree \aNrm_{\tNow-1} + \GPRte/(\rfree - \PermGroRte) + \patr\Rfree \aNrm_{\tNow-1}
-\\ & \approx  \GPRte/(\rfree - \PermGroRte)+ \CRRA^{-1}(\rfree-\discRte)\aNrm_{\tNow-1}
+\\ \sNrm_{\tNow} & \approx  \rfree \aNrm_{\tNow-1} + \GPRte/(\rfree - \PermGroRte) + \patr\Rfree \aNrm_{\tNow-1} \approx  \GPRte/(\rfree - \PermGroRte)+ \CRRA^{-1}(\rfree-\discRte)\aNrm_{\tNow-1}
 \end{aligned}
 ```
 
