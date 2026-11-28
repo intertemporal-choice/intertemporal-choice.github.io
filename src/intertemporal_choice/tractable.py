@@ -5,18 +5,49 @@ the parameters, the solution by reverse shooting, the loci, growth rates and pat
 the checks on the solution. It computes them with its own functions and passes them here. This module
 only draws: axes, labels, arrows and annotations.
 
+`sliders` lets a reader change the model's parameters and watch the phase diagram, re-solved by the notebook's
+own `solve` and redrawn on fixed axes as each slider moves, with the chapter's log-utility approximation to the target
+beside the exact target. It replaces DemARK's TractableBufferStock-Interactive (Chris, 2026-11-28: one notebook per
+chapter, its slider code kept here).
+
 `python -m intertemporal_choice --self-test` runs `self_test`. Besides the drawing, it checks the
 notebook's solver, `models.tractable_buffer_stock`, against HARK's TractableConsumerType when HARK is
 installed, as it is in the book's own environment.
 """
 
+import itertools
+
 import numpy as np
+
+from intertemporal_choice import slider_check
 
 M_TARG = r"\hat{m}"
 M_LABEL = r"$m^{\mathrm{e}}_{t}$"
 C_LABEL = r"$c^{\mathrm{e}}_{t}$"
 THORN_LABEL = r"$\varrho^{-1}(\mathsf{r}-\vartheta) \approx \mathrm{þ}$"
 UNLINED = dict(facecolor="white", edgecolor="none", pad=1)  # hides the line behind a label
+
+# The sliders: name -> (first value, lowest, highest, step, label, readout format). The first values are the chapter's
+# benchmark; the interest factor stays at its 1.03. The ranges are narrow enough that, on axes holding the target of
+# every combination, the first picture's target is about 55 percent of the way across (Chris, 2026-10-27, of the OLG
+# sliders: ranges "too wide, with the result that the figures often occupy too little of the available space"), and
+# wide enough to reach log utility, where the approximation is meant to hold, and a fall in the time preference rate.
+TARGET = {
+    "rho": (2.0, 1.0, 2.4, 0.1, "relative risk aversion ϱ", ".1f"),
+    "theta": (0.10, 0.095, 0.13, 0.005, "time preference rate ϑ", ".3f"),
+    "g": (0.0, 0.0, 0.01, 0.001, "wage growth g", ".3f"),
+    "mho": (0.005, 0.0025, 0.0075, 0.0005, "risk of unemployment ℧", ".4f"),
+}
+MARGIN = 1.15  # the frame runs this far beyond the largest target any combination reaches
+
+# While a picture is being drawn, "drawing" and a dot a second appear above it, but only after half a second, so a quick
+# redraw does not flicker (Chris, 2026-10-27: "some indicator that calculations are ongoing ... a series of
+# periods/dots that adds one dot per second").
+_DOTS = "".join(f"{10 * i}%{{content:'{'.' * i}'}}" for i in range(10))
+BUSY = ("<style>.ic-busy{opacity:0;animation:ic-show 0s .5s forwards}"
+        ".ic-busy::after{content:'';animation:ic-dots 10s step-end .5s infinite}"
+        f"@keyframes ic-show{{to{{opacity:1}}}}@keyframes ic-dots{{{_DOTS}}}</style>"
+        "<span class='ic-busy'>drawing</span>")
 
 
 def _arrow(width=1.5):
@@ -60,6 +91,52 @@ def draw_phase_diagram(ax, m_targ, c_targ, c, c_locus, m_locus):
     ax.set_yticks([])
     ax.set_xlabel(M_LABEL, loc="right")
     ax.set_ylabel(C_LABEL, loc="top", rotation=0)
+
+
+def draw_phase_sliders(ax, s, limits, approx):
+    """The sliders' phase diagram for the solution `s` on the fixed frame `limits` = (m_max, c_max): the c locus in
+    orange and the m locus in blue (as the Ramsey chapter colors its loci), the stable arm dashed, the target as a dot,
+    the log-utility approximation `approx` as an open circle when it is in the frame, the arrows of motion, and a key
+    below the frame that carries the numbers. Labels on the curves, as in the chapter's figure, would collide with
+    some curve somewhere on the sliders' ranges; a key does not."""
+    from matplotlib.lines import Line2D
+
+    m_max, c_max = limits
+    m = np.linspace(0, m_max, 400)
+    ax.plot(m, s.c_locus(m), color="C1", linewidth=1.4)
+    ax.plot(m, s.m_locus(m), color="C0", linewidth=1.4)
+    ax.plot(m, s.c(m), color="black", linewidth=1.4, linestyle="--")
+    ax.plot(s.m_targ, s.c_targ, "o", color="black", markersize=5)
+    if 0 < approx < m_max:
+        ax.plot(approx, s.m_locus(approx), "o", markerfacecolor="white", markeredgecolor="black", markersize=6)
+    _motion_arrows(ax, s.m_targ, s.c_targ)
+    ax.set_xlim(0, m_max)
+    ax.set_ylim(0, c_max)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel(M_LABEL, loc="right")
+    ax.set_ylabel(C_LABEL, loc="top", rotation=0)
+    key = [
+        (Line2D([], [], color="C1", linewidth=1.4), r"$\Delta c^{\mathrm{e}}_{t+1} = 0$"),
+        (Line2D([], [], color="C0", linewidth=1.4), r"$\Delta m^{\mathrm{e}}_{t+1} = 0$"),
+        (Line2D([], [], color="black", linewidth=1.4, linestyle="--"), r"stable arm $c^{\mathrm{e}}(m)$"),
+        (Line2D([], [], marker="o", color="black", linestyle="none", markersize=5), f"target ${M_TARG}$ = {s.m_targ:.2f}"),
+        (Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor="black", linestyle="none", markersize=6),
+         f"log-utility approximation = {approx:.2f}, derived for ϱ = 1"),
+    ]
+    ax.legend(*zip(*key), loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=9, frameon=False)
+
+
+def _motion_arrows(ax, m_targ, c_targ):
+    """The arrows of motion: right and down below the stable arm, left and up above it."""
+    arrow = _arrow(1.2)
+    for (x, y), (dx, dy) in [
+        ((m_targ, c_targ / 2), (m_targ / 10, 0)),
+        ((m_targ, c_targ / 2), (0, -c_targ / 5)),
+        ((m_targ, 1.5 * c_targ), (-m_targ / 10, 0)),
+        ((m_targ, 1.5 * c_targ), (0, c_targ / 5)),
+    ]:
+        ax.annotate("", xy=(x + dx, y + dy), xytext=(x, y), arrowprops=arrow)
 
 
 def draw_consumption_function(ax, m_targ, c, c_perfect_foresight):
@@ -259,6 +336,82 @@ def draw_level(ax, periods, level, label):
     ax.text(middle, level, f"↑\n{label}", ha="center", va="top")
 
 
+def log_utility_target(e):
+    """The chapter's approximation to the target under log utility, eq:TBS-mTargetLogCase, in rates: wage growth for a
+    consumer who stays employed, the interest rate and the time preference rate."""
+    g_hat, r, theta = e.G_hat - 1, e.R - 1, 1 / e.beta - 1
+    return 1 + 1 / ((g_hat - r) + theta * (1 + (g_hat + theta - r) / e.mho))
+
+
+def _consumer(consumer, rho, theta, g, mho):
+    return consumer(rho=rho, beta=1 / (1 + theta), G=1 + g, mho=mho)
+
+
+def phase_limits(consumer, solve, table=TARGET):
+    """The sliders' fixed frame: m to MARGIN beyond the largest target any combination of the ranges' ends reaches
+    (the target rises with risk aversion and unemployment risk and falls with impatience and growth, so the largest
+    is at a corner), and c to 1.7 times the largest target consumption, as the chapter's figure has it."""
+    names = list(table)
+    targets = [solve(_consumer(consumer, **dict(zip(names, ends))))
+               for ends in itertools.product(*(table[name][1:3] for name in names))]
+    return MARGIN * max(t.m_targ for t in targets), 1.7 * max(t.c_targ for t in targets)
+
+
+def _look(widgets, labels):
+    """One label width for all the sliders, set by the longest label, and a track about 20 em long beside it."""
+    label = 0.55 * max(len(text) for text in labels) + 1  # em: a character is about half an em wide
+    return {"style": {"description_width": f"{label:.1f}em"}, "layout": widgets.Layout(width=f"{label + 25:.1f}em")}
+
+
+def _controls(widgets, table):
+    """The sliders. They redraw while they move: ipywidgets sends only the latest value while a picture is being
+    drawn, so the picture keeps up instead of waiting for the release."""
+    look = _look(widgets, [row[4] for row in table.values()])
+    return {name: widgets.FloatSlider(value=value, min=low, max=high, step=step, description=label,
+                                      readout_format=fmt, **look)
+            for name, (value, low, high, step, label, fmt) in table.items()}
+
+
+def _status(widgets):
+    """The line for the "drawing" note. Its height is fixed, so the note coming and going does not move the picture."""
+    return widgets.HTML(layout=widgets.Layout(height="1.5em"))
+
+
+def _panel(widgets, explore, controls):
+    """Show the sliders, the note that appears while a picture takes long to draw, and the picture."""
+    from IPython.display import display
+
+    status = _status(widgets)
+
+    def draw(**values):
+        status.value = BUSY
+        try:
+            explore(**values)
+        finally:
+            status.value = ""
+
+    display(widgets.VBox([*controls.values(), status, widgets.interactive_output(draw, controls)]))
+
+
+def sliders(consumer, solve, table=TARGET):
+    """Sliders for risk aversion, the time preference rate, wage growth and the risk of unemployment: each move
+    re-solves the model with `solve` and redraws the phase diagram (draw_phase_sliders) on axes holding every
+    combination's target, with the log-utility approximation to the target beside the exact one."""
+    import ipywidgets as widgets  # only the sliders need it
+    import matplotlib.pyplot as plt
+
+    limits = phase_limits(consumer, solve, table)
+
+    def explore(rho, theta, g, mho):
+        e = _consumer(consumer, rho, theta, g, mho)
+        s = solve(e)
+        fig, ax = plt.subplots(figsize=(6.4, 5.0))
+        draw_phase_sliders(ax, s, limits, log_utility_target(e))
+        plt.show()
+
+    _panel(widgets, explore, _controls(widgets, table))
+
+
 def _check_against_hark() -> list[str]:
     """The notebook's solver against HARK's TractableConsumerType, run here: every comparison value comes from
     HARK. The calibrations stay away from the edge of growth impatience, where HARK's solve stops at its cap of
@@ -338,4 +491,20 @@ def self_test() -> list[str]:
         failures.append("tractable: draw_level does not draw and label its line")
     plt.close(fig)
 
+    from intertemporal_choice.models.tractable_buffer_stock import Consumer, solve
+
+    # The approximation is the chapter's: close to the exact target under log utility, and only there.
+    exact, approx = solve(Consumer(rho=1.0)).m_targ, log_utility_target(Consumer(rho=1.0))
+    if not abs(approx / exact - 1) < 0.1 or not log_utility_target(Consumer()) < 0.5 * solve(Consumer()).m_targ:
+        failures.append(f"tractable: the log-utility approximation is {approx:.3f} against an exact {exact:.3f} at rho = 1")
+    # The sliders: fixed axes, and every slider moves the picture.
+    failures += slider_check.check("tractable", sliders, Consumer, solve)
+    redraw, controls = slider_check.capture(sliders, Consumer, solve)
+    first = {key: control.value for key, control in controls.items()}
+    if first != {name: row[0] for name, row in TARGET.items()} or first["rho"] != Consumer().rho:
+        failures.append("tractable: the sliders do not start at the chapter's benchmark")
+    ((_, m_max), _), = slider_check.picture(redraw, first)[0]  # the one axes' (xlim, ylim)
+    share = solve(Consumer()).m_targ / m_max
+    if not 0.5 < share < 0.65:
+        failures.append(f"tractable: the first picture's target is {share:.0%} of the way across, not about 55 percent")
     return failures + _check_against_hark()
