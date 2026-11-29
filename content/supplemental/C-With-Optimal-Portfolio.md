@@ -132,8 +132,15 @@ Finally, in addition to the effects on consumption, we are interested in the eff
 \rport - \MPC & \approx \CRRA^{-1}(\rport-\discRte)+(\CRRA-1)\left(\frac{(\EpremLog/\CRRA)^{2}}{2 \sigma_{\riskyAlt}^{2}}\right) \\
 & = \CRRA^{-1}\left(\frac{\EpremLog^{2}}{\CRRA \sigma^{2}_{\riskyAlt}}+\rfree-\discRte\right)+(\CRRA-1)\left(\frac{(\EpremLog/\CRRA)^{2}}{2 \sigma_{\riskyAlt}^{2}}\right) \\
 & = \CRRA^{-1}(\rfree-\discRte) + \frac{\EpremLog^{2}}{\CRRA^{2} \sigma^{2}_{\riskyAlt}}+(\CRRA-1)\left(\frac{(\EpremLog/\CRRA)^{2}}{2 \sigma_{\riskyAlt}^{2}}\right) \\
-& = \CRRA^{-1}(\rfree-\discRte) + \frac{\EpremLog^{2}/\CRRA^{2}}{ \sigma^{2}_{\riskyAlt}}+(\CRRA-1)\left(\frac{(\EpremLog/\CRRA)^{2}}{2 \sigma_{\riskyAlt}^{2}}\right) \\
-& = \CRRA^{-1}(\rfree-\discRte) + \left(\frac{\CRRA+1}{2}\right)\left(\frac{\EpremLog^{2}}{\sigma^{2}_{\riskyAlt}\CRRA^{2}}\right)
+& = \CRRA^{-1}(\rfree-\discRte) + \frac{\EpremLog^{2}/\CRRA^{2}}{ \sigma^{2}_{\riskyAlt}}+(\CRRA-1)\left(\frac{(\EpremLog/\CRRA)^{2}}{2 \sigma_{\riskyAlt}^{2}}\right)
+\end{aligned}
+```
+
+and, collecting terms,
+
+```{math}
+\begin{aligned}
+\rport - \MPC & \approx \CRRA^{-1}(\rfree-\discRte) + \left(\frac{\CRRA+1}{2}\right)\left(\frac{\EpremLog^{2}}{\sigma^{2}_{\riskyAlt}\CRRA^{2}}\right)
 \end{aligned}
 ```
 

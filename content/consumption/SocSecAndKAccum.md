@@ -8,7 +8,14 @@ Consider a household with a 2-period lifetime, whose optimization problem is wri
 \vFunc(\bNrm_{1,t}) & = \max_{\{\cNrm_{1,t}\}} ~~ \uFunc(\cNrm_{1,t}) + \DiscFac \uFunc(\cNrm_{2,t+1}) \\
 & \text{s.t.} \\
 \yNrm_{1,t} & = (\Wage_{1,t}-\taxNetTrans_{1,t}) \\
-\aNrm_{1,t} & = \yNrm_{1,t} - \cNrm_{1,t} \\
+\aNrm_{1,t} & = \yNrm_{1,t} - \cNrm_{1,t}
+\end{aligned}
+```
+
+and, when old,
+
+```{math}
+\begin{aligned}
 \yNrm_{2,t+1} & = (\Wage_{2,t+1}-\taxNetTrans_{2,t+1}) = -\taxNetTrans_{2,t+1} \\
 \cNrm_{2,t+1} & = \Rfree_{t+1} \aNrm_{1,t}+\yNrm_{2,t+1}.
 \end{aligned}
@@ -41,8 +48,15 @@ Does the decline in consumption mean the saving rate rises? No: saving is *after
 \begin{aligned}
 \aNrm_{1,t} & = \overbrace{(\Wage_{1,t}-\taxNetTrans_{1,t})}^{\text{Less after-tax income}} - \overbrace{\cNrm_{1,t}}^{\text{Lower consumption b/c poorer}} \\
 & = \Wage_{1,t}(1-1/(1+\DiscFac)) - \taxNetTrans_{1,t}+ [r_{t+1}\taxNetTrans_{1,t}/\Rfree_{t+1}]/(1+\DiscFac) \\
-& = \Wage_{1,t}\left(\frac{\DiscFac}{1+\DiscFac}\right)-\taxNetTrans_{1,t}\left(1-\frac{r_{t+1}}{\Rfree_{t+1}(1+\DiscFac)}\right) \\
-& = \Wage_{1,t}\left(\frac{\DiscFac}{1+\DiscFac}\right)-\taxNetTrans_{1,t}\left(\frac{\Rfree_{t+1}(1+\DiscFac)-r_{t+1}}{\Rfree_{t+1}(1+\DiscFac)}\right) \\
+& = \Wage_{1,t}\left(\frac{\DiscFac}{1+\DiscFac}\right)-\taxNetTrans_{1,t}\left(1-\frac{r_{t+1}}{\Rfree_{t+1}(1+\DiscFac)}\right)
+\end{aligned}
+```
+
+or, over a common denominator,
+
+```{math}
+\begin{aligned}
+\aNrm_{1,t} & = \Wage_{1,t}\left(\frac{\DiscFac}{1+\DiscFac}\right)-\taxNetTrans_{1,t}\left(\frac{\Rfree_{t+1}(1+\DiscFac)-r_{t+1}}{\Rfree_{t+1}(1+\DiscFac)}\right) \\
 & = \Wage_{1,t}\left(\frac{\DiscFac}{1+\DiscFac}\right)-\taxNetTrans_{1,t}\left(\frac{1+\Rfree_{t+1}\DiscFac}{\Rfree_{t+1}(1+\DiscFac)}\right).
 \end{aligned}
 ```

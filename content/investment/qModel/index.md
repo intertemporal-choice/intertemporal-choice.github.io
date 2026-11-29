@@ -165,13 +165,9 @@ with derivatives (using {eq}`eq:iotai` to simplify)
 :label: eq:jk
 
 \begin{aligned}
-\adj^{i} & = k \iota\omega\iota^{i} \\
-& = \iota\omega \\
-\adj^{k} & = \left(\iota^{2}/2 - k \iota(\iota+\deprRte)/k\right)\omega \\
-& = \left(\iota^{2}/2 - \iota(\iota+\deprRte)\right)\omega \\
-& = -\left(\iota^{2}/2 + \iota \deprRte\right)\omega \\
-\adj^{i} - \deprRte \adj^{i} - \adj^{k} & = \left(\iota - \deprRte \iota + \left(\iota^{2}/2 + \iota \deprRte\right)\right)\omega \\
-& = \left(\iota + \iota^2/2\right)\omega \\
+\adj^{i} & = k \iota\omega\iota^{i} = \iota\omega \\
+\adj^{k} & = \left(\iota^{2}/2 - k \iota(\iota+\deprRte)/k\right)\omega = \left(\iota^{2}/2 - \iota(\iota+\deprRte)\right)\omega = -\left(\iota^{2}/2 + \iota \deprRte\right)\omega \\
+\adj^{i} - \deprRte \adj^{i} - \adj^{k} & = \left(\iota - \deprRte \iota + \left(\iota^{2}/2 + \iota \deprRte\right)\right)\omega = \left(\iota + \iota^2/2\right)\omega \\
 & = \adj^{i}+(\omega/2)\iota^{2}
 \end{aligned}
 ```

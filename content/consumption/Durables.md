@@ -190,8 +190,7 @@ Define {math}`\gamma = d_{t}/c_{t}` as in {eq}`eq:gamma`. Now consider a consume
 {x}_{t}   & = d_{t} - (1-\delta) d_{t-1} = \gamma [c_{t} - (1-\delta)
 c_{t-1}]\\
 {x}_{t-1} & =
-\gamma [c_{t-1} - (1-\delta) c_{t-2}]  \\
-        & = \gamma \delta c_{t-1}  \\
+\gamma [c_{t-1} - (1-\delta) c_{t-2}] = \gamma \delta c_{t-1}  \\
 {x}_{t}/{x}_{t-1} & = \gamma[c_{t-1}(1+\epsilon_{t}) -
 (1-\delta)c_{t-1}]/ \gamma \delta c_{t-1}  \\
  & = \frac{\epsilon_{t} + \delta}{\delta}

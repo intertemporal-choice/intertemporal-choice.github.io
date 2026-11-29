@@ -79,8 +79,7 @@ For any fixed {math}`\urate` and {math}`\WGroFac` and {math}`\Rfree` we can find
 :label: eq:TBS-RnormFromAlpha
 
 \begin{aligned}
-  \RNrmByG^{-1} & =  \WGroFachFix/\Rfree
-\\ & =  \frac{\WGroFac}{\Rfree(1-\urate)}
+  \RNrmByG^{-1} & =  \WGroFachFix/\Rfree =  \frac{\WGroFac}{\Rfree(1-\urate)}
 \\ & =  \frac{\Rfree(1-\WGroShortfall \urate)}{\Rfree(1-\urate)}
 \\ & =  (1-\WGroShortfall \urate + \urate - \urate)/(1-\urate)
 \\ & =  (1-\urate+(1-\WGroShortfall) \urate)/(1-\urate)
@@ -129,13 +128,20 @@ Thus, when the {math}`\FHWChFix` fails (that is, if {math}`\WGroShortfall \leq 1
 In the case where the {math}`\FHWChFix` holds ({math}`\WGroShortfall > 1`), we need the right-hand side of {eq}`eq:TBS-alphaReq` not merely to be positive, but to exceed a specific positive number, {math}`(\WGroShortfall-1)\urate/(1-\urate)`:
 
 ```{math}
-:label: eq:TBS-GPFacRawReqForTarget
-
 \begin{aligned}
     \MPC \straight & >  (\WGroShortfall-1)\urate/(1-\urate)
 \\   \straight & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)
 \\   \straight^{\CRRA} & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}
-\\  (\GPFachFix^{-\CRRA}-1)\urate^{-1} = \straight^{\CRRA}-1 & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1
+\end{aligned}
+```
+
+or, subtracting 1 from both sides,
+
+```{math}
+:label: eq:TBS-GPFacRawReqForTarget
+
+\begin{aligned}
+  (\GPFachFix^{-\CRRA}-1)\urate^{-1} = \straight^{\CRRA}-1 & >  \left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1
 \\  (\GPFachFix^{-\CRRA}-1) & >  \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right]
 \\  \GPFachFix^{-\CRRA} & >  1  + \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right]
 \\  \GPFachFix & <  \left\{1  + \urate \left[\left(\frac{(\WGroShortfall-1)\urate}{\MPC (1-\urate)}\right)^{\CRRA}-1\right] \right\}^{-1/\CRRA}
@@ -157,14 +163,21 @@ Since we have assumed the RIC (so that {math}`\MPC > 0`), as {math}`\urate \down
 The apparently harder case is when {math}`\WGroShortfall>1` and {math}`\urate > 0`. But note that we will have found {math}`\DiscFacMaxGICWhenFHWCTBSHolds` if we can find the corresponding {math}`\MPC` at which the first term in the square brackets of [the requirement for a target](#eq:TBS-GPFacRawReqForTarget) reaches 1:
 
 ```{math}
-:label: eq:TBS-DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied
-
 \begin{aligned}
     \left(\frac{(\WGroShortfall-1)\urate}{(1-\RPFac) (1-\urate)}\right)^{\CRRA} & =  1
 \\  \left(\frac{(\WGroShortfall-1)\urate}{(1-\RPFac) (1-\urate)}\right) & =  1
 \\  \left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right) & =  1-\RPFac
 \\  1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right) & =  \RPFac
-\\                  \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right] & =  (\Rfree \DiscFac)^{1/\CRRA}/\Rfree
+\end{aligned}
+```
+
+and, substituting for {math}`\RPFac`,
+
+```{math}
+:label: eq:TBS-DiscountMaxGICWhenFHWCTBSHoldsAndGICPGroIsExactlySatisfied
+
+\begin{aligned}
+                    \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right] & =  (\Rfree \DiscFac)^{1/\CRRA}/\Rfree
 \\  \Rfree^{\CRRA}  \left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right]^{\CRRA} & =  (\Rfree \DiscFac)
 \\  \Rfree^{\CRRA-1}\left[1-\left(\frac{(\WGroShortfall-1)\urate}{ (1-\urate)}\right)\right]^{\CRRA} & =  \DiscFacMaxGICWhenFHWCTBSHolds
 .\end{aligned}
@@ -231,15 +244,22 @@ To simplify the expressions in the derivations below, we use {math}`\cLocusSlope
 If a target value {math}`\mTrgNrm` exists it will be at the point of intersection between the {math}`\dcEqZero` and the {math}`\dmEqZero` loci:
 
 ```{math}
-:label: eq:TBS-mTarget
-
 \begin{aligned}
   \left(\frac{\cLocusSlope}{1+\cLocusSlope}\right)\mTrgNrm & =  (1-\RNrmByG^{-1})\mTrgNrm+\RNrmByG^{-1}
 \\  \left(\RNrmByG\frac{\cLocusSlope}{1+\cLocusSlope}\right)\mTrgNrm & =  (\RNrmByG-1)\mTrgNrm+1
 \\  \left(\RNrmByG\left\{\frac{\cLocusSlope}{1+\cLocusSlope}-1\right\}+1\right)\mTrgNrm & =  1
 \\  \left(\RNrmByG\left\{\frac{\cLocusSlope-(1+\cLocusSlope)}{1+\cLocusSlope}\right\}+\frac{1+\cLocusSlope}{1+\cLocusSlope}\right)\mTrgNrm & =  1
 \\  \left(\frac{1+\cLocusSlope-\RNrmByG}{1+\cLocusSlope}\right)\mTrgNrm & =  1
-\\  \mTrgNrm & =  \left(\frac{1+\cLocusSlope}{1+\cLocusSlope-\RNrmByG}\right)
+\end{aligned}
+```
+
+so that
+
+```{math}
+:label: eq:TBS-mTarget
+
+\begin{aligned}
+    \mTrgNrm & =  \left(\frac{1+\cLocusSlope}{1+\cLocusSlope-\RNrmByG}\right)
 \\  \mTrgNrm & =  \left(\frac{1+\cLocusSlope+\RNrmByG-\RNrmByG}{1+\cLocusSlope-\RNrmByG}\right)
 \\ & =  1 + \left(\frac{\RNrmByG}{1+\cLocusSlope-\RNrmByG}\right)
 \\ & =  1 + \left(\frac{\Rfree}{\WGroFachFix+\cLocusSlope\WGroFachFix-\Rfree}\right)
@@ -268,9 +288,7 @@ We now show that the RIC and {math}`\GIChFix` ensure that the denominator of the
  \\& >   \WGroFachFix+\Rfree \left(1-\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)
 \left(\frac{(\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\WGroFachFix})^{-\CRRA}-1}{1}+1\right)^{1/\CRRA}-\Rfree
  \\& =  \WGroFachFix+\Rfree\left(1-\frac{(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-\Rfree
- \\& =  \WGroFachFix+\Rfree \frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}- \WGroFachFix - \Rfree
- \\& =  \Rfree \left(\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-1\right)
- \\& >  0.
+ \\& =  \WGroFachFix+\Rfree \frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}- \WGroFachFix - \Rfree =  \Rfree \left(\frac{\WGroFachFix}{(\Rfree\DiscFac)^{1/\CRRA}}-1\right) >  0.
 \end{aligned}
 ```
 
