@@ -125,10 +125,18 @@ by
 
 and so on, as depicted in {numref}`fig:zRandWalk`.
 
+:::{margin}
+(BrockMirman-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/BrockMirman/BrockMirman.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/BrockMirman/BrockMirman.ipynb).
+:::
+
 :::{figure} figures/RandomWalkShock.png
 :name: fig:zRandWalk
+:class: note-under
 
-Dynamics of Output With a Random Walk Shock. Drawn by the chapter's [notebook](BrockMirman.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/BrockMirman/BrockMirman.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/BrockMirman/BrockMirman.ipynb) to run it without installing anything.
+Dynamics of Output With a Random Walk Shock
+
+[[live version]](#BrockMirman-FigureNotebook)
 :::
 
 Also interesting is the case where the level of
@@ -144,8 +152,11 @@ The dynamics of income in this case are depicted in {numref}`fig:zWhiteNoise`.
 
 :::{figure} figures/WhiteNoiseShock.png
 :name: fig:zWhiteNoise
+:class: note-under
 
-Dynamics of Output With A White Noise Shock. Drawn by the chapter's [notebook](BrockMirman.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/BrockMirman/BrockMirman.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/BrockMirman/BrockMirman.ipynb) to run it without installing anything.
+Dynamics of Output With A White Noise Shock
+
+[[live version]](#BrockMirman-FigureNotebook)
 :::
 
 The key point of this analysis, again, is that the dynamics of the model

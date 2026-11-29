@@ -383,6 +383,14 @@ def margins_to_footnotes(text: str) -> tuple[str, int]:
             fenced[i] = True
             if line.strip() == inside:
                 inside = None
+    # Lines of an HTML comment, which MyST drops: a marker put there would vanish with it, and the footnote's \label
+    # with it (2026-11-28, Fisher2Period's figure-notebook note, just after a comment).
+    comment = [False] * len(lines)
+    open_comment = False
+    for i, line in enumerate(lines):
+        if open_comment or "<!--" in line:
+            comment[i] = True
+            open_comment = "-->" not in line.split("<!--")[-1] if "<!--" in line else "-->" not in line
     notes = []
     for number, m in enumerate(MARGIN.finditer(text), 1):
         first = text[: m.start()].count("\n")
@@ -391,7 +399,7 @@ def margins_to_footnotes(text: str) -> tuple[str, int]:
         if target:
             lines[above] = ""
         anchor = next((j for j in range(first - 1, -1, -1)
-                       if lines[j].strip() and not fenced[j] and not lines[j].lstrip().startswith("#")
+                       if lines[j].strip() and not fenced[j] and not comment[j] and not lines[j].lstrip().startswith("#")
                        and not re.fullmatch(r"\(\S+\)=", lines[j].strip())), None)
         if anchor is None:
             raise ValueError(f"the margin note at line {first + 1} has no prose before it to attach a footnote to")
@@ -641,7 +649,9 @@ def notes_under(tex: str, labels: set[str]) -> tuple[str, int]:
         if not (label and label.group(1) in labels and graphic and caption):
             return m.group(0)
         inner, _ = balanced(body, caption.end() - 1)
-        title, sep, note = inner.partition("\n\nNote:")
+        # The title is the first paragraph, the note whatever follows it: "Note: …", or only "[live version]" for a
+        # figure whose caption is all title (Chris, 2026-11-28: every chapter's notebook figures take the rule).
+        title, sep, note = inner.partition("\n\n")
         width = re.search(r"width=([^,\]]+)", graphic.group(1) or "")
         width = width.group(1) if width else "\\linewidth"
         parts = ["\\centering\n", "\\captionsetup{position=top}\n", f"\\caption[]{{{title.strip()}}}\n",
@@ -649,7 +659,7 @@ def notes_under(tex: str, labels: set[str]) -> tuple[str, int]:
         if sep:
             # Below the image, never pulled up into it: its white margin is the gap (Chris, 2026-11-28, on the site's
             # notes: "the first line of the note's text is printed halfway underneath the rendered figure").
-            parts.append(f"\\par\n\\begin{{minipage}}{{{width}}}\\small\\raggedright Note:{note}\\end{{minipage}}\n")
+            parts.append(f"\\par\n\\begin{{minipage}}{{{width}}}\\small\\raggedright {note.strip()}\\end{{minipage}}\n")
         count += 1
         return head + "".join(parts) + tail
 
@@ -875,6 +885,8 @@ def margin_failures() -> list[str]:
                                      "P.[^marginnote1]\n\n[^marginnote1]: First.\n\n    Second, $x$.\n"),
         "a note after a heading": ("Earlier.\n\n## Head\n\n:::{margin}\nN.\n:::\n",
                                    "Earlier.[^marginnote1]\n\n## Head\n\n[^marginnote1]: N.\n"),
+        "a note after an HTML comment": ("Text one.\n\n<!-- a comment\nover two lines -->\n\n:::{margin}\nA note.\n:::\n",
+                                         "Text one.[^marginnote1]\n\n<!-- a comment\nover two lines -->\n\n[^marginnote1]: A note.\n"),
         "a note whose first line is a target": ("Text.\n\n:::{margin}\n(note-y)=\nRun it.\n:::\n",
                                                "Text.[^marginnote1]\n\n[^marginnote1]: {raw:latex}`\\label{note-y}`Run it.\n"),
         "a note with a target above it": ("Text.\n\n(note-x)=\n:::{margin}\nRun it.\n:::\n",
@@ -1055,6 +1067,11 @@ def notes_under_failures() -> list[str]:
          "the note is not under the image, in small type, as wide as the image"),
         (rest != other, "an unmarked figure was changed"),
     ]
+    bare = fig.replace("Note: The {loci} cross.", "\\hyperref[F-FigureNotebook]{[live version]}")
+    got_bare, _ = notes_under(bare, {"fig:A"})
+    cases.append(("\\caption[]{Phase Diagram}" not in got_bare
+                  or "\\small\\raggedright \\hyperref[F-FigureNotebook]{[live version]}\\end{minipage}" not in got_bare,
+                  "a note that is only the link to the notebook is not put under the image"))
     return [msg for bad, msg in cases if bad]
 
 

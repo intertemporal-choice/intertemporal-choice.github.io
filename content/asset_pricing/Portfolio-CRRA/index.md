@@ -176,22 +176,29 @@ Finally, we can ask what effect an exogenous increase in the risk of the risky a
 
 which is actually *smaller* when {math}`\sigma^{2}_{\risky}` is larger. The reason: a riskier asset pays less per unit of variance. Cutting the share only enough to restore the portfolio's variance would leave the same risk at a lower expected return, so the investor cuts it further.
 
+:::{margin}
+(Portfolio-CRRA-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](Portfolio-CRRA.ipynb). Run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=Portfolio-CRRA.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb).
+:::
+
 :::{figure} figures/ShareVsCRRA.png
 :name: fig:ShareVsCRRA
 :align: center
+:class: note-under
 
 The Approximate Risky Portfolio Share {math}`\riskyshare` Declines as Relative Risk Aversion {math}`\CRRA` Increases
 
-Note: The approximation {math}`\riskyshare = \EpremLog/(\CRRA\Evarr)` with a premium of {math}`\EpremLog = 0.03` and {math}`\sigma_{\risky} = 0.2`, drawn by the [notebook](Portfolio-CRRA.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=Portfolio-CRRA.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb).
+Note: The approximation {math}`\riskyshare = \EpremLog/(\CRRA\Evarr)` with a premium of {math}`\EpremLog = 0.03` and {math}`\sigma_{\risky} = 0.2`. [[live version]](#Portfolio-CRRA-FigureNotebook)
 :::
 
 :::{figure} figures/ShareApproxErr.png
 :name: fig:ShareApproxErr
 :align: center
+:class: note-under
 
 The Approximation Error for the Portfolio Share in Risky Assets {math}`\riskyshare` Is Small
 
-Note: The exactly optimal share minus the approximation, for the same parameters. The [notebook](Portfolio-CRRA.ipynb) finds the exact share numerically, and its sliders vary the premium and the volatility; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=Portfolio-CRRA.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb).
+Note: The exactly optimal share minus the approximation, for the same parameters. The [notebook](Portfolio-CRRA.ipynb) finds the exact share numerically, and its sliders vary the premium and the volatility. [[live version]](#Portfolio-CRRA-FigureNotebook)
 :::
 
 

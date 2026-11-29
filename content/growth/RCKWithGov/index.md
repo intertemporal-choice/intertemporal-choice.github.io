@@ -61,20 +61,27 @@ In the [phase diagram](#fig:RamseySSPlot) of the RCK model with {math}`\PopnGroR
 
 **A temporary increase.** From the steady state, spending rises unexpectedly at date 0, and everyone knows that it will return to {math}`\GovSpend` at date {math}`t_{1}`. From {math}`t_{1}` on, the economy follows its original equations of motion, so at {math}`t_{1}` it must be on the original saddle path. Consumption cannot jump at {math}`t_{1}`, a date everyone foresaw: as with [a foreseen change in the q model](#Future-Shock-To-Productivity), a jump in marginal utility at a known date would leave a gain from moving consumption across it. So consumption falls at date 0 to the level from which, following the equations of motion with high spending, it reaches the original saddle path exactly at {math}`t_{1}`. It falls by less than {math}`\Delta\GovSpend`, because the spending lasts only until {math}`t_{1}`. Consumption is then above the new {math}`\dot{\kNrm}=0` locus, so capital falls; with capital below {math}`\Steady{\kNrm}`, the interest rate {math}`\fFunc^{\prime}(\kNrm)-\deprRte` is above {math}`\discRte`, so consumption rises. At {math}`t_{1}` spending falls back, investment jumps up by {math}`\Delta\GovSpend`, and the economy returns along the original saddle path to its old steady state: capital is rebuilt, the interest rate falls back to {math}`\discRte`, and consumption keeps rising. {numref}`fig:RCKGovPhase` and {numref}`fig:RCKGovPaths` show both experiments.
 
+:::{margin}
+(RCKWithGov-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](RCKWithGov.ipynb). Run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RCKWithGov.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RCKWithGov/RCKWithGov.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RCKWithGov/RCKWithGov.ipynb).
+:::
+
 :::{figure} figures/RCKGovPhase.png
 :name: fig:RCKGovPhase
+:class: note-under
 
 Permanent and Temporary Increases in Spending
 
-Note: From the steady state E, spending rises unexpectedly from 20 to 25 percent of output. If the increase is permanent, consumption drops at once from E to E′. If it lasts ten years, consumption drops at once to A; capital then runs down until the spending ends, at B on the original saddle path; and the economy returns along that path to E. With {math}`\CRRA=2`, {math}`\kapShare=0.3`, {math}`\discRte=0.02` and {math}`\deprRte=0.08`, the parameters of the RCK chapter's figures without growth. Drawn by the [notebook](RCKWithGov.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RCKWithGov.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RCKWithGov/RCKWithGov.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RCKWithGov/RCKWithGov.ipynb).
+Note: From the steady state E, spending rises unexpectedly from 20 to 25 percent of output. If the increase is permanent, consumption drops at once from E to E′. If it lasts ten years, consumption drops at once to A; capital then runs down until the spending ends, at B on the original saddle path; and the economy returns along that path to E. With {math}`\CRRA=2`, {math}`\kapShare=0.3`, {math}`\discRte=0.02` and {math}`\deprRte=0.08`, the parameters of the RCK chapter's figures without growth. [[live version]](#RCKWithGov-FigureNotebook)
 :::
 
 :::{figure} figures/RCKGovPaths.png
 :name: fig:RCKGovPaths
+:class: note-under
 
 Consumption, Capital and the Interest Rate after an Increase in Spending
 
-Note: The same economy. The temporary increase is solid, the permanent one dashed, and the shading marks the ten years of high spending. Consumption falls at once by about three fifths of the increase in spending, capital falls by 8 percent while the spending lasts, and the interest rate rises from 2.0 to 2.6 percent. Drawn by the [notebook](RCKWithGov.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RCKWithGov.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RCKWithGov/RCKWithGov.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RCKWithGov/RCKWithGov.ipynb).
+Note: The same economy. The temporary increase is solid, the permanent one dashed, and the shading marks the ten years of high spending. Consumption falls at once by about three fifths of the increase in spending, capital falls by 8 percent while the spending lasts, and the interest rate rises from 2.0 to 2.6 percent. [[live version]](#RCKWithGov-FigureNotebook)
 :::
 
 So a temporary increase in spending is paid for partly by lower consumption and partly by running down capital, and it raises the interest rate, most when the spending ends; a permanent one is paid for by consumption alone and leaves the interest rate where it was. {cite:t}`romer:text`, section 2.7, works through the same experiments, and {cite:t}`barroWarSpendingUK` finds the pattern in British data from 1701 to 1918: temporary, wartime increases in military spending raised long-term interest rates.

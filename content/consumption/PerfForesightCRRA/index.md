@@ -450,13 +450,19 @@ The condition also decides where the consumer ends up. Overall wealth relative t
 
 A growth impatient consumer's overall wealth therefore shrinks toward zero relative to income. Consumption relative to permanent income falls toward zero, and market resources approach {math}`-\hNrmEnd`, minus end-of-period human wealth: the consumer ends up owing the present value of all future income, the most that could ever be repaid. A consumer whose GIC fails instead accumulates wealth relative to income without bound. [The figure of the paths](#fig:PathsGIC) shows both. Neither end is plausible, which is one reason later chapters add uncertainty and liquidity constraints.
 
+:::{margin}
+(PerfForesightCRRA-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](PerfForesightCRRA.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb).
+:::
+
 :::{figure} figures/PerfForesightPathsGIC.png
 :name: fig:PathsGIC
 :align: center
+:class: note-under
 
 Consumption and market resources when the GIC holds and when it fails
 
-Ratios to permanent income, for a consumer who starts with no bank balances. In both cases {math}`\rfree=\discRte=0.04` and {math}`\CRRA=2`, so the RIC and the FHWC hold. Drawn by the chapter's [notebook](PerfForesightCRRA.ipynb) (open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb)).
+Note: Ratios to permanent income, for a consumer who starts with no bank balances. In both cases {math}`\rfree=\discRte=0.04` and {math}`\CRRA=2`, so the RIC and the FHWC hold. [[live version]](#PerfForesightCRRA-FigureNotebook)
 :::
 
 ## Applications
@@ -533,10 +539,11 @@ The expected rate averaged 5.3 percent a year in the 1980s and 0.6 percent in th
 :::{figure} figures/LongTermRealRate.png
 :name: fig:LongTermRealRate
 :align: center
+:class: note-under
 
 Two measures of the U.S. long-term real interest rate
 
-Monthly. The Cleveland Fed's [expected ten-year real rate](https://fred.stlouisfed.org/series/REAINTRATREARAT10Y), from 1982, and the [ten-year TIPS yield](https://fred.stlouisfed.org/series/FII10), from 2003, as FRED reported them on 2026-10-20. Drawn by the chapter's [notebook](PerfForesightCRRA.ipynb) (open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/PerfForesightCRRA/PerfForesightCRRA.ipynb)).
+Note: Monthly. The Cleveland Fed's [expected ten-year real rate](https://fred.stlouisfed.org/series/REAINTRATREARAT10Y), from 1982, and the [ten-year TIPS yield](https://fred.stlouisfed.org/series/FII10), from 2003, as FRED reported them on 2026-10-20. [[live version]](#PerfForesightCRRA-FigureNotebook)
 :::
 
 The model's predictions for these episodes are not borne out. With {math}`\PermGroRte=0.02`, the FHWC fails whenever {math}`\rfree<0.02`, as the expected real rate did throughout the 2010s; the infinite-horizon formula then has no answer, and only a finite horizon gives one. At the same calibration, with 40 years left, the rise in the TIPS yield from −1.07 to 2.41 percent would cut consumption by about a third, from 2.5 to 1.6 times permanent income. Nothing of the kind happened: real consumer spending in the United States kept growing through 2022 and 2023.

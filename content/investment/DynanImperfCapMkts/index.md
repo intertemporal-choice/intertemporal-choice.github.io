@@ -204,10 +204,18 @@ Moody's Baa-rated and Aaa-rated corporate bonds. Since 1919 it has averaged 1.7 
 in recessions and 1.0 in expansions, and it reached 5.6 points in May 1932, 3.4 in December 2008
 and 1.7 in April 2020.
 
+:::{margin}
+(DynanImperfCapMkts-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](DynanImperfCapMkts.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/investment/DynanImperfCapMkts/DynanImperfCapMkts.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/investment/DynanImperfCapMkts/DynanImperfCapMkts.ipynb).
+:::
+
 :::{figure} figures/CreditSpread.png
 :name: fig:CreditSpread
+:class: note-under
 
-The spread between the yields on Moody's seasoned Baa-rated and Aaa-rated corporate bonds, in percentage points, monthly from 1919, with the NBER's recessions shaded. Data from FRED (series BAA, AAA and USREC), downloaded on 2026-10-31. Drawn by the chapter's notebook, which you can open in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/investment/DynanImperfCapMkts/DynanImperfCapMkts.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/investment/DynanImperfCapMkts/DynanImperfCapMkts.ipynb).
+The spread between the yields on Moody's seasoned Baa-rated and Aaa-rated corporate bonds
+
+Note: In percentage points, monthly from 1919, with the NBER's recessions shaded. Data from FRED (series BAA, AAA and USREC), downloaded on 2026-10-31. [[live version]](#DynanImperfCapMkts-FigureNotebook)
 :::
 
 [The nonfinancial figure](#fig:NonfinancialBonds) and [the financial figure](#fig:FinancialBonds), from the third chapter

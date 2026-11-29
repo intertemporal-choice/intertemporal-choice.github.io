@@ -77,16 +77,27 @@ In principle, we could allow each individual in this economy to experience a dif
 
 Assuming (here and henceforth) that the growth factor for permanent income is {math}`\WGroFac=1`, the figures below show the path of consumption and bank balances (the solid dots) for an economy populated by omniscient consumers who in periods {math}`t-n` for {math}`n>0` had experienced {math}`\TranShkEmp_{t-n}=\Psi_{t-n}=1`; that is, this economy has had no shocks to income in the past. (For convenience, the consumer is assumed to have arrived in period {math}`t` with {math}`\BLev_{t}=0`). In period {math}`t` the consumer draws {math}`\TranShkEmp_{t}=2` and {math}`\Psi_{t}=1`; thereafter {math}`\Psi_{t+n}=\TranShkEmp_{t+n}=1`. The figures show {math}`\CLev_{t-2},\CLev_{t-1},\CLev_{t},\Ex_{t}[\CLev_{t+1}],\Ex_{t}[\CLev_{t+2}],\ldots` and the corresponding values for {math}`\BLev`.
 
+:::{margin}
+(StickyExpectationsC-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](StickyExpectationsC.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb).
+:::
+
 :::{figure} figures/cPlot.png
 :name: fig:aftershock
+:class: note-under
 
-Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers. Drawn by the chapter's [notebook](StickyExpectationsC.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb).
+Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
+
+[[live version]](#StickyExpectationsC-FigureNotebook)
 :::
 
 :::{figure} figures/bPlot.png
 :name: fig:epidshock
+:class: note-under
 
-Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers. Drawn by the chapter's [notebook](StickyExpectationsC.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb).
+Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
+
+[[live version]](#StickyExpectationsC-FigureNotebook)
 :::
 
 Now suppose that not every consumer updates expectations in every period. Instead, expectations are "sticky": each consumer updates with probability {math}`\Pi` in each period. Whether the consumer at location {math}`i` updates in period {math}`t` is determined by the realization of the dichotomous random variable
@@ -188,14 +199,20 @@ Consider the case of a positive shock of size {math}`\hat{\TranShkEmp}_{t}=1`, a
 
 :::{figure} figures/StickyExpectationsCc.png
 :name: fig:StickyExpectationsCc
+:class: note-under
 
-Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray. Drawn by the chapter's [notebook](StickyExpectationsC.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb).
+Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
+
+[[live version]](#StickyExpectationsC-FigureNotebook)
 :::
 
 :::{figure} figures/StickyExpectationsCb.png
 :name: fig:StickyExpectationsCb
+:class: note-under
 
-Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray. Drawn by the chapter's [notebook](StickyExpectationsC.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb).
+Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
+
+[[live version]](#StickyExpectationsC-FigureNotebook)
 :::
 
 The sticky expectations model says that consumption growth today can be statistically related to any variable that is related to lagged consumption growth. In particular, if lagged consumption growth is related to lagged income growth (as it certainly will be), then there **should** be a statistically significant effect of lagged income growth on current consumption growth if expectations are sticky.
