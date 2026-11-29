@@ -55,13 +55,20 @@ and the [Envelope theorem](#sec:Envelope) tells us that
 In the perfect foresight version of the model in which {math}`\PermShkAgg_{t} = 0 ~\forall~t`, the Euler equation will be
 
 ```{math}
-:label: eq:CARA-cgrow
-
 \begin{aligned}
 \uFunc^{\prime}(\CNrm_{t}) & = \Rfree\DiscFac \uFunc^{\prime}(\CNrm_{t+1}) \\
 \exp[-\CARA \CNrm_{t}] & = \Rfree \DiscFac \exp[-\CARA \CNrm_{t+1}] \\
 1 & = \Rfree\DiscFac \exp[-\CARA (\CNrm_{t+1}-\CNrm_{t})] \\
-\exp[\CARA (\CNrm_{t+1}-\CNrm_{t})] & = \Rfree\DiscFac \\
+\exp[\CARA (\CNrm_{t+1}-\CNrm_{t})] & = \Rfree\DiscFac
+\end{aligned}
+```
+
+and, taking logs,
+
+```{math}
+:label: eq:CARA-cgrow
+
+\begin{aligned}
 \CARA (\CNrm_{t+1}-\CNrm_{t}) & = \log \Rfree\DiscFac \\
 \CNrm_{t+1} & = \CNrm_{t}+\log (\Rfree\DiscFac)^{1/\CARA}.
 \end{aligned}
@@ -83,7 +90,14 @@ satisfies the FOC under uncertainty:
 \begin{aligned}
 1 & = \Rfree \DiscFac \Ex_{t}[\exp[-\CARA ({c}_{t+1}-c_{t})]] \\
 1 & = \Rfree \DiscFac \Ex_{t}[\exp[-\CARA (\CARA \sigma_{\PermShkAgg}^{2}/2+{\PermShkAgg}_{t+1}+(1/\CARA)\log (\Rfree\DiscFac) +c_{t}-c_{t})]] \\
-1 & = \Rfree \DiscFac \exp[-\CARA^{2} \sigma_{\PermShkAgg}^{2}/2] \Ex_{t} \{\exp[-\CARA {\PermShkAgg}_{t+1}]\}\exp[-\CARA (1/\CARA) \log \Rfree\DiscFac] \\
+1 & = \Rfree \DiscFac \exp[-\CARA^{2} \sigma_{\PermShkAgg}^{2}/2] \Ex_{t} \{\exp[-\CARA {\PermShkAgg}_{t+1}]\}\exp[-\CARA (1/\CARA) \log \Rfree\DiscFac]
+\end{aligned}
+```
+
+and, evaluating the expectation,
+
+```{math}
+\begin{aligned}
 1 & = \Rfree \DiscFac \exp[-\CARA^{2}(\sigma_{\PermShkAgg}^{2}/2)]\exp[\CARA^{2}(\sigma_{\PermShkAgg}^{2}/2)]\exp[\log (\Rfree\DiscFac)^{-1}] \\
 1 & = \Rfree \DiscFac (\Rfree\DiscFac)^{-1} \\
 1 & = 1.
@@ -125,7 +139,14 @@ Given the process for income described above, we have
 \PDV_{t}(Y) & = Y_{t}+Y_{t+1}/\Rfree+Y_{t+2}/\Rfree^{2}+\ldots \\
 & = \bar{\PLev}_{t}+\PLev_{t}+(\PermGroFac\bar{\PLev}_{t}+\PLev_{t+1})/\Rfree + (\PermGroFac^{2}\bar{\PLev}_{t}+\PLev_{t+2})/\Rfree^{2}+ \ldots \\
 & = \bar{\PLev}_{t}\left(1+\PermGroFac/\Rfree + (\PermGroFac/\Rfree)^{2} + \ldots \right)+ \\
-& \PLev_{t}+(\PLev_{t}+\PermShkAgg_{t+1})/\Rfree+(\PLev_{t}+\PermShkAgg_{t+1}+\PermShkAgg_{t+2})/\Rfree^{2}+\ldots \\
+& \PLev_{t}+(\PLev_{t}+\PermShkAgg_{t+1})/\Rfree+(\PLev_{t}+\PermShkAgg_{t+1}+\PermShkAgg_{t+2})/\Rfree^{2}+\ldots
+\end{aligned}
+```
+
+and, taking expectations,
+
+```{math}
+\begin{aligned}
 \Ex_{t}[\PDV_{t}(Y)] & = \left(\frac{\bar{\PLev}_{t}}{1-\PermGroFac/\Rfree}\right)+\PLev_{t}\sum_{s=0}^{\infty} \Rfree^{-s} \\
 & = \left(\frac{\bar{\PLev}_{t}}{1-\PermGroFac/\Rfree}\right)+\left(\frac{ \PLev_{t}}{1-1/\Rfree}\right)
 \end{aligned}

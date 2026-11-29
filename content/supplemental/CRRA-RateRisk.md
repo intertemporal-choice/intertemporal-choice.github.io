@@ -22,8 +22,14 @@ and postulate a solution of the form {math}`c_{t} = \MPC {m}_{t}`. The guess-and
 1 & = \DiscFac  \Ex_{t}\left[\RiskyAlt_{t+1}\left(\frac{\MPC {m}_{t+1}}{\MPC {m}_{t}}\right)^{-\CRRA}\right] \\
  & = \DiscFac  \Ex_{t}\left[\RiskyAlt_{t+1}\left(\frac{({m}_{t}-c_{t})\RiskyAlt_{t+1}}{ {m}_{t}}\right)^{-\CRRA}\right] \\
  & = \DiscFac  \Ex_{t}\left[\RiskyAlt_{t+1}\left(\frac{(1-\MPC){m}_{t}\RiskyAlt_{t+1}}{ {m}_{t}}\right)^{-\CRRA}\right] \\
- & = \DiscFac  \Ex_{t}\left[\RiskyAlt_{t+1}\left((1-\MPC)\RiskyAlt_{t+1}\right)^{-\CRRA}\right] \\
- & = \DiscFac  (1-\MPC)^{-\CRRA}\Ex_{t}\left[\RiskyAlt_{t+1}^{1-\CRRA}\right] \\
+ & = \DiscFac  \Ex_{t}\left[\RiskyAlt_{t+1}\left((1-\MPC)\RiskyAlt_{t+1}\right)^{-\CRRA}\right] = \DiscFac  (1-\MPC)^{-\CRRA}\Ex_{t}\left[\RiskyAlt_{t+1}^{1-\CRRA}\right]
+\end{aligned}
+```
+
+so that
+
+```{math}
+\begin{aligned}
 (1-\MPC)^{\CRRA} & = \DiscFac  \Ex_{t}[\RiskyAlt_{t+1}^{1-\CRRA}] \\
 (1-\MPC) & = \left(\DiscFac  \Ex_{t}[\RiskyAlt_{t+1}^{1-\CRRA}]\right)^{1/\CRRA} \\
 \MPC & = 1- \left(\DiscFac  \Ex_{t}[\RiskyAlt_{t+1}^{1-\CRRA}]\right)^{1/\CRRA}

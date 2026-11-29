@@ -46,13 +46,20 @@ or, for simplicity defining a constant {math}`\xi = 1-\exp(x)` (which will be a 
 :::
 
 ```{math}
-:label: eq:dw1
-
 \begin{aligned}
 \Delta \oNrm_{t+1} & \approx \rfree_{t+1} + \log \xi +\left(\frac{1-\exp(x)-1}{\xi}\right)(x_{t}-x) \\
 & = \rfree_{t+1} + \log \xi +\left(\frac{\xi-1}{\xi}\right)(x_{t}-x) \\
-& = \rfree_{t+1} + \log \xi +\left(1-\frac{1}{\xi}\right)(x_{t}-x) \\
-& = \log \xi - (1-1/\xi) x + \rfree_{t+1}+\left(1-\frac{1}{\xi}\right)(c_{t}-\oNrm_{t}) \\
+& = \rfree_{t+1} + \log \xi +\left(1-\frac{1}{\xi}\right)(x_{t}-x)
+\end{aligned}
+```
+
+or, in terms of {math}`c_{t}-\oNrm_{t}`,
+
+```{math}
+:label: eq:dw1
+
+\begin{aligned}
+\Delta \oNrm_{t+1} & \approx \log \xi - (1-1/\xi) x + \rfree_{t+1}+\left(1-\frac{1}{\xi}\right)(c_{t}-\oNrm_{t}) \\
 & = \underbrace{\log \xi - (1-1/\xi) \log \xi}_{\equiv k} + \rfree_{t+1}+\left(1-\frac{1}{\xi}\right)(c_{t}-\oNrm_{t}) \\
 & = k + \rfree_{t+1}+\left(1-\frac{1}{\xi}\right)(c_{t}-\oNrm_{t}).
 \end{aligned}

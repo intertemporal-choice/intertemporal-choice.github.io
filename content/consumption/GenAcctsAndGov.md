@@ -77,8 +77,15 @@ Now write out the GIBC {eq}`eq:govibc` explicitly:
 \begin{aligned}
 \mathbb{P}_{t}(Z) & = \phantom{+} \Surplus_{t}+\Surplus_{t+1}/\Rfree_{t+1}+ \ldots \\
 & = \phantom{+} \Surplus_{1,t}+\Surplus_{1,t+1}/\Rfree_{t+1}+\Surplus_{1,t+2}/\Rfree_{t+1}\Rfree_{t+2}+\ldots \\
-& \phantom{=} +\Surplus_{2,t}+\Surplus_{2,t+1}/\Rfree_{t+1}+\Surplus_{2,t+2}/\Rfree_{t+1}\Rfree_{t+2}+\ldots \\
-& = \Surplus_{2,t}+[\Surplus_{1,t}+\Surplus_{2,t+1}/\Rfree_{t+1}]+[\Surplus_{1,t+1}+\Surplus_{2,t+2}/\Rfree_{t+2}]/\Rfree_{t+1} + \ldots \\
+& \phantom{=} +\Surplus_{2,t}+\Surplus_{2,t+1}/\Rfree_{t+1}+\Surplus_{2,t+2}/\Rfree_{t+1}\Rfree_{t+2}+\ldots
+\end{aligned}
+```
+
+or, grouping the terms by generation,
+
+```{math}
+\begin{aligned}
+\mathbb{P}_{t}(Z) & = \Surplus_{2,t}+[\Surplus_{1,t}+\Surplus_{2,t+1}/\Rfree_{t+1}]+[\Surplus_{1,t+1}+\Surplus_{2,t+2}/\Rfree_{t+2}]/\Rfree_{t+1} + \ldots \\
 & = \Surplus_{2,t}+\bar{Z}_{t}+\bar{Z}_{t+1}/\Rfree_{t+1}+\bar{Z}_{t+2}/\Rfree_{t+1}\Rfree_{t+2}+\ldots
 \end{aligned}
 ```
@@ -160,11 +167,8 @@ Suppose there is wage growth {math}`{\WGroFac}` between {math}`t` and {math}`t+1
 \begin{aligned}
 \surplus_{1,t} & = \zeta \Wage_{1,t} \\
 \Wage_{1,t+1} & = {\WGroFac}\Wage_{1,t} \\
-\surplus_{2,t+1} & = -\Surplus_{1,t+1}/L_{t} \\
-& = -(\Surplus_{1,t+1}/L_{t+1})(L_{t+1}/L_{t}) \\
-& = -\zeta \underbrace{\Wage_{1,t+1}}_{= {\WGroFac} \Wage_{1,t}} \PopGroFac \\
-& = -\zeta \Wage_{1,t}{\WGroFac} \PopGroFac \\
-& = -\surplus_{1,t} {\WGroFac}\PopGroFac
+\surplus_{2,t+1} & = -\Surplus_{1,t+1}/L_{t} = -(\Surplus_{1,t+1}/L_{t+1})(L_{t+1}/L_{t}) \\
+& = -\zeta \underbrace{\Wage_{1,t+1}}_{= {\WGroFac} \Wage_{1,t}} \PopGroFac = -\zeta \Wage_{1,t}{\WGroFac} \PopGroFac = -\surplus_{1,t} {\WGroFac}\PopGroFac
 \end{aligned}
 ```
 

@@ -55,7 +55,14 @@ The first order condition says
 \\  & =  \DiscFac \Ex_{t} \left[\kapShare \frac{\yNrm_{t+1}}{\kNrm_{t+1}}\frac{\MPC \yNrm_{t}}{\MPC \yNrm_{t+1}}\right]
 \\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\kNrm_{t+1}}\right]
 \\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\yNrm_{t}-\cNrm_{t}}\right]
-\\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\yNrm_{t}(1-\MPC)}\right]
+\end{aligned}\end{gathered}
+```
+
+and, by the proposed consumption rule,
+
+```{math}
+\begin{gathered}\begin{aligned}
+1 & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{\yNrm_{t}}{\yNrm_{t}(1-\MPC)}\right]
 \\ & =  \DiscFac \phantom{\Ex_{t}} \left[\kapShare \frac{1}{(1-\MPC)}\right]
 \\ (1-\MPC) & =  \kapShare \DiscFac
 \\ \MPC     & =  1-\kapShare \DiscFac.
@@ -204,8 +211,7 @@ We consider here the last of these, which we will show reduces (in this special 
   1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\cNrm_{t}}{\cNrm_{t+1}}\right]
   \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}\frac{\yNrm_{t}}{\yNrm_{t+1}}\right]
   \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare}}\right]
-  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right]
-  \\   1 & =  \DiscFac \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right]
+  \\   1 & =  \DiscFac \Ex_{t} \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right] =  \DiscFac \left[\kapShare \kNrm_{t+1}^{\kapShare-1}\frac{\PtyAgg_{t} \kNrm_{t}^{\kapShare}}{\kNrm_{t+1}^{\kapShare}}\right]
 \end{aligned}\end{gathered}
 ```
 

@@ -69,12 +69,8 @@ Now let's assume that utility is logarithmic, {math}`\CRRA = 1`. With no income 
 :label: eq:ktp1
 
 \begin{aligned}
-\cLev_{1,t} & = \frac{\Wage_{1,t} + \overbrace{\Wage_{2,t+1}}^{=0}/\Rfree_{t+1}}{1+\DiscFac} \\
-\cLev_{1,t} & = \frac{\Wage_{1,t}}{1+\DiscFac} \\
-{\aLev}_{1,t} & = \Wage_{1,t}-\cLev_{1,t} \\
-& = \Wage_{1,t}(1-1/(1+\DiscFac)) \\
-& = \Wage_{1,t}(\DiscFac/(1+\DiscFac)) \\
-& = (1-\kapShare) \kLev_{t}^{\kapShare}\left(\frac{\DiscFac}{1+\DiscFac}\right) \\
+\cLev_{1,t} & = \frac{\Wage_{1,t} + \overbrace{\Wage_{2,t+1}}^{=0}/\Rfree_{t+1}}{1+\DiscFac} = \frac{\Wage_{1,t}}{1+\DiscFac} \\
+{\aLev}_{1,t} & = \Wage_{1,t}-\cLev_{1,t} = \Wage_{1,t}(1-1/(1+\DiscFac)) = \Wage_{1,t}(\DiscFac/(1+\DiscFac)) = (1-\kapShare) \kLev_{t}^{\kapShare}\left(\frac{\DiscFac}{1+\DiscFac}\right) \\
 \overbrace{\kLev_{t+1}}^{={\aLev}_{1,t}/\PopGroFac} & = \kLev_{t}^{\kapShare}\left[\frac{(1-\kapShare)\DiscFac}{\PopGroFac(1+\DiscFac)}\right] \\
 \frac{d\kLev_{t+1}}{d\kLev_{t}} & = \kLev_{t}^{\kapShare-1}\left[\frac{\kapShare (1-\kapShare) \DiscFac}{\PopGroFac(1+\DiscFac)}\right].
 \end{aligned}

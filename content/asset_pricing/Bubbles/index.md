@@ -194,14 +194,21 @@ That is, the price is the fundamental price plus a "bubble" term {math}`B_{t}` t
 \Price_{t+1} &= \Price_{t+1}^{*}+B_{t+1} \\
 \Ex_{t}[\Price_{t+1}] &= \Ex_{t}[\Price_{t+1}^{*}]+ \Rfree B_{t} \\
 \Ex_{t}[\Price_{t+1}] &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t+1-s}\dvdnd_{s}\right]+ \Rfree B_{t} \\
-\Ex_{t}[\Price_{t+1}]/\Rfree &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t} \\
+\Ex_{t}[\Price_{t+1}]/\Rfree &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t}
+\end{aligned}
+```
+
+and, adding the expected discounted dividend to both sides,
+
+```{math}
+\begin{aligned}
 \underbrace{\Ex_{t}[\Price_{t+1}+\dvdnd_{t+1}]/\Rfree}_{= \Price_{t}} &= \Ex_{t}[\dvdnd_{t+1}/\Rfree] + \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t} \\
 \Price_{t} &= \Ex_{t}\left[\sum_{s=t+1}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t} \\
 \Price_{t} &= \Price_{t}^{*}+ B_{t}
 \end{aligned}
 ```
 
-where the underbraced equality follows from {eq}`eq:pteq`, and the second line uses only {math}`\Ex_{t}[B_{t+1}] = \Rfree B_{t}`.
+where the underbraced equality follows from {eq}`eq:pteq`, and the expected price {math}`\Ex_{t}[\Price_{t+1}]` uses only {math}`\Ex_{t}[B_{t+1}] = \Rfree B_{t}`.
 
 In words, the first order condition has infinitely many solutions of the form {math}`\Price_{t}= \Price_{t}^{*}+B_{t}` {cite:p}`floodGarberBubbles,blanchardWatsonBubbles`. Nothing in the logic of the problem so far rules out a *rational bubble*. In principle, then, any level of the stock price is possible at period {math}`t`; all the theory implies is that *if a bubble exists*, its value must be expected to rise by the factor {math}`\Rfree` every period. Two members of the family show the range of what that allows.
 
