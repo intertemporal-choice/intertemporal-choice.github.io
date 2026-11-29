@@ -106,7 +106,7 @@ A first candidate for the best steady state is the one with the highest {math}`\
 and since {math}`d^{2}\cNrm/d\kNrm^{2} = \fFunc^{\prime\prime}(\kNrm) < 0`, this is a maximum. The capital stock that satisfies it, {math}`\GoldRule{\kNrm}`, obeys the "golden rule" of {cite:t}`phelps:golden`:
 
 :::{margin}
-Phelps called it the "golden rule" on the grounds that every generation does unto its successors what it would want its ancestors to have done unto it. You might worry that the argument doesn't make sense, because what is really being equalized across generations is consumption per efficiency unit of labor, and no extant texts of the Christian New Testament quote Jesus as having said "do unto successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you." Keep reading.
+Phelps called it the "golden rule" on the grounds that every generation does unto its successors what it would want its ancestors to have done unto it. You might worry that the argument doesn't make sense, because what is really being equalized across generations is consumption per efficiency unit of labor, and no extant texts of the Christian New Testament quote Jesus as having said "do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you." Keep reading.
 :::
 
 ```{math}
