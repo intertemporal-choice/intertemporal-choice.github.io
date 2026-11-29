@@ -23,7 +23,7 @@ Two assumptions make the model tractable. Unemployment is permanent, so an unemp
 
 We show that a consumer who is sufficiently impatient has a target ratio of wealth to income, at which impatience, pulling wealth down, is balanced by prudence, which grows stronger as wealth falls; and that the consumption function is concave. The model then shows why estimates of the consumption Euler equation can mislead and, for [a small open economy](#sec:TractableBufferStockMacro), how a transfer to each newborn generation (a "stake") lets a representative agent describe the behavior of many households. The [appendix](#sec:TractableBufferStock-Appendix) derives the results and describes how the model is solved numerically.
 
-A companion notebook in the Econ-ARK DemARK collection, [Tractable Buffer Stock (interactive)](https://econ-ark.org/materials/tractablebufferstock-interactive), lets you vary the model's parameters and watch the consumption function and target wealth respond. HARK solves the model as its [`TractableConsumerType`](https://github.com/econ-ark/HARK/blob/main/examples/TractableBufferStockModel/TractableConsumerType.ipynb).
+HARK solves the model as its [`TractableConsumerType`](https://github.com/econ-ark/HARK/blob/main/examples/TractableBufferStockModel/TractableConsumerType.ipynb).
 
 :::{margin}
 (TBS-FigureNotebook)=
