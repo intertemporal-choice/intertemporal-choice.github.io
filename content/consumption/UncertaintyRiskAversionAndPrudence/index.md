@@ -25,11 +25,19 @@ In words, {math}`\pi^{*}` measures willingness to pay, in units of certain consu
 
 {numref}`fig:RiskPremium` constructs {math}`\pi^{*}` geometrically. The two possible outcomes {math}`\bar{\cNrm}-\alpha` and {math}`\bar{\cNrm}+\alpha` are marked on the horizontal axis, and the dotted straight line joining the corresponding points on the utility function is the chord between them. Because each outcome occurs with probability one half, expected utility {math}`\Ex[\uFunc(\bar{\cNrm}+\epsilon)]` is the height of the midpoint of that chord, which sits directly above {math}`\bar{\cNrm}`. The figure shows this height lying strictly below {math}`\uFunc(\bar{\cNrm})`, the height of the curve itself at {math}`\bar{\cNrm}`; this is Jensen's inequality, and it holds for any mean-zero risk whenever {math}`\uFunc` is concave, {math}`\uPP<0`. Tracing that height horizontally back to the utility function locates the certainty-equivalent consumption level {math}`\bar{\cNrm}-\pi^{*}`, and the horizontal distance from there to {math}`\bar{\cNrm}` is the risk premium. Concavity of {math}`\uFunc` is therefore exactly what makes {math}`\pi^{*}` positive: risk aversion is what makes the risk unwelcome.
 
+:::{margin}
+(UncertaintyRiskAversionAndPrudence-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+:::
+
 :::{figure} figures/RiskPremium.png
 :name: fig:RiskPremium
 :align: center
+:class: note-under
 
-The Pratt-Arrow risk premium {math}`\pi^{*}`, drawn for the numerical illustration below. Expected utility is the midpoint of the chord, which lies below the utility function because {math}`\uFunc` is concave. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+The Pratt-Arrow risk premium {math}`\pi^{*}`
+
+Note: Drawn for the numerical illustration below. Expected utility is the midpoint of the chord, which lies below the utility function because {math}`\uFunc` is concave. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
 ### The Kimball Precautionary Premium
@@ -49,8 +57,11 @@ The definition is {eq}`eq:RiskPrem` with {math}`\uP` written everywhere in place
 :::{figure} figures/PrecautionaryPremium.png
 :name: fig:PrecautionaryPremium
 :align: center
+:class: note-under
 
-The Kimball precautionary premium {math}`\mu^{*}`, drawn for the numerical illustration below. Expected marginal utility is the midpoint of the chord, which lies above {math}`\uP` because {math}`\uP` is convex. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+The Kimball precautionary premium {math}`\mu^{*}`
+
+Note: Drawn for the numerical illustration below. Expected marginal utility is the midpoint of the chord, which lies above {math}`\uP` because {math}`\uP` is convex. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
 ### Absolute Risk Aversion and Absolute Prudence
@@ -130,8 +141,11 @@ If the two sides differed, moving a little of the resources from consumption to 
 :::{figure} figures/EquateMargUtils.png
 :name: fig:EquateMargUtils
 :align: center
+:class: note-under
 
-Marginal utility of consumption and marginal value of end-of-period assets. With risky income, {math}`\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]`; with income certain at its mean, it is {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])`. Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+Marginal utility of consumption and marginal value of end-of-period assets
+
+Note: With risky income, {math}`\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]`; with income certain at its mean, it is {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])`. Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
 Why does the risk raise the marginal value of assets? Differentiating {eq}`eq:UR-vEnd` gives
@@ -174,8 +188,11 @@ Given impatience, the exact nature of the income risk matters less. A particular
 :::{figure} figures/ConsFuncTarget.png
 :name: fig:ConsFuncTarget
 :align: center
+:class: note-under
 
-The consumption function {math}`\cFunc(\mNrm)` of a worker who faces a risk of forced retirement, the consumption function {math}`\cFuncAbove(\mNrm)` of the same worker without the risk, and the level of consumption that would leave a worker who stays employed with unchanged {math}`\mNrm`. The first and the last meet at the target {math}`\mTrgNrm`. Drawn for the benchmark parameters of the tractable buffer stock model: {math}`\urate=0.005`, {math}`\DiscFac=1/1.10`, {math}`\Rfree=1.03`, {math}`\PermGroFac=1` and {math}`\CRRA=2`. Drawn by the chapter's [notebook](UncertaintyRiskAversionAndPrudence.ipynb); open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb).
+The Consumption Function and the Target
+
+Note: The consumption function {math}`\cFunc(\mNrm)` of a worker who faces a risk of forced retirement, the consumption function {math}`\cFuncAbove(\mNrm)` of the same worker without the risk, and the level of consumption that would leave a worker who stays employed with unchanged {math}`\mNrm`. The first and the last meet at the target {math}`\mTrgNrm`. Drawn for the benchmark parameters of the tractable buffer stock model: {math}`\urate=0.005`, {math}`\DiscFac=1/1.10`, {math}`\Rfree=1.03`, {math}`\PermGroFac=1` and {math}`\CRRA=2`. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
 Start with the straight black line. For any {math}`\mNrm`, it gives the spending at which a worker who keeps the job would start next period with the same {math}`\mNrm`: labor income plus the interest earned on assets. It slopes upward because more resources earn more interest.

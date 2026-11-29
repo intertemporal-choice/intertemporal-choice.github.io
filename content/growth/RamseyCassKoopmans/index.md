@@ -323,12 +323,18 @@ The two loci, drawn in {numref}`fig:RamseySSPlot` for two rates of productivity 
 
 Only in the regions where it moves up and to the right, or down and to the left, does the economy head toward the steady state, and those are the regions the saddle path of {numref}`fig:RamseySaddlePlot` runs through.
 
+:::{margin}
+(RamseyCassKoopmans-FigureNotebook)=
+This chapter's figures are drawn by its [figure notebook](RamseyCassKoopmans.ipynb). Run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RamseyCassKoopmans.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb).
+:::
+
 :::{figure} figures/RamseySSPlot.png
 :name: fig:RamseySSPlot
+:class: note-under
 
 {math}`\dot{\cNrm}/\cNrm =0` and {math}`\dot{\kNrm}=0` Loci
 
-Note: With {math}`\CRRA=2`, {math}`\kapShare=0.3`, {math}`\discRte=0.02`, {math}`\PopnGroRte=0.01` and {math}`\deprRte=0.08`, and productivity growth {math}`\PtyGroRte` of 0.03 (low) or 0.06 (high); the dotted line marks the golden rule when {math}`\PtyGroRte` is low. Drawn by the [notebook](RamseyCassKoopmans.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RamseyCassKoopmans.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb).
+Note: With {math}`\CRRA=2`, {math}`\kapShare=0.3`, {math}`\discRte=0.02`, {math}`\PopnGroRte=0.01` and {math}`\deprRte=0.08`, and productivity growth {math}`\PtyGroRte` of 0.03 (low) or 0.06 (high); the dotted line marks the golden rule when {math}`\PtyGroRte` is low. [[live version]](#RamseyCassKoopmans-FigureNotebook)
 :::
 
 ## Transition
@@ -374,10 +380,11 @@ This is the model's speed of convergence. With the notebook's parameters it is 0
 
 :::{figure} figures/RamseySaddlePlot.png
 :name: fig:RamseySaddlePlot
+:class: note-under
 
 Transition to the Steady State
 
-Note: The same economy, with {math}`\PtyGroRte=0.03`. From {math}`\kNrm=0.5`, consumption 10 percent above the saddle path runs the capital stock down to zero, and consumption 10 percent below it accumulates capital past the golden rule, marked by the dotted line. Drawn by the [notebook](RamseyCassKoopmans.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RamseyCassKoopmans.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb).
+Note: The same economy, with {math}`\PtyGroRte=0.03`. From {math}`\kNrm=0.5`, consumption 10 percent above the saddle path runs the capital stock down to zero, and consumption 10 percent below it accumulates capital past the golden rule, marked by the dotted line. [[live version]](#RamseyCassKoopmans-FigureNotebook)
 :::
 
 
@@ -394,10 +401,11 @@ Capital is accumulated, so {math}`\kNrm` cannot jump, but {math}`\cNrm` can, and
 
 :::{figure} figures/RamseyTimePrefFall.png
 :name: fig:RamseyTimePrefFall
+:class: note-under
 
 Response to a Fall in the Time Preference Rate
 
-Note: The same economy, with {math}`\PtyGroRte=0.03`, when {math}`\discRte` falls from 0.02 to 0.005; the view is enlarged around the two steady states. Consumption jumps down from the old steady state, the open circle, onto the new saddle path, and the economy then moves along it to the new steady state, still below the golden rule, marked by the dotted line. Drawn by the [notebook](RamseyCassKoopmans.ipynb); run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RamseyCassKoopmans.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb).
+Note: The same economy, with {math}`\PtyGroRte=0.03`, when {math}`\discRte` falls from 0.02 to 0.005; the view is enlarged around the two steady states. Consumption jumps down from the old steady state, the open circle, onto the new saddle path, and the economy then moves along it to the new steady state, still below the golden rule, marked by the dotted line. [[live version]](#RamseyCassKoopmans-FigureNotebook)
 :::
 
 More patient households give up consumption now to build capital, and are repaid with more consumption later. Per capita consumption, {math}`\cNrm\PtyLab`, jumps down in the same proportion as {math}`\cNrm`, grows faster than {math}`\PtyGroRte` during the transition, and grows at {math}`\PtyGroRte` again once the economy reaches the new steady state.
