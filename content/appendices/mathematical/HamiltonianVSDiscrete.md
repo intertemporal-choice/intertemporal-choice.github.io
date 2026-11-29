@@ -226,17 +226,28 @@ Benjamin Moll's [lecture notes on HJB equations](https://benjaminmoll.com/wp-con
 
 ## Summary
 
-Each condition of the continuous-time solution, beside its discrete-time counterpart (consumption growth for CRRA utility):
+[The summary table](#tab:HVD-Summary) sets each condition of the continuous-time solution beside its discrete-time counterpart (consumption growth for CRRA utility).
 
-```{math}
-\begin{array}{lll}
-  & \text{continuous time} & \text{discrete time}
-\\ \text{value} & \discRte\VFuncCts(\kNrm) & \VFunc(\mNrm_{t})=\max_{\cNrm_{t}}\{\uFunc(\cNrm_{t})
-\\ & \quad {}=\max_{\cNrm}\Ham(\kNrm,\cNrm,\VFuncCts'(\kNrm)) & \quad {}+\DiscFac\VFunc(\mNrm_{t+1})\}
-\\ \text{consumption} & \uFunc^{\prime}(\cNrm)=\vk=\VFuncCts'(\kNrm) & \uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})
-\\ \text{marginal value} & \dot{\vk}/\vk=\discRte-(\rfree-\PopnGroRte) & \VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})
-\\ \text{resources} & \dot{\kNrm}=\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm & \kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)
-\\ \text{transversality} & \lim_{t\rightarrow\infty}e^{-\discRte t}\vk\kNrm=0 & \lim_{t\rightarrow\infty}\DiscFac^{t}\uFunc^{\prime}(\cNrm_{t})\kNrm_{t}=0
-\\ \text{consumption growth} & \dot{\cNrm}/\cNrm=\CRRA^{-1}(\rfree-\PopnGroRte-\discRte) & \cNrm_{t+1}/\cNrm_{t}=(\DiscFac\Rfree_{t+1})^{1/\CRRA}
-\end{array}
-```
+:::{list-table} The continuous-time conditions beside their discrete-time counterparts
+:header-rows: 1
+:name: tab:HVD-Summary
+
+*   -
+    -   Continuous time
+    -   Discrete time
+*   -   Consumption
+    -   {math}`\uFunc^{\prime}(\cNrm)=\vk=\VFuncCts'(\kNrm)`
+    -   {math}`\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})`
+*   -   Euler equation
+    -   {math}`\dot{\vk}/\vk=\discRte-(\rfree-\PopnGroRte)`
+    -   {math}`\VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})`
+*   -   Resources
+    -   {math}`\dot{\kNrm}=\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm`
+    -   {math}`\kNrm_{t+1}=(\mNrm_{t}-\cNrm_{t})/(1+\PopnGroRte)`
+*   -   Transversality
+    -   {math}`\lim_{t\rightarrow\infty}e^{-\discRte t}\vk\kNrm=0`
+    -   {math}`\lim_{t\rightarrow\infty}\DiscFac^{t}\uFunc^{\prime}(\cNrm_{t})\kNrm_{t}=0`
+*   -   Consumption growth
+    -   {math}`\dot{\cNrm}/\cNrm=\CRRA^{-1}(\rfree-\PopnGroRte-\discRte)`
+    -   {math}`\cNrm_{t+1}/\cNrm_{t}=(\DiscFac\Rfree_{t+1})^{1/\CRRA}`
+:::
