@@ -25,8 +25,9 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
      that every such link has its label. Then rewrite every remaining `\\href{/` to an
      absolute URL on the site, and check that each one names a page the book actually has
   5. tidy the bibliography, map each character the text font lacks (the prime in E′) to
-     something it can print, and put the title of each figure marked note-under above it and its
-     "Note:" in small type just under it; then rerun MyST's own latexmk command, copy the PDF (with its
+     something it can print, put the title of each figure marked note-under above it and its
+     "Note:" in small type just under it, and set each named list-table's columns ragged right at
+     the widths its `:widths:` option gives; then rerun MyST's own latexmk command, copy the PDF (with its
      .tex and logs) back to exports/, and fail if LaTeX's log says a character was still
      left out
 
@@ -682,6 +683,81 @@ def notes_under_tex() -> list[str]:
     return []
 
 
+# A list-table's columns go ragged right, at the widths its :widths: option gives (Chris, 2026-11-30: "push and merge
+# endog-growth-table with the PDF fix"). MyST exports every column justified and of equal width, ignoring :widths:, so
+# a narrow cell stretched its spaces: "g  =  sAN^ν  −  δ:   the Romer (1986) model".
+LIST_TABLE_OPTIONS = re.compile(r"^(?::{3,}|`{3,})\{list-table\}[^\n]*\n((?::[A-Za-z-]+:[^\n]*\n)+)", re.M)
+TABLE_ENV = re.compile(r"(\\begin\{table\}(?:\[[^\]]*\])?\n)(.*?)(\\end\{table\})", re.S)
+P_COLUMN = re.compile(r"p\{\\dimexpr ([0-9.]+)\\linewidth-2\\tabcolsep\}")
+
+
+def list_table_widths(text: str) -> dict[str, list[float] | None]:
+    """Each named list-table in a page's Markdown: its label, mapped to its :widths: as fractions, or None."""
+    tables: dict[str, list[float] | None] = {}
+    for m in LIST_TABLE_OPTIONS.finditer(text):
+        name = re.search(r"^:name: (\S+)", m.group(1), re.M)
+        if not name:
+            continue
+        given = re.search(r"^:widths: ([0-9. ]+?)\s*$", m.group(1), re.M)
+        widths = [float(w) for w in given.group(1).split()] if given else None
+        tables[name.group(1)] = [w / sum(widths) for w in widths] if widths and sum(widths) > 0 else None
+    return tables
+
+
+def ragged_tables(tex: str, tables: dict[str, list[float] | None]) -> tuple[str, int]:
+    """Each table whose label is in `tables` and whose columns are all MyST's p-columns: ragged right, at its widths
+    (MyST's own, when it gives none or a different number). Other tables are left alone."""
+    count = 0
+
+    def fix(m):
+        nonlocal count
+        head, body, tail = m.groups()
+        label = re.search(r"\\label\{([^}]*)\}", body)
+        start = body.find("\\begin{tabular}{")
+        if not (label and label.group(1) in tables and start >= 0):
+            return m.group(0)
+        spec, end = balanced(body, start + len("\\begin{tabular}"))
+        columns = P_COLUMN.findall(spec)
+        if not columns or P_COLUMN.sub("", spec).strip():
+            return m.group(0)
+        widths = tables[label.group(1)]
+        if widths is None or len(widths) != len(columns):
+            widths = [float(c) for c in columns]
+        spec = "".join(f">{{\\raggedright\\arraybackslash}}p{{\\dimexpr {w:.3f}\\linewidth-2\\tabcolsep}}" for w in widths)
+        count += 1
+        return head + body[:start] + "\\begin{tabular}{" + spec + "}" + body[end:] + tail
+
+    return TABLE_ENV.sub(fix, tex), count
+
+
+def use_array(tex: str) -> str:
+    """The main file, loading the array package that >{...} column specs need, once."""
+    if "\\usepackage{array}" in tex:
+        return tex
+    if "\\usepackage{booktabs}" in tex:
+        return tex.replace("\\usepackage{booktabs}", "\\usepackage{booktabs}\n\\usepackage{array}", 1)
+    return tex.replace("\\begin{document}", "\\usepackage{array}\n\\begin{document}", 1)
+
+
+def ragged_tables_tex() -> list[str]:
+    """Step 8: the named list-tables (LIST_TABLE_OPTIONS) ragged right at their widths in the generated LaTeX."""
+    tables: dict[str, list[float] | None] = {}
+    for md in STAGE.rglob("*.md"):
+        if "_build" not in md.relative_to(STAGE).parts:
+            tables |= list_table_widths(md.read_text())
+    done = 0
+    for tex_file in (STAGE / TEX_DIR).glob("*.tex"):
+        new, n = ragged_tables(tex_file.read_text(), tables)
+        if n:
+            tex_file.write_text(new)
+            done += n
+    if done:
+        main = STAGE / TEX_DIR / f"{NAME}.tex"
+        main.write_text(use_array(main.read_text()))
+    log.info("list-tables set ragged right at their widths: %d of %d named", done, len(tables))
+    return []
+
+
 def missing_glyphs(latex_log: str) -> list[str]:
     """Each character LaTeX's log says a font lacks, which the PDF therefore leaves out, once, with its count."""
     found: dict[tuple[str, str, str], int] = {}
@@ -752,7 +828,7 @@ def build_steps(root: Path) -> list[str]:
     rewrite_staged_link_words()
     if run(["myst", "build", "--pdf"], STAGE, root / MYST_LOG):
         return [f"myst build --pdf failed; see {MYST_LOG}"]
-    return internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex() or compile_and_copy(root)
+    return internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex() or ragged_tables_tex() or compile_and_copy(root)
 
 
 def raises_key_error(fn, *args) -> bool:
@@ -1075,6 +1151,34 @@ def notes_under_failures() -> list[str]:
     return [msg for bad, msg in cases if bad]
 
 
+def ragged_tables_failures() -> list[str]:
+    """Failures of list_table_widths, ragged_tables and use_array on a named list-table with widths, one without, and
+    a table that is not a list-table."""
+    md = (":::{list-table} Cases\n:header-rows: 1\n:name: tab:A\n:widths: 40 30 30\n\n* - a\n  - b\n  - c\n:::\n\n"
+          "```{list-table} Moments\n:name: tab:B\n\n* - x\n  - y\n```\n\n"
+          ":::{list-table} Unnamed\n:widths: 1 1\n\n* - u\n  - v\n:::\n")
+    col = lambda w: f"p{{\\dimexpr {w}\\linewidth-2\\tabcolsep}}"
+    table = lambda label, cols: (f"\\begin{{table}}\n\\centering\n\\caption[]{{T}}\n\\label{{{label}}}\n"
+                                 f"\\begin{{tabular}}{{{''.join(col(c) for c in cols)}}}\n\\toprule\na & b\\\\\n\\end{{tabular}}\n\\end{{table}}\n")
+    ragged = lambda w: f">{{\\raggedright\\arraybackslash}}{col(w)}"
+    a, b, c = table("tab:A", ["0.333"] * 3), table("tab:B", ["0.500"] * 2), table("tab:C", ["0.500"] * 2)
+    tables = list_table_widths(md)
+    got, n = ragged_tables(a + b + c, tables)
+    cases = [
+        (tables != {"tab:A": [0.4, 0.3, 0.3], "tab:B": None}, f"the named list-tables were misread: {tables}"),
+        (n != 2, f"{n} tables were set ragged right, not 2"),
+        ("\\begin{tabular}{" + ragged("0.400") + ragged("0.300") + ragged("0.300") + "}" not in got,
+         "a list-table's columns are not ragged right at its :widths:"),
+        ("\\begin{tabular}{" + ragged("0.500") * 2 + "}" not in got,
+         "a list-table without :widths: does not keep MyST's widths, ragged right"),
+        (not got.endswith(c), "a table that is not a named list-table was changed"),
+    ]
+    preamble = "\\usepackage{booktabs}\n\\begin{document}\n"
+    once = use_array(use_array(preamble))
+    cases.append((once.count("\\usepackage{array}") != 1, "the array package is not loaded exactly once"))
+    return [msg for bad, msg in cases if bad]
+
+
 def latex_failures() -> list[str]:
     """--strict must pass a clean log and catch each kind of problem, an error in either form included."""
     clean = ("This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023)\n"
@@ -1099,7 +1203,7 @@ def self_test() -> bool:
     """Every rewrite and check must act on input it is supposed to act on."""
     failures = (fact_failures() + web_only_failures() + margin_failures() + link_words_failures() + title_label_failures() + href_failures()
                 + url_failures() + clear_failures() + bib_failures() + glyph_failures() + notes_under_failures()
-                + latex_failures())
+                + ragged_tables_failures() + latex_failures())
     for f in failures:
         log.error("SELF-TEST FAIL: %s", f)
     log.info("self-test %s", "FAILED" if failures else "passed")
