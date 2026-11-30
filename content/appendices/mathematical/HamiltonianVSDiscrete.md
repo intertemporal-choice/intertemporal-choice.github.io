@@ -76,27 +76,23 @@ The current-value Hamiltonian is
 where {math}`\kNrm` is the state variable, {math}`\cNrm` is the control variable, and
 {math}`\vk` is the costate variable.
 
-{math}`\vk` is the continuous-time equivalent of a Lagrange
-multiplier, so its value should be equivalent to the value of relaxing
-the corresponding constraint by an infinitesimal amount. But the
-constraint in question is the capital-accumulation constraint. Thus
-{math}`\vk` should be equal to the value of having a tiny bit more
-capital, {math}`\frac{\VFuncCts(\kNrm+\Delta \kNrm)-\VFuncCts(\kNrm)}{\Delta \kNrm}`. In other words,
-you can think of {math}`\vk=\VFuncCts'(\kNrm)`.
-
 The condition for optimal consumption is
+
+```{math}
+\frac{\partial \Ham}{\partial \cNrm} = 0 ,
+```
+
+that is,
 
 ```{math}
 :label: eq:uceqvk
 
-\begin{gathered}\begin{aligned}
-        \frac{\partial \Ham}{\partial \cNrm} & =  0  \\
-        \uFunc^{\prime}(\cNrm) & =  \vk
-\\  \uFunc^{\prime}(\cNrm) & =  \VFuncCts'(\kNrm) .
-\end{aligned}\end{gathered}
+\uFunc^{\prime}(\cNrm) = \vk = \VFuncCts'(\kNrm) .
 ```
 
-This is the counterpart of the discrete-time [first-order condition](#eq:HVD-discFOC), {math}`\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})`, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.
+Since {math}`\vk` is the Lagrange multiplier on the budget constraint for capital accumulation, it reveals the value of having one more unit of capital.
+
+The equality {math}`\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)` is the counterpart of the discrete-time [first-order condition](#eq:HVD-discFOC), {math}`\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})`, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.
 
 :::{margin}
 In discrete time the identity holds for market resources {math}`\mNrm_{t}`; as the period shrinks, the output produced within it vanishes and {math}`\mNrm_{t}` becomes {math}`\kNrm_{t}`, so in continuous time capital is the right measure.
