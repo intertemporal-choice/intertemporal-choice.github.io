@@ -14,24 +14,28 @@ constant growth rate.
 See also the prescient paper by {cite:t}`arrowGrowth`; Alfred Marshall articulated similar ideas in the late 19th century.
 :::
 
-In Romer's model, firm {math}`j`'s production function is of the form
+Every quantity is a function of time; we drop the subscript {math}`t`, except in the two sums of past investment below, which run up to date {math}`t`. In Romer's model, firm {math}`j`'s production function is of the form
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \yNrm_{j,t} & =  \PtyAgg_{t} \FFunc(\kNrm_{j,t},\labor_{j,t}) ,
+  \yNrm_{j} & =  \PtyAgg \FFunc(\kNrm_{j},\labor_{j}) ,
 \end{aligned}\end{gathered}
 ```
 
 where aggregate output-augmenting technological progress is captured by
-{math}`\PtyAgg_{t}`. Its capital accumulates without depreciation,
+{math}`\PtyAgg`. Its capital accumulates without depreciation,
 
 ```{math}
 :label: eq:Romer-kdot
 
 \begin{gathered}\begin{aligned}
-  \dot{\kNrm}_{j,t} & =  \iNrm_{j,t}.
+  \dot{\kNrm}_{j} & =  \iNrm_{j}.
 \end{aligned}\end{gathered}
 ```
+
+:::{margin}
+Progress here is Hicks-neutral: {math}`\PtyAgg` multiplies output, {math}`\PtyAgg\FFunc(\kNrm_{j},\labor_{j})`, raising the marginal products of capital and labor in the same proportion. The [RCK model](#sec:RamseyCassKoopmans) assumes instead labor-augmenting, Harrod-neutral progress, {math}`\FFunc(\kLvl,\PtyLab\NLvl)`, which a steady state with constant growth requires unless production is Cobb-Douglas. With the Cobb-Douglas form used below the two coincide: {math}`\PtyAgg\kNrm_{j}^{\kapShare}\labor_{j}^{1-\kapShare} = \kNrm_{j}^{\kapShare}(\PtyAgg^{1/(1-\kapShare)}\labor_{j})^{1-\kapShare}`.
+:::
 
 Firms and individuals are distributed along the unit interval with a total mass of 1,
 as in the [Aggregation](#sec:Aggregation) appendix (and,
@@ -41,7 +45,7 @@ importantly, there is no population growth). Thus, aggregate investment is, e.g.
 :label: eq:Romer-aggInv
 
 \begin{gathered}\begin{aligned}
-  \ILvl_{t} & =  \int_{0}^{1} \iNrm_{j,t} dj
+  \ILvl & =  \int_{0}^{1} \iNrm_{j} dj
 .
 \end{aligned}\end{gathered}
 ```
@@ -69,7 +73,7 @@ productivity via
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \PtyAgg_{t} & =  \Knwl_{t}^{\extElas} ,
+  \PtyAgg & =  \Knwl^{\extElas} ,
 \end{aligned}\end{gathered}
 ```
 
@@ -106,24 +110,24 @@ Now assume that households maximize a typical CRRA utility function,
 but each household ignores the trivial effect its own investment
 decision has on aggregate knowledge. Thus from the individual
 firm/consumer's perspective, the marginal product of capital is
-{math}`\kapShare \kNrm_{j,t}^{\kapShare-1}
- \labor_{j,t}^{1-\kapShare}\Knwl_{t}^{\extElas}`. If we normalize the model by
-assuming that the aggregate quantity of labor adds up to {math}`\NLvl_{t}=1`,
+{math}`\kapShare \kNrm_{j}^{\kapShare-1}
+ \labor_{j}^{1-\kapShare}\Knwl^{\extElas}`. If we normalize the model by
+assuming that the aggregate quantity of labor adds up to {math}`\NLvl=1`,
 we can set up and solve the Hamiltonian to obtain
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\cNrm}_{j,t}/\cNrm_{j,t} & =  \CRRA^{-1}(\kapShare \kNrm_{j,t}^{\kapShare-1} \Knwl_{t}^{\extElas} - \discRte).
+  \dot{\cNrm}_{j}/\cNrm_{j} & =  \CRRA^{-1}(\kapShare \kNrm_{j}^{\kapShare-1} \Knwl^{\extElas} - \discRte).
 \end{aligned}\end{gathered}
 ```
 
-But if all households are identical and {math}`\Knwl_{t}=\KLvl_{t}`, this means that aggregate consumption
-per capita, {math}`\CNrm_{t}`, evolves according to
+But if all households are identical and {math}`\Knwl=\KLvl`, this means that aggregate consumption
+per capita, {math}`\CNrm`, evolves according to
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare \KNrm_{t}^{\kapShare-1}\Knwl_{t}^{\extElas}  - \discRte)
-\\  & =  \CRRA^{-1}(\kapShare \KNrm_{t}^{\kapShare+\extElas-1}  - \discRte).
+  \dot{\CNrm}/\CNrm & =  \CRRA^{-1}(\kapShare \KNrm^{\kapShare-1}\Knwl^{\extElas}  - \discRte)
+\\  & =  \CRRA^{-1}(\kapShare \KNrm^{\kapShare+\extElas-1}  - \discRte).
 \end{aligned}\end{gathered}
 ```
 
@@ -131,7 +135,7 @@ A balanced growth path can occur in this economy if {math}`\kapShare+\extElas=1`
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare  - \discRte) ,
+  \dot{\CNrm}/\CNrm & =  \CRRA^{-1}(\kapShare  - \discRte) ,
 \end{aligned}\end{gathered}
 ```
 
@@ -143,7 +147,7 @@ social planner is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \dot{\CNrm}_{t}/\CNrm_{t} & =  \CRRA^{-1}(\kapShare +\extElas - \discRte),
+  \dot{\CNrm}/\CNrm & =  \CRRA^{-1}(\kapShare +\extElas - \discRte),
 \end{aligned}\end{gathered}
 ```
 
