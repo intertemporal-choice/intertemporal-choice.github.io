@@ -45,18 +45,18 @@ the Rebelo point as interpreted by
 
 ## Production With Any Returns to Scale
 
-Rebelo's key observation is as follows. Consider the class of models
+Rebelo's key observation is as follows. Every quantity is a function of time; we drop the subscript {math}`t`. Consider the class of models
 with a Cobb-Douglas aggregate production function in capital and labor:
 
 ```{math}
 :label: eq:Endogenous-prodFunc
 
 \begin{gathered}\begin{aligned}
-  \yLvl_t & =  \PtyAgg \kLvl_t^\kapShare \NLvl_t^\labShare ,
+  \yLvl & =  \PtyAgg \kLvl^\kapShare \NLvl^\labShare ,
 \end{aligned}\end{gathered}
 ```
 
-where no restriction is made on the exponents {math}`\labShare` and {math}`\kapShare`. Solow, Cass and Koopmans all assumed {math}`\labShare+\kapShare=1`; Rebelo relaxes this restriction. With increasing returns, {math}`\labShare+\kapShare>1`, the exponents can't be income shares: paying each factor its marginal product would cost {math}`\kapShare\yLvl_t+\labShare\yLvl_t`, more than all of output.
+where no restriction is made on the exponents {math}`\labShare` and {math}`\kapShare`. Solow, Cass and Koopmans all assumed {math}`\labShare+\kapShare=1`; Rebelo relaxes this restriction. With increasing returns, {math}`\labShare+\kapShare>1`, the exponents can't be income shares: paying each factor its marginal product would cost {math}`\kapShare\yLvl+\labShare\yLvl`, more than all of output.
 
 Now suppose for simplicity that in this economy saving is a constant proportion of gross income. Little is lost: on the [RCK model's balanced growth path](#sec:RCK-SteadyState) the saving rate is constant too.
 
@@ -66,17 +66,17 @@ In continuous time, the growth of the capital stock is given by
 :label: eq:Endogenous-capAccum
 
 \begin{gathered}\begin{aligned}
-  \dot{\kLvl}_t & =  \savRte \PtyAgg \kLvl_t^\kapShare \NLvl_t^\labShare - \deprRte \kLvl_t.
+  \dot{\kLvl} & =  \savRte \PtyAgg \kLvl^\kapShare \NLvl^\labShare - \deprRte \kLvl.
 \end{aligned}\end{gathered}
 ```
 
-Everyone supplies one unit of labor inelastically, so labor is the population, {math}`\NLvl_t`. Suppose further that population growth is constant at
+Everyone supplies one unit of labor inelastically, so labor is the population, {math}`\NLvl`. Suppose further that population growth is constant at
 
 ```{math}
 :label: eq:Endogenous-popGro
 
 \begin{gathered}\begin{aligned}
-  \dot{\NLvl}_t/\NLvl_t & =  \PopnGroRte,
+  \dot{\NLvl}/\NLvl & =  \PopnGroRte,
 \end{aligned}\end{gathered}
 ```
 
@@ -85,15 +85,15 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 :::
 
 and as usual define per capita variables as the aggregate normalized
-by population, a plain letter for its bold level, e.g. {math}`\kNrm_t = \kLvl_t/\NLvl_t`. Then the aggregate per capita accumulation
+by population, a plain letter for its bold level, e.g. {math}`\kNrm = \kLvl/\NLvl`. Then the aggregate per capita accumulation
 equation can be rewritten
 
 ```{math}
 :label: eq:Endogenous-capAccumPerCapita
 
 \begin{gathered}\begin{aligned}
-  \dot{\kNrm}_t & =  \savRte \PtyAgg \kNrm_t^\kapShare \NLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte) \kNrm_t
-\\ \dot{\kNrm}_{t}/\kNrm_{t} & =  \savRte \PtyAgg \kNrm_{t}^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}_{t}-(\deprRte+\PopnGroRte) .  
+  \dot{\kNrm} & =  \savRte \PtyAgg \kNrm^\kapShare \NLvl^{\labShare+\kapShare-1} - (\deprRte+\PopnGroRte) \kNrm
+\\ \dot{\kNrm}/\kNrm & =  \savRte \PtyAgg \kNrm^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}-(\deprRte+\PopnGroRte) .  
 \end{aligned}\end{gathered}
 ```
 
@@ -106,7 +106,7 @@ satisfy
 :label: eq:Endogenous-ssGrowth
 
 \begin{gathered}\begin{aligned}
-  \dot{\kNrm}_t / \kNrm_t & =  \balGroEndog
+  \dot{\kNrm} / \kNrm & =  \balGroEndog
 \end{aligned}\end{gathered}
 ```
 
@@ -117,11 +117,11 @@ that
 :label: eq:Endogenous-growthRate
 
 \begin{gathered}\begin{aligned}
-  \balGroEndog & =  \savRte \PtyAgg \kNrm_t^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}_t - (\deprRte+\PopnGroRte). 
+  \balGroEndog & =  \savRte \PtyAgg \kNrm^{\kapShare-1} \NLvl^{\labShare+\kapShare-1} - (\deprRte+\PopnGroRte). 
 \end{aligned}\end{gathered}
 ```
 
-Since {math}`\balGroEndog` is constant, so is the first term on the right, {math}`\savRte \PtyAgg \kNrm_t^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}_t`. Its growth rate, {math}`\kapShare-1` times that of {math}`\kNrm_t` plus {math}`\labShare+\kapShare-1` times that of {math}`\NLvl_t`, must therefore be zero:
+Since {math}`\balGroEndog` is constant, so is the first term on the right, {math}`\savRte \PtyAgg \kNrm^{\kapShare-1} \NLvl^{\labShare+\kapShare-1}`. Its growth rate, {math}`\kapShare-1` times that of {math}`\kNrm` plus {math}`\labShare+\kapShare-1` times that of {math}`\NLvl`, must therefore be zero:
 
 ```{math}
 :label: eq:Endogenous-ssCondition
@@ -160,7 +160,7 @@ Why the Solow case cannot generate perpetual growth can be understood using the 
 
 With increasing returns and {math}`\kapShare < 1`, a growing population yields positive growth, and the faster the population grows the faster per capita income grows. That is the exact opposite of the facts: across countries, faster population growth goes with slower growth of per capita income. Models of this kind, in which population growth sets the long-run growth rate, are called semi-endogenous; {cite:t}`jonesRandD` is the standard reference.
 
-With increasing returns and {math}`\kapShare = 1`, a growing population leaves the condition {math}`0 = \PopnGroRte\labShare`, which no {math}`\balGroEndog` satisfies: growth, {math}`\savRte\PtyAgg\NLvl_t^{\labShare} - \deprRte - \PopnGroRte`, rises without bound as the population grows. A constant population satisfies the condition at any {math}`\balGroEndog`, and {eq}`eq:Endogenous-growthRate` sets {math}`\balGroEndog = \savRte\PtyAgg\NLvl^{\labShare} - \deprRte`, the case the [Romer (1986) model](#sec:Romer86) takes up. That rate rises with the size of the population, so a larger economy grows faster. This scale effect is the standard objection to this class of models {cite:p}`jonesRandD`; the [Romer (1986) model](#sec:Romer86) normalizes {math}`\NLvl = 1`, which hides it.
+With increasing returns and {math}`\kapShare = 1`, a growing population leaves the condition {math}`0 = \PopnGroRte\labShare`, which no {math}`\balGroEndog` satisfies: growth, {math}`\savRte\PtyAgg\NLvl^{\labShare} - \deprRte - \PopnGroRte`, rises without bound as the population grows. A constant population satisfies the condition at any {math}`\balGroEndog`, and {eq}`eq:Endogenous-growthRate` sets {math}`\balGroEndog = \savRte\PtyAgg\NLvl^{\labShare} - \deprRte`, the case the [Romer (1986) model](#sec:Romer86) takes up. That rate rises with the size of the population, so a larger economy grows faster. This scale effect is the standard objection to this class of models {cite:p}`jonesRandD`; the [Romer (1986) model](#sec:Romer86) normalizes {math}`\NLvl = 1`, which hides it.
 
 The table leaves out three cases: decreasing returns, {math}`\labShare+\kapShare < 1`, where a growing population makes {math}`\balGroEndog` negative; {math}`\kapShare > 1`, where no steady state is stable; and a shrinking population, {math}`\PopnGroRte < 0`, under which per capita income grows only with decreasing returns, and falls with increasing ones.
 
