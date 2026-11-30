@@ -208,7 +208,7 @@ The [notebook](Aiyagari.ipynb) carries out these steps with the code of the Aiya
 
 ## Results
 
-A period is a year; Aiyagari set {math}`\DiscFac = 0.96`, {math}`\kapShare = 0.36` and {math}`\deprRte = 0.08` ({cite:t}`prescottTheoryAhead`), so that with complete markets {math}`\discRte = 4.17` percent and the saving rate is 23.67 percent. He varied {math}`\sigma` (0.2, 0.4), {math}`\tau` (0 to 0.9) and {math}`\CRRA` (1, 3, 5), with no borrowing. In the baseline ({math}`\sigma = 0.2`, {math}`\tau = 0.6`, {math}`\CRRA = 3`), uninsured risk lowers the interest rate to 3.86 percent (Aiyagari found 3.88), raises capital by about 4 percent and the saving rate to 24.28 percent. Aiyagari concluded that for moderate risk aversion, variability and persistence the saving rate rises by at most about three percentage points; only when income is both volatile and persistent is the effect large ({math}`\sigma = 0.4`, {math}`\tau = 0.9`, {math}`\CRRA = 5`: a negative interest rate and a saving rate of 37.6 percent).
+A period is a year; Aiyagari set {math}`\DiscFac = 0.96`, {math}`\kapShare = 0.36` and {math}`\deprRte = 0.08` ({cite:t}`prescottTheoryAhead`), so that with complete markets {math}`\discRte = 4.17` percent and the saving rate is 23.67 percent. He varied {math}`\sigma` (0.2, 0.4), {math}`\tau` (0 to 0.9) and {math}`\CRRA` (1, 3, 5), with no borrowing. In the baseline ({math}`\sigma = 0.2`, {math}`\tau = 0.6`, {math}`\CRRA = 3`), uninsured risk lowers the interest rate to 3.88 percent, as Aiyagari found, raises capital by about 4 percent and the saving rate to 24.25 percent. Aiyagari concluded that for moderate risk aversion, variability and persistence the saving rate rises by at most about three percentage points; only when income is both volatile and persistent is the effect large ({math}`\sigma = 0.4`, {math}`\tau = 0.9`, {math}`\CRRA = 5`: a negative interest rate and a saving rate of 37.6 percent).
 
 ## What the Calibration Leaves Out
 
@@ -224,7 +224,7 @@ With an endowment bounded away from zero, the [natural borrowing limit](#eq:Aiya
 
 ### The Distribution of Wealth
 
-The model's wealth distribution is far more equal than the data's, across the whole range of [the Lorenz curve figure](#fig:WealthLorenz). In the 2004 Survey of Consumer Finances the poorest 40 percent of households hold about 1 percent of net worth, and the poorest fifth slightly less than nothing; in the model the poorest 40 percent hold 15 percent. At the top, the richest 1 percent hold about 32 percent of U.S. net worth but 4 percent in the model, and the Gini coefficients are 0.80 and 0.38. {cite:t}`StachurskiToda2019JET` show that this is no accident of calibration: when infinitely lived households save only in a risk-free asset and share a discount factor, the upper tail of wealth can be no thicker than that of income.
+The model's wealth distribution is far more equal than the data's, across the whole range of [the Lorenz curve figure](#fig:WealthLorenz). In the 2004 Survey of Consumer Finances the poorest 40 percent of households hold about 1 percent of net worth, and the poorest fifth slightly less than nothing; in the model the poorest 40 percent hold 15 percent. At the top, the richest 1 percent hold about 32 percent of U.S. net worth but 4 percent in the model, and the Gini coefficients are 0.80 and 0.39. {cite:t}`StachurskiToda2019JET` show that this is no accident of calibration: when infinitely lived households save only in a risk-free asset and share a discount factor, the upper tail of wealth can be no thicker than that of income.
 
 :::{figure} figures/WealthLorenz.png
 :name: fig:WealthLorenz
@@ -236,7 +236,7 @@ Lorenz curves for wealth
 Note: In the baseline Aiyagari economy, and for U.S. net worth in the 2004 Survey of Consumer Finances, the data used by {cite:t}`cstwMPC`. [[live version]](#Aiyagari-FigureNotebook)
 :::
 
-Identical, infinitely lived households all have time to accumulate a large buffer, and that matters for spending. Only about a quarter of one percent of households are at the borrowing limit, and the average annual marginal propensity to consume is 0.054, not far above the [perfect foresight](#eq:PFCRRA-cOfw) value of 0.038 at the same interest rate. Empirical estimates are several times larger; {cite:t}`cstwMPC` show that matching the observed wealth distribution, with its many households holding little, brings the model close to them.
+Identical, infinitely lived households all have time to accumulate a large buffer, and that matters for spending. Only about a third of one percent of households are at the borrowing limit, and the average annual marginal propensity to consume is 0.055, not far above the [perfect foresight](#eq:PFCRRA-cOfw) value of 0.038 at the same interest rate. Empirical estimates are several times larger; {cite:t}`cstwMPC` show that matching the observed wealth distribution, with its many households holding little, brings the model close to them.
 
 ## Why the Answer Came Out as It Did
 
