@@ -302,8 +302,6 @@ project:
     '\wage': '\mathsf{w}'  # registry: {\mathsf{w}}; uses book 0 questions 27
     '\erate': '\cancel{\mho}'  # registry: {\cancel{\mho}}; uses book 0 questions 16
     '\aMin': '\underline{\aRat}'  # registry: {\Min{\aNrm}}; uses book 5 questions 0
-    '\CEndFunc': '\mathfrak{C}'  # registry: {\mathfrak{C}}; uses book 0 questions 0
-    '\cEndFunc': '\mathfrak{c}'  # registry: {\mathfrak{c}}; uses book 0 questions 0
     '\Chi': '\mathrm{X}'  # registry: {\mathrm{X}}; uses book 0 questions 0
     '\EEndMap': '\mathsf{E}'  # registry: {\mathsf{E}}; uses book 0 questions 0
     '\FDist': '\mathcal{F}'  # registry: {\mathcal{F}}; uses book 0 questions 0

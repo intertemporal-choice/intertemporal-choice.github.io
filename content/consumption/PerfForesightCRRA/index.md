@@ -448,7 +448,7 @@ The condition also decides where the consumer ends up. Overall wealth relative t
 \oNrm_{\tNow+1} = \GPFac\,\oNrm_{\tNow}.
 ```
 
-A growth impatient consumer's overall wealth therefore shrinks toward zero relative to income. Consumption relative to permanent income falls toward zero, and market resources approach {math}`-\hNrmEnd`, minus end-of-period human wealth: the consumer ends up owing the present value of all future income, the most that could ever be repaid. A consumer whose GIC fails instead accumulates wealth relative to income without bound. [The figure of the paths](#fig:PathsGIC) shows both. Neither end is plausible, which is one reason later chapters add uncertainty and liquidity constraints.
+A growth impatient consumer's overall wealth therefore shrinks toward zero relative to income. Consumption relative to permanent income falls toward zero, and market resources approach {math}`-\hNrmCntn`, minus end-of-period human wealth: the consumer ends up owing the present value of all future income, the most that could ever be repaid. A consumer whose GIC fails instead accumulates wealth relative to income without bound. [The figure of the paths](#fig:PathsGIC) shows both. Neither end is plausible, which is one reason later chapters add uncertainty and liquidity constraints.
 
 :::{margin}
 (PerfForesightCRRA-FigureNotebook)=
