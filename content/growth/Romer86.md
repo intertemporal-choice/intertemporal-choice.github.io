@@ -14,7 +14,11 @@ constant growth rate.
 See also the prescient paper by {cite:t}`arrowGrowth`; Alfred Marshall articulated similar ideas in the late 19th century.
 :::
 
-Every quantity is a function of time; we drop the subscript {math}`t`, except in the two sums of past investment below, which run up to date {math}`t`. In Romer's model, firm {math}`j`'s production function is of the form
+In Romer's model, firm {math}`j`'s production function is of the form
+
+:::{margin}
+Every quantity is a function of time; we drop the subscript {math}`t`, except in the two sums of past investment below, which run up to date {math}`t`.
+:::
 
 ```{math}
 \begin{gathered}\begin{aligned}

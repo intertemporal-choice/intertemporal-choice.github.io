@@ -48,8 +48,12 @@ the Rebelo point as interpreted by
 
 ## Production With Any Returns to Scale
 
-Rebelo's key observation is as follows. Every quantity is a function of time; we drop the subscript {math}`t`. Consider the class of models
+Rebelo's key observation is as follows. Consider the class of models
 with a Cobb-Douglas aggregate production function in capital and labor:
+
+:::{margin}
+Every quantity is a function of time; we drop the subscript {math}`t`.
+:::
 
 ```{math}
 :label: eq:Endogenous-prodFunc
