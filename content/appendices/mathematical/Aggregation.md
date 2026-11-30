@@ -112,7 +112,7 @@ mass is constant at
 
 ### Population Growth
 
-Now suppose that the population in the discrete-time model is growing by a factor {math}`\PopGroFac \approx 1+\popGroRte` from period to period; if the number of newborns in period 0 was 1, then the number of newborns in period {math}`t` is given by
+Now suppose that the population in the discrete-time model is growing by a factor {math}`\PopnGroFac \approx 1+\PopnGroRte` from period to period; if the number of newborns in period 0 was 1, then the number of newborns in period {math}`t` is given by
 
 :::{margin}
 The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` is the population's growth factor and {math}`\lnat` is the natural log, so {math}`\PopnGroRte = \log \PopnGroFac`. In discrete time, where the population grows by the factor {math}`\PopnGroFac` a period, {math}`\PopnGroRte` stands for the net rate {math}`\PopnGroFac-1`, which it approximates when growth is slow.
@@ -120,7 +120,7 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \PopGroFac^{t}.
+  \PopnGroFac^{t}.
 \end{aligned}\end{gathered}
 ```
 
@@ -130,20 +130,20 @@ will be of relative size
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  (\LivPrb/\PopGroFac)^{\age}
+  (\LivPrb/\PopnGroFac)^{\age}
 \end{aligned}\end{gathered}
 ```
 
 The total relative populations will be
 
 ```{math}
-:label: eq:4
+:label: eq:Aggregation-cohortSum
 
 \begin{gathered}\begin{aligned}
-  1 + (\LivPrb/\PopGroFac) + (\LivPrb/\PopGroFac)^{2} + ... & =  \left(\frac{1}{1-\LivPrb/\PopGroFac}\right)
+  1 + (\LivPrb/\PopnGroFac) + (\LivPrb/\PopnGroFac)^{2} + ... & =  \left(\frac{1}{1-\LivPrb/\PopnGroFac}\right)
 \end{aligned}\end{gathered}
 ```
 
-so that if in period 0 the population was of size {math}`(1-\LivPrb/\PopGroFac)` then the sizes
+so that if in period 0 the population was of size {math}`(1-\LivPrb/\PopnGroFac)` then the sizes
 of the relative populations will add up to one even as the absolute population grows by
-the factor {math}`\PopGroFac`.
+the factor {math}`\PopnGroFac`.

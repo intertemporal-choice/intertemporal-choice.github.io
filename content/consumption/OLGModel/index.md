@@ -237,6 +237,10 @@ and note that this means that for {math}`\bar{\kLev} > \bar{\kLev}^{**}` an extr
 
 Since {math}`\rfree = \fFunc^{\prime}(\bar{\kLev})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\bar{\kLev}) = \kapShare\bar{\kLev}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
 
+:::{margin}
+In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income that falls with age](#sec:BFH-FallingIncome) is a second route to an interest rate below the growth rate.
+:::
+
 ```{math}
 :label: eq:OLG-steady-state-interest-rate
 
