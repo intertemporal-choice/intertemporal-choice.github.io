@@ -4,13 +4,13 @@
 The [Ramsey/Cass-Koopmans model](#sec:RamseyCassKoopmans) assumes that households live forever. {cite:t}`blanchardFinite` showed how to give them finite lives while keeping the model nearly as tractable: every consumer faces the same constant probability of death, whatever the consumer's age, so that someone who has lived a thousand years is no more likely to die in the next year than someone born yesterday. This chapter works out the model and three of its results. Finite horizons lower the steady-state capital stock below the RCK model's [modified golden rule](#eq:RCK-modGoldenRule). They break the Ricardian equivalence that holds in [the RCK model with government](#sec:RCKGov-Debt), so that government debt is net wealth and crowds out capital. And when income falls with age, they can make the interest rate negative and the economy dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be.
 
 :::{margin}
-[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's. The appendix on [Aggregation](#sec:Aggregation) works through the population arithmetic of Blanchard's model in discrete as well as continuous time, and the same device keeps the distribution of income stationary in models whose income shocks are permanent, as the [Aiyagari chapter](#sec:Aiyagari) explains.
+[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's. The appendix on [Aggregation](#sec:Aggregation) works through the population arithmetic of Blanchard's model in discrete as well as continuous time, and the same device keeps the distribution of income stationary in models whose income shocks are permanent, as the [Aiyagari chapter](#sec:Aiyagari) explains. [A Macroeconomic Interpretation of the Tractable Buffer Stock Model](#sec:TractableBufferStockMacro) reads that model as a small open economy of overlapping generations whose households leave at a constant rate: Blanchard's device in another guise.
 :::
 
 (sec:BFH-Mortality)=
 ## Mortality and the Objective
 
-Time is continuous, and every consumer dies with the same instantaneous probability {math}`\diePrb`, so the probability, as viewed by a consumer alive at date {math}`t`, of still being alive at a later date {math}`\tau` is
+Time is continuous, and every consumer dies with the same instantaneous probability {math}`\diePrb`, so a consumer alive at date {math}`t` is still alive at a later date {math}`\tau` with probability
 
 ```{math}
 :label: eq:BFH-living
@@ -26,7 +26,11 @@ Since {math}`\diePrb e^{-\diePrb(\tau-t)}` is the density of the date of death, 
 
 which we call the consumer's "horizon." If the chance of dying is {math}`\diePrb=1/50` a year, the horizon is 50 years.
 
-At every instant a large cohort is born, whose size is normalized to {math}`\diePrb` per unit of time. Of the cohort born at date {math}`s`, the fraction {math}`\Alive_{s}^{t} = e^{-\diePrb(t-s)}` is still alive at {math}`t`. If the economy has existed forever, the population at {math}`t` is the sum of the survivors of every cohort born since {math}`s=-\infty`:
+:::{margin}
+Actual mortality rises steeply with age. A constant {math}`\diePrb` gives the old the same 50-year horizon as the young.
+:::
+
+At every instant a large cohort is born, of size {math}`\diePrb` per unit of time. Of the cohort born at date {math}`s`, the fraction {math}`\Alive_{s}^{t} = e^{-\diePrb(t-s)}` is still alive at {math}`t`. If the economy has existed forever, the population at {math}`t` is the sum of the survivors of every cohort born since {math}`s=-\infty`:
 
 ```{math}
 :label: eq:BFH-totpop
@@ -48,13 +52,13 @@ Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is t
 
 where {math}`\discRteEff \equiv \discRte+\diePrb` is the survival-inclusive time preference rate. The ring marks a rate that includes survival.
 
-The same holds, approximately, in discrete time. Suppose {math}`t+1` is the last period of life, and that a consumer who dies before {math}`t+1` gets no utility then. With no chance of death, the value of the consumer's problem at {math}`t` would be {math}`\VFunc_{t} = \max \{\uFunc(\cNrm_{t}) + \uFunc(\cNrm_{t+1})/(1+\discRte)\}`; with a probability {math}`\diePrb` of dying between {math}`t` and {math}`t+1`, it is
+The same holds, approximately, in discrete time. Suppose life lasts at most until {math}`t+1`, and that a consumer who dies before {math}`t+1` gets no utility then. With no chance of death, the value of the consumer's problem at {math}`t`, with resources {math}`\mNrm_{t}`, would be {math}`\VFunc_{t}(\mNrm_{t}) = \max \{\uFunc(\cNrm_{t}) + \uFunc(\cNrm_{t+1})/(1+\discRte)\}`; with a probability {math}`\diePrb` of dying between {math}`t` and {math}`t+1`, it is
 
 ```{math}
 :label: eq:BFH-discreteApprox
 
 \begin{gathered}\begin{aligned}
-  \VFunc_{t} & = \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1}{1+\discRte}\right)\left[(1-\diePrb)\uFunc(\cNrm_{t+1}) + \diePrb \cdot 0\right]\right\}
+  \VFunc_{t}(\mNrm_{t}) & = \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1}{1+\discRte}\right)\left[(1-\diePrb)\uFunc(\cNrm_{t+1}) + \diePrb \cdot 0\right]\right\}
 \\ & = \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1-\diePrb}{1+\discRte}\right)\uFunc(\cNrm_{t+1})\right\}
 \\ & \approx \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1}{1+\discRte+\diePrb}\right)\uFunc(\cNrm_{t+1})\right\} .
 \end{aligned}\end{gathered}
@@ -68,6 +72,8 @@ The consumer behaves almost exactly like one who never dies but has the time pre
 Consumers have no bequest motive: whatever they own when they die gives them no utility. So if someone offered to pay them, while they live, for the right to inherit their net worth when they die, they would gladly take the deal. For a consumer with net worth {math}`\netWorth(s,t)`, who dies at the rate {math}`\diePrb`, that right is worth a flow of {math}`\diePrb\netWorth(s,t)`. Suppose, then, that competitive insurance companies pay each living consumer {math}`\diePrb\netWorth(s,t)` per unit of time in exchange for the consumer's net worth at death: a [life annuity](https://en.wikipedia.org/wiki/Life_annuity). A company with many customers inherits, per unit of time, the net worth of the fraction {math}`\diePrb` of them who die, which pays exactly for its payments to the living, so it makes zero profits.
 
 :::{margin}
+The annuity is {cite:t}`yaari1965uncertain`'s. With a large cohort the fraction that dies is exactly {math}`\diePrb`, so a company with many customers bears no risk, and free entry drives the rate it pays up to {math}`\diePrb`. Blanchard's step was to make that rate the same at every age, so that every consumer spends the same fraction of overall wealth.
+
 The contract covers debt as well. A consumer with negative net worth pays the company {math}`\diePrb` times the debt, and the company repays the debt when the consumer dies, so lenders are always repaid, and the consumer borrows at {math}`\rfree+\diePrb`.
 :::
 
@@ -117,7 +123,9 @@ To find the level of consumption, write
 \PDVEff_{t}(\bullet) \equiv \int_{t}^{\infty} \bullet_{\tau}\,e^{-\int_{t}^{\tau}\rfreeEff_{\mu}\,d\mu}\,d\tau
 ```
 
-for the present discounted value at date {math}`t` of a flow {math}`\bullet`, at the survival-inclusive interest rate; [the decentralized RCK economy's](#eq:DecRCK-ibc) {math}`\PDV` discounts at {math}`\rfree` instead. With a constant interest rate the discount factor is {math}`e^{-(\rfree+\diePrb)(\tau-t)}`: a payment at {math}`\tau` is discounted at {math}`\rfree+\diePrb`, because the consumer receives it only if still alive then. As in the decentralized economy, the no-Ponzi condition and the transversality condition, which together require {math}`\lim_{\tau\rightarrow\infty} e^{-\int_{t}^{\tau}\rfreeEff_{\mu}\,d\mu}\netWorth(s,\tau) = 0`, make the dynamic budget constraint {eq}`eq:BFH-dbc`, integrated forward, an intertemporal budget constraint that holds with equality,
+for the present discounted value at date {math}`t` of a flow {math}`\bullet`, at the survival-inclusive interest rate; [the decentralized RCK economy's](#eq:DecRCK-ibc) {math}`\PDV` discounts at {math}`\rfree` instead. With a constant interest rate the discount factor is {math}`e^{-(\rfree+\diePrb)(\tau-t)}`: a payment at {math}`\tau` is discounted at {math}`\rfree+\diePrb`, because the consumer receives it only if still alive then.
+
+As in the decentralized economy, the no-Ponzi condition and the transversality condition, which together require {math}`\lim_{\tau\rightarrow\infty} e^{-\int_{t}^{\tau}\rfreeEff_{\mu}\,d\mu}\netWorth(s,\tau) = 0`, make the dynamic budget constraint {eq}`eq:BFH-dbc`, integrated forward, an intertemporal budget constraint that holds with equality,
 
 ```{math}
 :label: eq:BFH-ibc
@@ -150,6 +158,10 @@ The interest rate still moves consumption, through human wealth: the [human weal
 
 With logarithmic utility, the consumer spends a constant fraction of overall wealth, net worth plus human wealth, whatever the path of interest rates, as in the [perfect foresight model](#eq:PFCRRA-cOfw) with logarithmic utility, whose marginal propensity to consume out of overall wealth does not depend on the interest rate either. Here the fraction is the survival-inclusive time preference rate {math}`\discRteEff`: the shorter the horizon, the larger the share of wealth the consumer spends.
 
+:::{margin}
+With CRRA utility the fraction of overall wealth spent depends on the path of interest rates. But it is the same for every consumer alive, since all face the same rates and the same death rate at every age, so aggregation stays exact; only the aggregate equation for consumption loses its simple form.
+:::
+
 (sec:BFH-Aggregation)=
 ## Aggregation
 
@@ -159,7 +171,7 @@ An aggregate sums a variable over the cohorts alive. The cohort born at {math}`s
 \CNrm(t) = \int_{-\infty}^{t} \cNrm(s,t)\,\diePrb e^{-\diePrb(t-s)}\,ds ,
 ```
 
-and aggregate net worth {math}`\NetWorth(t)`, human wealth {math}`\HNrm(t)` and noncapital income {math}`\Wage(t)` are defined in the same way. Since the population is one, each aggregate is also the average per person, and since nothing in this model grows, aggregates are not bold.
+and aggregate net worth {math}`\NetWorth(t)`, human wealth {math}`\HNrm(t)` and noncapital income {math}`\Wage(t)` are defined in the same way. Since the population is one, each aggregate is also the average per person, and since nothing in this model grows, aggregates are written in plain letters, not the bold the book keeps for levels in models that grow.
 
 Every consumer spends the same fraction {math}`\discRteEff` of overall wealth, so the consumption function {eq}`eq:BFH-cFunc` aggregates exactly:
 
@@ -230,7 +242,7 @@ The same equation follows from aggregating consumption directly, as {eq}`eq:BFH-
 (sec:BFH-Phase)=
 ## The Phase Diagram
 
-Production uses the RCK model's Cobb-Douglas technology, with no productivity growth and the one unit of labor the population supplies: output is {math}`\KNrm^{\kapShare}`, and capital depreciates at the rate {math}`\deprRte`. Factor markets are competitive, as in [the decentralized RCK economy](#eq:DecRCK-prices), so the interest rate is the net marginal product of capital and noncapital income is the wage:
+Production uses [the RCK model's](#sec:RamseyCassKoopmans) Cobb-Douglas technology, with no productivity growth and the one unit of labor the population supplies: output is {math}`\KNrm^{\kapShare}`, and capital depreciates at the rate {math}`\deprRte`. Factor markets are competitive, as in [the decentralized RCK economy](#eq:DecRCK-prices), so the interest rate is the net marginal product of capital and noncapital income is the wage:
 
 ```{math}
 \rfree = \kapShare\KNrm^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)\KNrm^{\kapShare} .
@@ -265,7 +277,7 @@ As {math}`\diePrb \rightarrow 0`, the last term of {eq}`eq:BFH-aggCdot` vanishes
 {numref}`fig:BFH-Phase` shows the two loci. They cross at the steady state A, where the capital stock {math}`\Steady{\KNrm}` is below {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, which is itself below the golden rule, and where the interest rate exceeds the time preference rate: by {eq}`eq:BFH-aggCdot`, {math}`(\Steady{\rfree}-\discRte)\Steady{\CNrm} = \diePrb\discRteEff\Steady{\KNrm} > 0`. The economy approaches A along the saddle path, as the RCK economy approaches its steady state along [its saddle path](#fig:RamseySaddlePlot).
 
 :::{margin}
-A is a saddle point. The slope of the {math}`\dot{\KNrm}=0` locus at A is the interest rate, {math}`\Steady{\rfree} = \kapShare\Steady{\KNrm}^{\kapShare-1}-\deprRte`. By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus is {math}`\CNrm/\KNrm - \rfree^{\prime}(\KNrm)\CNrm/(\rfree-\discRte)`, which exceeds {math}`\CNrm/\KNrm`, since {math}`\rfree^{\prime}(\KNrm) < 0`; and at A, {math}`\Steady{\CNrm}/\Steady{\KNrm} = \Steady{\KNrm}^{\kapShare-1}-\deprRte` exceeds {math}`\Steady{\rfree}`. The determinant of the system linearized at A, {math}`\Steady{\rfree}-\discRte` times the difference between the first slope and the second, is therefore negative, and its eigenvalues have opposite signs, as in [the RCK model](#fig:RamseySaddlePlot).
+A is a saddle point. The slope of the {math}`\dot{\KNrm}=0` locus at A is the interest rate, {math}`\Steady{\rfree} = \kapShare\Steady{\KNrm}^{\kapShare-1}-\deprRte`. By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus is {math}`\CNrm/\KNrm - \rfree^{\prime}(\KNrm)\CNrm/(\rfree-\discRte)`, which exceeds {math}`\CNrm/\KNrm`, since {math}`\rfree^{\prime}(\KNrm) < 0`; and at A, {math}`\Steady{\CNrm}/\Steady{\KNrm} = \Steady{\KNrm}^{\kapShare-1}-\deprRte` exceeds {math}`\Steady{\rfree}`. The determinant of the system linearized at A, {math}`\Steady{\rfree}-\discRte` times the difference between the first slope and the second, is therefore negative, and its eigenvalues have opposite signs, as in [the RCK model](#fig:RamseySaddlePlot). The comparison holds wherever the loci cross, so they cross only once; and they do cross, since near the origin the {math}`\dot{\CNrm}=0` locus lies below the {math}`\dot{\KNrm}=0` locus, and it rises without bound before {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, where the {math}`\dot{\KNrm}=0` locus is still positive.
 :::
 
 Why does a finite horizon lower the capital stock? Finite-horizon consumers discount the future more than the infinitely lived household of the RCK model does, because they die and it does not. Within each life the annuity offsets the extra discounting, so each consumer's consumption grows at {math}`\rfree-\discRte`. But the consumers who hold the economy's net worth are continually replaced by newborns who hold none, and aggregate consumption can be constant only if each consumer's consumption rises, fast enough to offset that turnover. That takes an interest rate above the time preference rate, and so less capital than in the RCK model.
@@ -339,13 +351,19 @@ Government Debt in the Phase Diagram
 Note: The economy of {numref}`fig:BFH-Phase`, with {math}`\diePrb = 0.05`, zoomed on its steady states. Before the policy, the {math}`\dot{\CNrm}=0` locus (solid) crosses the {math}`\dot{\KNrm}=0` locus at the steady state A, with capital {math}`\Steady{\KNrm}` and consumption {math}`\Steady{\CNrm}`. A debt of half of output at A, {math}`\Debt = 0.76`, shifts the {math}`\dot{\CNrm}=0` locus up and to the left (dashed). At the new steady state A′, capital {math}`\Steady{\KNrm}_{\Debt}` is 2.5 percent below {math}`\Steady{\KNrm}`, consumption {math}`\Steady{\CNrm}_{\Debt}` is below {math}`\Steady{\CNrm}`, and the interest rate is 3.39 percent rather than 3.19. At date 0 consumption jumps from A up onto the saddle path with the debt, and capital and consumption then fall along it to A′ (purple). With the 50-year horizon, {math}`\diePrb = 0.02`, capital would fall only 0.7 percent. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
 :::
 
-Why does the debt matter? Not because consumers hold the bonds: with {math}`\diePrb=0` they would hold them too, yet the term in {math}`\Debt` would vanish, and the debt would change nothing, as Ricardian equivalence says it must in [the RCK model with government](#sec:RCKGov-Debt). It matters because the consumers alive at date 0 will pay only part of the taxes that service it.
+Why does the debt matter? Not because consumers die, but because new consumers keep arriving, who hold no bonds but owe the taxes, so the consumers alive at date 0 will pay only part of the taxes that service it. Here new consumers arrive at the rate {math}`\diePrb`, because births just offset deaths, so the one rate does both jobs.
 
-The government's intertemporal budget constraint makes the taxes worth the debt at the interest rate {math}`\rfree`, {math}`\PDV_{0}(\TaxLev) = \Debt`, with {math}`\PDV`, as in [the RCK model with government](#eq:RCKGov-govibc), the present discounted value at {math}`\rfree`. But the consumers alive discount the taxes at {math}`\rfreeEff`, because they will pay them only while alive, so to them the taxes are worth less than the debt, {math}`\PDVEff_{0}(\TaxLev) < \PDV_{0}(\TaxLev) = \Debt`: with a constant interest rate, {math}`\PDVEff_{0}(\rfree\Debt) = \rfree\Debt/\rfreeEff`. The bonds then raise their wealth, net of the taxes they will pay, by {math}`\diePrb\Debt/\rfreeEff`, which is zero when {math}`\diePrb=0`. The rest of the taxes falls on generations not yet born, who will pay them without ever having held the bonds. That is the term {math}`-\diePrb\discRteEff\Debt` in {eq}`eq:BFH-debtDynamics`: the consumers who die hold bonds, while the newborns who replace them hold none but owe the same taxes. The policy transfers resources from future generations to the consumers alive today, and there are no altruistic links, such as bequests, that would lead today's consumers to offset the transfer by saving more on behalf of future generations. So government bonds are net wealth, unlike in [the RCK model with government](#eq:famibc), and Ricardian equivalence fails.
+:::{margin}
+With the population growing at the rate {math}`\PopnGroRte`, cohorts are born at the rate {math}`\diePrb+\PopnGroRte`, and the steps that led to {eq}`eq:BFH-aggCdot` give, for consumption and net worth per person, {math}`\dot{\CNrm} = (\rfree-\discRte)\CNrm - (\diePrb+\PopnGroRte)\discRteEff\NetWorth`: the term carries the birth rate. If no one were born, {math}`\PopnGroRte=-\diePrb`, debt would be neutral although everyone dies {cite:p}`buiterDebtNeutrality`; with infinitely lived households that keep arriving, {math}`\diePrb=0<\PopnGroRte`, it is net wealth although no one dies {cite:p}`weilFamilies`.
+:::
+
+The government's intertemporal budget constraint makes the taxes worth the debt at the interest rate {math}`\rfree`, {math}`\PDV_{0}(\TaxLev) = \Debt`, with {math}`\PDV`, as in [the RCK model with government](#eq:RCKGov-govibc), the present discounted value at {math}`\rfree`. But the consumers alive discount the taxes at {math}`\rfreeEff`, because they will pay them only while alive, so to them the taxes are worth less than the debt, {math}`\PDVEff_{0}(\TaxLev) < \PDV_{0}(\TaxLev) = \Debt`: with a constant interest rate, {math}`\PDVEff_{0}(\rfree\Debt) = \rfree\Debt/\rfreeEff`. The bonds then raise their wealth, net of the taxes they will pay, by {math}`\diePrb\Debt/\rfreeEff`, which is zero when {math}`\diePrb=0`. The rest of the taxes falls on generations not yet born, who will pay them without ever having held the bonds. That is the term {math}`-\diePrb\discRteEff\Debt` in {eq}`eq:BFH-debtDynamics`: the consumers who die hold bonds, while the newborns who replace them hold none but owe the same taxes. The policy transfers resources from future generations to the consumers alive today, and there are no altruistic links, such as bequests {cite:p}`barro:bondsnetworth`, that would lead today's consumers to offset the transfer by saving more on behalf of future generations. So government bonds are net wealth, unlike in [the RCK model with government](#eq:famibc), and Ricardian equivalence fails.
 
 {numref}`fig:BFH-DebtConsumption` shows the path of aggregate consumption. Before date 0 the economy is in its steady state A, with consumption {math}`\Steady{\CNrm}`. At date 0 the capital stock cannot jump, but consumption can: it jumps up, onto the saddle path that leads to A′, because the policy transfers resources from future to current generations. The higher consumption runs the capital stock down and raises the interest rate, and consumption falls, below {math}`\Steady{\CNrm}`, approaching asymptotically the new, lower steady-state level {math}`\Steady{\CNrm}_{\Debt}`.
 
 The generations alive at date 0 gain: they receive the bonds and will pay only part of the taxes that service them. The generations born later receive no bonds, pay the taxes all their lives, and work with less capital, at a lower wage.
+
+With a realistic horizon these effects are small. At 50 years most of the taxes that service the debt fall on the consumers alive when it is issued, so capital falls only 0.7 percent, against 2.5 percent with the figures' 20-year horizon, and the departure from Ricardian equivalence is small, as {cite:t}`poterbaSummersFinite` found in a life-cycle simulation.
 
 :::{figure} figures/BFHDebtConsumption.png
 :name: fig:BFH-DebtConsumption
@@ -359,7 +377,7 @@ Note: The economy and the debt of {numref}`fig:BFH-DebtPhase`. Consumption is at
 (sec:BFH-FallingIncome)=
 ## Income That Falls with Age
 
-Suppose instead that each consumer's noncapital income falls with age: it grows over a life at the rate {math}`\PermGroRte < 0`, so that a consumer born at {math}`s` earns, at date {math}`t`,
+Suppose instead that each consumer's noncapital income falls with age: it grows over a life at the rate {math}`\PermGroRte < 0`, though aggregate noncapital income does not grow, so that a consumer born at {math}`s` earns, at date {math}`t`,
 
 ```{math}
 \wage(s,t) = \left(\frac{\diePrb-\PermGroRte}{\diePrb}\right)\Wage(t)e^{\PermGroRte(t-s)} .
@@ -410,11 +428,15 @@ The right side is positive, so the locus lies where the interest rate exceeds {m
 
 If income falls faster still, the locus has no vertical asymptote and rises without bound only as the capital stock does.
 
-The steady-state interest rate exceeds {math}`\discRte+\PermGroRte`, so it can be negative only if {math}`\PermGroRte < -\discRte`, a necessary condition but not a sufficient one. However fast income falls, the steady-state interest rate stays above {math}`\kapShare(\discRte+\diePrb)-(1-\kapShare)\deprRte`, which it approaches as {math}`\PermGroRte \rightarrow -\infty` and nearly all income arrives at birth. So it can be negative only if depreciation is large enough as well, {math}`(1-\kapShare)\deprRte > \kapShare(\discRte+\diePrb)`. With the values in [the RCK model's phase diagram](#fig:RamseySSPlot), {math}`\kapShare = 0.3`, {math}`\discRte = 0.02` and {math}`\deprRte = 0.08`, and the 50-year horizon above, {math}`\diePrb = 0.02`, it is: the bound is −4.4 percent, and the steady-state interest rate turns negative once income falls by about 3 percent a year with age. {numref}`fig:BFH-FallingIncome` shows such a case, with income falling 5 percent a year: the {math}`\dot{\CNrm}=0` locus crosses the {math}`\dot{\KNrm}=0` locus at the steady state A, to the right of its peak, the golden rule, where the interest rate is negative. Consumers save while young for the years when their income will be lower, a life-cycle motive for saving that the model with flat income lacks, and with income falling fast enough they can save so much that the capital stock exceeds not only {math}`\Steady{\KNrm}_{\mathrm{RCK}}` but the golden rule.
+The steady-state interest rate exceeds {math}`\discRte+\PermGroRte`, so it can be negative only if {math}`\PermGroRte < -\discRte`, a necessary condition but not a sufficient one. However fast income falls, the steady-state interest rate stays above {math}`\kapShare(\discRte+\diePrb)-(1-\kapShare)\deprRte`, which it approaches as {math}`\PermGroRte \rightarrow -\infty` and nearly all income arrives at birth. So it can be negative only if depreciation is large enough as well, {math}`(1-\kapShare)\deprRte > \kapShare(\discRte+\diePrb)`. With the values in [the RCK model's phase diagram](#fig:RamseySSPlot), {math}`\kapShare = 0.3`, {math}`\discRte = 0.02` and {math}`\deprRte = 0.08`, and the 50-year horizon above, {math}`\diePrb = 0.02`, it is: the bound is −4.4 percent, and the steady-state interest rate turns negative once income falls by about 3 percent a year with age.
 
-The economy is then dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be: its interest rate is below its growth rate, which in this model is zero. To the right of the peak, {math}`\rfree = \kapShare\KNrm^{\kapShare-1}-\deprRte < 0`, so output net of depreciation, {math}`\KNrm^{\kapShare}-\deprRte\KNrm`, rises as the capital stock falls: by holding less capital, the economy could consume more at every date, and so could make every generation better off. Falling income is a way to give this model the life-cycle motive for saving that drives the Diamond model, whose consumers earn nothing when old. In such an economy the debt experiment above is all the more interesting: debt still crowds out capital, so it could rescue an economy with too much capital from dynamic inefficiency. (With falling income, and the same tax on everyone, the debt's term in {math}`\dot{\CNrm}` is no longer the {math}`-\diePrb\discRteEff\Debt` of {eq}`eq:BFH-debtDynamics`; at a constant interest rate it is {math}`-\diePrb\discRteEff\Debt(\rfreeEff-\PermGroRte)/\rfreeEff`, still negative while {math}`\rfreeEff > 0`.)
+{numref}`fig:BFH-FallingIncome` shows such a case, with income falling 5 percent a year: the {math}`\dot{\CNrm}=0` locus crosses the {math}`\dot{\KNrm}=0` locus at the steady state A, to the right of its peak, the golden rule, where the interest rate is negative. Consumers save while young for the years when their income will be lower, a life-cycle motive for saving that the model with flat income lacks, and with income falling fast enough they can save so much that the capital stock exceeds not only {math}`\Steady{\KNrm}_{\mathrm{RCK}}` but the golden rule.
+
+The economy is then dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be: its interest rate is below its growth rate, which in this model is zero: {math}`\PermGroRte` describes how a consumer's income changes with age, not how the economy grows. To the right of the peak, {math}`\rfree = \kapShare\KNrm^{\kapShare-1}-\deprRte < 0`, so output net of depreciation, {math}`\KNrm^{\kapShare}-\deprRte\KNrm`, rises as the capital stock falls: by holding less capital, the economy could consume more at every date, and so could make every generation better off. Falling income is a way to give this model the life-cycle motive for saving that drives the Diamond model, whose consumers earn nothing when old. In such an economy the debt experiment above is all the more interesting: debt still crowds out capital, so it could rescue an economy with too much capital from dynamic inefficiency.
 
 :::{margin}
+With falling income, and the same tax on everyone, the debt's term in {math}`\dot{\CNrm}` is no longer the {math}`-\diePrb\discRteEff\Debt` of {eq}`eq:BFH-debtDynamics`; at a constant interest rate it is {math}`-\diePrb\discRteEff\Debt(\rfreeEff-\PermGroRte)/\rfreeEff`, still negative while {math}`\rfreeEff > 0`. So falling income enlarges the debt's effect: with the 50-year horizon and income falling 2 percent a year with age, a debt of half of output lowers the steady-state capital stock by 1.4 percent, against 0.7 percent with flat income.
+
 While the interest rate is negative, the tax that pays the interest on the debt, {math}`\rfree\Debt`, is negative: a transfer. A constant debt satisfies the government's [condition on its debt at infinity](#eq:BFH-govDebtLimit) only if the new steady-state interest rate is positive, that is, only if the debt is large enough to bring the capital stock below the golden rule; otherwise its present discounted value grows without bound.
 :::
 
@@ -426,4 +448,3 @@ The Phase Diagram When Income Falls with Age
 
 Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\KNrm`, with the 50-year horizon, {math}`\diePrb = 0.02`, the other values of {numref}`fig:BFH-Phase`, and income falling 5 percent a year with age, {math}`\PermGroRte = -0.05`, so that newborns earn 3.5 times the average. The {math}`\dot{\CNrm}=0` locus rises from the origin toward the dashed line where {math}`\rfree = \discRte+\PermGroRte = -0.03`, {eq}`eq:BFH-fallingAsymptote`, at {math}`\KNrm = 12.9`, and crosses the hump-shaped {math}`\dot{\KNrm}=0` locus at the steady state A, to the right of the hump's peak, the golden rule {math}`\GoldRule{\KNrm} = 6.61`. The interest rate is positive to the left of the golden rule and negative to its right: at A, with capital {math}`\Steady{\KNrm} = 8.20`, it is −1.1 percent. The RCK model's steady state, {math}`\Steady{\KNrm}_{\mathrm{RCK}} = 4.80`, is further left. The saddle path runs through A, and the gray arrows show the direction of motion in each region. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
 :::
-
