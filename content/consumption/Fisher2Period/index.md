@@ -8,15 +8,15 @@ Irving {cite:t}`fisherInterestTheory` first analyzed the optimization problem of
 In its most general form, the household's lifetime value function can be written
 
 ```{math}
-\ValueFunc(\cNbr_{1},\cNbr_{2})
+\VFunc(\cNbr_{1},\cNbr_{2})
 ```
 
-where the first argument reflects consumption in "youth" while the second argument represents consumption in "old age" and we assume that the derivatives with respect to the first and second arguments are positive,
+where the first argument reflects consumption in "youth" while the second argument represents consumption in "old age" and we assume that its derivatives with respect to {math}`\cNbr_{1}` and {math}`\cNbr_{2}`, written {math}`\VFunc^{\cNbr_{1}}` and {math}`\VFunc^{\cNbr_{2}}`, are positive,
 
 ```{math}
 :label: eq:uprimepos
 
-\ValueFunc_{1}, \ValueFunc_{2} > 0,
+\VFunc^{\cNbr_{1}}, \VFunc^{\cNbr_{2}} > 0,
 ```
 
 while the second derivatives are negative,
@@ -24,7 +24,7 @@ while the second derivatives are negative,
 ```{math}
 :label: eq:uprimeprimeneg
 
-\ValueFunc_{11}, \ValueFunc_{22}<0 .
+\VFunc^{\cNbr_{1}\cNbr_{1}}, \VFunc^{\cNbr_{2}\cNbr_{2}}<0 .
 ```
 
 The consumer begins the first period with resources of {math}`\bNbr_{1}` (think "bank balances") and income of {math}`\yNbr_{1}`. Total resources are divided between consumption and end-of-period assets {math}`\aNbr_{1}` ("assets after all actions" in period {math}`1`):
@@ -89,7 +89,7 @@ Substituting in the definition of {math}`\bNbr_{2}` means that our problem can n
 
 ```{math}
 \begin{aligned}
-\max_{\{\cNbr_{1},\cNbr_{2}\}} & \quad \ValueFunc(\cNbr_{1},\cNbr_{2}) \\
+\max_{\{\cNbr_{1},\cNbr_{2}\}} & \quad \VFunc(\cNbr_{1},\cNbr_{2}) \\
 & \text{s.t.} \\
 \cNbr_{2} & = (\bNbr_{1}+\yNbr_{1}-\cNbr_{1})\Rfree+\yNbr_{2}.
 \end{aligned}
@@ -98,7 +98,7 @@ Substituting in the definition of {math}`\bNbr_{2}` means that our problem can n
 Now we can write the problem as a [Lagrange multiplier](https://en.wikipedia.org/wiki/Lagrange_multiplier) problem, where the maximand is:
 
 ```{math}
-\ValueFunc(\cNbr_{1},\cNbr_{2}) + \left(\cNbr_{2}- (\bNbr_{1}+\yNbr_{1}-\cNbr_{1})\Rfree-\yNbr_{2}\right)\lambda.
+\VFunc(\cNbr_{1},\cNbr_{2}) + \left(\cNbr_{2}- (\bNbr_{1}+\yNbr_{1}-\cNbr_{1})\Rfree-\yNbr_{2}\right)\lambda.
 ```
 
 The first order conditions are:
@@ -107,8 +107,8 @@ The first order conditions are:
 :label: eq:lagrange1
 
 \begin{aligned}
-\ValueFunc_{1} + \Rfree\lambda & = 0 \\
-\ValueFunc_{2} & = -\lambda
+\VFunc^{\cNbr_{1}} + \Rfree\lambda & = 0 \\
+\VFunc^{\cNbr_{2}} & = -\lambda
 \end{aligned}
 ```
 
@@ -117,7 +117,7 @@ and substituting the second of these into the first we get
 ```{math}
 :label: eq:timeprice
 
-\ValueFunc_{1} = \Rfree \ValueFunc_{2}.
+\VFunc^{\cNbr_{1}} = \Rfree \VFunc^{\cNbr_{2}}.
 ```
 
 This is the same condition you get when deciding between two commodities at a point in time, where we can now think of {math}`\Rfree` as the intertemporal price: How much of good 2 (consumption in period 2) do I get in exchange for giving up a unit of good 1 (consumption in period 1).
@@ -125,7 +125,7 @@ This is the same condition you get when deciding between two commodities at a po
 Now suppose that the consumer's utility is *time-separable*, and the felicity function (felicity is the utility obtained in a single period of a multi-period problem) is the same in both periods of life, so that
 
 ```{math}
-\ValueFunc(\cNbr_{1},\cNbr_{2}) = \uFunc(\cNbr_{1})+\DiscFac \uFunc(\cNbr_{2})
+\VFunc(\cNbr_{1},\cNbr_{2}) = \uFunc(\cNbr_{1})+\DiscFac \uFunc(\cNbr_{2})
 ```
 
 where {math}`\DiscFac` is a *time preference factor* that specifies how the consumer trades off utility in period 1 against utility in period 2.
@@ -147,8 +147,8 @@ and since the felicity functions are the same in both periods we have that
 
 ```{math}
 \begin{aligned}
-\ValueFunc_{1}(\cNbr_{1},\cNbr_{2}) & = \uFunc^{\prime}(\cNbr_{1}) \\
-\ValueFunc_{2}(\cNbr_{1},\cNbr_{2}) & = \DiscFac \uFunc^{\prime}(\cNbr_{2}).
+\VFunc^{\cNbr_{1}}(\cNbr_{1},\cNbr_{2}) & = \uFunc^{\prime}(\cNbr_{1}) \\
+\VFunc^{\cNbr_{2}}(\cNbr_{1},\cNbr_{2}) & = \DiscFac \uFunc^{\prime}(\cNbr_{2}).
 \end{aligned}
 ```
 
@@ -265,7 +265,7 @@ See the math fact showing that {math}`\lim_{\CRRA \rightarrow 1} \frac{c^{1-\CRR
 In this case it turns out that we can simply substitute {math}`\CRRA=1` into the solution for consumption, obtaining
 
 ```{math}
-\cFunc_{1} = \frac{\bNbr_{1}+\hNbr_{1}}{1+\DiscFac}.
+\cFunc_{1}(\bNbr_{1},\hNbr_{1}) = \frac{\bNbr_{1}+\hNbr_{1}}{1+\DiscFac}.
 ```
 
 ## Graphical Analysis
@@ -285,10 +285,10 @@ The income effect is the answer to the question "Suppose we wanted to change lif
 In order to relate this back to the algebraic analysis above, it will be useful to rewrite lifetime value as a function simply of initial resources and the interest factor (taking {math}`\{\yNbr_{1},\yNbr_{2}\}` and other parts of the problem as given):
 
 ```{math}
-\ValueFunc^{*}(\bNbr_{1},\Rfree) = \uFunc(\cFunc_{1}^{*}(\bNbr_{1},\Rfree))+\DiscFac \uFunc(\cFunc_{2}^{*}(\bNbr_{1},\Rfree))
+\VFunc^{*}(\bNbr_{1},\Rfree) = \uFunc(\cFunc_{1}^{*}(\bNbr_{1},\Rfree))+\DiscFac \uFunc(\cFunc_{2}^{*}(\bNbr_{1},\Rfree))
 ```
 
-Using this function, the income effect is obtained as the value of {math}`\Delta \bNbr_{1}` in the equation {math}`\ValueFunc^{*}(\bNbr_{1}+\Delta\bNbr_{1},\underline{\Rfree})=\ValueFunc^{*}(\bNbr_{1},\bar{\Rfree})`.
+Using this function, the income effect is obtained as the value of {math}`\Delta \bNbr_{1}` in the equation {math}`\VFunc^{*}(\bNbr_{1}+\Delta\bNbr_{1},\underline{\Rfree})=\VFunc^{*}(\bNbr_{1},\bar{\Rfree})`.
 
 The substitution effect is the answer to the question, "Staying on the new indifference curve, how much does the allocation of consumption change as a consequence of the difference in interest factors between {math}`\underline{\Rfree}` and {math}`\bar{\Rfree}`?" This is captured in the movement from {math}`B` to {math}`C`.
 

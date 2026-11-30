@@ -23,7 +23,7 @@ The economy has the following features:
 
 6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopLev_{t-1}{\aLev}_{1,t-1} = \KLev_{t}` (it is {math}`\PopLev_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KLev_{t}` plus the interest income {math}`\rfree \KLev_{t}`, but the {math}`\rfree \KLev_{t}` component does not affect saving because it is part of both income and consumption.
 
-7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YLev=\FFunc(\KLev,\LLev)` (recall that this implies that {math}`\FFunc(\KLev,\LLev) = \FFunc_{L}\LLev + \FFunc_{K}\KLev`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
+7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YLev=\FFunc(\KLev,\LLev)` (recall that this implies that {math}`\FFunc(\KLev,\LLev) = \FFunc_{L}\LLev + \FFunc_{K}\KLev`, with {math}`\FFunc_{L}` and {math}`\FFunc_{K}` the derivatives of {math}`\FFunc` evaluated at {math}`(\KLev,\LLev)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
 
 ## Analysis
 
@@ -97,7 +97,7 @@ Then the steady-state will be the point where {math}`\kLev_{t+1}=\kLev_{t}=\bar{
 \end{aligned}
 ```
 
-Dynamics of the model can be analyzed using a simple figure relating the capital stock per capita in period {math}`t+1` to that in period {math}`t`. The solid locus is a graph of equation {eq}`eq:ktp1`. We depict the 45 degree line because it indicates the set of "steady-state" points where {math}`\kLev_{t+1}=\kLev_{t}` and thus any intersection of the 45 degree line with the {math}`\kLev_{t+1}(\kLev_{t})` function indicates a steady-state of the model. One is at {math}`\kLev = 0`: an economy with no capital stays there, but any positive amount of capital grows away from it.
+Dynamics of the model can be analyzed using a simple figure relating the capital stock per capita in period {math}`t+1` to that in period {math}`t`. The solid locus is a graph of equation {eq}`eq:ktp1`. We depict the 45 degree line because it indicates the set of "steady-state" points where {math}`\kLev_{t+1}=\kLev_{t}` and thus any intersection of the 45 degree line with the function {math}`\gFunc` that {eq}`eq:ktp1` defines, {math}`\kLev_{t+1} = \gFunc(\kLev_{t})`, indicates a steady-state of the model. One is at {math}`\kLev = 0`: an economy with no capital stays there, but any positive amount of capital grows away from it.
 
 :::{margin}
 (OLGModel-FigureNotebook)=

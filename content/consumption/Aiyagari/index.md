@@ -112,7 +112,7 @@ Inverting the first gives the capital firms want at each interest rate,
 ```{math}
 :label: eq:Aiyagari-CapitalDemand
 
-\KNrm(\rfree) = L\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
+\KFunc(\rfree) = L\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
 ```
 
 a downward-sloping demand curve. The wage moves with the interest rate, so the interest rate affects saving both directly and through the wage.
@@ -131,7 +131,7 @@ A stationary equilibrium is an interest rate, a wage, consumption functions and 
 4. Aggregate assets equal the capital stock: {math}`\KNrm = \Ex[\aNrm]`.
 :::
 
-Each household's circumstances keep changing; only the distribution is constant. Write {math}`\Ex\aNrm(\rfree)` for mean assets in the stationary distribution at the interest rate {math}`\rfree` and the wage it implies.
+Each household's circumstances keep changing; only the distribution is constant. Write {math}`\Ex\aFunc(\rfree)` for mean assets in the stationary distribution at the interest rate {math}`\rfree` and the wage it implies.
 
 :::{prf:proposition} Capital market clearing with uninsured idiosyncratic risk
 :label: res:aiyagari-market-clearing
@@ -142,7 +142,7 @@ The steady-state interest rate equates the capital that households supply to the
 ```{math}
 :label: eq:Aiyagari-Equilibrium
 
-\Ex\aNrm(\rfree) = \KNrm(\rfree).
+\Ex\aFunc(\rfree) = \KFunc(\rfree).
 ```
 :::
 
@@ -201,8 +201,8 @@ This is the [gross saving rate](#eq:grossavrate) of the growth model. The consum
 Aiyagari's algorithm repeats three steps until the interest rate settles down:
 
 1. Guess an interest rate {math}`\rfree < \discRte`, and compute the wage from the [firms' first-order conditions](#eq:Aiyagari-Prices).
-2. Solve the household's problem at those prices, and simulate one household for many periods (Aiyagari used 10,000) to find mean assets {math}`\Ex\aNrm(\rfree)`.
-3. If {math}`\Ex\aNrm(\rfree)` exceeds {math}`\KNrm(\rfree)`, lower the guess; if it falls short, raise it.
+2. Solve the household's problem at those prices, and simulate one household for many periods (Aiyagari used 10,000) to find mean assets {math}`\Ex\aFunc(\rfree)`.
+3. If {math}`\Ex\aFunc(\rfree)` exceeds {math}`\KFunc(\rfree)`, lower the guess; if it falls short, raise it.
 
 The [notebook](Aiyagari.ipynb) carries out these steps with the code of the Aiyagari1994QJE REMARK, which builds the households with HARK and, like Aiyagari, simulates them; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Aiyagari/Aiyagari.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Aiyagari/Aiyagari.ipynb) to run it without installing anything.
 

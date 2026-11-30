@@ -13,6 +13,10 @@ The basic ideas in this section are derived from {cite:t}`mankiw:durgoods`. See 
 
 where {math}`d_{s}` is the stock of the durable good, and all other variables are as usually defined.
 
+:::{margin}
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\uFunc^{c}_{t}` is {math}`\partial\uFunc/\partial c` at {math}`(c_{t},d_{t})`, and {math}`\vFunc^{m}_{t+1}` is the derivative of {math}`\vFunc_{t+1}` with respect to {math}`m` at date {math}`t+1`'s state.
+:::
+
 We will assume that the stock of the durable good evolves over time according to
 
 ```{math}

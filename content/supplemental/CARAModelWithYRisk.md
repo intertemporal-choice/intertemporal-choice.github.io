@@ -46,6 +46,10 @@ The first order condition (FOC) for the CARA utility problem is
 \uFunc^{\prime}(\CNrm_{t}) = \Rfree \DiscFac \Ex_{t}[\VFunc_{t+1}^{M}]
 ```
 
+:::{margin}
+{math}`\VFunc_{t+1}^{M}` is the derivative of {math}`\VFunc_{t+1}` with respect to {math}`M`, evaluated at date {math}`t+1`'s state.
+:::
+
 and the [Envelope theorem](#sec:Envelope) tells us that
 
 ```{math}

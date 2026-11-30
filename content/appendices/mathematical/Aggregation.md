@@ -3,8 +3,8 @@
 
 Consider an economy populated by a set of agents distributed uniformly along
 the unit interval with a total population mass of 1. That is, for {math}`i \in [0,1]` the
-probability distribution function is {math}`f(i) = 1` and {math}`f(i)=0` elsewere; the CDF on the {math}`[0,1]` interval is therefore
-{math}`F(i)=i`, implying an aggregate population mass of {math}`F(1)=1`.
+probability distribution function is {math}`\fFunc(i) = 1` and {math}`\fFunc(i)=0` elsewere; the CDF on the {math}`[0,1]` interval is therefore
+{math}`\FFunc(i)=i`, implying an aggregate population mass of {math}`\FFunc(1)=1`.
 
 Agent {math}`i`'s value of variable {math}`\bullet` at date {math}`t` is {math}`\bullet_{t,i}`.
 
@@ -12,7 +12,7 @@ Thus aggregate consumption is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  C_{t} & =  \int_{0}^{1} c_{t,i} f(i) di,
+  C_{t} & =  \int_{0}^{1} c_{t,i} \fFunc(i) di,
 \\ & =  \int_{0}^{1} c_{t,i} di,
 \end{aligned}\end{gathered}
 ```
@@ -26,7 +26,7 @@ aggregate consumption divided by aggregate population:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \left(\frac{\int_{0}^{1} c_{t,i} f(i) di}{\int_{0}^{1} f(i) di}\right) & =  \left(\frac{C_{t}}{1}\right) = C_{t}.
+  \left(\frac{\int_{0}^{1} c_{t,i} \fFunc(i) di}{\int_{0}^{1} \fFunc(i) di}\right) & =  \left(\frac{C_{t}}{1}\right) = C_{t}.
 \end{aligned}\end{gathered}
 ```
 

@@ -19,6 +19,10 @@ where {math}`\leisure_{t}` is the fraction of time the representative agent spen
 alternative to leisure is the number of hours you work, which will be designated
 {math}`\labor_{t}`, and the time endowment is normalized to 1, so that
 
+:::{margin}
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\uFunc^{\cNrm}_{t}` and {math}`\uFunc^{\leisure}_{t}` are the derivatives of {math}`\uFunc` with respect to {math}`\cNrm` and {math}`\leisure` at {math}`(\cNrm_{t},\leisure_{t})`, and {math}`\FFunc_{\lLvl}` is the derivative of {math}`\FFunc` with respect to {math}`\lLvl`.
+:::
+
 ```{math}
 \begin{gathered}\begin{aligned}
         \labor_{t}+\leisure_{t} & =  1.
