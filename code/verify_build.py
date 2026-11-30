@@ -56,6 +56,14 @@ It also checks that links to labeled targets land (Chris, 2026-10-16):
      browser can only land on an id in the HTML. Until 2026-10-16 the Math Facts boxes rendered
      with no id, so every #fact- link opened the page at its top while the build passed
 
+And that margin notes stay in the margin (Chris, 2026-11-30, 10:03:51 EST: "add the verify_build
+guard too"):
+
+  9. no margin note (an aside in the page's tree) sits inside a list item. The theme draws such a
+     note over the list instead of beside it: until 2026-11-30 the three notes in the Endogenous
+     chapter's nested list of steady-state growth cases covered the list's text. Working on the
+     tree catches every way of writing the note, at any indentation
+
 `--self-test` runs every check against synthetic bad input and fails if any check passes
 it, so a check that has silently stopped discriminating is caught rather than trusted.
 
@@ -531,6 +539,41 @@ def anchor_problems(build: Path) -> list[str]:
     return problems
 
 
+# ---------------------------------------------------------------- margin notes
+
+
+def margins_in_lists(slug: str, mdast) -> list[str]:
+    """Margin notes (asides) inside a list item, which the theme draws over the list."""
+    problems = []
+
+    def visit(node, in_item: bool) -> None:
+        if isinstance(node, list):
+            for child in node:
+                visit(child, in_item)
+            return
+        if not isinstance(node, dict):
+            return
+        if node.get("type") == "aside" and in_item:
+            pieces = (n.get("value", "") if n.get("type") == "text" else f"${n.get('value', '')}$"
+                      for n in descendants(node) if n.get("type") in ("text", "inlineMath"))
+            words = " ".join("".join(pieces).split()[:8])
+            problems.append(
+                f'{slug}: a margin note inside a list item ("{words} ..."); the theme draws it over the list,'
+                " so move it out of the list"
+            )
+            return
+        in_item = in_item or node.get("type") == "listItem"
+        for value in node.values():
+            visit(value, in_item)
+
+    visit(mdast, False)
+    return problems
+
+
+def margin_problems(build: Path) -> list[str]:
+    return [p for slug, record in current_pages(build).items() for p in margins_in_lists(slug, record.get("mdast"))]
+
+
 # ---------------------------------------------------------------- self-tests
 
 
@@ -811,9 +854,36 @@ def self_test_anchors() -> list[str]:
     return failures
 
 
+def self_test_margins() -> list[str]:
+    failures = []
+    note = {"type": "aside", "kind": "margin", "children": [{"type": "paragraph", "children": [{"type": "text", "value": "Exact opposite of facts."}]}]}
+    item = lambda *children: {"type": "listItem", "children": list(children)}
+    lst = lambda *items: {"type": "list", "ordered": True, "children": list(items)}
+    root = lambda *children: {"type": "root", "children": list(children)}
+    text = {"type": "paragraph", "children": [{"type": "text", "value": "A case."}]}
+    bad = {
+        "a margin note inside a list item": root(lst(item(text, note))),
+        "a margin note in a list nested inside a list item": root(lst(item(text, lst(item(text, note))))),
+    }
+    good = {
+        "a margin note at the top level": root(note, lst(item(text))),
+        "a margin note after a list": root(lst(item(text)), note),
+    }
+    for name, mdast in bad.items():
+        found = margins_in_lists("p", mdast)
+        if not found:
+            failures.append(f"margin check accepted {name}")
+        elif "p:" not in found[0] or "Exact opposite of facts" not in found[0]:
+            failures.append(f"margin check's message names neither the page nor the note: {found[0]}")
+    for name, mdast in good.items():
+        if margins_in_lists("p", mdast):
+            failures.append(f"margin check rejected {name}")
+    return failures
+
+
 def self_test() -> bool:
     """Every check must reject input it is supposed to reject."""
-    failures = self_test_site() + self_test_figures() + self_test_freshness() + self_test_anchors()
+    failures = self_test_site() + self_test_figures() + self_test_freshness() + self_test_anchors() + self_test_margins()
     for f in failures:
         log.error("SELF-TEST FAIL: %s", f)
     log.info("self-test %s", "FAILED" if failures else "passed")
@@ -831,12 +901,13 @@ if __name__ == "__main__":
     repo = Path(".")
     problems = check(BUILD, REPO_SLUG)
     if not problems:
-        problems = check_figures(BUILD, repo) + figure_freshness(repo) + anchor_problems(BUILD)
+        problems = check_figures(BUILD, repo) + figure_freshness(repo) + anchor_problems(BUILD) + margin_problems(BUILD)
     for p in problems:
         log.error("FAIL: %s", p)
     if problems:
         sys.exit(1)
     log.info(
         "built site looks servable: index.html ok, asset paths root-relative,"
-        " every figure drawn by its notebook or exempt, and current; every labeled target has its id"
+        " every figure drawn by its notebook or exempt, and current; every labeled target has its id;"
+        " no margin note inside a list"
     )
