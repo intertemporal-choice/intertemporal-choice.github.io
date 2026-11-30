@@ -30,7 +30,6 @@ project:
     '\itc': '\zeta'  # registry: \chi via \itcRte [investment-tax-credit]; uses book 12 questions 12
     '\Rport': '\tilde{R}'  # registry: \mathfrak{R}; uses book 16 questions 3
     '\bLev': 'b'  # registry: \boldsymbol{b} via \bLvl; uses book 4 questions 14
-    '\ValueFunc': 'V'  # registry: \mathrm{V} via \VFunc; uses book 17 questions 0
     '\BLev': 'B'  # registry: \boldsymbol{B} via \BLvl; uses book 8 questions 6
     '\MLev': 'M'  # registry: \boldsymbol{M} via \MLvl; uses book 0 questions 14
     '\PopLev': '\pmb{N}'  # registry: \boldsymbol{N} via \PopnLvl; uses book 13 questions 0

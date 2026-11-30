@@ -9,6 +9,10 @@ Consider a consumer who has a utility function
 
 where {math}`\leisure_{t}` is leisure (mnemonic: {math}`z` for laZiness) and {math}`c_{t}` is consumption. Normalize the maximum possible labor supply to {math}`1`; actual labor supply is {math}`\labor_{t}`, so that
 
+:::{margin}
+{math}`\uFunc^{c}` and {math}`\uFunc^{\leisure}` are the derivatives of {math}`\uFunc` with respect to {math}`c` and {math}`\leisure`, evaluated at the period's values {math}`(c_{t},\leisure_{t})`.
+:::
+
 ```{math}
 \labor_{t} + \leisure_{t} = 1.
 ```

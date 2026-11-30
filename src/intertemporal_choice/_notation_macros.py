@@ -343,7 +343,6 @@ MACROS = {
     '\\VNrm': 'V',
     '\\VRat': '\\VNrm',
     '\\Value': '\\VFunc',
-    '\\ValueFunc': 'V',
     '\\WAll': '\\ONrm',
     '\\WAllLev': '\\mathbf{O}',
     '\\WAllRat': '\\ONrm',

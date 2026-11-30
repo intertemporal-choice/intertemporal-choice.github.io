@@ -92,7 +92,7 @@ which is equivalent to
 \end{aligned}
 ```
 
-and defining {math}`j_{t}^{i}=\adj^{i}(i_{t},k_{t})` as the derivative of adjustment costs with respect to the level of investment, the first order condition for optimization with respect to {math}`k_{t+1}` (or, equivalently, {math}`i_{t}`) is
+and defining {math}`\jFunc_{t}^{i}=\adj^{i}(i_{t},k_{t})` as the derivative of adjustment costs with respect to the level of investment, the first order condition for optimization with respect to {math}`k_{t+1}` (or, equivalently, {math}`i_{t}`) is
 
 :::{margin}
 We implicitly assume in the following derivations that the structure of the {math}`\adj` function is appropriate to our needs; later we will define a specific {math}`\adj` that will always work, but here we want to leave the structure of the function general.
@@ -102,7 +102,7 @@ We implicitly assume in the following derivations that the structure of the {mat
 :label: eq:qMod-iFOC
 
 \begin{aligned}
-(1+j_{t}^{i})\kPriceAfterITC_{t+1}\DiscFac & = \DiscFac \Ex_{t}[\vFirm_{t+1}^{k}(k_{t+1})].
+(1+\jFunc_{t}^{i})\kPriceAfterITC_{t+1}\DiscFac & = \DiscFac \Ex_{t}[\vFirm_{t+1}^{k}(k_{t+1})].
 \end{aligned}
 ```
 
@@ -114,7 +114,7 @@ Recalling that {math}`\pi_{t} = \TaxFree\fFunc(k_{t})`, the [Envelope theorem](#
 :label: eq:qMod-envelope
 
 \begin{aligned}
-\vFirm_{t}^{k}(k_{t}) & = \TaxFree\fFunc^{k}(k_{t}) + ((1 + j_{t}^{i})\daleth-j_{t}^{k})\kPriceAfterITC_{t+1}\DiscFac
+\vFirm_{t}^{k}(k_{t}) & = \TaxFree\fFunc^{k}(k_{t}) + ((1 + \jFunc_{t}^{i})\daleth-\jFunc_{t}^{k})\kPriceAfterITC_{t+1}\DiscFac
 \end{aligned}
 ```
 
@@ -124,7 +124,7 @@ and equivalently for period {math}`t+1` so that {eq}`eq:qMod-iFOC` can be rewrit
 :label: eq:qMod-iEuler
 
 \begin{aligned}
-(1+j_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1}) +( \daleth + j_{t+1}^{i}-\deprRte j_{t+1}^{i} -j_{t+1}^{k})\kPriceAfterITC_{t+2}\DiscFac].
+(1+\jFunc_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1}) +( \daleth + \jFunc_{t+1}^{i}-\deprRte \jFunc_{t+1}^{i} -\jFunc_{t+1}^{k})\kPriceAfterITC_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -215,10 +215,10 @@ Now define {math}`\vk_{t} \equiv \vFirm_{t}^{k}` as the marginal value to the fi
 :label: eq:lambdadyn
 
 \begin{aligned}
-\vk_{t} & = \TaxFree\fFunc^{k}(k_{t})- j_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+\DiscFac \daleth \Ex_{t}[\vk_{t+1}] \\
-& \approx \TaxFree\fFunc^{k}(k_{t})- j_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
-& = \TaxFree\fFunc^{k}(k_{t})- j_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
-(\rfree+\deprRte) \vk_{t} & \approx \TaxFree\fFunc^{k}(k_{t})- j_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
+\vk_{t} & = \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+\DiscFac \daleth \Ex_{t}[\vk_{t+1}] \\
+& \approx \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
+& = \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
+(\rfree+\deprRte) \vk_{t} & \approx \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
 \end{aligned}
 ```
 
@@ -228,7 +228,7 @@ where the last approximation uses [SmallSmallZero](#fact:smallsmallzero) in the 
 :label: eq:Edl
 
 \begin{aligned}
-\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\TaxFree\fFunc^{k}(k_{t})- j_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac-\deprRte \vk_{t} \right].
+\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -244,7 +244,7 @@ Now consider the case where {math}`\Ex_{t} [\Delta \vk_{t+1}] < 0`, because
 
 ```{math}
 \begin{aligned}
-\rfree \vk_{t} & < \left[\TaxFree\fFunc^{k}(k_{t})-\kPriceAfterITC_{t+1}\DiscFac j_{t}^{k}-\deprRte \vk_{t} \right].
+\rfree \vk_{t} & < \left[\TaxFree\fFunc^{k}(k_{t})-\kPriceAfterITC_{t+1}\DiscFac \jFunc_{t}^{k}-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -338,19 +338,19 @@ Recalling that {math}`\kPriceAfterITC_{t+1}=\Delta \kPriceAfterITC_{t+1} + \kPri
 :label: eq:qdel
 
 \begin{aligned}
-(\rfree+\deprRte) \q_{t} & = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - j_{t}^{k}(\Delta \kPriceAfterITC_{t+1}+\kPriceAfterITC_{t})\DiscFac/\kPriceAfterITC_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t}}\right)-\left(\frac{ \vk_{t}}{\kPriceAfterITC_{t}}\right)\right] \\
-& \approx \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})j_{t}^{k}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t+1}}(1+\nabla \kPriceAfterITC_{t+1})\right)-\q_{t}\right] \\
-& = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})j_{t}^{k}\DiscFac + \Ex_{t} \left[(1+\nabla \kPriceAfterITC_{t+1})\q_{t+1}-\q_{t}\right].
+(\rfree+\deprRte) \q_{t} & = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - \jFunc_{t}^{k}(\Delta \kPriceAfterITC_{t+1}+\kPriceAfterITC_{t})\DiscFac/\kPriceAfterITC_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t}}\right)-\left(\frac{ \vk_{t}}{\kPriceAfterITC_{t}}\right)\right] \\
+& \approx \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t+1}}(1+\nabla \kPriceAfterITC_{t+1})\right)-\q_{t}\right] \\
+& = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[(1+\nabla \kPriceAfterITC_{t+1})\q_{t+1}-\q_{t}\right].
 \end{aligned}
 ```
 
-Now assuming that {math}`\Delta \q_{t+1}`, {math}`\nabla \kPriceAfterITC_{t+1}`, {math}`\rfree`, and {math}`j^{k}_{t}` are all "small" so that their interactions are approximately 0, we have
+Now assuming that {math}`\Delta \q_{t+1}`, {math}`\nabla \kPriceAfterITC_{t+1}`, {math}`\rfree`, and {math}`\jFunc^{k}_{t}` are all "small" so that their interactions are approximately 0, we have
 
 ```{math}
 :label: eq:dq
 
 \begin{aligned}
-\Ex_{t} \left[ \Delta \q_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kPriceAfterITC_{t+1}) \q_{t} - [\TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t}-j^{k}_{t}\DiscFac].
+\Ex_{t} \left[ \Delta \q_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kPriceAfterITC_{t+1}) \q_{t} - [\TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t}-\jFunc^{k}_{t}\DiscFac].
 \end{aligned}
 ```
 
@@ -360,7 +360,7 @@ Simplifying further, if the ITC is unchanging, and the pretax price of capital i
 :label: eq:qdyn
 
 \begin{aligned}
-\Ex_{t}[\Delta \q_{t+1}] & \approx \rfree \q_{t} - \fFunc^{k}(k_{t})/\TaxComb_{t} + j_{t}^{k}\DiscFac
+\Ex_{t}[\Delta \q_{t+1}] & \approx \rfree \q_{t} - \fFunc^{k}(k_{t})/\TaxComb_{t} + \jFunc_{t}^{k}\DiscFac
 \end{aligned}
 ```
 
@@ -386,7 +386,7 @@ The marginal product of capital appears below in three versions, and the text na
 
 For most purposes, {math}`\q` diagram is simpler, because our facts about the {math}`\iota` function imply that the {math}`\Delta k_{t+1} = 0` locus is always a horizontal line at {math}`\q = 1`. This is because {math}`\q=1` always corresponds to the circumstance in which the value of a unit of capital inside the firm, {math}`\vk`, matches the after-tax cost of a unit of capital, {math}`\kPriceAfterITC`; {math}`\q=1` is the only value of {math}`\q` at which the firm does not wish to change size ({math}`\Delta k_{t+1}=0`).
 
-The slope of the {math}`\Ex_{t}[\Delta \q_{t+1}]` locus is easiest to think about near the steady state value of {math}`k` where we can approximate {math}`j^{k}_{t} \approx 0`.
+The slope of the {math}`\Ex_{t}[\Delta \q_{t+1}]` locus is easiest to think about near the steady state value of {math}`k` where we can approximate {math}`\jFunc^{k}_{t} \approx 0`.
 
 Pick a point on the {math}`\Ex_{t}[\Delta \q_{t+1}]=0` locus. Now consider a value of {math}`\q` that is slightly larger. From {eq}`eq:qdyn`, at the initial value of {math}`k` we would have {math}`\Ex_{t} [\Delta \q_{t+1}] > 0`. Thus, the value of {math}`k` corresponding to {math}`\Ex_{t} [\Delta \q_{t+1}] = 0` must be one that balances the higher {math}`\q` by a higher value of {math}`\fFunc^{k}`, which is to say a lower value of {math}`k`. This means that higher {math}`\q` will be associated with lower {math}`k` so that the locus is downward-sloping.
 
@@ -435,7 +435,7 @@ Note first that none of the tax terms has changed, and in the long run there is 
 
 Obviously in order to get from an initial capital stock of {math}`\check{k}_{<}` to a larger equilibrium capital stock of {math}`\check{k}_{\geq}` the firm will need to engage in investment in excess of the depreciation rate, incurring costs of adjustment. In the absence of a change in the environment, *expected* costs of adjustment will always be declining toward zero, because the firm's capital stock will always be moving toward its equilibrium value in which those costs are zero.
 
-So we can tell the story as follows. Suppose that leading up to period {math}`t` the firm was in its steady-state. When the productivity shock occurs, the marginal product of capital, {math}`\Psi\fFunc^{k}`, jumps up: not because the production function {math}`\fFunc` has changed, but because productivity {math}`\Psi`, which multiplies it, has jumped. {math}`j_{t}^{k}` had been zero (because the firm was at steady state), but now the firm wishes it had more capital because extra capital would reduce future adjustment costs (the firm knows that its old steady-state capital stock is now too small, so it will have to be engaging in {math}`\iota > 0` for a while), so {math}`j_{t}^{k}` becomes negative (that is, the firm knows that having more capital will reduce the adjustment costs associated with the higher investment that it will be undertaking). The combination {math}`\TaxCombInv \Psi\fFunc^{k}_{t} - j^{k}_{t} \DiscFac` therefore becomes a larger positive number, so at the initial level of {math}`\q` the RHS of {eq}`eq:qdyn` would imply {math}`\Ex_{t}[\Delta \q_{t+1}]` less than zero, so the new {math}`\Ex_{t}[\Delta \q_{t+1}]=0` locus must be higher (because the equilibrating value of {math}`\q` is higher for any {math}`k`). The saddle path is therefore also higher. So {math}`\q`, and therefore {math}`\iota`, jump up instantly when the new higher level of productivity is revealed, corresponding also to an immediate increase in the firm's share price (the marginal valuation of an additional unit of capital), since {math}`\TaxComb` has not changed.
+So we can tell the story as follows. Suppose that leading up to period {math}`t` the firm was in its steady-state. When the productivity shock occurs, the marginal product of capital, {math}`\Psi\fFunc^{k}`, jumps up: not because the production function {math}`\fFunc` has changed, but because productivity {math}`\Psi`, which multiplies it, has jumped. {math}`\jFunc_{t}^{k}` had been zero (because the firm was at steady state), but now the firm wishes it had more capital because extra capital would reduce future adjustment costs (the firm knows that its old steady-state capital stock is now too small, so it will have to be engaging in {math}`\iota > 0` for a while), so {math}`\jFunc_{t}^{k}` becomes negative (that is, the firm knows that having more capital will reduce the adjustment costs associated with the higher investment that it will be undertaking). The combination {math}`\TaxCombInv \Psi\fFunc^{k}_{t} - \jFunc^{k}_{t} \DiscFac` therefore becomes a larger positive number, so at the initial level of {math}`\q` the RHS of {eq}`eq:qdyn` would imply {math}`\Ex_{t}[\Delta \q_{t+1}]` less than zero, so the new {math}`\Ex_{t}[\Delta \q_{t+1}]=0` locus must be higher (because the equilibrating value of {math}`\q` is higher for any {math}`k`). The saddle path is therefore also higher. So {math}`\q`, and therefore {math}`\iota`, jump up instantly when the new higher level of productivity is revealed, corresponding also to an immediate increase in the firm's share price (the marginal valuation of an additional unit of capital), since {math}`\TaxComb` has not changed.
 
 The jump in the share price does not last. {math}`\vk` falls back, period after period, all the way to its old value, {math}`\kPriceAfterITC`. The firm ends up larger, not more valuable per unit of capital, because it keeps adding capital until one more unit is worth exactly what it costs. That the share price of a firm whose productivity has permanently risen should fall is less strange than it sounds: {math}`\vk-\kPriceAfterITC` is, roughly, the discounted value of the extra profits that a unit of capital will earn while the firm is still smaller than its new steady state, and with each period of investment fewer of those extra profits remain ahead.
 
@@ -462,7 +462,7 @@ Again starting from the steady state equilibrium, suppose {math}`\TaxComb` unexp
 \end{aligned}
 ```
 
-Dynamically, the story is as follows. Equation {eq}`eq:qdyn` implies that following the tax change the {math}`\Ex_{t}[\Delta \q_{t+1}] = 0` locus must be higher because at any given {math}`\q` the {math}`- \fFunc^{k}/\TaxComb` term is a larger negative number, while at the initial {math}`k` the {math}`j^{k}_{t}` term is also now negative; so the {math}`\Ex_{t}[\Delta \q_{t+1}]=0` locus shifts up.
+Dynamically, the story is as follows. Equation {eq}`eq:qdyn` implies that following the tax change the {math}`\Ex_{t}[\Delta \q_{t+1}] = 0` locus must be higher because at any given {math}`\q` the {math}`- \fFunc^{k}/\TaxComb` term is a larger negative number, while at the initial {math}`k` the {math}`\jFunc^{k}_{t}` term is also now negative; so the {math}`\Ex_{t}[\Delta \q_{t+1}]=0` locus shifts up.
 
 In contrast to the case with a productivity shock, the equilibrium marginal product of capital, {math}`\fFunc^{k}`, will be lower than before. What the steady state holds fixed is the *tax-adjusted* marginal product, {math}`\fFunc^{k}/\TaxComb = \rfree`; with a lower {math}`\TaxComb`, that requires a lower marginal product, which the firm reaches with a higher level of capital.
 
@@ -510,7 +510,7 @@ To determine the short run dynamics, notice several things. First, there can be 
 But because the equilibrium capital stock is larger, we know that {math}`{j}^{k}_{\geq t+n}<0` and will stay negative thereafter (asymptoting to zero from below). This reflects the fact that if you know you will need higher capital in the future, the most efficient way to minimize the cost of obtaining that capital is to gradually start building some of it even before you need it, rather than trying to do it all at once. Note further that before period {math}`t+n` the model behaves according to the equations of motion defined by the problem under the {math}`{<}` parameter values, while at {math}`t+n` and after it behaves according to the new {math}`\geq` equations of motion.
 
 :::{margin}
-Strictly speaking, the path of {math}`j_{t}^{k}` changes the equations of motion before {math}`t+n` too. The phase diagrams set that effect aside; the chapter's notebook solves the model exactly, and its paths ({numref}`fig:FutureProductivityIncrease` and {numref}`fig:FutureITCIncrease`) have the shapes described here.
+Strictly speaking, the path of {math}`\jFunc_{t}^{k}` changes the equations of motion before {math}`t+n` too. The phase diagrams set that effect aside; the chapter's notebook solves the model exactly, and its paths ({numref}`fig:FutureProductivityIncrease` and {numref}`fig:FutureITCIncrease`) have the shapes described here.
 :::
 
 Putting all this together, the story is as follows. Upon announcement of the productivity increase, {math}`\vk` jumps to the level such that, evolving exactly according to its {math}`{<}` equations of motion, it will arrive in period {math}`t+n` at a point exactly on the saddle path of the model corresponding to the {math}`{\geq}` equations of motion. Thereafter it will evolve toward the steady state, which will be at a higher level of capital than before, {math}`\check{k}_{\geq} > \check{k}_{<}`, because the greater productivity justifies a higher equilibrium capital stock.

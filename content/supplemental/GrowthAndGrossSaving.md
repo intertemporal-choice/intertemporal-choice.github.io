@@ -10,7 +10,7 @@ progress, {math}`\pGro`,
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \frac{\dot{C}}{C} & =  \CRRA^{-1}(f^{\prime}(k)-\delta-\DiscRate)  \\
+        \frac{\dot{C}}{C} & =  \CRRA^{-1}(\fFunc^{\prime}(k)-\delta-\DiscRate)  \\
          & =  \pGro  
 \end{aligned}\end{gathered}
 ```
@@ -19,7 +19,7 @@ which implies that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        f^{\prime}(k) & =  \CRRA \pGro + \DiscRate + \delta  \\
+        \fFunc^{\prime}(k) & =  \CRRA \pGro + \DiscRate + \delta  \\
         \alpha k^{\alpha-1} & =  \CRRA \pGro + \DiscRate + \delta  \\
     k & =  \left[\frac{\CRRA \pGro + \DiscRate + \delta}{\alpha}\right]^{\frac{1}{\alpha-1}}. 
 \end{aligned}\end{gathered}

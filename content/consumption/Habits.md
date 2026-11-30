@@ -11,6 +11,10 @@ Consider a consumer whose goal at date {math}`t` is to solve the problem (this s
 
 where {math}`\habit_{t+n}` is the habit stock, and all other variables are as usually defined. Note that here "habit formation" refers to something different from the colloquial usage of the term: it is not about developing behavioral routines or rules of thumb for saving. Rather, it refers to preferences in which past consumption affects current utility. Utility is decreasing in the habit stock ({math}`\uFunc^{h}<0`): higher past consumption raises the reference point against which current consumption is compared, making any given level of current consumption less satisfying. This utility function is not "time separable" in the original sense, but once habits are included as a state variable it becomes time-separable. The DBC is
 
+:::{margin}
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\uFunc^{c}_{t}` is {math}`\partial\uFunc/\partial c` at {math}`(c_{t},\habit_{t})`, and {math}`\fFunc^{\prime}_{t}` is {math}`\fFunc^{\prime}` at date {math}`t`'s argument.
+:::
+
 ```{math}
 :label: eq:Hab-xaccum
 
@@ -45,17 +49,17 @@ To clarify the workings of the Envelope theorem in the case with two state varia
 
 Viewed as a function of {math}`\mNrm_{t}`, this {math}`\underline{\vFunc}_{t}` lies below {math}`\vFunc_{t}` everywhere except at the optimal {math}`c_{t}`, where the two touch. The Envelope theorem exploits that tangency.
 
-Now define the function {math}`\mathbf{c}_{t}(\mNrm_{t},\habit_{t})` as the choice of {math}`c_{t}` that solves the maximization {eq}`eq:bellmanmax`, so that we have
+Now define the function {math}`\cFunc_{t}(\mNrm_{t},\habit_{t})` as the choice of {math}`c_{t}` that solves the maximization {eq}`eq:bellmanmax`, so that we have
 
 ```{math}
-\vFunc_{t}(\mNrm_{t},\habit_{t}) = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\mathbf{c}_{t}(\mNrm_{t},\habit_{t})).
+\vFunc_{t}(\mNrm_{t},\habit_{t}) = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})).
 ```
 
 ## Optimality Conditions
 
 ### The First Order Condition
 
-The first order condition for {eq}`eq:bellmanmax` with respect to {math}`c_{t}` is (dropping arguments for brevity and denoting the derivative of {math}`f` with respect to {math}`x` at time {math}`t` as {math}`f^{x}_{t}`):
+The first order condition for {eq}`eq:bellmanmax` with respect to {math}`c_{t}` is (dropping arguments for brevity and denoting the derivative of {math}`f` with respect to {math}`x` at time {math}`t` as {math}`\fFunc^{x}_{t}`):
 
 ```{math}
 :label: eq:ctfocraw
@@ -79,26 +83,26 @@ Note that the first order condition also implies that
 \frac{d \underline{\vFunc}_{t}}{d c_{t}} = 0
 ```
 
-when evaluated at {math}`c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})`.
+when evaluated at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})`.
 
 ### Envelope Conditions
 
-Now consider the total derivative of {math}`\underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\mathbf{c}_{t}(\mNrm_{t},\habit_{t}))` with respect to {math}`\mNrm_{t}`. (To reduce clutter, I will write {math}`d \mathbf{c}_{t}(\mNrm_{t},\habit_{t})/d \mNrm_{t}` as {math}`d \mathbf{c}_{t}/d \mNrm_{t}`). The chain rule tells us that
+Now consider the total derivative of {math}`\underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t}))` with respect to {math}`\mNrm_{t}`. (To reduce clutter, I will write {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d \mNrm_{t}` as {math}`d \cFunc_{t}/d \mNrm_{t}`). The chain rule tells us that
 
 ```{math}
 \begin{aligned}
-        \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}} & = \frac{d \mathbf{c}_{t}}{d \mNrm_{t}}\uFunc^{c}_{t}+\overbrace{\frac{d \habit_{t}}{d \mNrm_{t}}}^{=0} \uFunc^{h}_{t}
-         + \DiscFac \left((\frac{d \mathbf{c}_{t}}{d \mNrm_{t}})(\vFunc^{h}_{t+1}-\Rfree \vFunc_{t+1}^{\mNrm}) + \Rfree \vFunc_{t+1}^{\mNrm} \right) \\
-& = \left(\frac{d \mathbf{c}_{t}}{d \mNrm_{t}}\right)
+        \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}} & = \frac{d \cFunc_{t}}{d \mNrm_{t}}\uFunc^{c}_{t}+\overbrace{\frac{d \habit_{t}}{d \mNrm_{t}}}^{=0} \uFunc^{h}_{t}
+         + \DiscFac \left((\frac{d \cFunc_{t}}{d \mNrm_{t}})(\vFunc^{h}_{t+1}-\Rfree \vFunc_{t+1}^{\mNrm}) + \Rfree \vFunc_{t+1}^{\mNrm} \right) \\
+& = \left(\frac{d \cFunc_{t}}{d \mNrm_{t}}\right)
 \underbrace{(\uFunc_{t}^{c}+\DiscFac\left(\vFunc_{t+1}^{h}-\Rfree \vFunc_{t+1}^{\mNrm}\right))}_{=0}+\DiscFac \Rfree \vFunc_{t+1}^{\mNrm}
 \end{aligned}
 ```
 
-where the underbraced term vanishes at {math}`c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})` by the first-order condition {eq}`eq:ctfocraw`. Thus we have that
+where the underbraced term vanishes at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` by the first-order condition {eq}`eq:ctfocraw`. Thus we have that
 
 ```{math}
 \begin{aligned}
-        \vFunc_{t}^{\mNrm} & = \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}}|_{c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})} \\
+        \vFunc_{t}^{\mNrm} & = \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}}|_{c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})} \\
          & = \DiscFac \Rfree \vFunc^{\mNrm}_{t+1}.
 \end{aligned}
 ```
@@ -109,14 +113,14 @@ The Envelope theorem is the shortcut way to obtain this conclusion. The clearest
 :label: eq:vx
 
 \begin{aligned}
-        \vFunc_{t}(\mNrm_{t},\habit_{t}) & = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\mathbf{c}_{t}(\mNrm_{t},\habit_{t})) \\
+        \vFunc_{t}(\mNrm_{t},\habit_{t}) & = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})) \\
         \vFunc_{t}^{\mNrm} & = \frac{\partial \underline{\vFunc}_{t}}{\partial \mNrm_{t}}
         + \frac{\partial \underline{\vFunc}_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
-        + \underbrace{\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}}_{=0}\frac{\partial \mathbf{c}_{t}}{\partial \mNrm_{t}}+\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial c_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
+        + \underbrace{\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}}_{=0}\frac{\partial \cFunc_{t}}{\partial \mNrm_{t}}+\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial c_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
 \end{aligned}
 ```
 
-where the Envelope theorem is what tells you that the {math}`\partial \underline{\vFunc}_{t}/\partial c_{t}` term is equal to zero because you are evaluating the function at {math}`c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})` (and {math}`\partial \habit_{t}/\partial \mNrm_{t}` is zero by the assumed structure of the problem in which {math}`\habit_{t}` is predetermined).
+where the Envelope theorem is what tells you that the {math}`\partial \underline{\vFunc}_{t}/\partial c_{t}` term is equal to zero because you are evaluating the function at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` (and {math}`\partial \habit_{t}/\partial \mNrm_{t}` is zero by the assumed structure of the problem in which {math}`\habit_{t}` is predetermined).
 
 Now writing out {math}`\partial \underline{\vFunc}_{t}/\partial \mNrm_{t}`, {eq}`eq:vx` becomes
 
@@ -163,29 +167,29 @@ The intuition for this is as follows. The marginal value of wealth must be equal
 
 In a problem with two state variables, the Envelope theorem can be applied to each state (and indeed in general must be applied in order to solve the model).
 
-Again let's start the brute force way by working through the total derivative of {math}`\underline{\vFunc}_{t}`. For this problem, the total derivative (again denoting {math}`d \mathbf{c}_{t}(\mNrm_{t},\habit_{t})/d {h}_{t}` as {math}`d \mathbf{c}_{t}/d \habit_{t}`) is:
+Again let's start the brute force way by working through the total derivative of {math}`\underline{\vFunc}_{t}`. For this problem, the total derivative (again denoting {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d {h}_{t}` as {math}`d \cFunc_{t}/d \habit_{t}`) is:
 
 ```{math}
 \begin{aligned}
-        \frac{d \underline{\vFunc}_{t}}{d \habit_{t}} & = \frac{d \mathbf{c}_{t}}{d \habit_{t}} \uFunc^{c}_{t}       + \uFunc^{h}_{t}
+        \frac{d \underline{\vFunc}_{t}}{d \habit_{t}} & = \frac{d \cFunc_{t}}{d \habit_{t}} \uFunc^{c}_{t}       + \uFunc^{h}_{t}
         + \DiscFac \left( \frac{d \habit_{t+1}}{d \habit_{t}}\vFunc_{t+1}^{h}
         + \frac{d \mNrm_{t+1}}{d \habit_{t}} \vFunc_{t+1}^{\mNrm}\right) \\
- & = \frac{d \mathbf{c}_{t}}{d \habit_{t}} \uFunc^{c}_{t}        + \uFunc^{h}_{t}
-        + \DiscFac \left(\frac{d \habit_{t+1}}{d \mathbf{c}_{t}}\frac{d \mathbf{c}_{t}}{d \habit_{t}} \vFunc_{t+1}^{h}
-        + \frac{d \mNrm_{t+1}}{d \mathbf{c}_{t}}\frac{d \mathbf{c}_{t}}{d \habit_{t}} \vFunc_{t+1}^{\mNrm}
+ & = \frac{d \cFunc_{t}}{d \habit_{t}} \uFunc^{c}_{t}        + \uFunc^{h}_{t}
+        + \DiscFac \left(\frac{d \habit_{t+1}}{d \cFunc_{t}}\frac{d \cFunc_{t}}{d \habit_{t}} \vFunc_{t+1}^{h}
+        + \frac{d \mNrm_{t+1}}{d \cFunc_{t}}\frac{d \cFunc_{t}}{d \habit_{t}} \vFunc_{t+1}^{\mNrm}
         \right) \\
  & = \uFunc^{h}_{t} +
- \frac{d \mathbf{c}_{t}}{d \habit_{t}} \underbrace{\left(\uFunc^{c}_{t}
+ \frac{d \cFunc_{t}}{d \habit_{t}} \underbrace{\left(\uFunc^{c}_{t}
         + \DiscFac (\vFunc_{t+1}^{h}
         - \Rfree \vFunc_{t+1}^{\mNrm} )\right)}_{= 0}
 \end{aligned}
 ```
 
-where again the underbraced term vanishes at {math}`c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})` by {eq}`eq:ctfocraw`. Thus we have
+where again the underbraced term vanishes at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` by {eq}`eq:ctfocraw`. Thus we have
 
 ```{math}
 \begin{aligned}
-        \vFunc_{t}^{h} & = \frac{d \underline{\vFunc}_{t}}{d \habit_{t}}|_{c_{t} = \mathbf{c}_{t}(\mNrm_{t},\habit_{t})} \\
+        \vFunc_{t}^{h} & = \frac{d \underline{\vFunc}_{t}}{d \habit_{t}}|_{c_{t} = \cFunc_{t}(\mNrm_{t},\habit_{t})} \\
        & = \uFunc_{t}^{h}.
 \end{aligned}
 ```
@@ -196,10 +200,10 @@ Turning now to more direct use of the envelope theorem, the Chain Rule tells us
 \vFunc_{t}^{h} = \frac{\partial \underline{\vFunc}_{t}}{\partial \mNrm_{t}}
         \overbrace{\frac{\partial \mNrm_{t}}{\partial \habit_{t}}}^{=0}
 + \frac{\partial \underline{\vFunc}_{t}}{\partial \habit_{t}}
-+ \frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial \mathbf{c}_{t}}{\partial \habit_{t}}
++ \frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial \cFunc_{t}}{\partial \habit_{t}}
 ```
 
-while the Envelope theorem once again says {math}`\partial \underline{\vFunc}_{t}/\partial c_{t} = 0` at {math}`c_{t}=\mathbf{c}_{t}(\mNrm_{t},\habit_{t})` so we obtain
+while the Envelope theorem once again says {math}`\partial \underline{\vFunc}_{t}/\partial c_{t} = 0` at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` so we obtain
 
 ```{math}
 \begin{aligned}
@@ -236,15 +240,15 @@ Note that if {math}`\uFunc_{t+1}^{h}=\uFunc_{t+2}^{h}=0` so that habits have no 
 Now assume that the utility function takes the specific form
 
 ```{math}
-\uFunc(c,h) = \mathbf{f}(c-\alpha h)
+\uFunc(c,h) = \fFunc(c-\alpha h)
 ```
 
 which implies derivatives of
 
 ```{math}
 \begin{aligned}
-        \uFunc^{c} & = \mathbf{f}^{\prime} \\
-        \uFunc^{h} & = -\alpha \mathbf{f}^{\prime}.
+        \uFunc^{c} & = \fFunc^{\prime} \\
+        \uFunc^{h} & = -\alpha \fFunc^{\prime}.
 \end{aligned}
 ```
 
@@ -253,24 +257,24 @@ Substituting these into equation {eq}`eq:focfull2` we obtain,
 ```{math}
 :label: eq:vpeq
 
-\mathbf{f}_{t}^{\prime}-\alpha \DiscFac \mathbf{f}_{t+1}^{\prime} = \Rfree\DiscFac[\mathbf{f}_{t+1}^{\prime} -\alpha \DiscFac \mathbf{f}_{t+2}^{\prime}]
+\fFunc_{t}^{\prime}-\alpha \DiscFac \fFunc_{t+1}^{\prime} = \Rfree\DiscFac[\fFunc_{t+1}^{\prime} -\alpha \DiscFac \fFunc_{t+2}^{\prime}]
 ```
 
-Now assume that there is a solution in which marginal utility of consumption grows at a constant rate over time, {math}`\mathbf{f}_{t}^{\prime}=k \mathbf{f}_{t+1}^{\prime}` and substitute into {eq}`eq:vpeq`
+Now assume that there is a solution in which marginal utility of consumption grows at a constant rate over time, {math}`\fFunc_{t}^{\prime}=k \fFunc_{t+1}^{\prime}` and substitute into {eq}`eq:vpeq`
 
 ```{math}
 :label: eq:vpec
 
 \begin{aligned}
-        \mathbf{f}_{t+1}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\mathbf{f}_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
-      k \mathbf{f}_{t+2}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\mathbf{f}_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
+        \fFunc_{t+1}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\fFunc_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
+      k \fFunc_{t+2}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\fFunc_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
   k & = \Rfree\DiscFac
 \end{aligned}
 ```
 
 so marginal utility grows at rate {math}`1/\Rfree\DiscFac`. Note that if we assume {math}`\alpha=0` so that habits do not matter, we again obtain the standard result that {math}`\uFunc^{\prime}(c_{t}) = \Rfree\DiscFac \uFunc^{\prime}(c_{t+1})`.
 
-Now make the final assumption that {math}`\mathbf{f}(z) = z^{1-\CRRA}/(1-\CRRA)`, implying of course that {math}`\mathbf{f}^{\prime}(z) = z^{-\CRRA}`. Equation {eq}`eq:vpec` can be rewritten
+Now make the final assumption that {math}`\fFunc(z) = z^{1-\CRRA}/(1-\CRRA)`, implying of course that {math}`\fFunc^{\prime}(z) = z^{-\CRRA}`. Equation {eq}`eq:vpec` can be rewritten
 
 ```{math}
 :label: eq:zfoc

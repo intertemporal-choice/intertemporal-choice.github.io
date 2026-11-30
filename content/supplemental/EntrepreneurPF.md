@@ -14,11 +14,11 @@ Consider a firm characterized by the following:
 
 Taxes are left out here to keep the algebra transparent; the [{math}`\q` model](#sec:qModel) section works through the same problem with corporate taxes and an investment tax credit.
 
-Suppose that the firm's goal is to pick the sequence {math}`\iFunc_{t}` that solves:
+Suppose that the firm's goal is to pick the sequence {math}`\inv_{t}` that solves:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFirm(\kap_{t}) & =  \max_{\{\iFunc\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
+  \vFirm(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -42,7 +42,7 @@ The firm's Bellman equation can be written:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFirm_{t}(\kap_{t}) & =  \max_{\{\iFunc\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
+  \vFirm_{t}(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
   \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \left[\max_{\{i\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\inv_{t+1+n}-\adj_{t+1+n}\right)\right]
 \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \vFirm_{t+1}\left((\kap_{t}+\inv_{t})\DeprFac\right)
 \end{aligned}\end{gathered}
@@ -56,10 +56,13 @@ The first order condition for optimal investment implies:
 :label: eq:Entrep-iFOC
 
 \begin{gathered}\begin{aligned}
-  0 & =  -1 -j^{\inv}_{t} + \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
-\\ 1+j^{\inv}_{t} & =  \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
+  0 & =  -1 -\jFunc^{\inv}_{t} + \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
+\\ 1+\jFunc^{\inv}_{t} & =  \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
 \end{aligned}\end{gathered}
 ```
+:::{margin}
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\jFunc^{\inv}_{t}` is the derivative of {math}`\jFunc` with respect to {math}`\inv` at {math}`(\inv_{t},\kap_{t})`, and {math}`\fFunc^{\kap}_{t+1}` is the derivative of {math}`\fFunc` with respect to {math}`\kap` at date {math}`t+1`'s capital.
+:::
 
 In words: The marginal cost of an additional unit of investment (the LHS) should be equal to the discounted marginal value of the resulting extra capital (the RHS).
 
@@ -88,9 +91,9 @@ which is the Euler equation for investment.
 
 ## Steady State
 
-Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\adj_{t}=\adj_{t+1}=j^{\inv}_{t}=j^{\inv}_{t+1}=j^{\kap}_{t}=j^{\kap}_{t+1}=0`.
+Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\adj_{t}=\adj_{t+1}=\jFunc^{\inv}_{t}=\jFunc^{\inv}_{t+1}=\jFunc^{\kap}_{t}=\jFunc^{\kap}_{t+1}=0`.
 
-If {math}`j^{\inv}_{t} = j^{\inv}_{t+1} = j^{\kap}_{t+1}` then {eq}`eq:Entrep-iEuler` reduces to
+If {math}`\jFunc^{\inv}_{t} = \jFunc^{\inv}_{t+1} = \jFunc^{\kap}_{t+1}` then {eq}`eq:Entrep-iEuler` reduces to
 
 ```{math}
 :label: eq:kSSimplicit
@@ -257,7 +260,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 :label: eq:iFOCGen
 
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-f_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
+  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 
@@ -273,7 +276,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})(f_{t+1}^{\kap}\DeprFac/\Rfree-1-\adj_{t}^{\inv})+\DiscFac\DeprFac \vNum_{t+1}^{\kap}&=0
+  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-1-\adj_{t}^{\inv})+\DiscFac\DeprFac \vNum_{t+1}^{\kap}&=0
 \end{aligned}\end{gathered}
 ```
 
@@ -287,7 +290,7 @@ Now we can use the envelope theorem with respect to {math}`\kap_{t}` to show tha
 :label: eq:kEnvelopeGen
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kap} & =  \uP(\cNrm_t)(f_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\DiscFac \DeprFac \vNum_{t+1}^{\kap}
+  \vNum_{t}^{\kap} & =  \uP(\cNrm_t)(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\DiscFac \DeprFac \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 
@@ -320,8 +323,8 @@ Now we can combine {eq}`eq:iFOCGen` and {eq}`eq:kEnvelopeGen` to derive the Eule
 :label: eq:vkEqup
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kap} & =  \uP(\cNrm_{t})(f_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kap}}^{= \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-f_{t+1}^{\kap}\DeprFac /\Rfree)}
-\\ & =  \uP(\cNrm_{t})(f_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\uP(\cNrm_{t})((1+\adj_{t}^{\inv})-f_{t+1}^{\kap}\DeprFac /\Rfree)
+  \vNum_{t}^{\kap} & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kap}}^{= \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)}
+\\ & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)
 \\ & =  \uP(\cNrm_{t})\left(1+\adj_{t}^{\inv}-\adj_{t}^{\kap}\right)
 \end{aligned}\end{gathered}
 ```
@@ -330,7 +333,7 @@ which means that we can rewrite {eq}`eq:iFOCGen` substituting the rolled-forward
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-f_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
+  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
 \\  & =  \DeprFac\DiscFac \uP(\cNrm_{t+1})\left(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap}\right)
 \\   (1+\adj_{t}^{\inv}) & = \DeprFac\DiscFac \left[ \fFunc^{\kap}(\kap_{t+1})+(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap})\right]
 \end{aligned}\end{gathered}
@@ -425,8 +428,8 @@ we can rewrite the investment Euler equation as
 
 ```{math}
 \begin{gathered}\begin{aligned}
- (1+j_{t}^{i}) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+j_{t+1}^{i}-j_{t+1}^{k})\right)\\
- \left(1+\omega\left(\frac{\overbrace{i_t}^{z_{t}-k_{t}}}{k_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+j_{t+1}^{i}-j_{t+1}^{k})\right)
+ (1+\jFunc_{t}^{i}) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)\\
+ \left(1+\omega\left(\frac{\overbrace{i_t}^{z_{t}-k_{t}}}{k_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -434,8 +437,8 @@ so that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\frac{z_t}{k_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+j_{t+1}^{i}-j_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac\\
-k_t&=\frac{z_t}{\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+j_{t+1}^{i}-j_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac+1}.
+\frac{z_t}{k_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac\\
+k_t&=\frac{z_t}{\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -482,8 +485,8 @@ where the {math}`\check{~}` identifies variables at the steady state and {math}`
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    (j^{ii}_t i^k_t+j^{ik}_t) = \DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+i^k_t)+(j^{ik}_{\hat{t}}\DeprFac(1+i^k_t)+j^{ii}_{\hat{t}}i^k_{\hat{t}}
--j^{kk}_{\hat{t}}\DeprFac(1+i^k_t)-j^{ki}_{\hat{t}}i^k_{\hat{t}})\right)
+    (j^{ii}_t i^k_t+j^{ik}_t) = \DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+i^k_t)+(\jFunc^{ik}_{\hat{t}}\DeprFac(1+i^k_t)+\jFunc^{ii}_{\hat{t}}i^k_{\hat{t}}
+-\jFunc^{kk}_{\hat{t}}\DeprFac(1+i^k_t)-\jFunc^{ki}_{\hat{t}}i^k_{\hat{t}})\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -493,8 +496,8 @@ which at the steady-state where {math}`i^{k}_{\hat{t}}=i^{k}_{t}=\check{i}^{k}` 
 :label: eq:iEulerSS
 
 \begin{gathered}\begin{aligned}
-    (j^{ii}_t \check{i}^k+j^{ik}_t)=\DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)+(j^{ik}_{\hat{t}}\DeprFac(1+\check{i}^k)+j^{ii}_{\hat{t}}\check{i}^k-j^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)
-    -j^{ki}_{\hat{t}}\check{i}^k)\right)
+    (j^{ii}_t \check{i}^k+j^{ik}_t)=\DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)+(\jFunc^{ik}_{\hat{t}}\DeprFac(1+\check{i}^k)+\jFunc^{ii}_{\hat{t}}\check{i}^k-\jFunc^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)
+    -\jFunc^{ki}_{\hat{t}}\check{i}^k)\right)
 \end{aligned}\end{gathered}
 ```
 

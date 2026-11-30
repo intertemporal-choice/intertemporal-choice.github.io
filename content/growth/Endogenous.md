@@ -24,6 +24,9 @@ exhausts all output, as in the [RCK model](#eq:RCK-outputExhausted):
   \yLvl & =  \FFunc_{\kLvl} \kLvl + \FFunc_{\NLvl} \NLvl.
 \end{aligned}\end{gathered}
 ```
+:::{margin}
+{math}`\FFunc_{\kLvl}` and {math}`\FFunc_{\NLvl}` are the derivatives of {math}`\FFunc` with respect to {math}`\kLvl` and {math}`\NLvl`, evaluated at {math}`(\kLvl,\NLvl)`: the marginal products.
+:::
 
 So the perfectly competitive firm has no money left over with which
 to finance basic research, invent patentable technologies, or do anything

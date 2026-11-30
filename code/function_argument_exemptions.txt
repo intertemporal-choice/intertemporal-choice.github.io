@@ -1,0 +1,97 @@
+# A function's macro written without its argument, by page and token (verify_build check 10).
+# Each line: the page's location, then the token; the count of uses follows the #.
+# Chris, 2026-11-30, accepting the recommendation: a derivative at a date keeps the shorthand u^c_t, v^m_{t+1},
+# F_K (the derivative of the upright function, evaluated at that date's values, defined once in each chapter);
+# so do a function's properties and identities (v''_{t+1} < 0, v_{t+1} = u) and a function named in a formula.
+/content/appendices/chapters/PerfForesightCRRA.md \vFunc  # 1
+/content/appendices/mathematical/HamiltonianVSDiscrete.md \VFunc^{\prime}  # 1
+/content/appendices/mathematical/MathFactsList.md \FFunc_{\KLvl}  # 1
+/content/appendices/mathematical/MathFactsList.md \FFunc_{\LLvl}  # 1
+/content/consumption/ConsAndLaborSupply.md \uFunc^{\leisure}  # 3
+/content/consumption/ConsAndLaborSupply.md \uFunc^{c}  # 3
+/content/consumption/Durables.md \uFunc^{c}  # 1
+/content/consumption/Durables.md \uFunc^{c}_{t}  # 1
+/content/consumption/Durables.md \uFunc^{d}  # 1
+/content/consumption/Durables.md \uFunc^{d}_{t}  # 1
+/content/consumption/Durables.md \uFunc_{t}^{c}  # 6
+/content/consumption/Durables.md \uFunc_{t}^{d}  # 2
+/content/consumption/Durables.md \vFunc^{d_{t-1}}_{t}  # 1
+/content/consumption/Durables.md \vFunc^{d}_{t+1}  # 4
+/content/consumption/Durables.md \vFunc^{{m}}_{t+1}  # 7
+/content/consumption/Durables.md \vFunc^{{m}}_{t}  # 1
+/content/consumption/Durables.md \vFunc_{t+1}^{d}  # 1
+/content/consumption/Durables.md \vFunc_{t+1}^{{m}}  # 6
+/content/consumption/Durables.md \vFunc_{t}^{d}  # 2
+/content/consumption/Durables.md \vFunc_{t}^{{m}}  # 2
+/content/consumption/Fisher2Period/index.md \VFunc^{\cNbr_{1}\cNbr_{1}}  # 1
+/content/consumption/Fisher2Period/index.md \VFunc^{\cNbr_{1}}  # 3
+/content/consumption/Fisher2Period/index.md \VFunc^{\cNbr_{2}\cNbr_{2}}  # 1
+/content/consumption/Fisher2Period/index.md \VFunc^{\cNbr_{2}}  # 3
+/content/consumption/Habits.md \fFunc^{\prime}  # 2
+/content/consumption/Habits.md \fFunc_{t+1}^{\prime}  # 3
+/content/consumption/Habits.md \fFunc_{t+2}^{\prime}  # 1
+/content/consumption/Habits.md \fFunc_{t}^{\prime}  # 2
+/content/consumption/Habits.md \uFunc^{c}  # 1
+/content/consumption/Habits.md \uFunc^{c}_{t+1}  # 1
+/content/consumption/Habits.md \uFunc^{c}_{t}  # 9
+/content/consumption/Habits.md \uFunc^{h}  # 2
+/content/consumption/Habits.md \uFunc^{h}_{t+2}  # 1
+/content/consumption/Habits.md \uFunc^{h}_{t}  # 4
+/content/consumption/Habits.md \uFunc_{t+1}^{h}  # 3
+/content/consumption/Habits.md \uFunc_{t+2}^{h}  # 1
+/content/consumption/Habits.md \uFunc_{t}^{c}  # 1
+/content/consumption/Habits.md \uFunc_{t}^{h}  # 3
+/content/consumption/Habits.md \vFunc^{\mNrm}_{t+1}  # 2
+/content/consumption/Habits.md \vFunc^{\mNrm}_{t}  # 2
+/content/consumption/Habits.md \vFunc^{h}_{t+1}  # 4
+/content/consumption/Habits.md \vFunc_{t+1}^{\mNrm}  # 9
+/content/consumption/Habits.md \vFunc_{t+1}^{h}  # 6
+/content/consumption/Habits.md \vFunc_{t}^{\mNrm}  # 4
+/content/consumption/Habits.md \vFunc_{t}^{h}  # 3
+/content/consumption/Laibson.md \cFunc  # 1
+/content/consumption/Laibson.md \cFunc}_{t  # 2
+/content/consumption/Laibson.md \cFunc}_{t+1}^{m  # 4
+/content/consumption/Laibson.md \vFunc_{t}^{m}  # 1
+/content/consumption/Laibson.md \vFunc}_{t}^{m  # 1
+/content/consumption/OLGModel/index.md \FFunc_{K}  # 1
+/content/consumption/OLGModel/index.md \FFunc_{L}  # 1
+/content/consumption/UncertaintyRiskAversionAndPrudence/index.md \uFunc  # 1
+/content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}  # 1
+/content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}^{\prime\prime\prime}  # 2
+/content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}^{\prime\prime}  # 2
+/content/dsge/RBC-Prescott.md \FFunc_{\lLvl}  # 1
+/content/dsge/RBC-Prescott.md \uFunc^{\cNrm}  # 1
+/content/dsge/RBC-Prescott.md \uFunc^{\cNrm}_{t}  # 3
+/content/dsge/RBC-Prescott.md \uFunc^{\leisure }  # 1
+/content/dsge/RBC-Prescott.md \uFunc^{\leisure }_{t}  # 3
+/content/dsge/RBC-Prescott.md \uFunc_{t}^{\cNrm}  # 1
+/content/dsge/RBC-Prescott.md \uFunc_{t}^{\leisure }  # 1
+/content/growth/Endogenous.md \FFunc_{\NLvl}  # 1
+/content/growth/Endogenous.md \FFunc_{\kLvl}  # 1
+/content/growth/RamseyCassKoopmans/index.md \FFunc_{\NLvl}  # 2
+/content/growth/RamseyCassKoopmans/index.md \FFunc_{\kLvl}  # 2
+/content/growth/RamseyCassKoopmans/index.md \fFunc^{\prime\prime}  # 1
+/content/investment/qModel/index.md \fFunc^{k}  # 17
+/content/investment/qModel/index.md \fFunc^{k}_{t}  # 1
+/content/investment/qModel/index.md \jFunc^{k}_{t}  # 3
+/content/investment/qModel/index.md \jFunc_{t+1}^{i}  # 2
+/content/investment/qModel/index.md \jFunc_{t+1}^{k}  # 1
+/content/investment/qModel/index.md \jFunc_{t}^{i}  # 4
+/content/investment/qModel/index.md \jFunc_{t}^{k}  # 10
+/content/supplemental/CARAModelWithYRisk.md \VFunc^{M}_{t}  # 1
+/content/supplemental/CARAModelWithYRisk.md \VFunc_{t+1}^{M}  # 2
+/content/supplemental/EntrepreneurPF.md \fFunc_{t+1}^{\kap}  # 8
+/content/supplemental/EntrepreneurPF.md \jFunc^{\inv}_{t+1}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc^{\inv}_{t}  # 4
+/content/supplemental/EntrepreneurPF.md \jFunc^{\kap}_{t+1}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc^{\kap}_{t}  # 1
+/content/supplemental/EntrepreneurPF.md \jFunc^{ii}_{\hat{t}}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc^{ik}_{\hat{t}}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc^{ki}_{\hat{t}}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc^{kk}_{\hat{t}}  # 2
+/content/supplemental/EntrepreneurPF.md \jFunc_{t+1}^{i}  # 4
+/content/supplemental/EntrepreneurPF.md \jFunc_{t+1}^{k}  # 4
+/content/supplemental/EntrepreneurPF.md \jFunc_{t}^{i}  # 1
+/content/supplemental/qRamsey.md \jFunc^{\kap }_{t+1}  # 2
+/content/supplemental/qRamsey.md \jFunc^{i}_{t+1}  # 2
+/content/supplemental/qRamsey.md \jFunc^{i}_{t}  # 2

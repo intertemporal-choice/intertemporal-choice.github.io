@@ -97,13 +97,16 @@ Substituting period {math}`t+1`'s version of {eq}`eq:genEnv` into {eq}`eq:genFOC
 :label: eq:Euler
 
 \begin{gathered}\begin{aligned}
-\uFunc^{\prime}(\cons_{t})(1+j^{i}_{t})
-& =  \Discount (\digamma^{\prime}(\kap_{t+1})+j^{i}_{t+1}-j^{\kap }_{t+1})\uFunc^{\prime}(\cons_{t+1})\\
+\uFunc^{\prime}(\cons_{t})(1+\jFunc^{i}_{t})
+& =  \Discount (\digamma^{\prime}(\kap_{t+1})+\jFunc^{i}_{t+1}-\jFunc^{\kap }_{t+1})\uFunc^{\prime}(\cons_{t+1})\\
 \uFunc^{\prime}(\cons_{t})
-& =  \Discount \underbrace{(\digamma^{\prime}(\kap_{t+1})+j^{i}_{t+1}-j^{\kap }_{t+1})/(1+j^{i}_{t})}_{\Rfree_{t+1}}\uFunc^{\prime}(\cons_{t+1}).
+& =  \Discount \underbrace{(\digamma^{\prime}(\kap_{t+1})+\jFunc^{i}_{t+1}-\jFunc^{\kap }_{t+1})/(1+\jFunc^{i}_{t})}_{\Rfree_{t+1}}\uFunc^{\prime}(\cons_{t+1}).
 \end{aligned}\end{gathered}
 ```
 
+:::{margin}
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\jFunc^{i}_{t}` is the derivative of the adjustment cost {math}`\jFunc` with respect to investment at date {math}`t`'s values, and {math}`\jFunc^{\kap}_{t+1}` its derivative with respect to capital at date {math}`t+1`'s.
+:::
 This economy reduces to a standard Ramsey model when the cost of
 adjustment parameter is set to {math}`\adjPar=0`, because all the {math}`\adj`
 terms disappear so that the interest factor becomes the usual

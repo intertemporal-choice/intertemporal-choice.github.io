@@ -64,6 +64,15 @@ guard too"):
      chapter's nested list of steady-state growth cases covered the list's text. Working on the
      tree catches every way of writing the note, at any indentation
 
+And that a function is written as one (Chris, 2026-11-30, 11:13:23 EST: "Our universal notational convention is
+that functions are upright Roman letters, and quantities are italic"; 11:39:55 EST: it applies to "the entire book
+and all the connected handouts"). PROPOSED, not yet approved:
+
+  10. a function's macro (\\cFunc, \\vFunc, \\uFunc, \\VFuncCts, \\vCntn, ...) takes its argument wherever it stands for a
+      number. It may go without one where it names the function itself (alone in its math), inside a derivative
+      (\\partial \\vFunc, d\\vFunc), or as what is chosen (\\max_{\\{\\cFunc\\}}); any other use without an argument must
+      be listed in code/function_argument_exemptions.txt, by page and token
+
 `--self-test` runs every check against synthetic bad input and fails if any check passes
 it, so a check that has silently stopped discriminating is caught rather than trusted.
 
@@ -570,6 +579,71 @@ def margins_in_lists(slug: str, mdast) -> list[str]:
     return problems
 
 
+# ---------------------------------------------------------------- functions take their arguments (PROPOSED)
+
+
+FUNCTION_EXEMPTIONS = Path("code/function_argument_exemptions.txt")
+FUNCTION_MACRO = re.compile(r"\\(?:[a-zA-Z]Func|cEndFunc|CEndFunc|uFuncInv|muFuncInv|cFuncAbove|cFuncBelow|cCntn|vCntn|"
+                            r"CCntn|VCntn|VFuncCts|valfn|Value|prodFunc|ProdFunc|utilFunc)(?![A-Za-z])")
+SCRIPT = re.compile(r"\s*(?:\\prime|'|\}|[_^](?:\{(?:[^{}]|\{[^{}]*\})*\}|\\[A-Za-z]+|[A-Za-z0-9]))")
+ARGUMENT = re.compile(r"\s*(?:\(|\\left\s*\(|\\[bB]ig[lg]?\s*\()")
+
+
+def function_token(value: str, start: int, end: int) -> tuple[str, int]:
+    """The macro at value[start:end] with the subscripts, superscripts and primes after it, and where they end."""
+    i = end
+    while (m := SCRIPT.match(value, i)) and m.end() > i:
+        i = m.end()
+    token = value[start:i].strip()
+    while token.count("}") > token.count("{"):  # a brace closing an accent around the macro, \bar{\cFunc}
+        token = token[:token.rindex("}")] + token[token.rindex("}") + 1:]
+    return token.strip(), i
+
+
+def functions_without_arguments(value: str) -> list[str]:
+    """Each function macro in one piece of math that stands without its argument where it may not."""
+    found = []
+    for m in FUNCTION_MACRO.finditer(value):
+        token, i = function_token(value, m.start(), m.end())
+        if ARGUMENT.match(value, i):
+            continue
+        before = value[:m.start()].rstrip()
+        rest = re.sub(r"\\(?:bar|hat|tilde|check|underline|overline|Max|Min)\{", "", value)
+        if re.fullmatch(r"\s*" + re.escape(token) + r"[\s}]*", rest) or re.fullmatch(r"[\s{}]*", re.sub(re.escape(token), "", rest, 1)):
+            continue  # the math names the function itself
+        if re.search(r"(\\partial|\bd)\s*(\\(underline|bar|hat|tilde)\{)?$", before):
+            continue  # inside a derivative
+        if re.search(r"\\\{\s*$", before):
+            continue  # what is chosen, \max_{\{\cFunc\}}
+        found.append(token)
+    return found
+
+
+def parse_function_exemptions(text: str) -> set[tuple[str, str]]:
+    """(location, token) pairs: a page's location (/content/...) and a function token it may write without an argument."""
+    pairs = set()
+    for line in text.splitlines():
+        line = line.split(" #", 1)[0].strip()
+        if line and not line.startswith("#"):
+            location, token = line.split(None, 1)
+            pairs.add((location, token.strip()))
+    return pairs
+
+
+def function_problems(build: Path, repo: Path) -> list[str]:
+    exempt = parse_function_exemptions((repo / FUNCTION_EXEMPTIONS).read_text() if (repo / FUNCTION_EXEMPTIONS).exists() else "")
+    problems = []
+    for slug, record in current_pages(build).items():
+        location = record.get("location", "")
+        for node in descendants(record.get("mdast")):
+            if node.get("type") in ("math", "inlineMath"):
+                for token in functions_without_arguments(node.get("value", "")):
+                    if (location, token) not in exempt:
+                        problems.append(f"{location}: {token} without its argument in ${node['value'][:60]}$; a function takes "
+                                        "its argument, or (\\cdot); else list it in " + str(FUNCTION_EXEMPTIONS))
+    return problems
+
+
 def margin_problems(build: Path) -> list[str]:
     return [p for slug, record in current_pages(build).items() for p in margins_in_lists(slug, record.get("mdast"))]
 
@@ -881,9 +955,37 @@ def self_test_margins() -> list[str]:
     return failures
 
 
+def self_test_functions() -> list[str]:
+    failures = []
+    bad = {
+        "a value function standing as a number": r"\VFunc_{t} = \max \{\uFunc(\cNrm_{t})\}",
+        "a consumption function equal to a formula": r"\cFunc_{1} = \frac{\bNbr_{1}+\hNbr_{1}}{1+\DiscFac}",
+        "marginal utility at a date, written as a number": r"\uFunc^{c}_{t} = \DiscFac\Rfree \vFunc^{m}_{t+1}",
+    }
+    good = {
+        "a function with its argument": r"\VFunc_{t}(\mNrm_{t}) = \max \{\uFunc(\cNrm_{t})\}",
+        "a derivative's argument after its primes": r"\uFunc^{\prime}(\cNrm_{t}) = \VFuncCts'(\kNrm)",
+        "the function named alone": r"\vFunc_{t+1}",
+        "an accented function named alone": r"\bar{\cFunc}",
+        "an accented function with its argument": r"\bar{\cFunc}(\mNrm) = \MPC(\mNrm-1+\hNrm)",
+        "a partial derivative of the function": r"\partial \vFunc_{t}/\partial \mNrm_{t}",
+        "the function chosen": r"\max_{\{\CFunc\}_{t}^{T}} \uFunc(\CNrm_{t})",
+    }
+    for name, value in bad.items():
+        if not functions_without_arguments(value):
+            failures.append(f"function check accepted {name}")
+    for name, value in good.items():
+        if functions_without_arguments(value):
+            failures.append(f"function check rejected {name}: {functions_without_arguments(value)}")
+    pairs = parse_function_exemptions("# comment\n/content/a.md \\uFunc^{c}_{t}  # marginal utility\n")
+    if pairs != {("/content/a.md", "\\uFunc^{c}_{t}")}:
+        failures.append(f"function exemptions misread: {pairs}")
+    return failures
+
+
 def self_test() -> bool:
     """Every check must reject input it is supposed to reject."""
-    failures = self_test_site() + self_test_figures() + self_test_freshness() + self_test_anchors() + self_test_margins()
+    failures = self_test_site() + self_test_figures() + self_test_freshness() + self_test_anchors() + self_test_margins() + self_test_functions()
     for f in failures:
         log.error("SELF-TEST FAIL: %s", f)
     log.info("self-test %s", "FAILED" if failures else "passed")
@@ -901,7 +1003,7 @@ if __name__ == "__main__":
     repo = Path(".")
     problems = check(BUILD, REPO_SLUG)
     if not problems:
-        problems = check_figures(BUILD, repo) + figure_freshness(repo) + anchor_problems(BUILD) + margin_problems(BUILD)
+        problems = check_figures(BUILD, repo) + figure_freshness(repo) + anchor_problems(BUILD) + margin_problems(BUILD) + function_problems(BUILD, repo)
     for p in problems:
         log.error("FAIL: %s", p)
     if problems:
@@ -909,5 +1011,5 @@ if __name__ == "__main__":
     log.info(
         "built site looks servable: index.html ok, asset paths root-relative,"
         " every figure drawn by its notebook or exempt, and current; every labeled target has its id;"
-        " no margin note inside a list"
+        " no margin note inside a list; every function with its argument or exempt"
     )
