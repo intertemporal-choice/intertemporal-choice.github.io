@@ -4,7 +4,7 @@
 The [Ramsey/Cass-Koopmans model](#sec:RamseyCassKoopmans) assumes that households live forever. {cite:t}`blanchardFinite` showed how to give them finite lives while keeping the model nearly as tractable: every consumer faces the same constant probability of death, whatever the consumer's age, so that someone who has lived a thousand years is no more likely to die in the next year than someone born yesterday. This chapter works out the model and three of its results. Finite horizons lower the steady-state capital stock below the RCK model's [modified golden rule](#eq:RCK-modGoldenRule). They break the Ricardian equivalence that holds in [the RCK model with government](#sec:RCKGov-Debt), so that government debt is net wealth and crowds out capital. And when income falls with age, they can make the interest rate negative and the economy dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be.
 
 :::{margin}
-[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's. The appendix on [Aggregation](#sec:Aggregation) works through the population arithmetic of Blanchard's model in discrete as well as continuous time, and the same device keeps the distribution of income stationary in models whose income shocks are permanent, as the [Aiyagari chapter](#sec:Aiyagari) explains. [A Macroeconomic Interpretation of the Tractable Buffer Stock Model](#sec:TractableBufferStockMacro) reads that model as a small open economy of overlapping generations whose households leave at a constant rate: Blanchard's device in another guise.
+[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's, and the appendix on [Aggregation](#sec:Aggregation) works through the population arithmetic of Blanchard's model in discrete and continuous time.
 :::
 
 (sec:BFH-Mortality)=
@@ -27,7 +27,7 @@ Since {math}`\diePrb e^{-\diePrb(\tau-t)}` is the density of the date of death, 
 which we call the consumer's "horizon." If the chance of dying is {math}`\diePrb=1/50` a year, the horizon is 50 years.
 
 :::{margin}
-Actual mortality rises steeply with age. A constant {math}`\diePrb` gives the old the same 50-year horizon as the young.
+Actual mortality rises steeply with age. A constant {math}`\diePrb` gives the old the same 50-year horizon as the young. Hence Perpetual Youth.
 :::
 
 At every instant a large cohort is born, of size {math}`\diePrb` per unit of time. Of the cohort born at date {math}`s`, the fraction {math}`\Alive_{s}^{t} = e^{-\diePrb(t-s)}` is still alive at {math}`t`. If the economy has existed forever, the population at {math}`t` is the sum of the survivors of every cohort born since {math}`s=-\infty`:
@@ -40,7 +40,7 @@ At every instant a large cohort is born, of size {math}`\diePrb` per unit of tim
 
 Births just offset deaths, and the population is constant at one.
 
-Write {math}`x(s,t)` for the value at date {math}`t` of a variable {math}`x` for a consumer born at date {math}`s`, so that {math}`\cNrm(s,t)` is the consumption at {math}`t` of a consumer born at {math}`s`. A dot is a derivative with respect to the date {math}`t`, for a given date of birth.
+Write {math}`\bullet(s,t)` for the value at date {math}`t` of a variable {math}`\bullet` for a consumer born at date {math}`s`, so that {math}`\cNrm(s,t)` is the consumption at {math}`t` of a consumer born at {math}`s`. A dot is a derivative with respect to the date {math}`t`, for a given date of birth.
 
 Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is the natural log, and the time preference rate is {math}`\discRte`. Mortality alone makes a consumer discount the future: even with a time preference rate of zero, utility at date {math}`\tau` would count only with the probability {math}`\Alive_{t}^{\tau}` of being alive to enjoy it. With time preference, the two discounts multiply, and at date {math}`t` a consumer born at {math}`s` maximizes
 
@@ -52,19 +52,9 @@ Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is t
 
 where {math}`\discRteEff \equiv \discRte+\diePrb` is the survival-inclusive time preference rate. The ring marks a rate that includes survival.
 
-The same holds, approximately, in discrete time. Suppose life lasts at most until {math}`t+1`, and that a consumer who dies before {math}`t+1` gets no utility then. With no chance of death, the value of the consumer's problem at {math}`t`, with resources {math}`\mNrm_{t}`, would be {math}`\VFunc_{t}(\mNrm_{t}) = \max \{\uFunc(\cNrm_{t}) + \uFunc(\cNrm_{t+1})/(1+\discRte)\}`; with a probability {math}`\diePrb` of dying between {math}`t` and {math}`t+1`, it is
-
-```{math}
-:label: eq:BFH-discreteApprox
-
-\begin{gathered}\begin{aligned}
-  \VFunc_{t}(\mNrm_{t}) & = \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1}{1+\discRte}\right)\left[(1-\diePrb)\uFunc(\cNrm_{t+1}) + \diePrb \cdot 0\right]\right\}
-\\ & = \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1-\diePrb}{1+\discRte}\right)\uFunc(\cNrm_{t+1})\right\}
-\\ & \approx \max \left\{\uFunc(\cNrm_{t}) + \left(\frac{1}{1+\discRte+\diePrb}\right)\uFunc(\cNrm_{t+1})\right\} .
-\end{aligned}\end{gathered}
-```
-
-The consumer behaves almost exactly like one who never dies but has the time preference rate {math}`\discRte+\diePrb`. The approximation drops terms of second order in the rates, {math}`\diePrb\discRte` and {math}`\diePrb^{2}`, which vanish relative to the rates themselves as the period shrinks; in continuous time, {eq}`eq:BFH-objfunc`, it is exact.
+:::{margin}
+The same holds, approximately, in discrete time: a consumer who dies with probability {math}`\diePrb` each period behaves almost exactly like one who never dies but has the time preference rate {math}`\discRte+\diePrb`, as the [appendix](#sec:BlanchardFiniteHorizon-DiscreteTime) shows.
+:::
 
 (sec:BFH-Insurance)=
 ## Insurance and the Budget Constraint

@@ -17,3 +17,5 @@ Each page in this part is the appendix to one chapter. It holds the derivations 
   - [The MPC's derivatives at the target](#sec:TractableBufferStock-MPCDerivatives)
   - [The value function](#sec:TractableBufferStock-ValueFunction)
   - [The consumption function as wealth grows large](#sec:TBS-PGroGEQRfree)
+- [The Blanchard (1985) Model of Perpetual Youth](#sec:BlanchardFiniteHorizon-Appendix)
+  - [The survival-inclusive time preference rate in discrete time](#sec:BlanchardFiniteHorizon-DiscreteTime)
