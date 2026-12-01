@@ -110,6 +110,7 @@ project:
       children:
         - file: content/appendices/chapters/PerfForesightCRRA.md
         - file: content/appendices/chapters/TractableBufferStock.md
+        - file: content/appendices/chapters/BlanchardFiniteHorizon.md
     # Notes that supplement the main chapters. Listed for the website only; the
     # PDF export in myst.yml deliberately omits this part.
     - file: content/supplemental/index.md
