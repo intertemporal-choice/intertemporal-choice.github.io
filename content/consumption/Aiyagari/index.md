@@ -99,12 +99,12 @@ The [perfect foresight](#sec:PerfForesightCRRA) conditions carry over. [Return i
 
 ## Firms and Factor Prices
 
-Competitive firms produce with {math}`Y = \KNrm^{\kapShare}L^{1-\kapShare}`, and capital depreciates at rate {math}`\deprRte`. As in the [decentralized Ramsey model](#sec:decentralizingrck), the interest rate households earn is the marginal product of capital net of depreciation, and the wage is the [marginal product](#eq:rEqfp) of labor; with [aggregate](#sec:Aggregation) labor {math}`L`,
+Competitive firms produce with {math}`\YNrm = \KNrm^{\kapShare}\LNrm^{1-\kapShare}`, and capital depreciates at rate {math}`\deprRte`. As in the [decentralized Ramsey model](#sec:decentralizingrck), the interest rate households earn is the marginal product of capital net of depreciation, and the wage is the [marginal product](#eq:rEqfp) of labor; with [aggregate](#sec:Aggregation) labor {math}`\LNrm`,
 
 ```{math}
 :label: eq:Aiyagari-Prices
 
-\rfree = \kapShare(\KNrm/L)^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)(\KNrm/L)^{\kapShare}.
+\rfree = \kapShare(\KNrm/\LNrm)^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)(\KNrm/\LNrm)^{\kapShare}.
 ```
 
 Inverting the first gives the capital firms want at each interest rate,
@@ -112,7 +112,7 @@ Inverting the first gives the capital firms want at each interest rate,
 ```{math}
 :label: eq:Aiyagari-CapitalDemand
 
-\KFunc(\rfree) = L\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
+\KFunc(\rfree) = \LNrm\left(\frac{\kapShare}{\rfree+\deprRte}\right)^{1/(1-\kapShare)},
 ```
 
 a downward-sloping demand curve. The wage moves with the interest rate, so the interest rate affects saving both directly and through the wage.
@@ -190,7 +190,7 @@ In a steady state with no growth the saving rate is replacement investment over 
 ```{math}
 :label: eq:Aiyagari-SavingRate
 
-s = \frac{\deprRte\KNrm}{Y} = \frac{\deprRte\kapShare}{\rfree+\deprRte}.
+s = \frac{\deprRte\KNrm}{\YNrm} = \frac{\deprRte\kapShare}{\rfree+\deprRte}.
 ```
 :::
 

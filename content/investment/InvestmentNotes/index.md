@@ -27,8 +27,8 @@ The acceleration principle of {cite:t}`clarkAccelerator` says that investment de
 
 ```{math}
 \begin{aligned}
-Y_{t} &= G_{t} + C_{t} + I_{t} \\
-C_{t} &= c Y_{t-1} \\
+\YNrm_{t} &= G_{t} + C_{t} + I_{t} \\
+C_{t} &= c \YNrm_{t-1} \\
 I_{t} &= v (C_{t}-C_{t-1})
 \end{aligned}
 ```
@@ -38,7 +38,7 @@ where {math}`c` is the marginal propensity to consume and {math}`v` is the accel
 ```{math}
 :label: eq:samuelsonI
 
-Y_{t} = G + c(1+v)Y_{t-1} - c v Y_{t-2},
+\YNrm_{t} = G + c(1+v)\YNrm_{t-1} - c v \YNrm_{t-2},
 ```
 
 whose steady state is the Keynesian multiplier's {math}`G/(1-c)`. The model was famous for its dynamics, which depend only on {math}`c` and {math}`v`. Output cycles when the roots of {math}`x^{2}-c(1+v)x+cv=0` are complex, which happens when {math}`c(1+v)^{2} < 4v`, and it converges when {math}`cv < 1`. So output can converge smoothly, converge in damped cycles, cycle with growing amplitude, or explode ({numref}`fig:MultiplierAccelerator`). In the cyclical case, the amplitude of the cycles changes each period by the factor {math}`\sqrt{cv}`, the modulus of the roots.
@@ -62,10 +62,10 @@ From today's perspective, the distinctive feature of Samuelson's model of invest
 ```{math}
 :label: eq:InvNotes-reducedForm
 
-I_{t} = \alpha Y_{t} + \gamma \rfree_{t}, \qquad \gamma < 0,
+I_{t} = \alpha \YNrm_{t} + \gamma \rfree_{t}, \qquad \gamma < 0,
 ```
 
-in which the desired level of investment depends in a simple linear way on the autonomous evolution of other variables: Output {math}`Y` and interest rates {math}`\rfree`. These variables were in turn affected by {math}`I`, and the model was capable of producing rich dynamics as a result.
+in which the desired level of investment depends in a simple linear way on the autonomous evolution of other variables: Output {math}`\YNrm` and interest rates {math}`\rfree`. These variables were in turn affected by {math}`I`, and the model was capable of producing rich dynamics as a result.
 
 In purely statistical terms, an equation like {eq}`eq:InvNotes-reducedForm` performs remarkably well in "explaining" investment spending. But this is not very satisfactory because income, investment, and interest rates are presumably all determined by deeper underlying features of the environment, and so it is highly problematic to interpret this equation as instructive about the fundamental determinants of investment. In particular, there is no reason to expect its coefficients to stay the same when policy changes the environment that produced them {cite:p}`lucas:critique`.
 
