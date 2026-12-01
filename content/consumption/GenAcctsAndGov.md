@@ -138,21 +138,21 @@ Note that if there is zero population growth, the foregoing analysis all holds i
 
 ### Effects of Population Growth
 
-If there is perpetual population growth, it is possible to finance a positive rate of return on Social Security contributions. It will often be convenient to write generational accounts in per-capita terms rather than in aggregate terms, using lower-case letters for per-capita quantities. Define per capita contributions as (note that {math}`\surplus_{2,t+1}` is divided by {math}`L_{t}` rather than {math}`L_{t+1}` to express the return from the perspective of the contributing generation):
+If there is perpetual population growth, it is possible to finance a positive rate of return on Social Security contributions. It will often be convenient to write generational accounts in per-capita terms rather than in aggregate terms, using lower-case letters for per-capita quantities. Define per capita contributions as (note that {math}`\surplus_{2,t+1}` is divided by {math}`\Pop_{t}` rather than {math}`\Pop_{t+1}` to express the return from the perspective of the contributing generation):
 
 ```{math}
 :label: eq:zdef
 
-\surplus_{1,t} = \Surplus_{1,t}/L_{t}
+\surplus_{1,t} = \Surplus_{1,t}/\Pop_{t}
 ```
 
-and assume there is constant population growth, {math}`\PopGroFac=L_{t+1}/L_{t}`. If we assume that Social Security taxes per capita are constant, then we can achieve a positive rate of return on Social Security contributions equal to the growth rate of population:
+and assume there is constant population growth, {math}`\PopGroFac=\Pop_{t+1}/\Pop_{t}`. If we assume that Social Security taxes per capita are constant, then we can achieve a positive rate of return on Social Security contributions equal to the growth rate of population:
 
 ```{math}
 \begin{aligned}
-\surplus_{2,t+1} & = \Surplus_{2,t+1}/L_{t} \\
-& = -\Surplus_{1,t+1}/L_{t} \\
-& = -\left(\frac{\Surplus_{1,t+1}}{L_{t+1}}\right)\left(\frac{L_{t+1}}{L_{t}}\right) \\
+\surplus_{2,t+1} & = \Surplus_{2,t+1}/\Pop_{t} \\
+& = -\Surplus_{1,t+1}/\Pop_{t} \\
+& = -\left(\frac{\Surplus_{1,t+1}}{\Pop_{t+1}}\right)\left(\frac{\Pop_{t+1}}{\Pop_{t}}\right) \\
 & = -\surplus_{1,t+1}\PopGroFac = -\surplus_{1,t}\PopGroFac.
 \end{aligned}
 ```
@@ -167,7 +167,7 @@ Suppose there is wage growth {math}`{\WGroFac}` between {math}`t` and {math}`t+1
 \begin{aligned}
 \surplus_{1,t} & = \zeta \Wage_{1,t} \\
 \Wage_{1,t+1} & = {\WGroFac}\Wage_{1,t} \\
-\surplus_{2,t+1} & = -\Surplus_{1,t+1}/L_{t} = -(\Surplus_{1,t+1}/L_{t+1})(L_{t+1}/L_{t}) \\
+\surplus_{2,t+1} & = -\Surplus_{1,t+1}/\Pop_{t} = -(\Surplus_{1,t+1}/\Pop_{t+1})(\Pop_{t+1}/\Pop_{t}) \\
 & = -\zeta \underbrace{\Wage_{1,t+1}}_{= {\WGroFac} \Wage_{1,t}} \PopGroFac = -\zeta \Wage_{1,t}{\WGroFac} \PopGroFac = -\surplus_{1,t} {\WGroFac}\PopGroFac
 \end{aligned}
 ```
