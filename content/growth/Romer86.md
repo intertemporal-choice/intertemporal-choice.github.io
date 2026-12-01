@@ -38,12 +38,12 @@ where aggregate output-augmenting technological progress is captured by
 ```
 
 :::{margin}
-Progress here is Hicks-neutral: {math}`\PtyAgg` multiplies output, {math}`\PtyAgg\FFunc(\kNrm_{j},\labor_{j})`, raising the marginal products of capital and labor in the same proportion. The [RCK model](#sec:RamseyCassKoopmans) assumes instead labor-augmenting, Harrod-neutral progress, {math}`\FFunc(\kLvl,\PtyLab\NLvl)`, which a steady state with constant growth requires unless production is Cobb-Douglas. With the Cobb-Douglas form used below the two coincide: {math}`\PtyAgg\kNrm_{j}^{\kapShare}\labor_{j}^{1-\kapShare} = \kNrm_{j}^{\kapShare}(\PtyAgg^{1/(1-\kapShare)}\labor_{j})^{1-\kapShare}`.
+Progress here is Hicks-neutral: {math}`\PtyAgg` multiplies output, raising both marginal products in the same proportion. The [RCK model](#sec:RamseyCassKoopmans) assumes Harrod-neutral progress, {math}`\FFunc(\kLvl,\PtyLab\NLvl)`, which a steady state with constant growth requires unless production is Cobb-Douglas, as it is below: {math}`\PtyAgg\kNrm_{j}^{\kapShare}\labor_{j}^{1-\kapShare} = \kNrm_{j}^{\kapShare}(\PtyAgg^{1/(1-\kapShare)}\labor_{j})^{1-\kapShare}`.
 :::
 
 Firms and individuals are distributed along the unit interval with a total mass of 1,
 as in the [Aggregation](#sec:Aggregation) appendix (and,
-importantly, there is no population growth). Thus, aggregate investment is, e.g.,
+importantly, there is no population growth). A capital marks an aggregate, to tell it from firm {math}`j`'s own value in lower case. Aggregate investment, for example, is
 
 ```{math}
 :label: eq:Romer-aggInv
@@ -54,7 +54,6 @@ importantly, there is no population growth). Thus, aggregate investment is, e.g.
 \end{aligned}\end{gathered}
 ```
 
-A capital marks an aggregate, to tell it from firm {math}`j`'s own value in lower case.
 Romer assumes that the aggregate stock of knowledge in the economy is
 proportional to the cumulative sum of past aggregate investment. Measured in units that make the factor of proportionality one,
 
@@ -72,7 +71,7 @@ which, not coincidentally, is identical to the size of the aggregate capital sto
 \end{aligned}\end{gathered}
 ```
 
-Romer makes the crucial assumption that the effect of the stock of knowledge determines
+Romer makes the crucial assumption that the stock of knowledge determines
 productivity via
 
 ```{math}
@@ -81,7 +80,7 @@ productivity via
 \end{aligned}\end{gathered}
 ```
 
-where {math}`\extElas < 1`. Thus, suppressing the {math}`t` subscript, the firm-level
+where {math}`\extElas < 1`. Thus the firm-level
 Cobb-Douglas production function can be written
 
 ```{math}
@@ -100,7 +99,7 @@ Aggregate output is
 \end{aligned}\end{gathered}
 ```
 
-With {math}`\Knwl = \KNrm`, its exponents sum to {math}`1+\extElas`, so the economy has increasing returns to scale, and its population is constant: with {math}`\kapShare+\extElas` as its exponent on capital, it is the case of increasing returns with a constant population in the [generic analysis of endogenous growth](#sec:Endogenous), where steady-state growth requires the exponent on capital to be one.
+With {math}`\Knwl = \KNrm`, its exponents sum to {math}`1+\extElas`, so the economy has increasing returns to scale, and its population is constant: with {math}`\kapShare+\extElas` as its exponent on capital, it is the case of increasing returns with a constant population in [What Endogenous Growth Requires](#sec:Endogenous), where steady-state growth requires the exponent on capital to be one.
 
 Labor supply is inelastic, so the labor force is the population, {math}`\NNrm`, which is normalized to {math}`\NNrm=1`, the mass of the firms and individuals. Each aggregate is then also an amount per person, and output is
 
