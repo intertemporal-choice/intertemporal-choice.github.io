@@ -4,7 +4,7 @@
 {cite:t}`ramseySave`, followed much later by {cite:t}`cass:growth` and {cite:t}`koopmans:growth`, formulated the canonical model of optimal growth, presented here for an economy with exogenous "labor-augmenting" technological progress.
 
 :::{margin}
-For the facts the model is meant to explain, and the Solow model it builds on, see the undergraduate textbook of {cite:t}`ashrafWeilGrowth`. Graduate textbook treatments are in {cite:t}`blanchard&fischer:text`, chapter 2, {cite:t}`barro&salaimartin:book`, chapter 2, and {cite:t}`acemogluGrowth`, chapter 8. [Notation in Other Treatments](#sec:RCK-notationCrosswalk) translates the symbols of {cite:t}`romer:text` and {cite:t}`acemogluGrowth` into this chapter's.
+For the facts and the Solow model behind them, see {cite:t}`ashrafWeilGrowth`; graduate treatments are {cite:t}`blanchard&fischer:text`, chapter 2, {cite:t}`barro&salaimartin:book`, chapter 2, and {cite:t}`acemogluGrowth`, chapter 8.
 :::
 
 ## The Budget Constraint
@@ -22,7 +22,7 @@ States and controls are functions of time; time subscripts appear only where cla
 ```
 
 :::{margin}
-An important insight here is that all of output is absorbed by payments to labor and to capital; there is nothing left over (say, to fund corporate research to invent new technologies to augment productivity). [What Endogenous Growth Requires](#sec:Endogenous) starts from this point.
+All of output goes to labor and capital; nothing is left to pay for research that raises productivity. [What Endogenous Growth Requires](#sec:Endogenous) starts here.
 :::
 
 to produce output using capital and labor. Under perfect competition firms must make zero profits in equilibrium, which means, by [Euler's theorem](#fact:eulerstheorem), that
@@ -48,7 +48,7 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 and {math}`\PtyLab` is an index of labor productivity that grows at rate
 
 :::{margin}
-This is "labor-augmenting" (Harrod-neutral) productivity growth: {math}`\PtyLab` multiplies labor, {math}`\FFunc(\kLvl,\PtyLab \NLvl)`. The alternative is productivity {math}`\PtyAgg` that multiplies total output, {math}`\PtyAgg \FFunc(\kLvl,\NLvl)` ("Hicks-neutral"). With any production function other than Cobb-Douglas, a steady state with constant growth rates requires progress to be labor-augmenting {cite:p}`uzawaNeutral`.
+Labor-augmenting (Harrod-neutral): {math}`\PtyLab` multiplies labor, {math}`\FFunc(\kLvl,\PtyLab \NLvl)`. Unless production is Cobb-Douglas, only this kind of progress allows a steady state {cite:p}`uzawaNeutral`.
 :::
 
 ```{math}
@@ -106,7 +106,7 @@ A first candidate for the best steady state is the one with the highest {math}`\
 and since {math}`d^{2}\cNrm/d\kNrm^{2} = \fFunc^{\prime\prime}(\kNrm) < 0`, this is a maximum. The capital stock that satisfies it, {math}`\GoldRule{\kNrm}`, obeys the "golden rule" of {cite:t}`phelps:golden`:
 
 :::{margin}
-Phelps called it the "golden rule" on the grounds that every generation does unto its successors what it would want its ancestors to have done unto it. You might worry that the argument doesn't make sense, because what is really being equalized across generations is consumption per efficiency unit of labor, and no extant texts of the Christian New Testament quote Jesus as having said "do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you." Keep reading.
+Phelps's reason: every generation does unto its successors what it would want its ancestors to have done unto it. But what is equalized is consumption per efficiency unit, and the Gospels never have Jesus say "do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you." Keep reading.
 :::
 
 ```{math}
@@ -129,7 +129,7 @@ Now suppose a social planner maximizes the discounted
 sum of CRRA utility from per capita consumption, with time preference rate {math}`\discRte`:
 
 :::{margin}
-This objective counts each date's per capita utility once, as {cite:t}`blanchard&fischer:text` do. {cite:t}`romer:text` weights it by the size of the population, which replaces {math}`\discRte` with {math}`\discRte-\PopnGroRte` below, and takes {math}`\PopnGroRte` out of the steady-state condition.
+Each date's per capita utility counts once, as in {cite:t}`blanchard&fischer:text`; {cite:t}`romer:text` weights it by population, which replaces {math}`\discRte` with {math}`\discRte-\PopnGroRte`.
 :::
 
 ```{math}
@@ -188,7 +188,7 @@ subject to
 whose current-value Hamiltonian is
 
 :::{margin}
-If the Hamiltonian is new to you, Peter Thompson's [lecture notes on optimal control](https://www.andrew.cmu.edu/course/88-737/optimal_control/optimal_control.pdf) derive the method from the economics of a firm's capital problem, and later work through this model. Wikipedia's [worked example of the RCK model](https://en.wikipedia.org/wiki/Hamiltonian_\(control_theory\)#Example:_Ramsey%E2%80%93Cass%E2%80%93Koopmans_model) uses the present-value Hamiltonian instead, whose costate is this one discounted to date zero.
+New to the Hamiltonian? Peter Thompson's [lecture notes on optimal control](https://www.andrew.cmu.edu/course/88-737/optimal_control/optimal_control.pdf) derive it and work through this model. {cite:t}`acemogluGrowth`, chapter 7, proves the maximum principle; [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) relates its conditions to the Bellman approach.
 :::
 
 ```{math}
@@ -196,10 +196,6 @@ If the Hamiltonian is new to you, Peter Thompson's [lecture notes on optimal con
 ```
 
 The maximum principle gives the conditions that an optimal path satisfies. Here {math}`\kNrm` is the state variable, {math}`\cNrm` the control, {math}`\vk` the costate (the shadow value of capital, in units of utility), and {math}`\discRte-(1-\CRRA)\PtyGroRte` the rate at which the objective discounts. The conditions are:
-
-:::{margin}
-{cite:t}`acemogluGrowth`, chapter 7, states and proves the maximum principle, including its transversality condition.
-:::
 
 - optimization: the control maximizes the Hamiltonian at each date, {math}`\partial\Ham/\partial\cNrm = 0`;
 - the costate equation: {math}`\dot{\vk} = (\discRte-(1-\CRRA)\PtyGroRte)\vk - \partial\Ham/\partial\kNrm`;
@@ -226,10 +222,6 @@ which can be differentiated with respect to time to obtain
 ```
 
 The [current-value Hamiltonian optimization condition](#eq:lamgrow) for capital, the costate equation, requires:
-
-:::{margin}
-In the book's mathematical appendices, [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) derives the Hamiltonian's conditions for a version of this model without productivity growth and shows how each relates to the discrete-time Bellman approach.
-:::
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -277,7 +269,7 @@ and capital all grow at rate {math}`\PtyGroRte`.
 This is what {cite:t}`cassTurnpike` named the "modified golden rule." Comparing it with the [golden rule](#eq:RCK-goldenRule), {math}`\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte`, so {math}`\Steady{\kNrm} < \GoldRule{\kNrm}` exactly when {math}`\discRte > (1-\CRRA)\PtyGroRte`: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.
 
 :::{margin}
-"Keep reading" might have given you hope that optimizing consumption per person, rather than per efficiency unit, would fix the "golden-rule-per-efficiency-unit" problem. Nope. The trouble is that we study only "balanced growth" equilibria, in which labor productivity grows at a constant rate forever. Suppose instead that AI brings a century of amazing technological progress, after which everything that conduces to growth *has* been discovered and {math}`\PtyLab` stops growing. The generations born a century from now and later will be enormously richer than we are, which would justify massive consumption now. Just sayin'.
+Maximizing per person instead of per efficiency unit doesn't help. The trouble is balanced growth itself, which assumes productivity grows forever. If AI brought a century of rapid progress and then {math}`\PtyLab` stopped growing, the (relative) opulence of the post-transition generations after it would justify consuming much more now. Just sayin'. Unless utility has habit formation, so that generations used to opulence get little extra satisfaction from it.
 :::
 
 Using {math}`\fFunc^{\prime}(\kNrm) = \kapShare \kNrm^{\kapShare-1}`, the modified golden rule gives an analytical formula for the steady state:
@@ -342,7 +334,7 @@ Note: With {math}`\CRRA=2`, {math}`\kapShare=0.3`, {math}`\discRte=0.02`, {math}
 The two differential equations and {math}`\kNrm_{0}` don't pin down {math}`\cNrm_{0}`: every starting {math}`\cNrm_{0}` traces a path. Together with the requirement that capital stay positive, the transversality condition picks one:
 
 :::{margin}
-The transversality condition is an optimality condition, not the intertemporal budget constraint. The requirement that capital stay positive, {math}`\kNrm > 0`, rules out ending with negative wealth in present value; the transversality condition rules out ending with positive wealth in present value, capital that is never consumed. Together they make the intertemporal budget constraint hold with equality. [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) shows that the condition sets the present value of capital in the far future to zero, in discrete and in continuous time.
+Not the budget constraint: {math}`\kNrm > 0` rules out ending with negative wealth in present value, the transversality condition rules out ending with positive wealth, and together they make the budget constraint bind. [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) shows this in both settings.
 :::
 
 ```{math}
