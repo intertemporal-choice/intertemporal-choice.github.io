@@ -49,7 +49,7 @@ importantly, there is no population growth). Thus, aggregate investment is, e.g.
 :label: eq:Romer-aggInv
 
 \begin{gathered}\begin{aligned}
-  \ILvl & =  \int_{0}^{1} \iNrm_{j} dj
+  \INrm & =  \int_{0}^{1} \iNrm_{j} dj
 .
 \end{aligned}\end{gathered}
 ```
@@ -60,7 +60,7 @@ proportional to the cumulative sum of past aggregate investment. Measured in uni
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \Knwl_{t} & =   \int_{-\infty}^{t} \ILvl_{\tau} d\tau ,
+  \Knwl_{t} & =   \int_{-\infty}^{t} \INrm_{\tau} d\tau ,
 \end{aligned}\end{gathered}
 ```
 
@@ -68,7 +68,7 @@ which, not coincidentally, is identical to the size of the aggregate capital sto
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \KLvl_{t} & =   \int_{-\infty}^{t} \ILvl_{\tau} d\tau .
+  \KNrm_{t} & =   \int_{-\infty}^{t} \INrm_{\tau} d\tau .
 \end{aligned}\end{gathered}
 ```
 
@@ -96,13 +96,13 @@ Aggregate output is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \YLvl & =  {\KLvl}^\kapShare \NLvl^{1-\kapShare} \Knwl^{\extElas} = \KLvl^{\kapShare+\extElas} \NLvl^{1-\kapShare} .
+  \YNrm & =  \KNrm^{\kapShare} \NNrm^{1-\kapShare} \Knwl^{\extElas} = \KNrm^{\kapShare+\extElas} \NNrm^{1-\kapShare} .
 \end{aligned}\end{gathered}
 ```
 
-With {math}`\Knwl = \KLvl`, its exponents sum to {math}`1+\extElas`, so the economy has increasing returns to scale, and its population is constant: with {math}`\kapShare+\extElas` as its exponent on capital, it is the case of increasing returns with a constant population in the [generic analysis of endogenous growth](#sec:Endogenous), where steady-state growth requires the exponent on capital to be one.
+With {math}`\Knwl = \KNrm`, its exponents sum to {math}`1+\extElas`, so the economy has increasing returns to scale, and its population is constant: with {math}`\kapShare+\extElas` as its exponent on capital, it is the case of increasing returns with a constant population in the [generic analysis of endogenous growth](#sec:Endogenous), where steady-state growth requires the exponent on capital to be one.
 
-Labor supply is inelastic, so the labor force is the population, {math}`\NLvl`. Dividing by it (or, equivalently, normalizing to {math}`\NLvl=1`), we have output and capital per person, plain capitals for the bold aggregates divided by {math}`\NLvl`:
+Labor supply is inelastic, so the labor force is the population, {math}`\NNrm`, which is normalized to {math}`\NNrm=1`, the mass of the firms and individuals. Each aggregate is then also an amount per person, and output is
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -115,9 +115,8 @@ but each household ignores the trivial effect its own investment
 decision has on aggregate knowledge. Thus from the individual
 firm/consumer's perspective, the marginal product of capital is
 {math}`\kapShare \kNrm_{j}^{\kapShare-1}
- \labor_{j}^{1-\kapShare}\Knwl^{\extElas}`. If we normalize the model by
-assuming that the aggregate quantity of labor adds up to {math}`\NLvl=1`,
-we can set up and solve the Hamiltonian to obtain
+ \labor_{j}^{1-\kapShare}\Knwl^{\extElas}`. We can then
+set up and solve the Hamiltonian to obtain
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -125,7 +124,7 @@ we can set up and solve the Hamiltonian to obtain
 \end{aligned}\end{gathered}
 ```
 
-But if all households are identical and {math}`\Knwl=\KLvl`, this means that aggregate consumption
+But if all households are identical and {math}`\Knwl=\KNrm`, this means that aggregate consumption
 per capita, {math}`\CNrm`, evolves according to
 
 ```{math}
@@ -159,7 +158,7 @@ because the social planner would take into account the fact that
 the externalities imply that there are higher returns to capital
 accumulation at the social level than at the individual level.
 
-Both growth rates are the RCK model's [Keynes-Ramsey rule](#eq:cdotOc) with no population growth, productivity growth or depreciation, and with a return to capital in place of {math}`\fFunc^{\prime}(\kNrm)`: the private return {math}`\kapShare` for the market, and the social return {math}`\kapShare+\extElas=1` for the planner, to whom the economy, {math}`\YLvl=\KLvl`, is the [Rebelo model](#sec:RebeloAK) with a marginal product of capital of one. As in the Rebelo model, each solution is well defined only if consumption grows more slowly than the return to capital, the [return impatience condition](#eq:PatR): {math}`\CRRA^{-1}(\kapShare-\discRte) < \kapShare` for the market, whose interest rate is {math}`\rfree=\kapShare`, and {math}`\CRRA^{-1}(1-\discRte) < 1` for the planner.
+Both growth rates are the RCK model's [Keynes-Ramsey rule](#eq:cdotOc) with no population growth, productivity growth or depreciation, and with a return to capital in place of {math}`\fFunc^{\prime}(\kNrm)`: the private return {math}`\kapShare` for the market, and the social return {math}`\kapShare+\extElas=1` for the planner, to whom the economy, {math}`\YNrm=\KNrm`, is the [Rebelo model](#sec:RebeloAK) with a marginal product of capital of one. As in the Rebelo model, each solution is well defined only if consumption grows more slowly than the return to capital, the [return impatience condition](#eq:PatR): {math}`\CRRA^{-1}(\kapShare-\discRte) < \kapShare` for the market, whose interest rate is {math}`\rfree=\kapShare`, and {math}`\CRRA^{-1}(1-\discRte) < 1` for the planner.
 
 Thus, this model implies that capital accumulation should be subsidized
 if the social planner wants to induce the private economy to move toward
