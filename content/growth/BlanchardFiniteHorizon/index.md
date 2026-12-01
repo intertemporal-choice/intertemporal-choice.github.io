@@ -163,6 +163,10 @@ An aggregate sums a variable over the cohorts alive. The cohort born at {math}`s
 
 and aggregate net worth {math}`\NetWorth(t)`, human wealth {math}`\HNrm(t)` and noncapital income {math}`\Wage(t)` are defined in the same way. Since the population is one, each aggregate is also the average per person, and since nothing in this model grows, aggregates are written in plain letters, not the bold the book keeps for levels in models that grow.
 
+:::{margin}
+Capital letters mark aggregates, averages over consumers of different ages, as in the appendix on [Aggregation](#sec:Aggregation); one consumer's are lower case, as in {math}`\cNrm(s,t)`. The capital stock is {math}`\kNrm`, as in [the decentralized RCK economy](#sec:decentralizingrck), because consumers hold net worth, not capital.
+:::
+
 Every consumer spends the same fraction {math}`\discRteEff` of overall wealth, so the consumption function {eq}`eq:BFH-cFunc` aggregates exactly:
 
 ```{math}
@@ -232,42 +236,42 @@ The same equation follows from aggregating consumption directly, as {eq}`eq:BFH-
 (sec:BFH-Phase)=
 ## The Phase Diagram
 
-Production uses [the RCK model's](#sec:RamseyCassKoopmans) Cobb-Douglas technology, with no productivity growth and the one unit of labor the population supplies: output is {math}`\KNrm^{\kapShare}`, and capital depreciates at the rate {math}`\deprRte`. Factor markets are competitive, as in [the decentralized RCK economy](#eq:DecRCK-prices), so the interest rate is the net marginal product of capital and noncapital income is the wage:
+Production uses [the RCK model's](#sec:RamseyCassKoopmans) Cobb-Douglas technology, with no productivity growth and the one unit of labor the population supplies: output is {math}`\kNrm^{\kapShare}`, and capital depreciates at the rate {math}`\deprRte`. Factor markets are competitive, as in [the decentralized RCK economy](#eq:DecRCK-prices), so the interest rate is the net marginal product of capital and noncapital income is the wage:
 
 ```{math}
-\rfree = \kapShare\KNrm^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)\KNrm^{\kapShare} .
+\rfree = \kapShare\kNrm^{\kapShare-1} - \deprRte, \qquad \Wage = (1-\kapShare)\kNrm^{\kapShare} .
 ```
 
-Without a government, loans between consumers net out, so aggregate net worth is the capital stock, {math}`\NetWorth = \KNrm`, as in [the decentralized RCK economy](#eq:DecRCK-clear), where it reads {math}`\NetWorth = \kNrm`. The factor payments exhaust output net of depreciation, {math}`\rfree\KNrm + \Wage = \KNrm^{\kapShare} - \deprRte\KNrm`, so net worth accumulates as capital does in the RCK model,
+Without a government, loans between consumers net out, so aggregate net worth is the capital stock, {math}`\NetWorth = \kNrm`, as in [the decentralized RCK economy](#eq:DecRCK-clear). The factor payments exhaust output net of depreciation, {math}`\rfree\kNrm + \Wage = \kNrm^{\kapShare} - \deprRte\kNrm`, so net worth accumulates as capital does in the RCK model,
 
 ```{math}
 :label: eq:BFH-aggkdot
 
-\dot{\KNrm} = \KNrm^{\kapShare} - \deprRte\KNrm - \CNrm ,
+\dot{\kNrm} = \kNrm^{\kapShare} - \deprRte\kNrm - \CNrm ,
 ```
 
-and {eq}`eq:BFH-aggCdot` becomes {math}`\dot{\CNrm} = (\kapShare\KNrm^{\kapShare-1} - \deprRte - \discRte)\CNrm - \diePrb\discRteEff\KNrm`. Consumption is constant where
+and {eq}`eq:BFH-aggCdot` becomes {math}`\dot{\CNrm} = (\kapShare\kNrm^{\kapShare-1} - \deprRte - \discRte)\CNrm - \diePrb\discRteEff\kNrm`. Consumption is constant where
 
 ```{math}
 :label: eq:BFH-CdotEq0
 
-\diePrb\discRteEff\KNrm = \CNrm(\kapShare\KNrm^{\kapShare-1} - \deprRte - \discRte) .
+\diePrb\discRteEff\kNrm = \CNrm(\kapShare\kNrm^{\kapShare-1} - \deprRte - \discRte) .
 ```
 
-The left side is positive, so the {math}`\dot{\CNrm}=0` locus lies where the interest rate exceeds the time preference rate: to the left of the RCK model's steady state {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, where {math}`\kapShare\KNrm^{\kapShare-1}-\deprRte = \discRte`, the [modified golden rule](#eq:RCK-modGoldenRule) without growth. Solved for consumption, the locus is {math}`\CNrm = \diePrb\discRteEff\KNrm/(\kapShare\KNrm^{\kapShare-1}-\deprRte-\discRte)`, which rises with {math}`\KNrm`: from the origin, where its numerator is zero and its denominator infinite, toward the vertical line at {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, where its denominator is zero. So along the locus
+The left side is positive, so the {math}`\dot{\CNrm}=0` locus lies where the interest rate exceeds the time preference rate: to the left of the RCK model's steady state {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, where {math}`\kapShare\kNrm^{\kapShare-1}-\deprRte = \discRte`, the [modified golden rule](#eq:RCK-modGoldenRule) without growth. Solved for consumption, the locus is {math}`\CNrm = \diePrb\discRteEff\kNrm/(\kapShare\kNrm^{\kapShare-1}-\deprRte-\discRte)`, which rises with {math}`\kNrm`: from the origin, where its numerator is zero and its denominator infinite, toward the vertical line at {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, where its denominator is zero. So along the locus
 
 ```{math}
 :label: eq:BFH-CdotEq0Limits
 
-\lim_{\CNrm\rightarrow 0} \KNrm = 0, \qquad \lim_{\CNrm\rightarrow\infty} \KNrm = \Steady{\KNrm}_{\mathrm{RCK}} = \left(\frac{\kapShare}{\deprRte+\discRte}\right)^{\frac{1}{1-\kapShare}} .
+\lim_{\CNrm\rightarrow 0} \kNrm = 0, \qquad \lim_{\CNrm\rightarrow\infty} \kNrm = \Steady{\kNrm}_{\mathrm{RCK}} = \left(\frac{\kapShare}{\deprRte+\discRte}\right)^{\frac{1}{1-\kapShare}} .
 ```
 
-As {math}`\diePrb \rightarrow 0`, the last term of {eq}`eq:BFH-aggCdot` vanishes, and the {math}`\dot{\CNrm}=0` locus becomes a vertical line at {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, like the one in the RCK model's [phase diagram](#fig:RamseySSPlot). Finite horizons bend it to the left, the more so the shorter the horizon. The {math}`\dot{\KNrm}=0` locus, {math}`\CNrm = \KNrm^{\kapShare}-\deprRte\KNrm`, is [the RCK model's](#eq:RCK-kdotEq0) without growth: it rises to a peak at the [golden rule](#eq:RCK-goldenRule) {math}`\GoldRule{\KNrm}`, where {math}`\kapShare\KNrm^{\kapShare-1} = \deprRte` and the interest rate is zero, and falls after it.
+As {math}`\diePrb \rightarrow 0`, the last term of {eq}`eq:BFH-aggCdot` vanishes, and the {math}`\dot{\CNrm}=0` locus becomes a vertical line at {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, like the one in the RCK model's [phase diagram](#fig:RamseySSPlot). Finite horizons bend it to the left, the more so the shorter the horizon. The {math}`\dot{\kNrm}=0` locus, {math}`\CNrm = \kNrm^{\kapShare}-\deprRte\kNrm`, is [the RCK model's](#eq:RCK-kdotEq0) without growth: it rises to a peak at the [golden rule](#eq:RCK-goldenRule) {math}`\GoldRule{\kNrm}`, where {math}`\kapShare\kNrm^{\kapShare-1} = \deprRte` and the interest rate is zero, and falls after it.
 
-{numref}`fig:BFH-Phase` shows the two loci. They cross at the steady state A, where the capital stock {math}`\Steady{\KNrm}` is below {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, which is itself below the golden rule, and where the interest rate exceeds the time preference rate: by {eq}`eq:BFH-aggCdot`, {math}`(\Steady{\rfree}-\discRte)\Steady{\CNrm} = \diePrb\discRteEff\Steady{\KNrm} > 0`. The economy approaches A along the saddle path, as the RCK economy approaches its steady state along [its saddle path](#fig:RamseySaddlePlot).
+{numref}`fig:BFH-Phase` shows the two loci. They cross at the steady state A, where the capital stock {math}`\Steady{\kNrm}` is below {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, which is itself below the golden rule, and where the interest rate exceeds the time preference rate: by {eq}`eq:BFH-aggCdot`, {math}`(\Steady{\rfree}-\discRte)\Steady{\CNrm} = \diePrb\discRteEff\Steady{\kNrm} > 0`. The economy approaches A along the saddle path, as the RCK economy approaches its steady state along [its saddle path](#fig:RamseySaddlePlot).
 
 :::{margin}
-A is a saddle point. The slope of the {math}`\dot{\KNrm}=0` locus at A is the interest rate, {math}`\Steady{\rfree} = \kapShare\Steady{\KNrm}^{\kapShare-1}-\deprRte`. By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus is {math}`\CNrm/\KNrm - \rfree^{\prime}(\KNrm)\CNrm/(\rfree-\discRte)`, which exceeds {math}`\CNrm/\KNrm`, since {math}`\rfree^{\prime}(\KNrm) < 0`; and at A, {math}`\Steady{\CNrm}/\Steady{\KNrm} = \Steady{\KNrm}^{\kapShare-1}-\deprRte` exceeds {math}`\Steady{\rfree}`. The determinant of the system linearized at A, {math}`\Steady{\rfree}-\discRte` times the difference between the first slope and the second, is therefore negative, and its eigenvalues have opposite signs, as in [the RCK model](#fig:RamseySaddlePlot). The comparison holds wherever the loci cross, so they cross only once; and they do cross, since near the origin the {math}`\dot{\CNrm}=0` locus lies below the {math}`\dot{\KNrm}=0` locus, and it rises without bound before {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, where the {math}`\dot{\KNrm}=0` locus is still positive.
+A is a saddle point. The slope of the {math}`\dot{\kNrm}=0` locus at A is the interest rate, {math}`\Steady{\rfree} = \kapShare\Steady{\kNrm}^{\kapShare-1}-\deprRte`. By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus is {math}`\CNrm/\kNrm - \rfree^{\prime}(\kNrm)\CNrm/(\rfree-\discRte)`, which exceeds {math}`\CNrm/\kNrm`, since {math}`\rfree^{\prime}(\kNrm) < 0`; and at A, {math}`\Steady{\CNrm}/\Steady{\kNrm} = \Steady{\kNrm}^{\kapShare-1}-\deprRte` exceeds {math}`\Steady{\rfree}`. The determinant of the system linearized at A, {math}`\Steady{\rfree}-\discRte` times the difference between the first slope and the second, is therefore negative, and its eigenvalues have opposite signs, as in [the RCK model](#fig:RamseySaddlePlot). The comparison holds wherever the loci cross, so they cross only once; and they do cross, since near the origin the {math}`\dot{\CNrm}=0` locus lies below the {math}`\dot{\kNrm}=0` locus, and it rises without bound before {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, where the {math}`\dot{\kNrm}=0` locus is still positive.
 :::
 
 Why does a finite horizon lower the capital stock? Finite-horizon consumers discount the future more than the infinitely lived household of the RCK model does, because they die and it does not. Within each life the annuity offsets the extra discounting, so each consumer's consumption grows at {math}`\rfree-\discRte`. But the consumers who hold the economy's net worth are continually replaced by newborns who hold none, and aggregate consumption can be constant only if each consumer's consumption rises, fast enough to offset that turnover. That takes an interest rate above the time preference rate, and so less capital than in the RCK model.
@@ -283,7 +287,7 @@ This chapter's figures are drawn by its [figure notebook](BlanchardFiniteHorizon
 
 The Phase Diagram with Finite Horizons
 
-Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\KNrm`, with the values in [the RCK model's phase diagram](#fig:RamseySSPlot), {math}`\kapShare = 0.3`, {math}`\discRte = 0.02` and {math}`\deprRte = 0.08`, and {math}`\diePrb = 0.05`, a horizon of 20 years: with the 50-year horizon above, the steady state, {math}`\Steady{\KNrm} = 4.60`, would sit too close to {math}`\Steady{\KNrm}_{\mathrm{RCK}} = 4.80` for the gap to show. The {math}`\dot{\CNrm}=0` locus rises from the origin and bends up toward the dashed line at {math}`\Steady{\KNrm}_{\mathrm{RCK}}`, the {math}`\dot{\CNrm}=0` locus it becomes when {math}`\diePrb=0`. The hump-shaped {math}`\dot{\KNrm}=0` locus peaks at the golden rule, {math}`\GoldRule{\KNrm} = 6.61`. The loci cross at the steady state A, with capital {math}`\Steady{\KNrm} = 4.09` and consumption {math}`\Steady{\CNrm}`; the saddle path runs through A, and the gray arrows show the direction of motion in each region. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
+Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\kNrm`, with the values in [the RCK model's phase diagram](#fig:RamseySSPlot), {math}`\kapShare = 0.3`, {math}`\discRte = 0.02` and {math}`\deprRte = 0.08`, and {math}`\diePrb = 0.05`, a horizon of 20 years: with the 50-year horizon above, the steady state, {math}`\Steady{\kNrm} = 4.60`, would sit too close to {math}`\Steady{\kNrm}_{\mathrm{RCK}} = 4.80` for the gap to show. The {math}`\dot{\CNrm}=0` locus rises from the origin and bends up toward the dashed line at {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, the {math}`\dot{\CNrm}=0` locus it becomes when {math}`\diePrb=0`. The hump-shaped {math}`\dot{\kNrm}=0` locus peaks at the golden rule, {math}`\GoldRule{\kNrm} = 6.61`. The loci cross at the steady state A, with capital {math}`\Steady{\kNrm} = 4.09` and consumption {math}`\Steady{\CNrm}`; the saddle path runs through A, and the gray arrows show the direction of motion in each region. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
 :::
 
 (sec:BFH-Debt)=
@@ -307,30 +311,30 @@ Integrating the budget constraint forward with this condition gives the governme
 
 Consider the following experiment. Until date 0 there is no government: {math}`\GovSpend=\Debt=\TaxLev=0`. At date 0, unexpectedly, the government issues debt {math}`\Debt` and rebates the proceeds to the public as a lump sum of {math}`\Debt` per person. It announces that from then on it will levy lump-sum taxes just large enough to pay the interest on the debt, {math}`\TaxLev = \rfree\Debt`, so that {math}`\dot{\Debt}=0` forever, and it never spends anything else.
 
-The policy changes the consumers' side of the economy in two ways. Government bonds are a second asset, which must pay the same return as capital, so aggregate net worth now includes them, {math}`\NetWorth = \KNrm+\Debt`, as a household's does in [the RCK model with government](#sec:RCKGov-Debt). And net of taxes, noncapital income is {math}`\Wage-\TaxLev`, and human wealth is {math}`\HNrm - \PDVEff_{t}(\TaxLev)`: human wealth {math}`\HNrm = \PDVEff_{t}(\Wage)`, as before, less the present discounted value of the taxes the consumers alive will pay. The aggregate economy {eq}`eq:BFH-aggregates` becomes
+The policy changes the consumers' side of the economy in two ways. Government bonds are a second asset, which must pay the same return as capital, so aggregate net worth now includes them, {math}`\NetWorth = \kNrm+\Debt`, as a household's does in [the RCK model with government](#sec:RCKGov-Debt). And net of taxes, noncapital income is {math}`\Wage-\TaxLev`, and human wealth is {math}`\HNrm - \PDVEff_{t}(\TaxLev)`: human wealth {math}`\HNrm = \PDVEff_{t}(\Wage)`, as before, less the present discounted value of the taxes the consumers alive will pay. The aggregate economy {eq}`eq:BFH-aggregates` becomes
 
 ```{math}
 :label: eq:BFH-debtSystem
 
 \begin{gathered}\begin{aligned}
-  \CNrm & = \discRteEff(\KNrm + \Debt + \HNrm - \PDVEff_{t}(\TaxLev)) ,
+  \CNrm & = \discRteEff(\kNrm + \Debt + \HNrm - \PDVEff_{t}(\TaxLev)) ,
 \\ \frac{d}{dt}(\HNrm - \PDVEff_{t}(\TaxLev)) & = \rfreeEff(\HNrm - \PDVEff_{t}(\TaxLev)) - (\Wage-\TaxLev) ,
-\\ \dot{\NetWorth} & = \rfree(\KNrm+\Debt) + \Wage - \TaxLev - \CNrm ,
+\\ \dot{\NetWorth} & = \rfree(\kNrm+\Debt) + \Wage - \TaxLev - \CNrm ,
 \end{aligned}\end{gathered}
 ```
 
-so net worth now accumulates out of income net of taxes, {math}`\rfree(\KNrm+\Debt) + \Wage - \TaxLev`, minus consumption. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\KNrm+\Debt` for {math}`\NetWorth`, {math}`\Wage-\TaxLev` for {math}`\Wage` and {math}`\HNrm-\PDVEff_{t}(\TaxLev)` for {math}`\HNrm`, go through unchanged, the taxes canceling as noncapital income did. Since {math}`\dot{\Debt}=0`, capital accumulates as {math}`\dot{\KNrm} = \dot{\NetWorth} = \rfree\KNrm + \Wage - \CNrm + (\rfree\Debt - \TaxLev)`, and the last term is zero because the taxes pay exactly the interest on the debt. So
+so net worth now accumulates out of income net of taxes, {math}`\rfree(\kNrm+\Debt) + \Wage - \TaxLev`, minus consumption. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\kNrm+\Debt` for {math}`\NetWorth`, {math}`\Wage-\TaxLev` for {math}`\Wage` and {math}`\HNrm-\PDVEff_{t}(\TaxLev)` for {math}`\HNrm`, go through unchanged, the taxes canceling as noncapital income did. Since {math}`\dot{\Debt}=0`, capital accumulates as {math}`\dot{\kNrm} = \dot{\NetWorth} = \rfree\kNrm + \Wage - \CNrm + (\rfree\Debt - \TaxLev)`, and the last term is zero because the taxes pay exactly the interest on the debt. So
 
 ```{math}
 :label: eq:BFH-debtDynamics
 
 \begin{gathered}\begin{aligned}
-  \dot{\CNrm} & = (\rfree-\discRte)\CNrm - \diePrb\discRteEff(\KNrm+\Debt) ,
-\\ \dot{\KNrm} & = \KNrm^{\kapShare} - \deprRte\KNrm - \CNrm .
+  \dot{\CNrm} & = (\rfree-\discRte)\CNrm - \diePrb\discRteEff(\kNrm+\Debt) ,
+\\ \dot{\kNrm} & = \kNrm^{\kapShare} - \deprRte\kNrm - \CNrm .
 \end{aligned}\end{gathered}
 ```
 
-The debt leaves the {math}`\dot{\KNrm}=0` locus where it was, but at every combination of capital and consumption it lowers {math}`\dot{\CNrm}` by {math}`\diePrb\discRteEff\Debt`: a point that was on the {math}`\dot{\CNrm}=0` locus now has {math}`\dot{\CNrm} = -\diePrb\discRteEff\Debt`. Since {math}`\dot{\CNrm}` rises with consumption wherever the interest rate exceeds {math}`\discRte`, restoring {math}`\dot{\CNrm}=0` at a given capital stock takes more consumption, so the locus shifts up, or equivalently to the left, as {numref}`fig:BFH-DebtPhase` shows. The new steady state A′, with capital {math}`\Steady{\KNrm}_{\Debt}` and consumption {math}`\Steady{\CNrm}_{\Debt}`, has less capital and a higher interest rate than A. Since A was below the golden rule, its interest rate being above {math}`\discRte`, which is positive, A′ also has less consumption.
+The debt leaves the {math}`\dot{\kNrm}=0` locus where it was, but at every combination of capital and consumption it lowers {math}`\dot{\CNrm}` by {math}`\diePrb\discRteEff\Debt`: a point that was on the {math}`\dot{\CNrm}=0` locus now has {math}`\dot{\CNrm} = -\diePrb\discRteEff\Debt`. Since {math}`\dot{\CNrm}` rises with consumption wherever the interest rate exceeds {math}`\discRte`, restoring {math}`\dot{\CNrm}=0` at a given capital stock takes more consumption, so the locus shifts up, or equivalently to the left, as {numref}`fig:BFH-DebtPhase` shows. The new steady state A′, with capital {math}`\Steady{\kNrm}_{\Debt}` and consumption {math}`\Steady{\CNrm}_{\Debt}`, has less capital and a higher interest rate than A. Since A was below the golden rule, its interest rate being above {math}`\discRte`, which is positive, A′ also has less consumption.
 
 :::{figure} figures/BFHDebtPhase.png
 :name: fig:BFH-DebtPhase
@@ -338,7 +342,7 @@ The debt leaves the {math}`\dot{\KNrm}=0` locus where it was, but at every combi
 
 Government Debt in the Phase Diagram
 
-Note: The economy of {numref}`fig:BFH-Phase`, with {math}`\diePrb = 0.05`, zoomed on its steady states. Before the policy, the {math}`\dot{\CNrm}=0` locus (solid) crosses the {math}`\dot{\KNrm}=0` locus at the steady state A, with capital {math}`\Steady{\KNrm}` and consumption {math}`\Steady{\CNrm}`. A debt of half of output at A, {math}`\Debt = 0.76`, shifts the {math}`\dot{\CNrm}=0` locus up and to the left (dashed). At the new steady state A′, capital {math}`\Steady{\KNrm}_{\Debt}` is 2.5 percent below {math}`\Steady{\KNrm}`, consumption {math}`\Steady{\CNrm}_{\Debt}` is below {math}`\Steady{\CNrm}`, and the interest rate is 3.39 percent rather than 3.19. At date 0 consumption jumps from A up onto the saddle path with the debt, and capital and consumption then fall along it to A′ (purple). With the 50-year horizon, {math}`\diePrb = 0.02`, capital would fall only 0.7 percent. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
+Note: The economy of {numref}`fig:BFH-Phase`, with {math}`\diePrb = 0.05`, zoomed on its steady states. Before the policy, the {math}`\dot{\CNrm}=0` locus (solid) crosses the {math}`\dot{\kNrm}=0` locus at the steady state A, with capital {math}`\Steady{\kNrm}` and consumption {math}`\Steady{\CNrm}`. A debt of half of output at A, {math}`\Debt = 0.76`, shifts the {math}`\dot{\CNrm}=0` locus up and to the left (dashed). At the new steady state A′, capital {math}`\Steady{\kNrm}_{\Debt}` is 2.5 percent below {math}`\Steady{\kNrm}`, consumption {math}`\Steady{\CNrm}_{\Debt}` is below {math}`\Steady{\CNrm}`, and the interest rate is 3.39 percent rather than 3.19. At date 0 consumption jumps from A up onto the saddle path with the debt, and capital and consumption then fall along it to A′ (purple). With the 50-year horizon, {math}`\diePrb = 0.02`, capital would fall only 0.7 percent. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
 :::
 
 Why does the debt matter? Not because consumers die, but because new consumers keep arriving, who hold no bonds but owe the taxes, so the consumers alive at date 0 will pay only part of the taxes that service it. Here new consumers arrive at the rate {math}`\diePrb`, because births just offset deaths, so the one rate does both jobs.
@@ -389,14 +393,14 @@ and aggregating it in the same way gives
 
 As {cite:t}`blanchardFinite` shows, falling income is equivalent to discounting future noncapital income at a rate higher by {math}`-\PermGroRte`: at {math}`\rfree+\diePrb-\PermGroRte`, the perfect foresight model's {math}`\rfree-\PermGroRte` with death added. Human wealth is finite when {math}`\rfree+\diePrb > \PermGroRte`, the [finite human wealth condition](#eq:FHWCPF) with death added, which holds whenever {math}`\rfree+\diePrb > 0`, since {math}`\PermGroRte < 0`.
 
-Every consumer still spends {math}`\discRteEff` of overall wealth, and newborns still have no net worth, so the aggregate consumption function {eq}`eq:BFH-cagg` and the accumulation of net worth, {math}`\dot{\NetWorth} = \rfree\NetWorth + \Wage - \CNrm`, are unchanged; only {math}`\dot{\HNrm}` is different. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\rfreeEff-\PermGroRte` for {math}`\rfreeEff` in {math}`\dot{\HNrm}`, and with {math}`\NetWorth = \KNrm`, now give
+Every consumer still spends {math}`\discRteEff` of overall wealth, and newborns still have no net worth, so the aggregate consumption function {eq}`eq:BFH-cagg` and the accumulation of net worth, {math}`\dot{\NetWorth} = \rfree\NetWorth + \Wage - \CNrm`, are unchanged; only {math}`\dot{\HNrm}` is different. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\rfreeEff-\PermGroRte` for {math}`\rfreeEff` in {math}`\dot{\HNrm}`, and with {math}`\NetWorth = \kNrm`, now give
 
 ```{math}
 :label: eq:BFH-fallingDynamics
 
 \begin{gathered}\begin{aligned}
-  \dot{\CNrm} & = (\kapShare\KNrm^{\kapShare-1}-\deprRte-\PermGroRte-\discRte)\CNrm - (\diePrb-\PermGroRte)\discRteEff\KNrm ,
-\\ \dot{\KNrm} & = \KNrm^{\kapShare} - \deprRte\KNrm - \CNrm ,
+  \dot{\CNrm} & = (\kapShare\kNrm^{\kapShare-1}-\deprRte-\PermGroRte-\discRte)\CNrm - (\diePrb-\PermGroRte)\discRteEff\kNrm ,
+\\ \dot{\kNrm} & = \kNrm^{\kapShare} - \deprRte\kNrm - \CNrm ,
 \end{aligned}\end{gathered}
 ```
 
@@ -405,7 +409,7 @@ which, with {math}`\PermGroRte=0`, are {eq}`eq:BFH-aggCdot` and {eq}`eq:BFH-aggk
 ```{math}
 :label: eq:BFH-fallingCdotEq0
 
-(\kapShare\KNrm^{\kapShare-1}-\deprRte-\PermGroRte-\discRte)\CNrm = (\diePrb-\PermGroRte)\discRteEff\KNrm .
+(\kapShare\kNrm^{\kapShare-1}-\deprRte-\PermGroRte-\discRte)\CNrm = (\diePrb-\PermGroRte)\discRteEff\kNrm .
 ```
 
 The right side is positive, so the locus lies where the interest rate exceeds {math}`\discRte+\PermGroRte`. The interest rate falls toward {math}`-\deprRte` as the capital stock grows, so if {math}`\discRte+\PermGroRte > -\deprRte`, some capital stock has the interest rate {math}`\discRte+\PermGroRte`, and as {math}`\CNrm \rightarrow \infty` along the locus the first factor on the left must go to zero: the locus approaches the vertical line where
@@ -413,16 +417,16 @@ The right side is positive, so the locus lies where the interest rate exceeds {m
 ```{math}
 :label: eq:BFH-fallingAsymptote
 
-\rfree = \kapShare\KNrm^{\kapShare-1}-\deprRte = \discRte+\PermGroRte .
+\rfree = \kapShare\kNrm^{\kapShare-1}-\deprRte = \discRte+\PermGroRte .
 ```
 
 If income falls faster still, the locus has no vertical asymptote and rises without bound only as the capital stock does.
 
 The steady-state interest rate exceeds {math}`\discRte+\PermGroRte`, so it can be negative only if {math}`\PermGroRte < -\discRte`, a necessary condition but not a sufficient one. However fast income falls, the steady-state interest rate stays above {math}`\kapShare(\discRte+\diePrb)-(1-\kapShare)\deprRte`, which it approaches as {math}`\PermGroRte \rightarrow -\infty` and nearly all income arrives at birth. So it can be negative only if depreciation is large enough as well, {math}`(1-\kapShare)\deprRte > \kapShare(\discRte+\diePrb)`. With the values in [the RCK model's phase diagram](#fig:RamseySSPlot), {math}`\kapShare = 0.3`, {math}`\discRte = 0.02` and {math}`\deprRte = 0.08`, and the 50-year horizon above, {math}`\diePrb = 0.02`, it is: the bound is −4.4 percent, and the steady-state interest rate turns negative once income falls by about 3 percent a year with age.
 
-{numref}`fig:BFH-FallingIncome` shows such a case, with income falling 5 percent a year: the {math}`\dot{\CNrm}=0` locus crosses the {math}`\dot{\KNrm}=0` locus at the steady state A, to the right of its peak, the golden rule, where the interest rate is negative. Consumers save while young for the years when their income will be lower, a life-cycle motive for saving that the model with flat income lacks, and with income falling fast enough they can save so much that the capital stock exceeds not only {math}`\Steady{\KNrm}_{\mathrm{RCK}}` but the golden rule.
+{numref}`fig:BFH-FallingIncome` shows such a case, with income falling 5 percent a year: the {math}`\dot{\CNrm}=0` locus crosses the {math}`\dot{\kNrm}=0` locus at the steady state A, to the right of its peak, the golden rule, where the interest rate is negative. Consumers save while young for the years when their income will be lower, a life-cycle motive for saving that the model with flat income lacks, and with income falling fast enough they can save so much that the capital stock exceeds not only {math}`\Steady{\kNrm}_{\mathrm{RCK}}` but the golden rule.
 
-The economy is then dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be: its interest rate is below its growth rate, which in this model is zero: {math}`\PermGroRte` describes how a consumer's income changes with age, not how the economy grows. To the right of the peak, {math}`\rfree = \kapShare\KNrm^{\kapShare-1}-\deprRte < 0`, so output net of depreciation, {math}`\KNrm^{\kapShare}-\deprRte\KNrm`, rises as the capital stock falls: by holding less capital, the economy could consume more at every date, and so could make every generation better off. Falling income is a way to give this model the life-cycle motive for saving that drives the Diamond model, whose consumers earn nothing when old. In such an economy the debt experiment above is all the more interesting: debt still crowds out capital, so it could rescue an economy with too much capital from dynamic inefficiency.
+The economy is then dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be: its interest rate is below its growth rate, which in this model is zero: {math}`\PermGroRte` describes how a consumer's income changes with age, not how the economy grows. To the right of the peak, {math}`\rfree = \kapShare\kNrm^{\kapShare-1}-\deprRte < 0`, so output net of depreciation, {math}`\kNrm^{\kapShare}-\deprRte\kNrm`, rises as the capital stock falls: by holding less capital, the economy could consume more at every date, and so could make every generation better off. Falling income is a way to give this model the life-cycle motive for saving that drives the Diamond model, whose consumers earn nothing when old. In such an economy the debt experiment above is all the more interesting: debt still crowds out capital, so it could rescue an economy with too much capital from dynamic inefficiency.
 
 :::{margin}
 With falling income, and the same tax on everyone, the debt's term in {math}`\dot{\CNrm}` is no longer the {math}`-\diePrb\discRteEff\Debt` of {eq}`eq:BFH-debtDynamics`; at a constant interest rate it is {math}`-\diePrb\discRteEff\Debt(\rfreeEff-\PermGroRte)/\rfreeEff`, still negative while {math}`\rfreeEff > 0`. So falling income enlarges the debt's effect: with the 50-year horizon and income falling 2 percent a year with age, a debt of half of output lowers the steady-state capital stock by 1.4 percent, against 0.7 percent with flat income.
@@ -436,5 +440,5 @@ While the interest rate is negative, the tax that pays the interest on the debt,
 
 The Phase Diagram When Income Falls with Age
 
-Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\KNrm`, with the 50-year horizon, {math}`\diePrb = 0.02`, the other values of {numref}`fig:BFH-Phase`, and income falling 5 percent a year with age, {math}`\PermGroRte = -0.05`, so that newborns earn 3.5 times the average. The {math}`\dot{\CNrm}=0` locus rises from the origin toward the dashed line where {math}`\rfree = \discRte+\PermGroRte = -0.03`, {eq}`eq:BFH-fallingAsymptote`, at {math}`\KNrm = 12.9`, and crosses the hump-shaped {math}`\dot{\KNrm}=0` locus at the steady state A, to the right of the hump's peak, the golden rule {math}`\GoldRule{\KNrm} = 6.61`. The interest rate is positive to the left of the golden rule and negative to its right: at A, with capital {math}`\Steady{\KNrm} = 8.20`, it is −1.1 percent. The RCK model's steady state, {math}`\Steady{\KNrm}_{\mathrm{RCK}} = 4.80`, is further left. The saddle path runs through A, and the gray arrows show the direction of motion in each region. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
+Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\kNrm`, with the 50-year horizon, {math}`\diePrb = 0.02`, the other values of {numref}`fig:BFH-Phase`, and income falling 5 percent a year with age, {math}`\PermGroRte = -0.05`, so that newborns earn 3.5 times the average. The {math}`\dot{\CNrm}=0` locus rises from the origin toward the dashed line where {math}`\rfree = \discRte+\PermGroRte = -0.03`, {eq}`eq:BFH-fallingAsymptote`, at {math}`\kNrm = 12.9`, and crosses the hump-shaped {math}`\dot{\kNrm}=0` locus at the steady state A, to the right of the hump's peak, the golden rule {math}`\GoldRule{\kNrm} = 6.61`. The interest rate is positive to the left of the golden rule and negative to its right: at A, with capital {math}`\Steady{\kNrm} = 8.20`, it is −1.1 percent. The RCK model's steady state, {math}`\Steady{\kNrm}_{\mathrm{RCK}} = 4.80`, is further left. The saddle path runs through A, and the gray arrows show the direction of motion in each region. The design is after {cite:t}`blanchardFinite`. [[live version]](#BlanchardFiniteHorizon-FigureNotebook)
 :::
