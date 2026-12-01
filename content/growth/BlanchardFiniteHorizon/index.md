@@ -15,7 +15,7 @@ Time is continuous, and every consumer dies with the same instantaneous probabil
 ```{math}
 :label: eq:BFH-living
 
-\Alive_{t}^{\tau} = e^{-\diePrb(\tau-t)} .
+\LivPrb_{t}^{\tau} = e^{-\diePrb(\tau-t)} .
 ```
 
 Since {math}`\diePrb e^{-\diePrb(\tau-t)}` is the density of the date of death, the expected remaining life of a consumer of any age is
@@ -30,24 +30,24 @@ which we call the consumer's "horizon." If the chance of dying is {math}`\diePrb
 Actual mortality rises steeply with age. A constant {math}`\diePrb` gives the old the same 50-year horizon as the young. Hence Perpetual Youth.
 :::
 
-At every instant a large cohort is born, of size {math}`\diePrb` per unit of time. Of the cohort born at date {math}`s`, the fraction {math}`\Alive_{s}^{t} = e^{-\diePrb(t-s)}` is still alive at {math}`t`. If the economy has existed forever, the population at {math}`t` is the sum of the survivors of every cohort born since {math}`s=-\infty`:
+At every instant a large cohort is born, of size {math}`\diePrb` per unit of time. Of the cohort born at date {math}`s`, the fraction {math}`\LivPrb_{s}^{t} = e^{-\diePrb(t-s)}` is still alive at {math}`t`. If the economy has existed forever, the population at {math}`t` is the sum of the survivors of every cohort born since {math}`s=-\infty`:
 
 ```{math}
 :label: eq:BFH-totpop
 
-\diePrb\int_{-\infty}^{t} \Alive_{s}^{t}\,ds = \int_{-\infty}^{t} \diePrb e^{-\diePrb(t-s)}\,ds = \Big[e^{-\diePrb(t-s)}\Big]_{s=-\infty}^{s=t} = 1 .
+\diePrb\int_{-\infty}^{t} \LivPrb_{s}^{t}\,ds = \int_{-\infty}^{t} \diePrb e^{-\diePrb(t-s)}\,ds = \Big[e^{-\diePrb(t-s)}\Big]_{s=-\infty}^{s=t} = 1 .
 ```
 
 Births just offset deaths, and the population is constant at one.
 
 Write {math}`\bullet(s,t)` for the value at date {math}`t` of a variable {math}`\bullet` for a consumer born at date {math}`s`, so that {math}`\cNrm(s,t)` is the consumption at {math}`t` of a consumer born at {math}`s`. A dot is a derivative with respect to the date {math}`t`, for a given date of birth.
 
-Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is the natural log, and the time preference rate is {math}`\discRte`. Mortality alone makes a consumer discount the future: even with a time preference rate of zero, utility at date {math}`\tau` would count only with the probability {math}`\Alive_{t}^{\tau}` of being alive to enjoy it. With time preference, the two discounts multiply, and at date {math}`t` a consumer born at {math}`s` maximizes
+Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is the natural log, and the time preference rate is {math}`\discRte`. Mortality alone makes a consumer discount the future: even with a time preference rate of zero, utility at date {math}`\tau` would count only with the probability {math}`\LivPrb_{t}^{\tau}` of being alive to enjoy it. With time preference, the two discounts multiply, and at date {math}`t` a consumer born at {math}`s` maximizes
 
 ```{math}
 :label: eq:BFH-objfunc
 
-\int_{t}^{\infty} \lcNrm(s,\tau)\,\Alive_{t}^{\tau}e^{-\discRte(\tau-t)}\,d\tau = \int_{t}^{\infty} \lcNrm(s,\tau)\,e^{-\discRteEff(\tau-t)}\,d\tau ,
+\int_{t}^{\infty} \lcNrm(s,\tau)\,\LivPrb_{t}^{\tau}e^{-\discRte(\tau-t)}\,d\tau = \int_{t}^{\infty} \lcNrm(s,\tau)\,e^{-\discRteEff(\tau-t)}\,d\tau ,
 ```
 
 where {math}`\discRteEff \equiv \discRte+\diePrb` is the survival-inclusive time preference rate. The ring marks a rate that includes survival.
@@ -155,7 +155,7 @@ With CRRA utility the fraction of overall wealth spent depends on the path of in
 (sec:BFH-Aggregation)=
 ## Aggregation
 
-An aggregate sums a variable over the cohorts alive. The cohort born at {math}`s` has {math}`\diePrb\Alive_{s}^{t} = \diePrb e^{-\diePrb(t-s)}` members left at {math}`t`, so aggregate consumption is
+An aggregate sums a variable over the cohorts alive. The cohort born at {math}`s` has {math}`\diePrb\LivPrb_{s}^{t} = \diePrb e^{-\diePrb(t-s)}` members left at {math}`t`, so aggregate consumption is
 
 ```{math}
 \CNrm(t) = \int_{-\infty}^{t} \cNrm(s,t)\,\diePrb e^{-\diePrb(t-s)}\,ds ,
