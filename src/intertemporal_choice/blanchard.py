@@ -24,13 +24,13 @@ from intertemporal_choice.notation import tex
 # (not red and green, which color-blind readers confuse). The arrows of motion are gray.
 KDOT, CDOT, SADDLE, DEBT, MOTION, NOTE = "C0", "C1", "black", "C4", "0.45", "0.3"
 
-K_BAR = tex(r"$\Steady{\KNrm}$")                     # K̄
+K_BAR = tex(r"$\Steady{\kNrm}$")                     # k̄
 C_BAR = tex(r"$\Steady{\CNrm}$")                     # C̄
-K_RCK = tex(r"$\Steady{\KNrm}_{\mathrm{RCK}}$")      # K̄_RCK
-K_GOLD = tex(r"$\GoldRule{\KNrm}$")                  # K̿
-K_BAR_D = tex(r"$\Steady{\KNrm}_{\Debt}$")           # K̄_D
+K_RCK = tex(r"$\Steady{\kNrm}_{\mathrm{RCK}}$")      # k̄_RCK
+K_GOLD = tex(r"$\GoldRule{\kNrm}$")                  # k̿
+K_BAR_D = tex(r"$\Steady{\kNrm}_{\Debt}$")           # k̄_D
 C_BAR_D = tex(r"$\Steady{\CNrm}_{\Debt}$")           # C̄_D
-KDOT_0 = tex(r"$\dot{\KNrm}=0$")
+KDOT_0 = tex(r"$\dot{\kNrm}=0$")
 CDOT_0 = tex(r"$\dot{\CNrm}=0$")
 
 
@@ -89,7 +89,7 @@ def _axes(ax, x_range, y_range):
     ax.set_ylim(*y_range)
     ax.set_xticks([])
     ax.set_yticks([])
-    ax.set_xlabel(tex(r"$\KNrm$"), loc="right")
+    ax.set_xlabel(tex(r"$\kNrm$"), loc="right")
     ax.set_ylabel(tex(r"$\CNrm$"), loc="top", rotation=0)
 
 
