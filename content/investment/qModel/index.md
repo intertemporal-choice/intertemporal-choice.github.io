@@ -19,16 +19,16 @@ Adjustment costs are priced the same way. We repeatedly make approximations moti
 :::{margin}
 To avoid arbitrage opportunities, assume that if you claimed an investment tax credit on a unit of investment in period {math}`t`, then if you resell the portion that remains after depreciation in a future period, you must repay the ITC corresponding to the remaining capital. Actual tax treatment of depreciation is too complicated to be worth incorporating into the model; these assumptions capture the core of it.
 
-We neglect tax depreciation because, as shown in the [Hall-Jorgenson](#HallJorgensonTaxes) section, it matters only through the after-tax price of capital: deductions worth {math}`z` per dollar of investment work exactly like an investment tax credit at the rate {math}`{\TaxRte} z`, for a given tax rate. So the ITC here can be read as including them, and including tax depreciation separately would add complication without adding any fundamental insights to the analysis. See {cite:t}`hsITC` for elaboration.
+We neglect tax depreciation because, as shown in the [Hall-Jorgenson](#HallJorgensonTaxes) section, it matters only through the after-tax price of capital: deductions worth {math}`z` per dollar of investment work exactly like an investment tax credit at the rate {math}`{\taxRte} z`, for a given tax rate. So the ITC here can be read as including them, and including tax depreciation separately would add complication without adding any fundamental insights to the analysis. See {cite:t}`hsITC` for elaboration.
 :::
 
 | Symbol | | Definition |
 | --- | --- | --- |
 | {math}`k_{t}` | - | Firm's capital stock at the beginning of period {math}`t` |
 | {math}`\fFunc(k)` | - | Gross output excluding investment and adjustment costs |
-| {math}`\TaxRte` | - | Tax rate on corporate earnings |
-| {math}`\TaxFree` | - | {math}`1-\TaxRte` = Portion of earnings remaining after corporate tax |
-| {math}`\rev_{t} = \fFunc(k_{t})\TaxFree` | - | After tax revenues |
+| {math}`\taxRte` | - | Tax rate on corporate earnings |
+| {math}`\taxFree` | - | {math}`1-\taxRte` = Portion of earnings remaining after corporate tax |
+| {math}`\rev_{t} = \fFunc(k_{t})\taxFree` | - | After tax revenues |
 | {math}`i_{t}` | - | Investment in period {math}`t` (affects capital stock in period {math}`t+1`) |
 | {math}`j_{t} = \adj(i_{t},k_{t})` | - | AdJustment costs incurred in period {math}`t`; smooth and convex |
 | {math}`\DiscFac=\Rfree^{-1}` | - | Discount factor for future profits (inverse of interest factor) |
@@ -108,13 +108,13 @@ We implicitly assume in the following derivations that the structure of the {mat
 
 Thus: The PDV of the marginal cost (after tax, including adjustment costs) of an additional unit of investment should match the discounted expected marginal value of the resulting extra capital. (Recall that investment performed today {math}`i_{t}` is paid for tomorrow at price {math}`\kPriceAfterITC_{t+1}` so today's cost is {math}`\kPriceAfterITC_{t+1}\DiscFac`.)
 
-Recalling that {math}`\pi_{t} = \TaxFree\fFunc(k_{t})`, the [Envelope theorem](#sec:Envelope) applied to {eq}`eq:nuequiv` gives
+Recalling that {math}`\pi_{t} = \taxFree\fFunc(k_{t})`, the [Envelope theorem](#sec:Envelope) applied to {eq}`eq:nuequiv` gives
 
 ```{math}
 :label: eq:qMod-envelope
 
 \begin{aligned}
-\vFirm_{t}^{k}(k_{t}) & = \TaxFree\fFunc^{k}(k_{t}) + ((1 + \jFunc_{t}^{i})\daleth-\jFunc_{t}^{k})\kPriceAfterITC_{t+1}\DiscFac
+\vFirm_{t}^{k}(k_{t}) & = \taxFree\fFunc^{k}(k_{t}) + ((1 + \jFunc_{t}^{i})\daleth-\jFunc_{t}^{k})\kPriceAfterITC_{t+1}\DiscFac
 \end{aligned}
 ```
 
@@ -124,7 +124,7 @@ and equivalently for period {math}`t+1` so that {eq}`eq:qMod-iFOC` can be rewrit
 :label: eq:qMod-iEuler
 
 \begin{aligned}
-(1+\jFunc_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1}) +( \daleth + \jFunc_{t+1}^{i}-\deprRte \jFunc_{t+1}^{i} -\jFunc_{t+1}^{k})\kPriceAfterITC_{t+2}\DiscFac].
+(1+\jFunc_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\taxFree\fFunc^{k}(k_{t+1}) +( \daleth + \jFunc_{t+1}^{i}-\deprRte \jFunc_{t+1}^{i} -\jFunc_{t+1}^{k})\kPriceAfterITC_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -178,7 +178,7 @@ so the Euler equation for investment {eq}`eq:qMod-iEuler` can be written
 :label: eq:iEuler2
 
 \begin{aligned}
-(1+\adj_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1}) +( \daleth + \adj_{t+1}^{i}+(\omega/2)\iota^{2}_{t+1})\kPriceAfterITC_{t+2}\DiscFac].
+(1+\adj_{t}^{i})\kPriceAfterITC_{t+1} & = \Ex_{t}[\taxFree\fFunc^{k}(k_{t+1}) +( \daleth + \adj_{t+1}^{i}+(\omega/2)\iota^{2}_{t+1})\kPriceAfterITC_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -186,7 +186,7 @@ To begin interpreting this equation, consider first the case where the costs of 
 
 ```{math}
 \begin{aligned}
-\kPriceAfterITC_{t+1} & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1}) + \daleth \kPriceAfterITC_{t+2}\DiscFac].
+\kPriceAfterITC_{t+1} & = \Ex_{t}[\taxFree\fFunc^{k}(k_{t+1}) + \daleth \kPriceAfterITC_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -196,8 +196,8 @@ Simplifying further, suppose that capital prices are constant at {math}`\kPrice_
 :label: eq:qMod-KSS
 
 \begin{aligned}
-\kPriceAfterITC & = \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1})] + \kPriceAfterITC\DiscFac \daleth \\
-(\rfree+\deprRte)\kPriceAfterITC & \approx \Ex_{t}[\TaxFree\fFunc^{k}(k_{t+1})].
+\kPriceAfterITC & = \Ex_{t}[\taxFree\fFunc^{k}(k_{t+1})] + \kPriceAfterITC\DiscFac \daleth \\
+(\rfree+\deprRte)\kPriceAfterITC & \approx \Ex_{t}[\taxFree\fFunc^{k}(k_{t+1})].
 \end{aligned}
 ```
 
@@ -205,7 +205,7 @@ This says that the cost of buying one unit of capital, {math}`\kPriceAfterITC`, 
 
 ```{math}
 \begin{aligned}
-\PostITC(\rfree+\deprRte)/\TaxFree & = \fFunc^{k}(k).
+\PostITC(\rfree+\deprRte)/\taxFree & = \fFunc^{k}(k).
 \end{aligned}
 ```
 
@@ -215,10 +215,10 @@ Now define {math}`\vk_{t} \equiv \vFirm_{t}^{k}` as the marginal value to the fi
 :label: eq:lambdadyn
 
 \begin{aligned}
-\vk_{t} & = \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+\DiscFac \daleth \Ex_{t}[\vk_{t+1}] \\
-& \approx \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
-& = \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
-(\rfree+\deprRte) \vk_{t} & \approx \TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
+\vk_{t} & = \taxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+\DiscFac \daleth \Ex_{t}[\vk_{t+1}] \\
+& \approx \taxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
+& = \taxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
+(\rfree+\deprRte) \vk_{t} & \approx \taxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
 \end{aligned}
 ```
 
@@ -228,7 +228,7 @@ where the last approximation uses [SmallSmallZero](#fact:smallsmallzero) in the 
 :label: eq:Edl
 
 \begin{aligned}
-\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\TaxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac-\deprRte \vk_{t} \right].
+\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\taxFree\fFunc^{k}(k_{t})- \jFunc_{t}^{k}\kPriceAfterITC_{t+1}\DiscFac-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -244,7 +244,7 @@ Now consider the case where {math}`\Ex_{t} [\Delta \vk_{t+1}] < 0`, because
 
 ```{math}
 \begin{aligned}
-\rfree \vk_{t} & < \left[\TaxFree\fFunc^{k}(k_{t})-\kPriceAfterITC_{t+1}\DiscFac \jFunc_{t}^{k}-\deprRte \vk_{t} \right].
+\rfree \vk_{t} & < \left[\taxFree\fFunc^{k}(k_{t})-\kPriceAfterITC_{t+1}\DiscFac \jFunc_{t}^{k}-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -338,9 +338,9 @@ Recalling that {math}`\kPriceAfterITC_{t+1}=\Delta \kPriceAfterITC_{t+1} + \kPri
 :label: eq:qdel
 
 \begin{aligned}
-(\rfree+\deprRte) \q_{t} & = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - \jFunc_{t}^{k}(\Delta \kPriceAfterITC_{t+1}+\kPriceAfterITC_{t})\DiscFac/\kPriceAfterITC_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t}}\right)-\left(\frac{ \vk_{t}}{\kPriceAfterITC_{t}}\right)\right] \\
-& \approx \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t+1}}(1+\nabla \kPriceAfterITC_{t+1})\right)-\q_{t}\right] \\
-& = \TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[(1+\nabla \kPriceAfterITC_{t+1})\q_{t+1}-\q_{t}\right].
+(\rfree+\deprRte) \q_{t} & = \taxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - \jFunc_{t}^{k}(\Delta \kPriceAfterITC_{t+1}+\kPriceAfterITC_{t})\DiscFac/\kPriceAfterITC_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t}}\right)-\left(\frac{ \vk_{t}}{\kPriceAfterITC_{t}}\right)\right] \\
+& \approx \taxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kPriceAfterITC_{t+1}}(1+\nabla \kPriceAfterITC_{t+1})\right)-\q_{t}\right] \\
+& = \taxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t} - (1+\nabla \kPriceAfterITC_{t+1})\jFunc_{t}^{k}\DiscFac + \Ex_{t} \left[(1+\nabla \kPriceAfterITC_{t+1})\q_{t+1}-\q_{t}\right].
 \end{aligned}
 ```
 
@@ -350,7 +350,7 @@ Now assuming that {math}`\Delta \q_{t+1}`, {math}`\nabla \kPriceAfterITC_{t+1}`,
 :label: eq:dq
 
 \begin{aligned}
-\Ex_{t} \left[ \Delta \q_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kPriceAfterITC_{t+1}) \q_{t} - [\TaxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t}-\jFunc^{k}_{t}\DiscFac].
+\Ex_{t} \left[ \Delta \q_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kPriceAfterITC_{t+1}) \q_{t} - [\taxFree\fFunc^{k}(k_{t})/\kPriceAfterITC_{t}-\jFunc^{k}_{t}\DiscFac].
 \end{aligned}
 ```
 
@@ -368,17 +368,17 @@ where
 
 ```{math}
 \begin{aligned}
-\TaxComb_{t} & = \PostITC_{t}/\TaxFree_{t}
+\TaxComb_{t} & = \PostITC_{t}/\taxFree_{t}
 \end{aligned}
 ```
 
-combines the effects of the corporate tax and the investment tax credit into a single tax term. Its inverse, {math}`\TaxCombInv_{t} = \TaxFree_{t}/\PostITC_{t}`, appears in subsequent analysis where it is convenient to express the tax-adjusted marginal product of capital as {math}`\TaxCombInv \fFunc^{k}`.
+combines the effects of the corporate tax and the investment tax credit into a single tax term. Its inverse, {math}`\TaxCombInv_{t} = \taxFree_{t}/\PostITC_{t}`, appears in subsequent analysis where it is convenient to express the tax-adjusted marginal product of capital as {math}`\TaxCombInv \fFunc^{k}`.
 
 The marginal product of capital appears below in three versions, and the text names the one it means:
 
 - The *marginal product of capital* is the extra output from one more unit of capital, before any tax: {math}`\fFunc^{k}`, or {math}`\Psi\fFunc^{k}` when productivity {math}`\Psi` multiplies the production function, as in the [productivity shock](#PtyShk) below.
-- The *after-tax* marginal product is what the firm keeps of it after the corporate tax, {math}`\TaxFree\fFunc^{k}`.
-- The *tax-adjusted* marginal product, {math}`\TaxCombInv\fFunc^{k} = \TaxFree\fFunc^{k}/\PostITC`, divides the after-tax marginal product by the after-ITC cost of investment. It is the one that the steady state ties to the interest rate: with {math}`\q = 1` and {math}`j^{k} = 0`, {eq}`eq:qdyn` says {math}`\TaxCombInv\fFunc^{k} = \rfree`.
+- The *after-tax* marginal product is what the firm keeps of it after the corporate tax, {math}`\taxFree\fFunc^{k}`.
+- The *tax-adjusted* marginal product, {math}`\TaxCombInv\fFunc^{k} = \taxFree\fFunc^{k}/\PostITC`, divides the after-tax marginal product by the after-ITC cost of investment. It is the one that the steady state ties to the interest rate: with {math}`\q = 1` and {math}`j^{k} = 0`, {eq}`eq:qdyn` says {math}`\TaxCombInv\fFunc^{k} = \rfree`.
 
 ### Results
 
@@ -466,13 +466,13 @@ Dynamically, the story is as follows. Equation {eq}`eq:qdyn` implies that follow
 
 In contrast to the case with a productivity shock, the equilibrium marginal product of capital, {math}`\fFunc^{k}`, will be lower than before. What the steady state holds fixed is the *tax-adjusted* marginal product, {math}`\fFunc^{k}/\TaxComb = \rfree`; with a lower {math}`\TaxComb`, that requires a lower marginal product, which the firm reaches with a higher level of capital.
 
-Notice that the qualitative story is the same whether the change in {math}`\TaxComb` is due to a permanent reduction in the corporate tax rate (increase in {math}`\TaxFree`) or a permanent increase in the investment tax credit (reduction in {math}`\PostITC`). In either case, {math}`\q` and investment jump upward at time {math}`t` and then gradually decline back downward (though the equilibrium level of investment is higher than before the change).
+Notice that the qualitative story is the same whether the change in {math}`\TaxComb` is due to a permanent reduction in the corporate tax rate (increase in {math}`\taxFree`) or a permanent increase in the investment tax credit (reduction in {math}`\PostITC`). In either case, {math}`\q` and investment jump upward at time {math}`t` and then gradually decline back downward (though the equilibrium level of investment is higher than before the change).
 
-There is, however, one interesting distinction between a decrease in {math}`\TaxComb` due to a reduction in corporate taxes and a decrease caused by an increase in {math}`\itc`. Since {math}`\vk=\kPriceAfterITC\q=\PostITC\kPrice\q`, an increase in {math}`\itc` reduces {math}`\PostITC` and therefore reduces the equilibrium value of {math}`\vk`, while a change in {math}`\TaxFree` has no effect on equilibrium {math}`\vk`. This reflects a subtle distinction. {math}`\vk` is the after-tax marginal value of extra capital, and the equilibrium in this model will occur at the point where that marginal value is equal to the marginal cost. Changing {math}`\itc` changes that marginal cost, so it changes the equilibrium after-tax marginal value. Changing {math}`\TaxFree` does not change the marginal cost of capital, so the equilibrium *after-tax* marginal value of capital is unchanged. The marginal *product* of capital is lower after a tax cut (equilibrium {math}`\fFunc^{k}` is smaller), but that is exactly counterbalanced by the larger value of {math}`\TaxFree` so that the *after-tax* marginal product, {math}`\TaxFree\fFunc^{k}`, is unchanged in the long run by the change in {math}`\TaxFree`.
+There is, however, one interesting distinction between a decrease in {math}`\TaxComb` due to a reduction in corporate taxes and a decrease caused by an increase in {math}`\itc`. Since {math}`\vk=\kPriceAfterITC\q=\PostITC\kPrice\q`, an increase in {math}`\itc` reduces {math}`\PostITC` and therefore reduces the equilibrium value of {math}`\vk`, while a change in {math}`\taxFree` has no effect on equilibrium {math}`\vk`. This reflects a subtle distinction. {math}`\vk` is the after-tax marginal value of extra capital, and the equilibrium in this model will occur at the point where that marginal value is equal to the marginal cost. Changing {math}`\itc` changes that marginal cost, so it changes the equilibrium after-tax marginal value. Changing {math}`\taxFree` does not change the marginal cost of capital, so the equilibrium *after-tax* marginal value of capital is unchanged. The marginal *product* of capital is lower after a tax cut (equilibrium {math}`\fFunc^{k}` is smaller), but that is exactly counterbalanced by the larger value of {math}`\taxFree` so that the *after-tax* marginal product, {math}`\taxFree\fFunc^{k}`, is unchanged in the long run by the change in {math}`\taxFree`.
 
 The phase diagrams with the saddle paths before and after the corporate tax reduction and the ITC increase, together with the impulse response functions, are plotted respectively in {numref}`fig:CorporateTaxReduction` and {numref}`fig:ITCIncrease`. Note that the {math}`\vk` saddle path actually jumps *downward* after the ITC increase. This is not an error; rather, recall that {math}`\vk` reflects marginal value of a unit of capital inside the firm, and recall that the *price* of purchasing that capital has gone down. Remembering that we are assuming that capital can move in and out of the firm, this has the surprising consequence that, for the original owners of the firm, the ITC is *bad* news because it means that the capital they own has a lower value (its value is ultimately tied to the price of capital, which has gone down). For a potential new shareholder, the investment tax credit means that you can obtain ownership of a share of the firm's capital by buying the capital at the ITC-discounted price, paying the adjustment costs, then giving the capital to the firm. Thus, the ITC has the effect of increasing the absolute value of a dollar of money relative to the value of a unit of capital inside the firm. So in this special case, you should think of the ITC as something that provides a discount to purchasing shares or capital {math}`\vk`. While the new saddle path for {math}`\vk` is lower than the old one, that does not reflect the adjustment for the fact that the new capital is being purchased at a cheaper price. The dynamics of {math}`\q`, in this case, are more intuitive than those of {math}`\vk`: {math}`\q` unambiguously increases, reflecting the fact that the value of capital to the firm exceeds its new (cheaper) cost.
 
-In sum: In terms of effects on capital, the outcome from a corporate tax cut and an ITC tax cut are similar, but the analytics of {math}`\vk` are different, because the former raises the after-tax return that capital earns, {math}`\TaxFree\fFunc^{k}`, while the latter lowers the after-tax price of acquiring it, {math}`\kPriceAfterITC`.
+In sum: In terms of effects on capital, the outcome from a corporate tax cut and an ITC tax cut are similar, but the analytics of {math}`\vk` are different, because the former raises the after-tax return that capital earns, {math}`\taxFree\fFunc^{k}`, while the latter lowers the after-tax price of acquiring it, {math}`\kPriceAfterITC`.
 
 :::{figure} figures/CorporateTaxReduction.png
 :name: fig:CorporateTaxReduction
@@ -534,7 +534,7 @@ So the path of {math}`\iota` is: At {math}`t`, a discrete drop below zero; betwe
 
 A future cut in the corporate tax rate is different. It raises the after-tax return to capital without changing its price, so it works like a future increase in productivity: {math}`\vk`, {math}`\q` and {math}`\iota` all jump up at {math}`t`, and {math}`\iota` rises until {math}`t+n-1`, {math}`\vk` and {math}`\q` until {math}`t+n`.
 
-The steady-state effects on {math}`\vk` are of course determined by the same considerations as apply to the unanticipated tax cut, so they depend on whether the tax change is a drop in {math}`\TaxRte` or an increase in {math}`\itc`.
+The steady-state effects on {math}`\vk` are of course determined by the same considerations as apply to the unanticipated tax cut, so they depend on whether the tax change is a drop in {math}`\taxRte` or an increase in {math}`\itc`.
 
 (AnnouncedChanges)=
 ### Announced Changes, Solved Exactly
