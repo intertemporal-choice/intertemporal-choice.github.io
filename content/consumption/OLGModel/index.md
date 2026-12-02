@@ -19,11 +19,11 @@ The economy has the following features:
 
 4. They consume part of their first-period income and save the rest to finance their consumption when old.
 
-5. The assets of the young at the end of period {math}`t` are the source of the capital used for aggregate production in period {math}`t+1`, {math}`\KNrm_{t+1} = \PopnLvl_{t}{\aNrm}_{1,t}` where {math}`{\aNrm}_{1,t}` is the assets per young household *after* their consumption in period 1. (For convenience, we assume that there is no depreciation). Note that lower-case letters denote per-capita quantities, a convention used throughout.
+5. The assets of the young at the end of period {math}`t` are the source of the capital used for aggregate production in period {math}`t+1`, {math}`\KLvl_{t+1} = \PopnLvl_{t}{\aNrm}_{1,t}` where {math}`{\aNrm}_{1,t}` is the assets per young household *after* their consumption in period 1. (For convenience, we assume that there is no depreciation). Note that lower-case letters denote per-capita quantities, a convention used throughout.
 
-6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopnLvl_{t-1}{\aNrm}_{1,t-1} = \KNrm_{t}` (it is {math}`\PopnLvl_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KNrm_{t}` plus the interest income {math}`\rfree \KNrm_{t}`, but the {math}`\rfree \KNrm_{t}` component does not affect saving because it is part of both income and consumption.
+6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopnLvl_{t-1}{\aNrm}_{1,t-1} = \KLvl_{t}` (it is {math}`\PopnLvl_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KLvl_{t}` plus the interest income {math}`\rfree \KLvl_{t}`, but the {math}`\rfree \KLvl_{t}` component does not affect saving because it is part of both income and consumption.
 
-7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YNrm=\FFunc(\KNrm,\LNrm)` (recall that this implies that {math}`\FFunc(\KNrm,\LNrm) = \FFunc_{\LNrm}\LNrm + \FFunc_{\KNrm}\KNrm`, with {math}`\FFunc_{\LNrm}` and {math}`\FFunc_{\KNrm}` the derivatives of {math}`\FFunc` evaluated at {math}`(\KNrm,\LNrm)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
+7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YLvl=\FFunc(\KLvl,\LLvl)` (recall that this implies that {math}`\FFunc(\KLvl,\LLvl) = \FFunc_{\LLvl}\LLvl + \FFunc_{\KLvl}\KLvl`, with {math}`\FFunc_{\LLvl}` and {math}`\FFunc_{\KLvl}` the derivatives of {math}`\FFunc` evaluated at {math}`(\KLvl,\LLvl)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
 
 ## Analysis
 
@@ -32,7 +32,7 @@ Let's normalize everything by the period-{math}`t` young population {math}`\Popn
 ```{math}
 :label: eq:fFromF
 
-\fFunc(\kNrm_{t}) \equiv \FFunc(\KNrm_{t},\PopnLvl_{t})/\PopnLvl_{t} = \FFunc(\KNrm_{t}/\PopnLvl_{t},1).
+\fFunc(\kNrm_{t}) \equiv \FFunc(\KLvl_{t},\PopnLvl_{t})/\PopnLvl_{t} = \FFunc(\KLvl_{t}/\PopnLvl_{t},1).
 ```
 
 The perfect competition assumption implies that wages and net interest rates are equal to the marginal products of labor and capital, respectively:
@@ -46,7 +46,7 @@ The perfect competition assumption implies that wages and net interest rates are
 \end{aligned}
 ```
 
-To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\FFunc(\KNrm,\LNrm) = \KNrm^{\kapShare}\LNrm^{1-\kapShare} \Rightarrow \fFunc(\kNrm) = \kNrm^{\kapShare}`.
+To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\FFunc(\KLvl,\LLvl) = \KLvl^{\kapShare}\LLvl^{1-\kapShare} \Rightarrow \fFunc(\kNrm) = \kNrm^{\kapShare}`.
 
 In this case we can solve for wages and interest rates:
 
@@ -146,7 +146,7 @@ subject to the economy's aggregate resource constraint
 ```{math}
 :label: eq:Bud
 
-\underbrace{\KNrm_{t} + \FFunc(\KNrm_{t},\PopnLvl_{t})}_{\text{Sources}} = \underbrace{\KNrm_{t+1} + \PopnLvl_{t} \cNrm_{1,t} + \PopnLvl_{t-1} \cNrm_{2,t}}_{\text{Uses}}
+\underbrace{\KLvl_{t} + \FFunc(\KLvl_{t},\PopnLvl_{t})}_{\text{Sources}} = \underbrace{\KLvl_{t+1} + \PopnLvl_{t} \cNrm_{1,t} + \PopnLvl_{t-1} \cNrm_{2,t}}_{\text{Uses}}
 ```
 
 where the Hebrew letter {math}`\beth` reflects the social planner's discount factor and the planner must allocate the society's resources ("Sources") between consumption of the two generations alive at time {math}`t` and the capital stock in period {math}`t+1` ("Uses").
