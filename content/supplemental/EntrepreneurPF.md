@@ -401,7 +401,7 @@ The cost-of-adjustment function differs slightly from the [marginal q model](#se
 where {math}`\Psi` is the firm's productivity and {math}`\labor` is the labor supplied by the entrepreneur (assumed equal to 1).
 
 :::{margin}
-The code also includes the parameters {math}`\kPriceAfterITC` and {math}`\TaxFree` (respectively the investment cost after the Investment Tax Credit and the untaxed portion of earnings) in order to study the impact of tax policies. Both parameters are however assumed equal to 1 and thus the equations in the code are equivalent to the simpler ones described in this section.
+The code also includes the parameters {math}`\kPriceAfterITC` and {math}`\taxFree` (respectively the investment cost after the Investment Tax Credit and the untaxed portion of earnings) in order to study the impact of tax policies. Both parameters are however assumed equal to 1 and thus the equations in the code are equivalent to the simpler ones described in this section.
 :::
 
 The policy functions are obtained using the method of *reverse shooting*, which is based on recovering for a given {math}`k_{t+1}` and {math}`\vFirm_{t+1}(k_{t+1})` the values of {math}`k_t`, {math}`i_t` and {math}`\vFirm_{t}(k_{t})` consistent with the first order conditions and transition equations.

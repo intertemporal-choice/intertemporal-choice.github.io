@@ -39,12 +39,11 @@ project:
     '\pNotZero': '\cancel{\wp}'  # registry: (1-\pZero); uses book 0 questions 0
     '\TaxRate': 't'  # registry: \tau via \TaxRte; uses book 0 questions 0
     '\TMap': '\mathscr{T}'  # registry: \mathbb{T}; uses book 0 questions 0
-    # --- local-upstream (33): objects the registry lacks: candidates for registry rows
+    # --- local-upstream (32): objects the registry lacks: candidates for registry rows
     '\Price': '\mathsf{P}'  # uses book 190 questions 206
     '\dvdnd': 'd'  # uses book 151 questions 213
     '\q': '\koppa'  # uses book 100 questions 156
     '\riskyAlt': '\acute{\mathbf{r}}'  # uses book 82 questions 0
-    '\Tax': '\tau'  # uses book 14 questions 55
     '\adj': '\mathrm{j}'  # uses book 64 questions 0
     '\inv': 'i'  # uses book 56 questions 6
     '\kPriceAfterITC': '\mathscr{P}'  # uses book 62 questions 0
@@ -113,8 +112,7 @@ project:
     '\Hours': '\mathfrak{H}'  # uses book 2 questions 0
     '\hours': '\mathfrak{h}'  # uses book 1 questions 0
     '\Save': 'S'  # uses book 0 questions 1
-    # --- local-retire (2): objects the registry lacks: to retire (plain LaTeX or a registry macro instead)
-    '\TaxFree': '\cancel{\Tax}'  # uses book 30 questions 24
+    # --- local-retire (1): objects the registry lacks: to retire (plain LaTeX or a registry macro instead)
     '\PostITC': '\cancel{\zeta}'  # uses book 10 questions 0
     # --- local-unclassified (0): objects the registry lacks: not yet classified
     # --- aliases (106): course names for registry objects, same rendering: pure renames to retire
