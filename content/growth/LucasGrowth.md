@@ -112,8 +112,17 @@ capital accumulation equation becomes
 \begin{gathered}\begin{aligned}
   \dot{\kNrm} & =  \savRte \yNrm - (\PopnGroRte+\deprRte) \kNrm
 \\ \dot{\kNrm}/\kNrm & =  \savRte (\yNrm/\kNrm) - (\PopnGroRte+\deprRte)
-\\ & =  \savRte \PtyAgg \kNrm^{\kapShare - 1} (\labor \hCap)^{1-\kapShare}-(\PopnGroRte+\deprRte)
-\\ & =  \savRte \PtyAgg (\kNrm/\hCap)^{\kapShare-1} \labor^{1-\kapShare} -(\PopnGroRte+\deprRte).
+\end{aligned}\end{gathered}
+```
+
+and assuming there is a constant steady-state growth rate for {math}`\dot{\kNrm}/\kNrm`, {math}`\balGroEndog`,
+
+```{math}
+:label: eq:kgrowconstant
+
+\begin{gathered}\begin{aligned}
+\balGroEndog   & =  \savRte \PtyAgg \kNrm^{\kapShare - 1} (\labor \hCap)^{1-\kapShare}-(\PopnGroRte+\deprRte)
+\\ \balGroEndog + (\PopnGroRte+\deprRte)  & =  \savRte \PtyAgg (\kNrm/\hCap)^{\kapShare-1} \labor^{1-\kapShare} .
 \end{aligned}\end{gathered}
 ```
 
@@ -121,6 +130,10 @@ This equation tells us that the steady-state growth
 rate in this model (if one exists) requires a constant
 ratio of {math}`\kNrm` to {math}`\hCap`. Thus, {math}`\kNrm` and {math}`\hCap` must be growing
 at the same rate in equilibrium.
+
+:::{margin}
+Differentiate both sides by time.
+:::
 
 Further insight can be obtained by defining {math}`\PtyBroad \equiv \PtyAgg \labor^{1-\kapShare}` and
 grouping physical and human capital into a measure of "broad capital," {math}`\kBroad`:
