@@ -230,13 +230,14 @@ that for {math}`\CRRA=1` the income and substitution effects exactly offset
 each other, leaving the marginal propensity to consume out of
 wealth unchanged in response to an increase in the interest
 rate, which is why {eq}`eq:indgrow`
-collapses to {eq}`eq:Lucas-ssg` for {math}`\CRRA=1`. If consumers are very
-willing to cut current consumption in exchange for higher future
-consumption (that is, if the intertemporal elasticity of substitution
-{math}`(1/\CRRA)` is greater than 1), then the externality boosts saving
-and therefore growth. If consumers have an intertemporal elasticity
-of less than one, the income effect outweighs the substitution effect,
-saving falls, and human capital grows more slowly. In every case, physical capital, output and consumption per capita grow faster than they would without the externality.
+collapses to {eq}`eq:Lucas-ssg` for {math}`\CRRA=1`. Under the usual assumption
+that {math}`\CRRA>1`, so that the intertemporal elasticity of substitution
+{math}`1/\CRRA` is less than one, the income effect outweighs the substitution
+effect: the externality reduces saving (the time spent studying), and
+human capital grows more slowly than it would without the externality.
+Physical capital, output and consumption per capita nonetheless grow
+faster, because the rising average level of human capital raises
+everyone's productivity.
 
 :::{margin}
 The externality is the first of the failures of the welfare theorem's assumptions listed in [Decentralizing the Ramsey/Cass-Koopmans Model](#sec:DecRCK-Failures): the private return to human capital falls short of its social return, the same kind of wedge that a [tax on capital income](#sec:RCKGov-CapitalTax) drives between the private and the social return to saving in the RCK model with government.
