@@ -92,10 +92,10 @@ Mankiw's distinction, it is hard to interpret Lucas's model as being
 either about human capital accumulation or about knowledge. It can't
 be about human capital because {math}`\hCap` can be accumulated without bound,
 and without diminishing returns, neither of which makes sense for an
-individual. It can't be about generalized knowledge, because the
+individual who will eventually die. It can't be about generalized knowledge, because the
 optimization problem reflects the return for an individual, while only
 a trivial proportion of total knowledge (in Mankiw's sense) is
-contributed by any single individual.
+contributed or understood by any single individual.
 
 Given these considerations, it probably makes more sense to think of the
 model as a tool for normative than for positive analysis.
@@ -122,35 +122,20 @@ rate in this model (if one exists) requires a constant
 ratio of {math}`\kNrm` to {math}`\hCap`. Thus, {math}`\kNrm` and {math}`\hCap` must be growing
 at the same rate in equilibrium.
 
-Further insight can be obtained by rewriting the per capita production function as
-
-```{math}
-:label: eq:CRSprodfunc
-
-\begin{gathered}\begin{aligned}
-  \yNrm & =  (\PtyAgg \labor^{1-\kapShare}) \kNrm^{\kapShare} \hCap^{1-\kapShare}.
-\end{aligned}\end{gathered}
-```
-
-If we define a measure of "broad capital" as the combination
-of physical capital and human capital,
-
-```{math}
-:label: eq:Lucas-broadCap
-
-\kNrm^\kapShare \hCap^{1-\kapShare},
-```
-
-the model becomes
+Further insight can be obtained by defining {math}`\PtyBroad \equiv \PtyAgg \labor^{1-\kapShare}` and
+grouping physical and human capital into a measure of "broad capital," {math}`\kBroad`:
 
 ```{math}
 :label: eq:ak
 
-\yNrm = (\PtyAgg \labor^{1-\kapShare}) (\kNrm^\kapShare \hCap^{1-\kapShare}).
+\begin{gathered}\begin{aligned}
+  \yNrm & =  \PtyBroad \overbrace{\kNrm^{\kapShare} \hCap^{1-\kapShare}}^{\mathclap{\text{broad capital } \kBroad}}
+\\      & =  \PtyBroad \kBroad.
+\end{aligned}\end{gathered}
 ```
 
 So if {math}`\labor` is constant and if {math}`\kNrm` and {math}`\hCap` are growing at the same rate,
-then the exponent on "broad capital" is 1, and we are effectively back
+then the exponent on broad capital is 1, and we are effectively back
 at the usual [Rebelo {math}`\PtyAgg \kLvl` model](#sec:RebeloAK).
 
 The key assumption that permits this to work is the accumulation

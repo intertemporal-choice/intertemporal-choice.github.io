@@ -39,7 +39,9 @@ project:
     '\pNotZero': '\cancel{\wp}'  # registry: (1-\pZero); uses book 0 questions 0
     '\TaxRate': 't'  # registry: \tau via \TaxRte; uses book 0 questions 0
     '\TMap': '\mathscr{T}'  # registry: \mathbb{T}; uses book 0 questions 0
-    # --- local-upstream (33): objects the registry lacks: candidates for registry rows
+    # --- local-upstream (35): objects the registry lacks: candidates for registry rows
+    '\kBroad': '\widehat{\kLvl}'  # broad capital (LucasGrowth); registry row requested from econ-ark-tools 2026-12-02
+    '\PtyBroad': '\widehat{\PtyAgg}'  # A l^(1-alpha), what multiplies broad capital (LucasGrowth); registry row requested 2026-12-02
     '\Price': '\mathsf{P}'  # uses book 190 questions 206
     '\dvdnd': 'd'  # uses book 151 questions 213
     '\q': '\koppa'  # uses book 100 questions 156

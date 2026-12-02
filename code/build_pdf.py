@@ -831,14 +831,26 @@ def color_links(tex: str) -> str:
     return tex.replace("\\begin{document}", LINK_COLORS + "\\begin{document}", 1)
 
 
+# Math the site's KaTeX has built in that LaTeX needs a package for: \mathclap, which lets a brace's label overhang
+# without pushing apart what it labels (LucasGrowth's broad capital).
+MATH_PACKAGES = "\\usepackage{mathtools}\n"
+
+
+def use_mathtools(tex: str) -> str:
+    """The main file, loading mathtools just before \\begin{document}, once."""
+    if "\\usepackage{mathtools}" in tex:
+        return tex
+    return tex.replace("\\begin{document}", MATH_PACKAGES + "\\begin{document}", 1)
+
+
 def color_links_tex() -> list[str]:
     """Step 10: the PDF's links in dark blue (LINK_COLORS)."""
     main = STAGE / TEX_DIR / f"{NAME}.tex"
     tex = main.read_text()
     if "\\begin{document}" not in tex:
         return [f"{main} has no \\begin{{document}} to set the link colors before"]
-    main.write_text(color_links(tex))
-    log.info("links set in dark blue")
+    main.write_text(use_mathtools(color_links(tex)))
+    log.info("links set in dark blue; mathtools loaded")
     return []
 
 
@@ -1364,6 +1376,9 @@ def fact_label_failures() -> list[str]:
         (colored.count("\\hypersetup{linkcolor={linkblue}") != 1
          or colored.index("linkblue}, citecolor") > colored.index("\\begin{document}"),
          "the link colors are not set once, before \\begin{document}"),
+        (use_mathtools(use_mathtools(main)).count("\\usepackage{mathtools}") != 1
+         or use_mathtools(main).index("mathtools") > use_mathtools(main).index("\\begin{document}"),
+         "mathtools is not loaded once, before \\begin{document}"),
     ]
     return [msg for bad, msg in cases if bad]
 
