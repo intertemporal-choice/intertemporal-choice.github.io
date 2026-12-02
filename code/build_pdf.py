@@ -9,8 +9,10 @@ turn every cross-reference on the website into an unchecked external link that b
 whenever a page moves, so the Markdown is left alone and the fix happens here:
 
   1. stage a copy of the project in _build/pdf-src
-  2. in the staged Markdown only, rewrite each `](#fact:...)` link to the fact's anchor
-     on the site, so the export keeps it as a link; likewise each link to a label on a
+  2. in the staged Markdown only, rewrite each `](#fact:...)` link to a fact the PDF leaves
+     out to the fact's anchor on the site, so the export keeps it as a link (a link to a fact
+     the PDF has, in its Math Facts appendix, is kept inside the PDF like any link with words
+     to a label it has); likewise each link to a label on a
      page the PDF leaves out (the Supplemental Notes), which MyST would otherwise export
      as a \\ref to a label the PDF lacks, printed "??". A link with words to a label the
      PDF has, `[the golden rule](#eq:RCK-goldenRule)`, MyST would print as its number
@@ -21,7 +23,8 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
   4. in the generated LaTeX, turn each placeholder link into `\\hyperref[label]{words}`, a
      link inside the PDF that keeps its words; give each page's first heading the labels
      MyST leaves off (the page's own label, and `page:<its path on the site>`), so a link
-     to a whole page in the PDF, `\\href{/content/...}`, becomes one inside it too; check
+     to a whole page in the PDF, `\\href{/content/...}`, becomes one inside it too; give
+     each Math Facts entry its fact's label, which MyST also leaves off; check
      that every such link has its label. Then rewrite every remaining `\\href{/` to an
      absolute URL on the site, and check that each one names a page the book actually has
   5. tidy the bibliography, map each character the text font lacks (the prime in E′) to
@@ -29,7 +32,8 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
      "Note:" in small type just under it, and set each named list-table's columns ragged right at
      the widths its `:widths:` option gives, and keep each equation in the paragraph around it
      (MyST sets it apart with blank lines, so the text after it began a new, indented
-     paragraph); then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
+     paragraph), and set the links in dark blue (MyST's template sets them in black, so
+     none shows as a link); then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
      back to exports/, and fail if LaTeX's log says a character was still left out
 
 `--strict` also fails if LaTeX's log has an error, an undefined reference or citation, a
@@ -164,15 +168,21 @@ def fact_targets(root: Path) -> dict[str, str]:
     return targets
 
 
-def rewrite_fact_links(text: str, targets: dict[str, str]) -> tuple[str, int]:
-    """Point `](#fact:x)` links at the site; an unknown label is an error, not a skip."""
+def rewrite_fact_links(text: str, targets: dict[str, str], keep: frozenset[str] = frozenset()) -> tuple[str, int]:
+    """Point `](#fact:x)` links at the site, except those to a label in `keep`, which stay as they are; an unknown
+    label is an error, not a skip."""
+    count = 0
 
     def sub(m):
+        nonlocal count
         if m.group(1) not in targets:
             raise KeyError(f"link to undefined fact label {m.group(1)}")
+        if m.group(1) in keep:
+            return m.group(0)
+        count += 1
         return f"]({targets[m.group(1)]})"
 
-    return FACT_LINK.subn(sub, text)
+    return FACT_LINK.sub(sub, text), count
 
 
 def pdf_articles(config: str) -> set[str]:
@@ -349,16 +359,22 @@ def internalize_tex() -> list[str]:
             tex_files[name] = label_first_heading(tex_files[name], labels)
         except ValueError as e:
             return [f"{name}: {e}"]
+    entries = {}
+    for rel in articles:
+        if rel.endswith(".md"):
+            entries |= fact_entries((STAGE / rel).read_text())
+    failures = label_facts(tex_files, entries)
     for name, tex in tex_files.items():
         tex, n = hyperref_placeholders(tex)
         tex, m = hyperref_pages(tex, pages)
         tex_files[name] = tex
         n_words, n_pages = n_words + n, n_pages + m
-    failures = missing_labels(tex_files)
+    failures += missing_labels(tex_files)
     failures += [f"{name} still has a placeholder link" for name, tex in tex_files.items() if PLACEHOLDER in tex]
     for name, tex in tex_files.items():
         (tex_dir / name).write_text(tex)
-    log.info("links kept inside the PDF: %d with their words, %d to whole pages", n_words, n_pages)
+    log.info("links kept inside the PDF: %d with their words, %d to whole pages; facts labeled: %d",
+             n_words, n_pages, len(entries))
     return failures
 
 
@@ -483,15 +499,58 @@ def stage(root: Path) -> None:
 
 
 def rewrite_staged_facts() -> None:
-    """Step 2: point every fact link in the staged Markdown at the site."""
+    """Step 2: point each fact link in the staged Markdown whose fact the PDF leaves out at the site. A fact the
+    PDF has is linked inside it: rewrite_staged_link_words keeps the link's words and step 4 labels the fact."""
     targets = fact_targets(STAGE)
+    in_pdf = frozenset(pdf_labels(STAGE) & targets.keys())
     n_facts = 0
     for md in (STAGE / "content").rglob("*.md"):
-        text, n = rewrite_fact_links(md.read_text(), targets)
+        text, n = rewrite_fact_links(md.read_text(), targets, keep=in_pdf)
         if n:
             md.write_text(text)
             n_facts += n
-    log.info("fact links pointed at the site: %d", n_facts)
+    log.info("fact links pointed at the site: %d (facts the PDF has: %d, linked inside it)", n_facts, len(in_pdf))
+
+
+# A fact's entry in the Math Facts appendix: its label, then a `{div}` holding an admonition (`{note}`, `{tip}`,
+# `{hint}`, ...) titled "Fact: <Name>", which
+# the PDF prints as \textbf{Fact: <Name>} with no label of its own, so step 4 puts the label there.
+FACT_ENTRY = re.compile(r"^\((fact:[^)\s]+)\)=[ \t]*\n:{3,}\{div\}[^\n]*\n:{3,}\{[a-z]+\}[ \t]*(Fact:[^\n]*?)[ \t]*$",
+                        re.MULTILINE)
+
+
+def fact_entries(text: str) -> dict[str, str]:
+    """Each fact entry's title in a page's text, mapped to its label."""
+    return {m.group(2): m.group(1) for m in FACT_ENTRY.finditer(text)}
+
+
+# A fact's title as the PDF prints it; MyST may abbreviate part of it, "Fact: \acrshort{crra}Lim" for "Fact: CRRALim".
+FACT_TITLE_TEX = re.compile(r"\\textbf\{(Fact:(?:[^{}]|\{[^{}]*\})*)\}")
+
+
+def title_key(title: str) -> str:
+    """A fact title's letters and digits, lower case, with an abbreviation `\\acrshort{x}` read as x."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\\acrshort\{([^}]*)\}", r"\1", title).lower())
+
+
+def label_facts(tex_files: dict[str, str], entries: dict[str, str]) -> list[str]:
+    """Put each fact's label on its entry, \\phantomsection\\label{fact:x} just before \\textbf{Fact: Name}, in
+    place in `tex_files`; each title must print exactly once."""
+    printed: dict[str, list[tuple[str, int]]] = {}
+    for name, tex in tex_files.items():
+        for m in FACT_TITLE_TEX.finditer(tex):
+            printed.setdefault(title_key(m.group(1)), []).append((name, m.start()))
+    failures, inserts = [], []
+    for title, label in entries.items():
+        where = printed.get(title_key(title), [])
+        if len(where) != 1:
+            failures.append(f"fact {label}: its title {title!r} prints {len(where)} times, not once")
+            continue
+        inserts.append((*where[0], label))
+    for name, start, label in sorted(inserts, key=lambda x: (x[0], -x[1])):  # from the end, so offsets hold
+        tex = tex_files[name]
+        tex_files[name] = tex[:start] + f"\\phantomsection\\label{{{label}}}" + tex[start:]
+    return failures
 
 
 def absolutize_tex() -> list[str]:
@@ -759,6 +818,30 @@ def ragged_tables_tex() -> list[str]:
     return []
 
 
+# MyST's template sets every link in black (colorlinks with linkcolor, citecolor and urlcolor black), so a reader can't
+# see that a cross-reference, citation or URL is a link. Chris, 2026-12-02, chose dark blue for all three.
+LINK_COLORS = ("\\definecolor{linkblue}{rgb}{0.0, 0.0, 0.55}\n"
+               "\\hypersetup{linkcolor={linkblue}, citecolor={linkblue}, urlcolor={linkblue}}\n")
+
+
+def color_links(tex: str) -> str:
+    """The main file, with the links' colors set just before \\begin{document}, after the template's own, once."""
+    if LINK_COLORS in tex:
+        return tex
+    return tex.replace("\\begin{document}", LINK_COLORS + "\\begin{document}", 1)
+
+
+def color_links_tex() -> list[str]:
+    """Step 10: the PDF's links in dark blue (LINK_COLORS)."""
+    main = STAGE / TEX_DIR / f"{NAME}.tex"
+    tex = main.read_text()
+    if "\\begin{document}" not in tex:
+        return [f"{main} has no \\begin{{document}} to set the link colors before"]
+    main.write_text(color_links(tex))
+    log.info("links set in dark blue")
+    return []
+
+
 # A paragraph that an equation interrupts goes on after it. MyST's export puts a blank line before and after every
 # display equation, and in LaTeX a blank line ends a paragraph: the equation opened a paragraph of its own and the text
 # after it started a new, indented one. Chris, 2026-12-02: "Since it is part of the same paragraph that began before
@@ -881,7 +964,8 @@ def build_steps(root: Path) -> list[str]:
     rewrite_staged_link_words()
     if run(["myst", "build", "--pdf"], STAGE, root / MYST_LOG):
         return [f"myst build --pdf failed; see {MYST_LOG}"]
-    return internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex() or ragged_tables_tex() or equations_in_paragraphs_tex() or compile_and_copy(root)
+    return (internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex()
+            or ragged_tables_tex() or equations_in_paragraphs_tex() or color_links_tex() or compile_and_copy(root))
 
 
 def raises_key_error(fn, *args) -> bool:
@@ -1253,6 +1337,37 @@ def equation_failures() -> list[str]:
     return failures
 
 
+def fact_label_failures() -> list[str]:
+    """Failures of rewrite_fact_links's keep, fact_entries, label_facts and color_links."""
+    targets = {"fact:a": "https://site/m#fact-a", "fact:b": "https://site/m#fact-b"}
+    text, n = rewrite_fact_links("[A](#fact:a) and [B](#fact:b)", targets, keep=frozenset({"fact:a"}))
+    md = ("(fact:mathfactslist)=\n# Math Facts\n\n(fact:ruleof72)=\n::::{div}\n:::{hint} Fact: RuleOf72\n\nText.\n:::\n"
+          "::::\n\n(fact:two)=\n::::{div}\n:::{note} Fact: Two\n")
+    entries = fact_entries(md)
+    tex = {"f.tex": "\\begin{framed}\n\\textbf{Fact: RuleOf72}\\\\\nText.\n\\end{framed}\n\\textbf{Fact: Two}\\\\\n"}
+    missing = label_facts(tex, entries)
+    abbreviated = {"g.tex": "\\textbf{Fact: \\acrshort{crra}Lim}\\\\\n"}
+    missing += label_facts(abbreviated, {"Fact: CRRALim": "fact:crralim"})
+    if "\\label{fact:crralim}\\textbf{Fact: \\acrshort{crra}Lim}" not in abbreviated["g.tex"]:
+        missing.append(f"a title MyST abbreviated was not labeled: {abbreviated}")
+    twice = label_facts({"f.tex": "\\textbf{Fact: Two}\\textbf{Fact: Two}"}, {"Fact: Two": "fact:two"})
+    main = "\\hypersetup{\n  colorlinks,\n  linkcolor={black}\n}\n\\begin{document}\nx\n"
+    colored = color_links(color_links(main))
+    cases = [
+        ((text, n) != ("[A](#fact:a) and [B](https://site/m#fact-b)", 1),
+         f"a link to a fact the PDF has was rewritten, or one it lacks was not: {text!r} ({n})"),
+        (entries != {"Fact: RuleOf72": "fact:ruleof72", "Fact: Two": "fact:two"}, f"fact entries misread: {entries}"),
+        (missing or "\\phantomsection\\label{fact:ruleof72}\\textbf{Fact: RuleOf72}" not in tex["f.tex"]
+         or "\\label{fact:two}\\textbf{Fact: Two}" not in tex["f.tex"], f"facts not labeled: {missing} {tex}"),
+        (not twice, "a fact title printed twice was accepted"),
+        (not label_facts({"f.tex": "nothing"}, {"Fact: Gone": "fact:gone"}), "a fact title the PDF lacks was accepted"),
+        (colored.count("\\hypersetup{linkcolor={linkblue}") != 1
+         or colored.index("linkblue}, citecolor") > colored.index("\\begin{document}"),
+         "the link colors are not set once, before \\begin{document}"),
+    ]
+    return [msg for bad, msg in cases if bad]
+
+
 def latex_failures() -> list[str]:
     """--strict must pass a clean log and catch each kind of problem, an error in either form included."""
     clean = ("This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023)\n"
@@ -1277,7 +1392,7 @@ def self_test() -> bool:
     """Every rewrite and check must act on input it is supposed to act on."""
     failures = (fact_failures() + web_only_failures() + margin_failures() + link_words_failures() + title_label_failures() + href_failures()
                 + url_failures() + clear_failures() + bib_failures() + glyph_failures() + notes_under_failures()
-                + ragged_tables_failures() + equation_failures() + latex_failures())
+                + ragged_tables_failures() + equation_failures() + fact_label_failures() + latex_failures())
     for f in failures:
         log.error("SELF-TEST FAIL: %s", f)
     log.info("self-test %s", "FAILED" if failures else "passed")
