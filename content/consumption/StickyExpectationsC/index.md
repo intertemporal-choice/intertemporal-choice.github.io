@@ -12,13 +12,13 @@ parameters can be changed there and the figures redrawn; open it in [Colab](http
 Consider a consumer subject to the dynamic budget constraint
 
 ```{math}
-\bLev_{t+1} = (\bLev_{t}+\yLev_{t}-\cLev_{t})\Rfree
+\bLvl_{t+1} = (\bLvl_{t}+\yLvl_{t}-\cLvl_{t})\Rfree
 ```
 
-where {math}`\bLev_{t}` is beginning-of-period bank balances, {math}`\yLev_{t}` is current labor income, and {math}`\Rfree=(1+\rfree)` is the constant interest factor. Actual labor income {math}`\yLev` is permanent labor income {math}`\pLvl` modified by a transitory shock factor {math}`\tranShkEmp`:
+where {math}`\bLvl_{t}` is beginning-of-period bank balances, {math}`\yLvl_{t}` is current labor income, and {math}`\Rfree=(1+\rfree)` is the constant interest factor. Actual labor income {math}`\yLvl` is permanent labor income {math}`\pLvl` modified by a transitory shock factor {math}`\tranShkEmp`:
 
 ```{math}
-\yLev_{t+1} = \pLvl_{t+1} \tranShkEmp_{t+1}
+\yLvl_{t+1} = \pLvl_{t+1} \tranShkEmp_{t+1}
 ```
 
 where {math}`\Ex_{t}[\tranShkEmp_{t+n}]=1~\forall~n>0`. Permanent labor income grows by a predictable factor {math}`\WGroFac` from period to period, subject to a mean-one permanent shock {math}`\psi`:
@@ -30,7 +30,7 @@ where {math}`\Ex_{t}[\tranShkEmp_{t+n}]=1~\forall~n>0`. Permanent labor income g
 so that the expected present discounted value of permanent labor income ("human wealth") for an infinite-horizon consumer is
 
 ```{math}
-\hLev_{t} = \left(\frac{\pLvl_{t}}{1-\WGroFac/\Rfree}\right).
+\hLvl_{t} = \left(\frac{\pLvl_{t}}{1-\WGroFac/\Rfree}\right).
 ```
 
 We carry permanent shocks throughout what follows. The simpler model without them is the restriction {math}`\psi_{t+1}=1~\forall~t`, under which permanent income grows deterministically as {math}`\pLvl_{t+1} = \WGroFac \pLvl_{t}`; because {math}`\hat{\Psi}_{t+1} \equiv \Psi_{t+1}-1` is then zero, every {math}`\hat{\Psi}` term drops out of the expressions derived below. Both cases are therefore covered by the general expressions.
@@ -40,10 +40,10 @@ We will assume that the consumer behaves according to the consumption rule
 ```{math}
 :label: eq:DeatonPIH
 
-\cLev_{t} = \underbrace{(\bLev_{t}+(\tranShkEmp_{t}-1)\pLvl_{t}+\hLev_{t})}_{\equiv \wAllLev_{t}}\underbrace{(\rfree/\Rfree)}_{\equiv \MPC},
+\cLvl_{t} = \underbrace{(\bLvl_{t}+(\tranShkEmp_{t}-1)\pLvl_{t}+\hLvl_{t})}_{\equiv \oLvl_{t}}\underbrace{(\rfree/\Rfree)}_{\equiv \MPC},
 ```
 
-where {math}`\MPC` is the "marginal propensity to consume" out of overall wealth {math}`\wAllLev`.
+where {math}`\MPC` is the "marginal propensity to consume" out of overall wealth {math}`\oLvl`.
 
 :::{margin}
 This is the optimal consumption function, with {math}`\Rfree \DiscFac = 1`, for a consumer with quadratic utility ({cite:t}`hallRandomWalk`) or with CRRA utility and perfect foresight who anticipates {math}`\tranShkEmp_{t+n}=\permShkInd_{t+n}=1~\forall~n>0`. The [consumption function](#sec:ConsumptionFunction) section derives it under quadratic utility, and the [perfect foresight CRRA](#sec:PerfForesightCRRA) section in the CRRA case. {cite:t}`deatonUnderstandingC` argues that the "Permanent Income Hypothesis" should be **defined** as the hypothesis that consumption is determined according to {eq}`eq:DeatonPIH`; but this differs sharply from {cite:t}`friedmanATheory`'s definition, and has not become universally accepted.
@@ -54,13 +54,13 @@ Under these circumstances, the [random walk](#sec:RandomWalk) section shows that
 ```{math}
 :label: eq:StickyE-rwc
 
-\Delta \cLev_{t+1} = \error_{t+1}, \quad \Ex_{t}[\error_{t+n}] = 0 ~\forall~n>0.
+\Delta \cLvl_{t+1} = \error_{t+1}, \quad \Ex_{t}[\error_{t+n}] = 0 ~\forall~n>0.
 ```
 
 Now assume that the economy is populated by a set of measure one of consumers indexed by a superscript {math}`i` distributed uniformly along the unit interval. Per capita values of all variables, designated by the upper case, are the integral over all individuals in the economy, as in the [Aggregation](#sec:Aggregation) appendix, so that
 
 ```{math}
-\CLev_{t} = \int_{0}^{1} \cLev_{t}^{i} di = \int_{0}^{1} (\rfree/\Rfree)  \wAllLev_{t}^{i} di = \WAllLev_{t} \MPC.
+\CLvl_{t} = \int_{0}^{1} \cLvl_{t}^{i} di = \int_{0}^{1} (\rfree/\Rfree)  \oLvl_{t}^{i} di = \OLvl_{t} \MPC.
 ```
 
 This equation implies that an aggregate version of equation {eq}`eq:StickyE-rwc` holds,
@@ -70,12 +70,12 @@ The crucial feature of the model that allows us to aggregate analytically is the
 :::
 
 ```{math}
-\Delta \CLev_{t+1} = \error_{t+1}.
+\Delta \CLvl_{t+1} = \error_{t+1}.
 ```
 
 In principle, we could allow each individual in this economy to experience a different transitory and permanent shock from every other individual in each period. However, for our purposes it is useful to assume that everyone experiences the same shocks in a given period; that is {math}`\tranShkEmp_{t}^{i}=\TranShkEmp_{t}~\forall~t` and {math}`\psi_{t}^{i} = \Psi_{t}~\forall~t`.
 
-Assuming (here and henceforth) that the growth factor for permanent income is {math}`\WGroFac=1`, the figures below show the path of consumption and bank balances (the solid dots) for an economy populated by omniscient consumers who in periods {math}`t-n` for {math}`n>0` had experienced {math}`\TranShkEmp_{t-n}=\Psi_{t-n}=1`; that is, this economy has had no shocks to income in the past. (For convenience, the consumer is assumed to have arrived in period {math}`t` with {math}`\BLev_{t}=0`). In period {math}`t` the consumer draws {math}`\TranShkEmp_{t}=2` and {math}`\Psi_{t}=1`; thereafter {math}`\Psi_{t+n}=\TranShkEmp_{t+n}=1`. The figures show {math}`\CLev_{t-2},\CLev_{t-1},\CLev_{t},\Ex_{t}[\CLev_{t+1}],\Ex_{t}[\CLev_{t+2}],\ldots` and the corresponding values for {math}`\BLev`.
+Assuming (here and henceforth) that the growth factor for permanent income is {math}`\WGroFac=1`, the figures below show the path of consumption and bank balances (the solid dots) for an economy populated by omniscient consumers who in periods {math}`t-n` for {math}`n>0` had experienced {math}`\TranShkEmp_{t-n}=\Psi_{t-n}=1`; that is, this economy has had no shocks to income in the past. (For convenience, the consumer is assumed to have arrived in period {math}`t` with {math}`\BLvl_{t}=0`). In period {math}`t` the consumer draws {math}`\TranShkEmp_{t}=2` and {math}`\Psi_{t}=1`; thereafter {math}`\Psi_{t+n}=\TranShkEmp_{t+n}=1`. The figures show {math}`\CLvl_{t-2},\CLvl_{t-1},\CLvl_{t},\Ex_{t}[\CLvl_{t+1}],\Ex_{t}[\CLvl_{t+2}],\ldots` and the corresponding values for {math}`\BLvl`.
 
 :::{margin}
 (StickyExpectationsC-FigureNotebook)=
@@ -86,7 +86,7 @@ This chapter's figures are drawn by its [figure notebook](StickyExpectationsC.ip
 :name: fig:aftershock
 :class: note-under
 
-Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
+Path of {math}`\CLvl` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
 
 [[live version]](#StickyExpectationsC-FigureNotebook)
 :::
@@ -95,7 +95,7 @@ Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consum
 :name: fig:epidshock
 :class: note-under
 
-Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
+Path of {math}`\BLvl` after a shock {math}`\TranShkEmp_{t}=2`, Omniscient Consumers
 
 [[live version]](#StickyExpectationsC-FigureNotebook)
 :::
@@ -117,17 +117,17 @@ and each period's updaters are chosen randomly such that a constant proportion {
 \int_{0}^{1} \pi^{i}_{\tau} di = \Pi ~\forall~\tau.
 ```
 
-It will also be convenient to define the date of consumer {math}`i`'s most recent update; we call this object {math}`\tau^{i}_{t}`. We designate the value of a variable {math}`\bullet` at date {math}`t` for a consumer who last updated his expectations at date {math}`t-n` by {math}`\bullet_{t|=t-n}`, where the part of the subscript following {math}`|` indicates criteria that must be matched by the consumer's (or group's) {math}`\tau`. To illustrate, consider a consumer who updated his expectations most recently in period {math}`t-3` so that {math}`n(i)=3`. This consumer's actual consumption in period {math}`t` will be {math}`\cLev^{i}_{t} = \cLev_{t-3|=t-3}`, the level of consumption that was chosen in period {math}`t-3` given beliefs at that time.
+It will also be convenient to define the date of consumer {math}`i`'s most recent update; we call this object {math}`\tau^{i}_{t}`. We designate the value of a variable {math}`\bullet` at date {math}`t` for a consumer who last updated his expectations at date {math}`t-n` by {math}`\bullet_{t|=t-n}`, where the part of the subscript following {math}`|` indicates criteria that must be matched by the consumer's (or group's) {math}`\tau`. To illustrate, consider a consumer who updated his expectations most recently in period {math}`t-3` so that {math}`n(i)=3`. This consumer's actual consumption in period {math}`t` will be {math}`\cLvl^{i}_{t} = \cLvl_{t-3|=t-3}`, the level of consumption that was chosen in period {math}`t-3` given beliefs at that time.
 
 We are assuming that the probability of adjusting one's expectations is independent of the level of income or wealth; therefore, the average levels of wealth and income among those consumers who adjust their expectations this period will be the same as the average levels of wealth and income in the economy as a whole. This independence assumption is crucial for aggregation: it ensures that the subset of consumers who update in any period is representative of the population.
 
 We need a notation to represent sets of consumers defined by the period of their most recent update. We denote such a set by the condition on {math}`\tau^{i}_{t}`; for example, the set of consumers whose most recent update, as of date {math}`t`, was prior to period {math}`t-1` would be {math}`\mathcal{T} = \{\tau^{i}_{t} < t-1\}`. We denote the per-capita value of a variable {math}`\bullet`, among consumers in a set {math}`\mathcal{T}` as of date {math}`t`, by {math}`\bullet_{t|\mathcal{T}}`. Dropping the {math}`i` superscripts to reduce clutter, per-capita consumption among households who have updated in period {math}`t` is therefore
 
 ```{math}
-\CLev_{t|\tau_{t}=t} = \Pi^{-1} \int_{0}^{1} \pi_{t} \cLev_{t} di.
+\CLvl_{t|\tau_{t}=t} = \Pi^{-1} \int_{0}^{1} \pi_{t} \cLvl_{t} di.
 ```
 
-Dropping the {math}`i` superscript for notational simplicity, the level of consumption per capita that would prevail if all consumers were to update in period {math}`t` is {math}`\CLev_{t|=t} = \int_{0}^{1} \cLev_{t|=t} di`. But since the set of consumers who updated was randomly selected from the population, the average level of consumption-per-capita for the updaters must equal the average level of consumption-per-capita that would characterize the population as a whole if everyone in the economy were to update. This is the key step that allows aggregation to work analytically.
+Dropping the {math}`i` superscript for notational simplicity, the level of consumption per capita that would prevail if all consumers were to update in period {math}`t` is {math}`\CLvl_{t|=t} = \int_{0}^{1} \cLvl_{t|=t} di`. But since the set of consumers who updated was randomly selected from the population, the average level of consumption-per-capita for the updaters must equal the average level of consumption-per-capita that would characterize the population as a whole if everyone in the economy were to update. This is the key step that allows aggregation to work analytically.
 
 In periods when expectations are not updated, the consumer continues to spend the same amount as in the most recent period when his expectations **were** updated. If the economy is large the proportion of consumers who update their expectations every period will be {math}`\Pi`. Average consumption among those who are not updating in the current period (for whom {math}`1-\pi_{t}=1`) is then
 
@@ -136,11 +136,11 @@ This makes sense because under the {cite:t}`hallRandomWalk` assumptions the expe
 :::
 
 :::{margin}
-For consumers who are not updating at date {math}`t`, {math}`\cLev_{t} > 0` but {math}`\pi_{t} = 0`, so the integral produces the sum of consumption among only those {math}`i` who are updating in period {math}`t`.
+For consumers who are not updating at date {math}`t`, {math}`\cLvl_{t} > 0` but {math}`\pi_{t} = 0`, so the integral produces the sum of consumption among only those {math}`i` who are updating in period {math}`t`.
 :::
 
 ```{math}
-\CLev_{t|\tau_{t} < t} = (1-\Pi)^{-1} \int_{0}^{1} (1-\pi_{t}) \cLev_{t} di = \CLev_{t-1}
+\CLvl_{t|\tau_{t} < t} = (1-\Pi)^{-1} \int_{0}^{1} (1-\pi_{t}) \cLvl_{t} di = \CLvl_{t-1}
 ```
 
 because consumption per capita among those who are not updating in the current period is (by assumption) identical to their consumption per capita in the prior period, which must match aggregate consumption per capita in the prior period because the set who do **not** update today is randomly selected from the {math}`t-1` population.
@@ -151,8 +151,8 @@ Now note that
 :label: eq:DCtp1
 
 \begin{aligned}
-\CLev_{t+1} & = \Pi \CLev_{t+1|\tau_{t+1}=t+1} + (1-\Pi) \overbrace{\CLev_{t+1|\tau_{t+1}<t+1}}^{=\CLev_{t}},
-\\ \Delta \CLev_{t+1} & = \Pi (\CLev_{t+1|\tau_{t+1}=t+1}-\CLev_{t|\tau_{t}=t}) + (1-\Pi) \Delta \CLev_{t}
+\CLvl_{t+1} & = \Pi \CLvl_{t+1|\tau_{t+1}=t+1} + (1-\Pi) \overbrace{\CLvl_{t+1|\tau_{t+1}<t+1}}^{=\CLvl_{t}},
+\\ \Delta \CLvl_{t+1} & = \Pi (\CLvl_{t+1|\tau_{t+1}=t+1}-\CLvl_{t|\tau_{t}=t}) + (1-\Pi) \Delta \CLvl_{t}
 \end{aligned}
 ```
 
@@ -162,9 +162,9 @@ and
 :label: eq:DCvsCmC
 
 \begin{aligned}
-\CLev_{t} & = \Pi \CLev_{t|\tau_{t}=t} + (1-\Pi) \CLev_{t-1},
-\\ \Delta \CLev_{t} & = \Pi (\CLev_{t|\tau_{t}=t}-\CLev_{t-1}) = \Pi (\CLev_{t|\tau_{t}=t}-\CLev_{t}+\CLev_{t}-\CLev_{t-1}),
-\\ (1-\Pi) \Delta \CLev_{t} & = \Pi (\CLev_{t|\tau_{t}=t}-\CLev_{t})
+\CLvl_{t} & = \Pi \CLvl_{t|\tau_{t}=t} + (1-\Pi) \CLvl_{t-1},
+\\ \Delta \CLvl_{t} & = \Pi (\CLvl_{t|\tau_{t}=t}-\CLvl_{t-1}) = \Pi (\CLvl_{t|\tau_{t}=t}-\CLvl_{t}+\CLvl_{t}-\CLvl_{t-1}),
+\\ (1-\Pi) \Delta \CLvl_{t} & = \Pi (\CLvl_{t|\tau_{t}=t}-\CLvl_{t})
 \end{aligned}
 ```
 
@@ -174,20 +174,20 @@ while, defining {math}`\hat{\TranShkEmp}=\TranShkEmp-1` and {math}`\hat{\Psi}=\P
 :label: eq:DCtp1Gtp1
 
 \begin{aligned}
-\CLev_{t+1|\tau_{t+1}=t+1} & = \left(\overbrace{(\BLev_{t}+\hat{\TranShkEmp}_{t}-\CLev_{t})\Rfree}^{=\BLev_{t+1}}+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}
-\\ \CLev_{t+1|\tau_{t+1}=t+1} & = \left((\BLev_{t}+\hat{\TranShkEmp}_{t}-\CLev_{t}+\CLev_{t|\tau_{t}=t}-\CLev_{t|\tau_{t}=t})\Rfree+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}
-\\ & = \underbrace{\left((\BLev_{t}+\hat{\TranShkEmp}_{t}-\CLev_{t|\tau_{t}=t})\Rfree+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}}_{=\Ex_{t}[\CLev_{t+1|\tau_{t}=t}]+\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}}+(\CLev_{t|\tau_{t}=t}-\CLev_{t})\Rfree\MPC
-\\ & = \CLev_{t|\tau_{t}=t}+\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}+(\CLev_{t|\tau_{t}=t}-\CLev_{t})\MPC \Rfree
+\CLvl_{t+1|\tau_{t+1}=t+1} & = \left(\overbrace{(\BLvl_{t}+\hat{\TranShkEmp}_{t}-\CLvl_{t})\Rfree}^{=\BLvl_{t+1}}+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}
+\\ \CLvl_{t+1|\tau_{t+1}=t+1} & = \left((\BLvl_{t}+\hat{\TranShkEmp}_{t}-\CLvl_{t}+\CLvl_{t|\tau_{t}=t}-\CLvl_{t|\tau_{t}=t})\Rfree+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}
+\\ & = \underbrace{\left((\BLvl_{t}+\hat{\TranShkEmp}_{t}-\CLvl_{t|\tau_{t}=t})\Rfree+\hat{\TranShkEmp}_{t+1}\right)\MPC+1+\hat{\Psi}_{t+1}}_{=\Ex_{t}[\CLvl_{t+1|\tau_{t}=t}]+\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}}+(\CLvl_{t|\tau_{t}=t}-\CLvl_{t})\Rfree\MPC
+\\ & = \CLvl_{t|\tau_{t}=t}+\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}+(\CLvl_{t|\tau_{t}=t}-\CLvl_{t})\MPC \Rfree
 \end{aligned}
 ```
 
-where {eq}`eq:DCtp1Gtp1` follows its predecessor since, among consumers who have updated in period {math}`t`, the random walk proposition says that {math}`\Ex_{t}[\CLev_{t+1|\tau_{t}=t}]=\CLev_{t,\tau_{t}=t}`. Subtracting {math}`\CLev_{t|\tau_{t}=t}` from both sides of {eq}`eq:DCtp1Gtp1` and substituting the result into {eq}`eq:DCtp1`, and using {eq}`eq:DCvsCmC` to substitute for {math}`\Pi(\CLev_{t|\tau_{t}=t}-\CLev_{t})`, yields
+where {eq}`eq:DCtp1Gtp1` follows its predecessor since, among consumers who have updated in period {math}`t`, the random walk proposition says that {math}`\Ex_{t}[\CLvl_{t+1|\tau_{t}=t}]=\CLvl_{t,\tau_{t}=t}`. Subtracting {math}`\CLvl_{t|\tau_{t}=t}` from both sides of {eq}`eq:DCtp1Gtp1` and substituting the result into {eq}`eq:DCtp1`, and using {eq}`eq:DCvsCmC` to substitute for {math}`\Pi(\CLvl_{t|\tau_{t}=t}-\CLvl_{t})`, yields
 ```{math}
 \begin{aligned}
-\Delta \CLev_{t+1} & = (1-\Pi) \Delta \CLev_{t}+
-\underbrace{\Pi (\CLev_{t|\tau_{t}=t}-\CLev_{t})}_{=(1-\Pi)\Delta \CLev_{t}}\underbrace{\Rfree\MPC}_{=\rfree} + \underbrace{\Pi\left(\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}\right)}_{\equiv \xi_{t+1}}
-\\ & = (1-\Pi) \Delta \CLev_{t}+ (1-\Pi) \rfree \Delta \CLev_{t} + \xi_{t+1}
-\\ & = (1-\Pi) \Rfree \Delta \CLev_{t} + \xi_{t+1}
+\Delta \CLvl_{t+1} & = (1-\Pi) \Delta \CLvl_{t}+
+\underbrace{\Pi (\CLvl_{t|\tau_{t}=t}-\CLvl_{t})}_{=(1-\Pi)\Delta \CLvl_{t}}\underbrace{\Rfree\MPC}_{=\rfree} + \underbrace{\Pi\left(\hat{\TranShkEmp}_{t+1}\MPC+\hat{\Psi}_{t+1}\right)}_{\equiv \xi_{t+1}}
+\\ & = (1-\Pi) \Delta \CLvl_{t}+ (1-\Pi) \rfree \Delta \CLvl_{t} + \xi_{t+1}
+\\ & = (1-\Pi) \Rfree \Delta \CLvl_{t} + \xi_{t+1}
 \end{aligned}
 ```
 
@@ -201,7 +201,7 @@ Consider the case of a positive shock of size {math}`\hat{\TranShkEmp}_{t}=1`, a
 :name: fig:StickyExpectationsCc
 :class: note-under
 
-Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
+Path of {math}`\CLvl` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
 
 [[live version]](#StickyExpectationsC-FigureNotebook)
 :::
@@ -210,7 +210,7 @@ Path of {math}`\CLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectatio
 :name: fig:StickyExpectationsCb
 :class: note-under
 
-Path of {math}`\BLev` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
+Path of {math}`\BLvl` after a shock {math}`\TranShkEmp_{t}=2`; Sticky Expectations in Red/Gray
 
 [[live version]](#StickyExpectationsC-FigureNotebook)
 :::
@@ -222,32 +222,32 @@ If the model derived here could be taken literally, it would suggest estimating 
 ```{math}
 :label: eq:eststick
 
-\Delta \CLev_{t+1} = \alpha_{0}+\alpha_{1} \Delta \CLev_{t} + \varepsilon_{t+1}
+\Delta \CLvl_{t+1} = \alpha_{0}+\alpha_{1} \Delta \CLvl_{t} + \varepsilon_{t+1}
 ```
 
 and interpreting the coefficient {math}`\alpha_{1}` as a measure of {math}`\Rfree (1-\Pi)`.
 
-However, if there is potential measurement error in {math}`\CLev_{t}` the coefficient obtained from estimating {eq}`eq:eststick` would be biased toward zero for standard errors-in-variables reasons (just as regressing consumption on actual income yields a downward-biased estimate of the response of consumption to permanent income), which means that the estimate of {math}`\Pi` would be biased toward 1 (i.e. the omniscient model in which everyone adjusts all the time). Under these circumstances, direct estimation of {eq}`eq:eststick` would not be a reliable way to estimate {math}`\Pi`.
+However, if there is potential measurement error in {math}`\CLvl_{t}` the coefficient obtained from estimating {eq}`eq:eststick` would be biased toward zero for standard errors-in-variables reasons (just as regressing consumption on actual income yields a downward-biased estimate of the response of consumption to permanent income), which means that the estimate of {math}`\Pi` would be biased toward 1 (i.e. the omniscient model in which everyone adjusts all the time). Under these circumstances, direct estimation of {eq}`eq:eststick` would not be a reliable way to estimate {math}`\Pi`.
 
 For estimation methods that get around this problem see {cite:t}`som07`, {cite:t}`cssIntlStickyC`, {cite:t}`cosHousingWealth`. Those papers consistently find that the proportion of updaters is about {math}`\Pi=0.25` per quarter, so that the serial correlation of "true" consumption growth is about {math}`(1-\Pi)=0.75` per quarter.
 
 ## Appendix
 
-This appendix provides additional derivations and notation useful for simulating the model. One way of interpreting consumers' behavior in this model is to attribute to them the beliefs that would rationalize their actions. Define {math}`\WAllLev` as the level of wealth (human and nonhuman) that the consumer perceives. Then the Deaton definition of the permanent income hypothesis is that
+This appendix provides additional derivations and notation useful for simulating the model. One way of interpreting consumers' behavior in this model is to attribute to them the beliefs that would rationalize their actions. Define {math}`\OLvl` as the level of wealth (human and nonhuman) that the consumer perceives. Then the Deaton definition of the permanent income hypothesis is that
 
 ```{math}
-\CLevBF_{t} = \WAllLev_{t} \MPC
+\CLvl_{t} = \OLvl_{t} \MPC
 ```
 
-and the reason consumption follows a random walk is that {math}`\MPC=(\rfree/\Rfree)` is precisely the amount that ensures that {math}`\Ex_{t}[\WAllLev_{t+1}] = \WAllLev_{t}`.
+and the reason consumption follows a random walk is that {math}`\MPC=(\rfree/\Rfree)` is precisely the amount that ensures that {math}`\Ex_{t}[\OLvl_{t+1}] = \OLvl_{t}`.
 
-Writing the "believed" level of wealth as {math}`\bar{\WAllLev}`, we could then interpret the failure of the sticky expectations consumer to change his consumption during the period of nonupdating as reflecting his optimal forecast that, in the absence of further information, {math}`\bar{\WAllLev}_{t+1} = \bar{\WAllLev}_{t+2} + ... = \WAllLev_{t}`.
+Writing the "believed" level of wealth as {math}`\bar{\OLvl}`, we could then interpret the failure of the sticky expectations consumer to change his consumption during the period of nonupdating as reflecting his optimal forecast that, in the absence of further information, {math}`\bar{\OLvl}_{t+1} = \bar{\OLvl}_{t+2} + ... = \OLvl_{t}`.
 
 To pursue this interpretation, it is useful to write the budget constraint more explicitly, as before; start with the constraint in levels, then decompose variables into ratios to permanent income (nonbold variables) and the level of permanent income:
 
 ```{math}
 \begin{aligned}
-\BLevBF_{t+1} & = \ALevBF_{t} \Rfree_{t+1}
+\BLvl_{t+1} & = \ALvl_{t} \Rfree_{t+1}
 \\  \BNrm_{t+1}P_{t+1} & = \ANrm_{t}P_{t} \Rfree_{t+1}
 \\  \BNrm_{t+1} & = \ANrm_{t} \underbrace{(\Rfree_{t+1}/\WGroFac_{t+1})}_{\equiv \Rnorm_{t+1}}
 \end{aligned}
@@ -261,7 +261,7 @@ First we examine the case where neither {math}`\Rfree` nor {math}`\WGroFac` can 
 
 ```{math}
 \begin{aligned}
-\bar{\BLevBF}_{t+1} & = \Pi \BLevBF_{t+1} + (1-\Pi) \bar{\ALevBF}_{t} \Rfree
+\bar{\BLvl}_{t+1} & = \Pi \BLvl_{t+1} + (1-\Pi) \bar{\ALvl}_{t} \Rfree
 \\ \bar{\BNrm}_{t+1}\bar{P}_{t+1} & = \Pi \BNrm_{t+1}P_{t+1} + (1-\Pi) \bar{\ANrm}_{t}\bar{P}_{t} \Rfree
 \\ \bar{\BNrm}_{t+1} & = \Pi \BNrm_{t+1}\underbrace{(P_{t+1}/\bar{P}_{t+1})}_{\equiv Q_{t+1}} + (1-\Pi)\bar{\ANrm}_{t} \underbrace{(\Rfree/\WGroFac \bar{\hat{\Psi}}_{t+1})}_{\equiv \bar{\Rnorm}_{t+1}}
 \end{aligned}
@@ -296,9 +296,9 @@ so that
 
 ```{math}
 \begin{aligned}
-\bar{\HLev}_{t} & = \hNrm \bar{P}_{t}
-\\ \HLev_{t} & = \hNrm P_{t}
-\\ \bar{\HLev}_{t+1} & = \left(\Pi Q_{t+1} + (1-\Pi)/\bar{\Psi}_{t+1} \right) \hNrm \bar{P}_{t+1}
+\bar{\HLvl}_{t} & = \hNrm \bar{P}_{t}
+\\ \HLvl_{t} & = \hNrm P_{t}
+\\ \bar{\HLvl}_{t+1} & = \left(\Pi Q_{t+1} + (1-\Pi)/\bar{\Psi}_{t+1} \right) \hNrm \bar{P}_{t+1}
 \end{aligned}
 ```
 
@@ -324,7 +324,7 @@ Suppose, for example, that through period {math}`x` there have been only {math}`
 
 ```{math}
 \begin{aligned}
-\bar{\BLevBF}^{j}_{t+1} & = \ALevBF^{j}_{t} \Rfree^{j}
+\bar{\BLvl}^{j}_{t+1} & = \ALvl^{j}_{t} \Rfree^{j}
 \\ \bar{\BNrm}^{j}_{t+1}\bar{P}^{j}_{t+1} & = \bar{\ANrm}^{j}_{t}\bar{P}^{j}_{t} \Rfree^{j}
 \\ \bar{\BNrm}^{j}_{t+1} & = \bar{\ANrm}^{j}_{t} \underbrace{(\Rfree^{j}/\WGroFac^{j} \bar{\Psi}^{j}_{t+1})}^{j}_{\equiv \bar{\Rnorm}^{j}}
 \\ \bar{P}^{j}_{t+1} & = \bar{P}^{j} \WGroFac^{j}

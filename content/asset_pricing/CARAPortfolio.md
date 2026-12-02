@@ -4,7 +4,7 @@
 Consider a consumer with Constant Absolute Risk Aversion
 utility
 {math}`\uFunc(\cNrm) = -\CARA^{-1} e^{-\alpha \cNrm_{}}`, with assets
-{math}`\aLev_{T-1}` who is deciding how much to invest in a risky security that
+{math}`\aNrm_{T-1}` who is deciding how much to invest in a risky security that
 will earn a normally distributed stochastic return factor {math}`\Risky_{T} \sim
 \mathcal{N}(\Risky,\sigma^{2})` versus a safe asset that will earn return factor
 {math}`\Rfree < \Risky` (the risky asset gets a bold font because you must be a bold person to invest in a risky asset!).
@@ -22,8 +22,8 @@ of resources. If the consumer invests an absolute amount of money \${math}`\Stoc
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \cNrm_{T} & =  \Stocks \Risky_{T}+( \aLev_{T-1}-\Stocks)\Rfree  \\
-         & =   \aLev_{T-1}\Rfree + (\Risky_{T}-\Rfree)\Stocks
+        \cNrm_{T} & =  \Stocks \Risky_{T}+( \aNrm_{T-1}-\Stocks)\Rfree  \\
+         & =   \aNrm_{T-1}\Rfree + (\Risky_{T}-\Rfree)\Stocks
 \end{aligned}\end{gathered}
 ```
 
@@ -33,10 +33,10 @@ where {math}`\Risky_{T}-\Rfree` is the "excess return" realized in period {math}
 :label: eq:CARA-exputil
 
 \begin{gathered}\begin{aligned}
-        \Ex_{T-1}[\uFunc(\cNrm_{T})] & =  \Ex_{T-1}[-\CARA^{-1}e^{-\alpha( \aLev_{T-1}\Rfree+(\Risky_{T}-\Rfree)\Stocks)}]
-\\ & =  -\CARA^{-1}e^{-\alpha( \aLev_{T-1}\Rfree)} \Ex_{T-1}[e^{-\alpha(\Risky_{T}-\Rfree)\Stocks}]
-\\ & =  -\CARA^{-1}e^{-\alpha( \aLev_{T-1}\Rfree)} e^{-\alpha\Stocks(\Risky-\Rfree)+(\alpha\Stocks)^{2}\sigma^{2}/2}
-\\ & =  -\CARA^{-1} e^{-\alpha( \aLev_{T-1}\Rfree)}
+        \Ex_{T-1}[\uFunc(\cNrm_{T})] & =  \Ex_{T-1}[-\CARA^{-1}e^{-\alpha( \aNrm_{T-1}\Rfree+(\Risky_{T}-\Rfree)\Stocks)}]
+\\ & =  -\CARA^{-1}e^{-\alpha( \aNrm_{T-1}\Rfree)} \Ex_{T-1}[e^{-\alpha(\Risky_{T}-\Rfree)\Stocks}]
+\\ & =  -\CARA^{-1}e^{-\alpha( \aNrm_{T-1}\Rfree)} e^{-\alpha\Stocks(\Risky-\Rfree)+(\alpha\Stocks)^{2}\sigma^{2}/2}
+\\ & =  -\CARA^{-1} e^{-\alpha( \aNrm_{T-1}\Rfree)}
 e^{-\alpha(\Stocks(\Risky-\Rfree)-\alpha\Stocks^{2}\sigma^{2}/2)}
 \end{aligned}\end{gathered}
 ```
@@ -66,7 +66,7 @@ the greater is the risk, the less the consumer wants to invest in the
 risky asset, while the greater is the expected excess return, the more
 the consumer wants to invest. Note, however, that the model
 implausibly says that the dollar amount invested in the risky asset
-does not depend on the total dollar amount of resources {math}`\aLev_{T-1}`.
+does not depend on the total dollar amount of resources {math}`\aNrm_{T-1}`.
 So, Warren Buffett and Homer Simpson should have the same dollar
 holdings of the risky asset! If Buffett is richer than Simpson, Buffett's
 extra wealth is held in the safe form. Not very plausible. (That is why

@@ -13,26 +13,26 @@ The economy has the following features:
 
 1. Two generations are alive at any point in time, the young (age 1) and old (age 2). A period is a generation, taken to be 36 years, so annual rates compound. Since {math}`2 \times 36 = 72`, the [rule of 72](#fact:ruleof72) does the compounding in your head: a rate of {math}`x` percent a year multiplies a quantity by about {math}`2^{x/2}` over a generation. Population growth of 1 percent a year makes each generation about {math}`\sqrt{2} \approx 1.41` times as large as the last (exactly {math}`1.01^{36} \approx 1.43`), and a discount factor of 0.96 a year, discounting at about 4 percent a year, is about {math}`2^{-2} = 1/4` a period (exactly {math}`0.96^{36} \approx 0.23`).
 
-2. The size of the *young* generation in period {math}`t` is given by {math}`\PopLev_{t}=\PopLev_{0}\PopGroFac^{t}` (note that {math}`\PopLev` denotes only the young population, not the entire population, and this formula assumes constant population growth since time 0).
+2. The size of the *young* generation in period {math}`t` is given by {math}`\PopnLvl_{t}=\PopnLvl_{0}\PopGroFac^{t}` (note that {math}`\PopnLvl` denotes only the young population, not the entire population, and this formula assumes constant population growth since time 0).
 
 3. Households work only in the first period of life, earning the wage {math}`\Wage_{1,t}`. They earn no income in the second period of life ({math}`\Wage_{2,t+1}=0`).
 
 4. They consume part of their first-period income and save the rest to finance their consumption when old.
 
-5. The assets of the young at the end of period {math}`t` are the source of the capital used for aggregate production in period {math}`t+1`, {math}`\KNrm_{t+1} = \PopLev_{t}{\aLev}_{1,t}` where {math}`{\aLev}_{1,t}` is the assets per young household *after* their consumption in period 1. (For convenience, we assume that there is no depreciation). Note that lower-case letters denote per-capita quantities, a convention used throughout.
+5. The assets of the young at the end of period {math}`t` are the source of the capital used for aggregate production in period {math}`t+1`, {math}`\KNrm_{t+1} = \PopnLvl_{t}{\aNrm}_{1,t}` where {math}`{\aNrm}_{1,t}` is the assets per young household *after* their consumption in period 1. (For convenience, we assume that there is no depreciation). Note that lower-case letters denote per-capita quantities, a convention used throughout.
 
-6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopLev_{t-1}{\aLev}_{1,t-1} = \KNrm_{t}` (it is {math}`\PopLev_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KNrm_{t}` plus the interest income {math}`\rfree \KNrm_{t}`, but the {math}`\rfree \KNrm_{t}` component does not affect saving because it is part of both income and consumption.
+6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopnLvl_{t-1}{\aNrm}_{1,t-1} = \KNrm_{t}` (it is {math}`\PopnLvl_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KNrm_{t}` plus the interest income {math}`\rfree \KNrm_{t}`, but the {math}`\rfree \KNrm_{t}` component does not affect saving because it is part of both income and consumption.
 
 7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YNrm=\FFunc(\KNrm,\LNrm)` (recall that this implies that {math}`\FFunc(\KNrm,\LNrm) = \FFunc_{\LNrm}\LNrm + \FFunc_{\KNrm}\KNrm`, with {math}`\FFunc_{\LNrm}` and {math}`\FFunc_{\KNrm}` the derivatives of {math}`\FFunc` evaluated at {math}`(\KNrm,\LNrm)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
 
 ## Analysis
 
-Let's normalize everything by the period-{math}`t` young population {math}`\PopLev_{t}`, writing normalized variables in lower case. Thus the per-young-capita aggregate production function becomes
+Let's normalize everything by the period-{math}`t` young population {math}`\PopnLvl_{t}`, writing normalized variables in lower case. Thus the per-young-capita aggregate production function becomes
 
 ```{math}
 :label: eq:fFromF
 
-\fFunc(\kLev_{t}) \equiv \FFunc(\KNrm_{t},\PopLev_{t})/\PopLev_{t} = \FFunc(\KNrm_{t}/\PopLev_{t},1).
+\fFunc(\kNrm_{t}) \equiv \FFunc(\KNrm_{t},\PopnLvl_{t})/\PopnLvl_{t} = \FFunc(\KNrm_{t}/\PopnLvl_{t},1).
 ```
 
 The perfect competition assumption implies that wages and net interest rates are equal to the marginal products of labor and capital, respectively:
@@ -41,42 +41,42 @@ The perfect competition assumption implies that wages and net interest rates are
 :label: eq:rEqfp
 
 \begin{aligned}
-\Wage_{t} & = \fFunc(\kLev_{t}) - \kLev_{t}\fFunc^{\prime}(\kLev_{t}), \\
-\rfree_{t} & = \fFunc^{\prime}(\kLev_{t}).
+\Wage_{t} & = \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}), \\
+\rfree_{t} & = \fFunc^{\prime}(\kNrm_{t}).
 \end{aligned}
 ```
 
-To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\FFunc(\KNrm,\LNrm) = \KNrm^{\kapShare}\LNrm^{1-\kapShare} \Rightarrow \fFunc(\kLev) = \kLev^{\kapShare}`.
+To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\FFunc(\KNrm,\LNrm) = \KNrm^{\kapShare}\LNrm^{1-\kapShare} \Rightarrow \fFunc(\kNrm) = \kNrm^{\kapShare}`.
 
 In this case we can solve for wages and interest rates:
 
 ```{math}
 \begin{aligned}
-\Wage_{t} & = (1-\kapShare) \kLev^{\kapShare}_{t} \\
-\rfree_{t} & = \kapShare \kLev^{\kapShare-1}_{t}.
+\Wage_{t} & = (1-\kapShare) \kNrm^{\kapShare}_{t} \\
+\rfree_{t} & = \kapShare \kNrm^{\kapShare-1}_{t}.
 \end{aligned}
 ```
 
 The individual's maximization problem yields the Euler equation ({math}`\Rfree = 1+\rfree`; despite its lower case, {math}`\rfree` is not a per-capita quantity):
 
 ```{math}
-\uFunc^{\prime}(\cLev_{1,t}) = \DiscFac \Rfree_{t+1} \uFunc^{\prime}(\cLev_{2,t+1}).
+\uFunc^{\prime}(\cNrm_{1,t}) = \DiscFac \Rfree_{t+1} \uFunc^{\prime}(\cNrm_{2,t+1}).
 ```
 
-Now let's assume that utility is logarithmic, {math}`\CRRA = 1`. With no income when old, a change in the interest rate does not revalue the young's human wealth, all of which is their current wage, and with logarithmic utility its income and substitution effects cancel (see [the Fisher two-period model](#sec:2PeriodLCModel)); so the young save the same share of their wage, {math}`\Wage_{1,t} = \Wage_{t}`, whatever the interest rate. (With {math}`\CRRA \neq 1`, saving would depend on {math}`\Rfree_{t+1}`, which depends on {math}`\kLev_{t+1}` itself, and the accumulation equation would be implicit.) Beginning with consumption in levels and then moving to per-capita, this implies
+Now let's assume that utility is logarithmic, {math}`\CRRA = 1`. With no income when old, a change in the interest rate does not revalue the young's human wealth, all of which is their current wage, and with logarithmic utility its income and substitution effects cancel (see [the Fisher two-period model](#sec:2PeriodLCModel)); so the young save the same share of their wage, {math}`\Wage_{1,t} = \Wage_{t}`, whatever the interest rate. (With {math}`\CRRA \neq 1`, saving would depend on {math}`\Rfree_{t+1}`, which depends on {math}`\kNrm_{t+1}` itself, and the accumulation equation would be implicit.) Beginning with consumption in levels and then moving to per-capita, this implies
 
 ```{math}
 :label: eq:ktp1
 
 \begin{aligned}
-\cLev_{1,t} & = \frac{\Wage_{1,t} + \overbrace{\Wage_{2,t+1}}^{=0}/\Rfree_{t+1}}{1+\DiscFac} = \frac{\Wage_{1,t}}{1+\DiscFac} \\
-{\aLev}_{1,t} & = \Wage_{1,t}-\cLev_{1,t} = \Wage_{1,t}(1-1/(1+\DiscFac)) = \Wage_{1,t}(\DiscFac/(1+\DiscFac)) = (1-\kapShare) \kLev_{t}^{\kapShare}\left(\frac{\DiscFac}{1+\DiscFac}\right) \\
-\overbrace{\kLev_{t+1}}^{={\aLev}_{1,t}/\PopGroFac} & = \kLev_{t}^{\kapShare}\left[\frac{(1-\kapShare)\DiscFac}{\PopGroFac(1+\DiscFac)}\right] \\
-\frac{d\kLev_{t+1}}{d\kLev_{t}} & = \kLev_{t}^{\kapShare-1}\left[\frac{\kapShare (1-\kapShare) \DiscFac}{\PopGroFac(1+\DiscFac)}\right].
+\cNrm_{1,t} & = \frac{\Wage_{1,t} + \overbrace{\Wage_{2,t+1}}^{=0}/\Rfree_{t+1}}{1+\DiscFac} = \frac{\Wage_{1,t}}{1+\DiscFac} \\
+{\aNrm}_{1,t} & = \Wage_{1,t}-\cNrm_{1,t} = \Wage_{1,t}(1-1/(1+\DiscFac)) = \Wage_{1,t}(\DiscFac/(1+\DiscFac)) = (1-\kapShare) \kNrm_{t}^{\kapShare}\left(\frac{\DiscFac}{1+\DiscFac}\right) \\
+\overbrace{\kNrm_{t+1}}^{={\aNrm}_{1,t}/\PopGroFac} & = \kNrm_{t}^{\kapShare}\left[\frac{(1-\kapShare)\DiscFac}{\PopGroFac(1+\DiscFac)}\right] \\
+\frac{d\kNrm_{t+1}}{d\kNrm_{t}} & = \kNrm_{t}^{\kapShare-1}\left[\frac{\kapShare (1-\kapShare) \DiscFac}{\PopGroFac(1+\DiscFac)}\right].
 \end{aligned}
 ```
 
-The steady-state will be the point where {math}`\kLev_{t+1}=\kLev_{t}`. For convenience, define a constant
+The steady-state will be the point where {math}`\kNrm_{t+1}=\kNrm_{t}`. For convenience, define a constant
 
 ```{math}
 \mathcal{Q} = \frac{(1-\kapShare) \DiscFac}{\PopGroFac(1+\DiscFac)},
@@ -85,19 +85,19 @@ The steady-state will be the point where {math}`\kLev_{t+1}=\kLev_{t}`. For conv
 allowing us to rewrite {eq}`eq:ktp1` as
 
 ```{math}
-\kLev_{t+1} = \mathcal{Q} \kLev_{t}^{\kapShare}.
+\kNrm_{t+1} = \mathcal{Q} \kNrm_{t}^{\kapShare}.
 ```
 
-Then the steady-state will be the point where {math}`\kLev_{t+1}=\kLev_{t}=\bar{\kLev}`
+Then the steady-state will be the point where {math}`\kNrm_{t+1}=\kNrm_{t}=\bar{\kNrm}`
 
 ```{math}
 \begin{aligned}
-\bar{\kLev} & = \mathcal{Q} \bar{\kLev}^{\kapShare} \\
-\bar{\kLev} & = \mathcal{Q}^{1/(1-\kapShare)}.
+\bar{\kNrm} & = \mathcal{Q} \bar{\kNrm}^{\kapShare} \\
+\bar{\kNrm} & = \mathcal{Q}^{1/(1-\kapShare)}.
 \end{aligned}
 ```
 
-Dynamics of the model can be analyzed using a simple figure relating the capital stock per capita in period {math}`t+1` to that in period {math}`t`. The solid locus is a graph of equation {eq}`eq:ktp1`. We depict the 45 degree line because it indicates the set of "steady-state" points where {math}`\kLev_{t+1}=\kLev_{t}` and thus any intersection of the 45 degree line with the function {math}`\gFunc` that {eq}`eq:ktp1` defines, {math}`\kLev_{t+1} = \gFunc(\kLev_{t})`, indicates a steady-state of the model. One is at {math}`\kLev = 0`: an economy with no capital stays there, but any positive amount of capital grows away from it.
+Dynamics of the model can be analyzed using a simple figure relating the capital stock per capita in period {math}`t+1` to that in period {math}`t`. The solid locus is a graph of equation {eq}`eq:ktp1`. We depict the 45 degree line because it indicates the set of "steady-state" points where {math}`\kNrm_{t+1}=\kNrm_{t}` and thus any intersection of the 45 degree line with the function {math}`\gFunc` that {eq}`eq:ktp1` defines, {math}`\kNrm_{t+1} = \gFunc(\kNrm_{t})`, indicates a steady-state of the model. One is at {math}`\kNrm = 0`: an economy with no capital stays there, but any positive amount of capital grows away from it.
 
 :::{margin}
 (OLGModel-FigureNotebook)=
@@ -113,9 +113,9 @@ Convergence of OLG Economy to Steady State
 Note: With a capital share of a third, a discount factor of 0.96 a year and population growth of 1 percent a year, a generation being 36 years. [[live version]](#OLGModel-FigureNotebook)
 :::
 
-The experiment traced out in the figure is as follows. We start the economy in period {math}`t=0` with capital per capita of {math}`\kLev_{0}`, which, from {eq}`eq:ktp1`, implies a certain value {math}`\kLev_{1}` for capital in period {math}`t+1=1`. Now think about period 1 becoming {math}`t` and period 2 becoming {math}`t+1`. To find the level of capital the model implies for period {math}`t+1=2`, we find the point on the 45 degree line that corresponds to {math}`\kLev_{1}`, then go vertically up from there to the curve, which gives {math}`\kLev_{t+1}=\kLev_{2}`. When the same set of gyrations is repeated the result is that the level of capital converges to the steady-state level {math}`\bar{\kLev}`.
+The experiment traced out in the figure is as follows. We start the economy in period {math}`t=0` with capital per capita of {math}`\kNrm_{0}`, which, from {eq}`eq:ktp1`, implies a certain value {math}`\kNrm_{1}` for capital in period {math}`t+1=1`. Now think about period 1 becoming {math}`t` and period 2 becoming {math}`t+1`. To find the level of capital the model implies for period {math}`t+1=2`, we find the point on the 45 degree line that corresponds to {math}`\kNrm_{1}`, then go vertically up from there to the curve, which gives {math}`\kNrm_{t+1}=\kNrm_{2}`. When the same set of gyrations is repeated the result is that the level of capital converges to the steady-state level {math}`\bar{\kNrm}`.
 
-The steady state is stable: there the slope of the accumulation curve, the last line of {eq}`eq:ktp1`, is {math}`\kapShare`, less than one. In logs, {math}`\log \kLev_{t+1} - \log \bar{\kLev} = \kapShare(\log \kLev_{t} - \log \bar{\kLev})`, so each generation closes the fraction {math}`1-\kapShare` of the remaining gap: two thirds, with a capital share of a third, so that two generations take the economy most of the way to its steady state.
+The steady state is stable: there the slope of the accumulation curve, the last line of {eq}`eq:ktp1`, is {math}`\kapShare`, less than one. In logs, {math}`\log \kNrm_{t+1} - \log \bar{\kNrm} = \kapShare(\log \kNrm_{t} - \log \bar{\kNrm})`, so each generation closes the fraction {math}`1-\kapShare` of the remaining gap: two thirds, with a capital share of a third, so that two generations take the economy most of the way to its steady state.
 
 ## Social Optimum
 
@@ -128,7 +128,7 @@ As a preliminary, let's define the lifetime utility experienced by the young gen
 ```{math}
 :label: eq:lifeUtil
 
-\vLev_{t} = \uFunc(\cLev_{1,t})+\DiscFac \uFunc(\cLev_{2,t+1}).
+\vNrm_{t} = \uFunc(\cNrm_{1,t})+\DiscFac \uFunc(\cNrm_{2,t+1}).
 ```
 
 Suppose our definition of optimality reflects the choices that would be made by a benevolent social planner who maximizes a social welfare function of the form
@@ -138,7 +138,7 @@ The old at time {math}`t` are generation {math}`t-1`, so the planner weights the
 :::
 
 ```{math}
-\VLev_{t} = \beth^{-1}\DiscFac \uFunc(\cLev_{2,t}) + \sum_{j=0}^{\infty} \beth^{j} \vLev_{t+j}
+\VNrm_{t} = \beth^{-1}\DiscFac \uFunc(\cNrm_{2,t}) + \sum_{j=0}^{\infty} \beth^{j} \vNrm_{t+j}
 ```
 
 subject to the economy's aggregate resource constraint
@@ -146,7 +146,7 @@ subject to the economy's aggregate resource constraint
 ```{math}
 :label: eq:Bud
 
-\underbrace{\KNrm_{t} + \FFunc(\KNrm_{t},\PopLev_{t})}_{\text{Sources}} = \underbrace{\KNrm_{t+1} + \PopLev_{t} \cLev_{1,t} + \PopLev_{t-1} \cLev_{2,t}}_{\text{Uses}}
+\underbrace{\KNrm_{t} + \FFunc(\KNrm_{t},\PopnLvl_{t})}_{\text{Sources}} = \underbrace{\KNrm_{t+1} + \PopnLvl_{t} \cNrm_{1,t} + \PopnLvl_{t-1} \cNrm_{2,t}}_{\text{Uses}}
 ```
 
 where the Hebrew letter {math}`\beth` reflects the social planner's discount factor and the planner must allocate the society's resources ("Sources") between consumption of the two generations alive at time {math}`t` and the capital stock in period {math}`t+1` ("Uses").
@@ -156,7 +156,7 @@ The idea is that the social planner cares about every generation's lifetime happ
 It is possible to show (using methods not described in this section; see {cite:t}`blanchard&fischer:text` for details) that the socially optimal steady state is characterized by the equation
 
 ```{math}
-1+\fFunc^{\prime}(\bar{\kLev}^{*}) = \PopGroFac \beth^{-1}
+1+\fFunc^{\prime}(\bar{\kNrm}^{*}) = \PopGroFac \beth^{-1}
 ```
 
 In the case of our Cobb-Douglas production function, this becomes
@@ -165,15 +165,15 @@ In the case of our Cobb-Douglas production function, this becomes
 :label: eq:OLG-planner-steady-state
 
 \begin{aligned}
-(\bar{\kLev}^{*})^{\kapShare-1}\kapShare & = \PopGroFac \beth^{-1} - 1 \\
-\bar{\kLev}^{*} & = \left(\frac{\PopGroFac \beth^{-1} - 1}{\kapShare}\right)^{1/(\kapShare-1)}.
+(\bar{\kNrm}^{*})^{\kapShare-1}\kapShare & = \PopGroFac \beth^{-1} - 1 \\
+\bar{\kNrm}^{*} & = \left(\frac{\PopGroFac \beth^{-1} - 1}{\kapShare}\right)^{1/(\kapShare-1)}.
 \end{aligned}
 ```
 
 Comparing this to the outcome that will actually arise,
 
 ```{math}
-\bar{\kLev} = \left(\frac{\PopGroFac(1+\DiscFac)}{(1-\kapShare) \DiscFac}\right)^{1/(\kapShare-1)},
+\bar{\kNrm} = \left(\frac{\PopGroFac(1+\DiscFac)}{(1-\kapShare) \DiscFac}\right)^{1/(\kapShare-1)},
 ```
 
 our point is that there is no particular relationship between the socially optimal outcome and the actual equilibrium outcome that will arise if the social planner is not involved. The actual outcome could have too little capital or too much, and there is no reason to expect it to be the "right" amount.
@@ -187,7 +187,7 @@ To examine Pareto efficiency, start by dividing the aggregate resource constrain
 ```{math}
 :label: eq:OLG-resources-per-worker
 
-\kLev_{t} + \fFunc(\kLev_{t}) = \PopGroFac \kLev_{t+1} + \cLev_{1,t} + \cLev_{2,t}/\PopGroFac
+\kNrm_{t} + \fFunc(\kNrm_{t}) = \PopGroFac \kNrm_{t+1} + \cNrm_{1,t} + \cNrm_{2,t}/\PopGroFac
 ```
 
 Define an index of aggregate per capita consumption as
@@ -195,16 +195,16 @@ Define an index of aggregate per capita consumption as
 ```{math}
 :label: eq:OLG-consumption-index
 
-\cLev_{t} = \cLev_{1,t} + \cLev_{2,t}/\PopGroFac
+\cNrm_{t} = \cNrm_{1,t} + \cNrm_{2,t}/\PopGroFac
 ```
 
-In steady state, {math}`\kLev_{t+1}=\kLev_{t}=\bar{\kLev}`, so if {math}`\bar{\cLev}` is the steady-state level of {math}`\cLev_{t}` then the resource constraint implies
+In steady state, {math}`\kNrm_{t+1}=\kNrm_{t}=\bar{\kNrm}`, so if {math}`\bar{\cNrm}` is the steady-state level of {math}`\cNrm_{t}` then the resource constraint implies
 
 ```{math}
 \begin{aligned}
-\bar{\kLev} + \fFunc(\bar{\kLev}) & = \PopGroFac \bar{\kLev} + \bar{\cLev} \\
-\fFunc(\bar{\kLev}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\bar{\kLev}+\bar{\cLev} \\
-\fFunc(\bar{\kLev})-\popGroRte \bar{\kLev} & = \bar{\cLev}
+\bar{\kNrm} + \fFunc(\bar{\kNrm}) & = \PopGroFac \bar{\kNrm} + \bar{\cNrm} \\
+\fFunc(\bar{\kNrm}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\bar{\kNrm}+\bar{\cNrm} \\
+\fFunc(\bar{\kNrm})-\popGroRte \bar{\kNrm} & = \bar{\cNrm}
 \end{aligned}
 ```
 
@@ -212,30 +212,30 @@ In steady state, {math}`\kLev_{t+1}=\kLev_{t}=\bar{\kLev}`, so if {math}`\bar{\c
 The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` is the population's growth factor and {math}`\lnat` is the natural log, so {math}`\PopnGroRte = \log \PopnGroFac`. In discrete time, where the population grows by the factor {math}`\PopnGroFac` a period, {math}`\PopnGroRte` stands for the net rate {math}`\PopnGroFac-1`, which it approximates when growth is slow.
 :::
 
-Now consider the effects of a change in {math}`\bar{\kLev}` on {math}`\bar{\cLev}`:
+Now consider the effects of a change in {math}`\bar{\kNrm}` on {math}`\bar{\cNrm}`:
 
 ```{math}
-\left(\frac{d \bar{\cLev}}{d \bar{\kLev}}\right) = \fFunc^{\prime}(\bar{\kLev})-\popGroRte.
+\left(\frac{d \bar{\cNrm}}{d \bar{\kNrm}}\right) = \fFunc^{\prime}(\bar{\kNrm})-\popGroRte.
 ```
 
-There exists a {math}`\bar{\kLev}` which maximizes per-capita steady-state consumption:
+There exists a {math}`\bar{\kNrm}` which maximizes per-capita steady-state consumption:
 
 ```{math}
-\max_{\bar{\kLev}} ~ \fFunc(\bar{\kLev}) - \popGroRte \bar{\kLev}
+\max_{\bar{\kNrm}} ~ \fFunc(\bar{\kNrm}) - \popGroRte \bar{\kNrm}
 ```
 
 whose solution is obtained from the FOC
 
 ```{math}
 \begin{aligned}
-\kapShare \bar{\kLev}^{\kapShare-1} & = \popGroRte \\
-\bar{\kLev}^{**} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
+\kapShare \bar{\kNrm}^{\kapShare-1} & = \popGroRte \\
+\bar{\kNrm}^{**} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
 \end{aligned}
 ```
 
-and note that this means that for {math}`\bar{\kLev} > \bar{\kLev}^{**}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\bar{\kLev}^{**}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\bar{\cLev}/d\bar{\kLev} < 0` beyond {math}`\bar{\kLev}^{**}`. Every generation can be made better off.
+and note that this means that for {math}`\bar{\kNrm} > \bar{\kNrm}^{**}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\bar{\kNrm}^{**}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\bar{\cNrm}/d\bar{\kNrm} < 0` beyond {math}`\bar{\kNrm}^{**}`. Every generation can be made better off.
 
-Since {math}`\rfree = \fFunc^{\prime}(\bar{\kLev})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\bar{\kLev}) = \kapShare\bar{\kLev}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
+Since {math}`\rfree = \fFunc^{\prime}(\bar{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\bar{\kNrm}) = \kapShare\bar{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
 
 :::{margin}
 In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income that falls with age](#sec:BFH-FallingIncome) is a second route to an interest rate below the growth rate.
@@ -249,13 +249,13 @@ In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income 
 
 With the calibration of {numref}`fig:OLGModelDynamics`, it is 4.5 percent a year, against population growth of 1 percent. Over a generation, by the rule of 72, that is an interest factor of about {math}`2^{4.5/2} \approx 4.8` (exactly 4.83), against a population growth factor of about 1.41: the economy is dynamically efficient by a wide margin, with capital only 4 percent of the golden rule's. Inefficiency takes very patient households, a low capital share and fast population growth together, and {cite:t}`amszDynamicEfficiency` find that actual economies are dynamically efficient. Dynamic inefficiency is the condition under which pay-as-you-go [Social Security](#sec:SocSecAndKAccum) can make every generation better off, and under which [bubbles](#sec:Bubbles) can last.
 
-Note further that there is actually a {math}`\bar{\kLev}` so large that consumption would have to be zero:
+Note further that there is actually a {math}`\bar{\kNrm}` so large that consumption would have to be zero:
 
 ```{math}
 \begin{aligned}
-\bar{\kLev}^{\kapShare} & = \popGroRte \bar{\kLev} \\
-\bar{\kLev}^{\kapShare-1} & = \popGroRte \\
-\bar{\kLev} & = \popGroRte^{1/(\kapShare-1)}.
+\bar{\kNrm}^{\kapShare} & = \popGroRte \bar{\kNrm} \\
+\bar{\kNrm}^{\kapShare-1} & = \popGroRte \\
+\bar{\kNrm} & = \popGroRte^{1/(\kapShare-1)}.
 \end{aligned}
 ```
 
@@ -265,9 +265,9 @@ The figure of gross and net output, {numref}`fig:fnkBoth`, illustrates both poin
 :name: fig:fnkBoth
 :class: note-under
 
-Gross and Net Per Capita Output as a Function of {math}`\kLev`
+Gross and Net Per Capita Output as a Function of {math}`\kNrm`
 
-Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\bar{\kLev}^{**}`. [[live version]](#OLGModel-FigureNotebook)
+Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\bar{\kNrm}^{**}`. [[live version]](#OLGModel-FigureNotebook)
 :::
 
 Both figures are drawn by this chapter's [figure notebook](OLGModel.ipynb), which also redraws them with sliders for the capital share, patience and population growth, and adds the introduction of a pay-as-you-go [Social Security](#sec:SocSecAndKAccum) system; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=OLGModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/OLGModel/OLGModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/OLGModel/OLGModel.ipynb).

@@ -14,7 +14,7 @@ Furthermore, a version of a variable without a subscript should be interpreted a
 :::{note} Fact: CRRALim
 
 $$
-\lim_{\CRRA \rightarrow 1} \left(\frac{\cLev^{1-\CRRA}-1}{1-\CRRA}\right) = \log \cLev
+\lim_{\CRRA \rightarrow 1} \left(\frac{\cNrm^{1-\CRRA}-1}{1-\CRRA}\right) = \log \cNrm
 $$
 :::
 ::::
@@ -27,13 +27,13 @@ Given recent decrees of the relevant authorities, the circumflex may need to be 
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uFunc^{\prime}(\cLev) & =  \cLev^{-\CRRA},
+  \uFunc^{\prime}(\cNrm) & =  \cNrm^{-\CRRA},
 \end{aligned}\end{gathered}
 ```
 
-and {math}`\lim_{\CRRA \rightarrow 1} \cLev^{-\CRRA} = 1/\cLev` but {math}`\int (1/\cLev) = \log c`.
+and {math}`\lim_{\CRRA \rightarrow 1} \cNrm^{-\CRRA} = 1/\cNrm` but {math}`\int (1/\cNrm) = \log c`.
 
-Thus, we can conclude that as {math}`\CRRA \rightarrow 1`, the behavior of the consumer with {math}`\uFunc(\cLev)=\cLev^{1-\CRRA}/(1-\CRRA)` becomes identical to the behavior of a consumer with {math}`\uFunc(\cLev)=\log c`.
+Thus, we can conclude that as {math}`\CRRA \rightarrow 1`, the behavior of the consumer with {math}`\uFunc(\cNrm)=\cNrm^{1-\CRRA}/(1-\CRRA)` becomes identical to the behavior of a consumer with {math}`\uFunc(\cNrm)=\log c`.
 
 :::{margin}
 Recall that *behavior* is not affected by adding a constant to the utility function ...
