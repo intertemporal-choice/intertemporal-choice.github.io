@@ -293,10 +293,10 @@ Note: Aggregate consumption {math}`\CNrm` against the capital stock {math}`\kNrm
 (sec:BFH-Debt)=
 ## Government Debt
 
-Now add a government, which spends {math}`\GovSpend` per unit of time and pays for it with lump-sum taxes of {math}`\TaxLev` per person or by issuing debt {math}`\Debt`, on which it pays the interest rate {math}`\rfree`. As in [the RCK model with government](#sec:RCKGov-Debt), its dynamic budget constraint is
+Now add a government, which spends {math}`\GovSpend` per unit of time and pays for it with lump-sum taxes of {math}`\TaxLvl` per person or by issuing debt {math}`\Debt`, on which it pays the interest rate {math}`\rfree`. As in [the RCK model with government](#sec:RCKGov-Debt), its dynamic budget constraint is
 
 ```{math}
-\dot{\Debt} = \GovSpend + \rfree\Debt - \TaxLev .
+\dot{\Debt} = \GovSpend + \rfree\Debt - \TaxLvl .
 ```
 
 It cannot pay the interest on its debt by borrowing more forever, so it faces a no-Ponzi condition, {math}`\lim_{\tau\rightarrow\infty} e^{-\int_{t}^{\tau}\rfree_{\mu}\,d\mu}\Debt_{\tau} \leq 0` at any date {math}`t`; and it does not end with assets it never uses, so its no-Ponzi condition holds with equality:
@@ -309,21 +309,21 @@ It cannot pay the interest on its debt by borrowing more forever, so it faces a 
 
 Integrating the budget constraint forward with this condition gives the government's intertemporal budget constraint, as in [the RCK model with government](#eq:RCKGov-govibc): the present discounted value of its taxes, discounted at {math}`\rfree`, equals its debt plus the present discounted value of its spending.
 
-Consider the following experiment. Until date 0 there is no government: {math}`\GovSpend=\Debt=\TaxLev=0`. At date 0, unexpectedly, the government issues debt {math}`\Debt` and rebates the proceeds to the public as a lump sum of {math}`\Debt` per person. It announces that from then on it will levy lump-sum taxes just large enough to pay the interest on the debt, {math}`\TaxLev = \rfree\Debt`, so that {math}`\dot{\Debt}=0` forever, and it never spends anything else.
+Consider the following experiment. Until date 0 there is no government: {math}`\GovSpend=\Debt=\TaxLvl=0`. At date 0, unexpectedly, the government issues debt {math}`\Debt` and rebates the proceeds to the public as a lump sum of {math}`\Debt` per person. It announces that from then on it will levy lump-sum taxes just large enough to pay the interest on the debt, {math}`\TaxLvl = \rfree\Debt`, so that {math}`\dot{\Debt}=0` forever, and it never spends anything else.
 
-The policy changes the consumers' side of the economy in two ways. Government bonds are a second asset, which must pay the same return as capital, so aggregate net worth now includes them, {math}`\NetWorth = \kNrm+\Debt`, as a household's does in [the RCK model with government](#sec:RCKGov-Debt). And net of taxes, noncapital income is {math}`\Wage-\TaxLev`, and human wealth is {math}`\HNrm - \PDVEff_{t}(\TaxLev)`: human wealth {math}`\HNrm = \PDVEff_{t}(\Wage)`, as before, less the present discounted value of the taxes the consumers alive will pay. The aggregate economy {eq}`eq:BFH-aggregates` becomes
+The policy changes the consumers' side of the economy in two ways. Government bonds are a second asset, which must pay the same return as capital, so aggregate net worth now includes them, {math}`\NetWorth = \kNrm+\Debt`, as a household's does in [the RCK model with government](#sec:RCKGov-Debt). And net of taxes, noncapital income is {math}`\Wage-\TaxLvl`, and human wealth is {math}`\HNrm - \PDVEff_{t}(\TaxLvl)`: human wealth {math}`\HNrm = \PDVEff_{t}(\Wage)`, as before, less the present discounted value of the taxes the consumers alive will pay. The aggregate economy {eq}`eq:BFH-aggregates` becomes
 
 ```{math}
 :label: eq:BFH-debtSystem
 
 \begin{gathered}\begin{aligned}
-  \CNrm & = \discRteEff(\kNrm + \Debt + \HNrm - \PDVEff_{t}(\TaxLev)) ,
-\\ \frac{d}{dt}(\HNrm - \PDVEff_{t}(\TaxLev)) & = \rfreeEff(\HNrm - \PDVEff_{t}(\TaxLev)) - (\Wage-\TaxLev) ,
-\\ \dot{\NetWorth} & = \rfree(\kNrm+\Debt) + \Wage - \TaxLev - \CNrm ,
+  \CNrm & = \discRteEff(\kNrm + \Debt + \HNrm - \PDVEff_{t}(\TaxLvl)) ,
+\\ \frac{d}{dt}(\HNrm - \PDVEff_{t}(\TaxLvl)) & = \rfreeEff(\HNrm - \PDVEff_{t}(\TaxLvl)) - (\Wage-\TaxLvl) ,
+\\ \dot{\NetWorth} & = \rfree(\kNrm+\Debt) + \Wage - \TaxLvl - \CNrm ,
 \end{aligned}\end{gathered}
 ```
 
-so net worth now accumulates out of income net of taxes, {math}`\rfree(\kNrm+\Debt) + \Wage - \TaxLev`, minus consumption. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\kNrm+\Debt` for {math}`\NetWorth`, {math}`\Wage-\TaxLev` for {math}`\Wage` and {math}`\HNrm-\PDVEff_{t}(\TaxLev)` for {math}`\HNrm`, go through unchanged, the taxes canceling as noncapital income did. Since {math}`\dot{\Debt}=0`, capital accumulates as {math}`\dot{\kNrm} = \dot{\NetWorth} = \rfree\kNrm + \Wage - \CNrm + (\rfree\Debt - \TaxLev)`, and the last term is zero because the taxes pay exactly the interest on the debt. So
+so net worth now accumulates out of income net of taxes, {math}`\rfree(\kNrm+\Debt) + \Wage - \TaxLvl`, minus consumption. The steps that led to {eq}`eq:BFH-aggCdot`, with {math}`\kNrm+\Debt` for {math}`\NetWorth`, {math}`\Wage-\TaxLvl` for {math}`\Wage` and {math}`\HNrm-\PDVEff_{t}(\TaxLvl)` for {math}`\HNrm`, go through unchanged, the taxes canceling as noncapital income did. Since {math}`\dot{\Debt}=0`, capital accumulates as {math}`\dot{\kNrm} = \dot{\NetWorth} = \rfree\kNrm + \Wage - \CNrm + (\rfree\Debt - \TaxLvl)`, and the last term is zero because the taxes pay exactly the interest on the debt. So
 
 ```{math}
 :label: eq:BFH-debtDynamics
@@ -351,7 +351,7 @@ Why does the debt matter? Not because consumers die, but because new consumers k
 With the population growing at the rate {math}`\PopnGroRte`, cohorts are born at the rate {math}`\diePrb+\PopnGroRte`, and the steps that led to {eq}`eq:BFH-aggCdot` give, for consumption and net worth per person, {math}`\dot{\CNrm} = (\rfree-\discRte)\CNrm - (\diePrb+\PopnGroRte)\discRteEff\NetWorth`: the term carries the birth rate. If no one were born, {math}`\PopnGroRte=-\diePrb`, debt would be neutral although everyone dies {cite:p}`buiterDebtNeutrality`; with infinitely lived households that keep arriving, {math}`\diePrb=0<\PopnGroRte`, it is net wealth although no one dies {cite:p}`weilFamilies`.
 :::
 
-The government's intertemporal budget constraint makes the taxes worth the debt at the interest rate {math}`\rfree`, {math}`\PDV_{0}(\TaxLev) = \Debt`, with {math}`\PDV`, as in [the RCK model with government](#eq:RCKGov-govibc), the present discounted value at {math}`\rfree`. But the consumers alive discount the taxes at {math}`\rfreeEff`, because they will pay them only while alive, so to them the taxes are worth less than the debt, {math}`\PDVEff_{0}(\TaxLev) < \PDV_{0}(\TaxLev) = \Debt`: with a constant interest rate, {math}`\PDVEff_{0}(\rfree\Debt) = \rfree\Debt/\rfreeEff`. The bonds then raise their wealth, net of the taxes they will pay, by {math}`\diePrb\Debt/\rfreeEff`, which is zero when {math}`\diePrb=0`. The rest of the taxes falls on generations not yet born, who will pay them without ever having held the bonds. That is the term {math}`-\diePrb\discRteEff\Debt` in {eq}`eq:BFH-debtDynamics`: the consumers who die hold bonds, while the newborns who replace them hold none but owe the same taxes. The policy transfers resources from future generations to the consumers alive today, and there are no altruistic links, such as bequests {cite:p}`barro:bondsnetworth`, that would lead today's consumers to offset the transfer by saving more on behalf of future generations. So government bonds are net wealth, unlike in [the RCK model with government](#eq:famibc), and Ricardian equivalence fails.
+The government's intertemporal budget constraint makes the taxes worth the debt at the interest rate {math}`\rfree`, {math}`\PDV_{0}(\TaxLvl) = \Debt`, with {math}`\PDV`, as in [the RCK model with government](#eq:RCKGov-govibc), the present discounted value at {math}`\rfree`. But the consumers alive discount the taxes at {math}`\rfreeEff`, because they will pay them only while alive, so to them the taxes are worth less than the debt, {math}`\PDVEff_{0}(\TaxLvl) < \PDV_{0}(\TaxLvl) = \Debt`: with a constant interest rate, {math}`\PDVEff_{0}(\rfree\Debt) = \rfree\Debt/\rfreeEff`. The bonds then raise their wealth, net of the taxes they will pay, by {math}`\diePrb\Debt/\rfreeEff`, which is zero when {math}`\diePrb=0`. The rest of the taxes falls on generations not yet born, who will pay them without ever having held the bonds. That is the term {math}`-\diePrb\discRteEff\Debt` in {eq}`eq:BFH-debtDynamics`: the consumers who die hold bonds, while the newborns who replace them hold none but owe the same taxes. The policy transfers resources from future generations to the consumers alive today, and there are no altruistic links, such as bequests {cite:p}`barro:bondsnetworth`, that would lead today's consumers to offset the transfer by saving more on behalf of future generations. So government bonds are net wealth, unlike in [the RCK model with government](#eq:famibc), and Ricardian equivalence fails.
 
 {numref}`fig:BFH-DebtConsumption` shows the path of aggregate consumption. Before date 0 the economy is in its steady state A, with consumption {math}`\Steady{\CNrm}`. At date 0 the capital stock cannot jump, but consumption can: it jumps up, onto the saddle path that leads to A′, because the policy transfers resources from future to current generations. The higher consumption runs the capital stock down and raises the interest rate, and consumption falls, below {math}`\Steady{\CNrm}`, approaching asymptotically the new, lower steady-state level {math}`\Steady{\CNrm}_{\Debt}`.
 
