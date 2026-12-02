@@ -12,12 +12,12 @@ There is no population or productivity growth, so per capita quantities are the 
 (sec:RCKGov-LumpSum)=
 ## Spending Paid for by Lump-Sum Taxes
 
-The government spends {math}`\GovSpend` per unit of time, which yields no utility, and pays for it with a lump-sum tax {math}`\TaxLev` on each household; it balances its budget, {math}`\TaxLev = \GovSpend` at every date, so it never borrows. Identical households owe each other nothing in equilibrium, as in the [decentralized economy](#sec:decentralizingrck), so a household's net worth, {math}`\netWorth`, is its capital, {math}`\kNrm`. Taking the paths of the interest rate, the wage and the tax as given, the household solves the decentralized economy's problem with the tax subtracted from its income:
+The government spends {math}`\GovSpend` per unit of time, which yields no utility, and pays for it with a lump-sum tax {math}`\TaxLvl` on each household; it balances its budget, {math}`\TaxLvl = \GovSpend` at every date, so it never borrows. Identical households owe each other nothing in equilibrium, as in the [decentralized economy](#sec:decentralizingrck), so a household's net worth, {math}`\netWorth`, is its capital, {math}`\kNrm`. Taking the paths of the interest rate, the wage and the tax as given, the household solves the decentralized economy's problem with the tax subtracted from its income:
 
 ```{math}
 :label: eq:hhbc
 
-\dot{\kNrm} = \rfree\kNrm + \Wage - \cNrm - \TaxLev .
+\dot{\kNrm} = \rfree\kNrm + \Wage - \cNrm - \TaxLvl .
 ```
 
 The tax depends on nothing the household chooses, so it drops out of the household's costate equation, [the planner's](#eq:lamgrow) with the household's return {math}`\rfree` in its place, and consumption grows as in the [economy without government](#eq:cdotindiv):
@@ -33,7 +33,7 @@ The tax does change the household's lifetime budget. As without government, the 
 ```{math}
 :label: eq:RCKGov-hhibc
 
-\PDV_{0}(\cNrm) = \kNrm_{0} + \hNrm_{0} - \PDV_{0}(\TaxLev) :
+\PDV_{0}(\cNrm) = \kNrm_{0} + \hNrm_{0} - \PDV_{0}(\TaxLvl) :
 ```
 
 the present discounted value of consumption equals capital plus human wealth minus the present discounted value of taxes.
@@ -46,7 +46,7 @@ A planner who must provide the same spending, and who has the households' utilit
 \dot{\kNrm} = \fFunc(\kNrm) - \deprRte\kNrm - \cNrm - \GovSpend .
 ```
 
-Net output is consumed, spent by the government, or invested. Spending does not depend on {math}`\kNrm`, so it drops out of the planner's costate equation too, and the planner's consumption follows the [Keynes-Ramsey rule](#eq:cdotOc) with {math}`\PopnGroRte=\PtyGroRte=0`, {math}`\dot{\cNrm}/\cNrm = \CRRA^{-1}(\fFunc^{\prime}(\kNrm) - \deprRte - \discRte)`, which is the household's Euler equation, since {math}`\rfree = \fFunc^{\prime}(\kNrm) - \deprRte`. In equilibrium a household's capital is the economy's capital per household, and by [Euler's theorem](#fact:eulerstheorem) the factor payments exhaust output, so that, net of depreciation, {math}`\rfree\kNrm + \Wage = \fFunc(\kNrm) - \deprRte\kNrm`. So with {math}`\TaxLev = \GovSpend` the household's budget constraint is the planner's resource constraint, and its transversality condition is the planner's. The two economies follow the same equations from the same {math}`\kNrm_{0}`, with the same condition at infinity: spending paid for by lump-sum taxes takes resources, but leaves the market's allocation of what remains efficient.
+Net output is consumed, spent by the government, or invested. Spending does not depend on {math}`\kNrm`, so it drops out of the planner's costate equation too, and the planner's consumption follows the [Keynes-Ramsey rule](#eq:cdotOc) with {math}`\PopnGroRte=\PtyGroRte=0`, {math}`\dot{\cNrm}/\cNrm = \CRRA^{-1}(\fFunc^{\prime}(\kNrm) - \deprRte - \discRte)`, which is the household's Euler equation, since {math}`\rfree = \fFunc^{\prime}(\kNrm) - \deprRte`. In equilibrium a household's capital is the economy's capital per household, and by [Euler's theorem](#fact:eulerstheorem) the factor payments exhaust output, so that, net of depreciation, {math}`\rfree\kNrm + \Wage = \fFunc(\kNrm) - \deprRte\kNrm`. So with {math}`\TaxLvl = \GovSpend` the household's budget constraint is the planner's resource constraint, and its transversality condition is the planner's. The two economies follow the same equations from the same {math}`\kNrm_{0}`, with the same condition at infinity: spending paid for by lump-sum taxes takes resources, but leaves the market's allocation of what remains efficient.
 
 :::{margin}
 The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` is the population's growth factor and {math}`\lnat` is the natural log, so {math}`\PopnGroRte = \log \PopnGroFac`.
@@ -89,10 +89,10 @@ So a temporary increase in spending is paid for partly by lower consumption and 
 (sec:RCKGov-Debt)=
 ## Debt and Ricardian Equivalence
 
-Now let the government borrow. Spending keeps its path, but taxes {math}`\TaxLev_{t}` may differ from it at any date. With {math}`\Debt` its debt, the government's dynamic budget constraint, the continuous-time counterpart of [the one in Generational Accounts and the Government](#eq:recurse), is
+Now let the government borrow. Spending keeps its path, but taxes {math}`\TaxLvl_{t}` may differ from it at any date. With {math}`\Debt` its debt, the government's dynamic budget constraint, the continuous-time counterpart of [the one in Generational Accounts and the Government](#eq:recurse), is
 
 ```{math}
-\dot{\Debt}_{t} = \GovSpend_{t} + \rfree_{t}\Debt_{t} - \TaxLev_{t} :
+\dot{\Debt}_{t} = \GovSpend_{t} + \rfree_{t}\Debt_{t} - \TaxLvl_{t} :
 ```
 
 debt rises by the amount by which spending, including the interest on the debt, exceeds taxes. The government cannot pay the interest on its debt by borrowing more forever, {math}`\lim_{t\rightarrow\infty} e^{-\int_{0}^{t}\rfree_{\mu}\,d\mu}\Debt_{t} \leq 0`, and it does not end with assets it never uses, so the limit is zero; integrating its budget constraint then gives its intertemporal budget constraint, the counterpart of [the discrete-time one](#eq:govibc2): its taxes are worth its initial debt plus its spending,
@@ -100,7 +100,7 @@ debt rises by the amount by which spending, including the interest on the debt, 
 ```{math}
 :label: eq:RCKGov-govibc
 
-\PDV_{0}(\TaxLev) = \Debt_{0} + \PDV_{0}(\GovSpend) .
+\PDV_{0}(\TaxLvl) = \Debt_{0} + \PDV_{0}(\GovSpend) .
 ```
 
 Households can now hold government bonds as well as capital, so a household's net worth is {math}`\netWorth = \kNrm + \Debt`. Both are riskless, so they must pay the same return, {math}`\rfree = \fFunc^{\prime}(\kNrm)-\deprRte`, or no one would hold the one that pays less. Unlike the households' loans to one another in the [decentralized economy](#sec:decentralizingrck), government bonds do not net out: the households hold them, and no household owes them. The household's problem is unchanged, so its Euler equation is too, and so is its [intertemporal budget constraint](#eq:RCKGov-hhibc), now with net worth {math}`\netWorth_{0} = \kNrm_{0} + \Debt_{0}` in place of {math}`\kNrm_{0}`. Substituting the government's intertemporal budget constraint into it eliminates both the taxes and the debt:
@@ -108,10 +108,10 @@ Households can now hold government bonds as well as capital, so a household's ne
 ```{math}
 :label: eq:famibc
 
-\PDV_{0}(\cNrm) = \kNrm_{0} + \Debt_{0} + \hNrm_{0} - \PDV_{0}(\TaxLev) = \kNrm_{0} + \hNrm_{0} - \PDV_{0}(\GovSpend) .
+\PDV_{0}(\cNrm) = \kNrm_{0} + \Debt_{0} + \hNrm_{0} - \PDV_{0}(\TaxLvl) = \kNrm_{0} + \hNrm_{0} - \PDV_{0}(\GovSpend) .
 ```
 
-The bonds a household holds are matched by the present value of the taxes that will service them: government bonds are not net wealth {cite:p}`barro:bondsnetworth`. Taxes and debt drop out date by date too: the household's budget constraint is now {math}`\dot{\netWorth} = \rfree\netWorth + \Wage - \cNrm - \TaxLev`, and subtracting the government's from it gives {math}`\dot{\kNrm} = \dot{\netWorth} - \dot{\Debt} = \rfree\kNrm + \Wage - \cNrm - \GovSpend`, the economy's [resource constraint](#eq:RCKGov-kdot), with neither taxes nor debt in it; and the household's transversality condition, with the government's condition on its debt at infinity, is the planner's. Since taxes enter neither the resource constraint nor the Euler equation, every path of lump-sum taxes that satisfies the government's intertemporal budget constraint supports the same path of consumption, capital and interest rates. This is [Ricardian equivalence](https://en.wikipedia.org/wiki/Ricardian_equivalence), in a perfect foresight economy; {cite:t}`elmendorfMankiw` survey the theory and the evidence.
+The bonds a household holds are matched by the present value of the taxes that will service them: government bonds are not net wealth {cite:p}`barro:bondsnetworth`. Taxes and debt drop out date by date too: the household's budget constraint is now {math}`\dot{\netWorth} = \rfree\netWorth + \Wage - \cNrm - \TaxLvl`, and subtracting the government's from it gives {math}`\dot{\kNrm} = \dot{\netWorth} - \dot{\Debt} = \rfree\kNrm + \Wage - \cNrm - \GovSpend`, the economy's [resource constraint](#eq:RCKGov-kdot), with neither taxes nor debt in it; and the household's transversality condition, with the government's condition on its debt at infinity, is the planner's. Since taxes enter neither the resource constraint nor the Euler equation, every path of lump-sum taxes that satisfies the government's intertemporal budget constraint supports the same path of consumption, capital and interest rates. This is [Ricardian equivalence](https://en.wikipedia.org/wiki/Ricardian_equivalence), in a perfect foresight economy; {cite:t}`elmendorfMankiw` survey the theory and the evidence.
 
 :::{margin}
 Ricardian equivalence needs lump-sum taxes ([a tax on capital income](#sec:RCKGov-CapitalTax) is not one), households that borrow and lend at the government's interest rate, and households that in effect live as long as the government, as generations linked by operative bequests or gifts do {cite:p}`barro:bondsnetworth`. When new households keep arriving, unlinked to those alive, debt is net wealth to the generations alive and crowds out capital, as in [Diamond's model](#sec:OLGModel) {cite:p}`diamond:olg` and [Blanchard's](#sec:BlanchardFiniteHorizon) {cite:p}`blanchardFinite`. Equivalence also fails when households cannot borrow against future income, as in [Aiyagari's economy](#sec:Aiyagari) {cite:p}`aiyagari:ge`, and when the taxes that later service the debt fall on risky income, insuring it and so reducing precautionary saving {cite:p}`barskymankiwzeldes:aer`.

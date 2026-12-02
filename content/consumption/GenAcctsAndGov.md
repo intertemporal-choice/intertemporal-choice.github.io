@@ -3,7 +3,7 @@
 
 ## The Government Budget Constraint
 
-Consider a government that raises taxes {math}`\TaxLev_{t}`, makes expenditures {math}`\GovSpend_{t}`, and has an outstanding stock of debt {math}`\Debt_{t}` at the beginning of period {math}`t`, on which it must pay interest at rate {math}`\rfree_{t}`. The government can run a deficit only by raising funds via the issuing of new bonds (the alternative, printing money, leads to inflation and is the subject of monetary economics).
+Consider a government that raises taxes {math}`\TaxLvl_{t}`, makes expenditures {math}`\GovSpend_{t}`, and has an outstanding stock of debt {math}`\Debt_{t}` at the beginning of period {math}`t`, on which it must pay interest at rate {math}`\rfree_{t}`. The government can run a deficit only by raising funds via the issuing of new bonds (the alternative, printing money, leads to inflation and is the subject of monetary economics).
 
 The government's Dynamic Budget Constraint (DBC) is given by
 
@@ -11,9 +11,9 @@ The government's Dynamic Budget Constraint (DBC) is given by
 :label: eq:recurse
 
 \begin{aligned}
-\overbrace{\Debt_{t+1}-\Debt_{t}}^{\text{Deficit}} & = \overbrace{(\GovSpend_{t}+\rfree_{t}\Debt_{t})}^{\text{Outlays}}-\TaxLev_{t} \\
-\Debt_{t+1} & = \GovSpend_{t}+\Rfree_{t}\Debt_{t}-\TaxLev_{t} \\
-\Debt_{t} & = \left(\frac{\Debt_{t+1}+\TaxLev_{t}-\GovSpend_{t}}{\Rfree_{t}}\right).
+\overbrace{\Debt_{t+1}-\Debt_{t}}^{\text{Deficit}} & = \overbrace{(\GovSpend_{t}+\rfree_{t}\Debt_{t})}^{\text{Outlays}}-\TaxLvl_{t} \\
+\Debt_{t+1} & = \GovSpend_{t}+\Rfree_{t}\Debt_{t}-\TaxLvl_{t} \\
+\Debt_{t} & = \left(\frac{\Debt_{t+1}+\TaxLvl_{t}-\GovSpend_{t}}{\Rfree_{t}}\right).
 \end{aligned}
 ```
 
@@ -23,7 +23,7 @@ But we can obtain a similar formula for {math}`\Debt_{t+1}` in terms of {math}`\
 :label: eq:govibc
 
 \begin{aligned}
-\Debt_{t} & = \overbrace{(\TaxLev_{t}-\GovSpend_{t})}^{\equiv \Surplus_{t}}/\Rfree_{t}+(\TaxLev_{t+1}-\GovSpend_{t+1})/\Rfree_{t}\Rfree_{t+1}+\ldots \\
+\Debt_{t} & = \overbrace{(\TaxLvl_{t}-\GovSpend_{t})}^{\equiv \Surplus_{t}}/\Rfree_{t}+(\TaxLvl_{t+1}-\GovSpend_{t+1})/\Rfree_{t}\Rfree_{t+1}+\ldots \\
 & = \Surplus_{t}/\Rfree_{t}+\Surplus_{t+1}/\Rfree_{t}\Rfree_{t+1}+\ldots \\
 \Rfree_{t}\Debt_{t} & = \mathbb{P}_{t}(\Surplus) \\
 & = \mathbb{P}(\text{Govt Primary Surpluses})
