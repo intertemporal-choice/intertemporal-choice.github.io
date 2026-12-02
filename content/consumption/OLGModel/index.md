@@ -11,7 +11,11 @@ For a remarkably clear statement of the questions addressed by OLG models, see {
 
 The economy has the following features:
 
-1. Two generations are alive at any point in time, the young (age 1) and old (age 2). A period is a generation, taken to be 36 years, so annual rates compound. Since {math}`2 \times 36 = 72`, the [rule of 72](#fact:ruleof72) does the compounding in your head: a rate of {math}`x` percent a year multiplies a quantity by about {math}`2^{x/2}` over a generation. Population growth of 1 percent a year makes each generation about {math}`\sqrt{2} \approx 1.41` times as large as the last (exactly {math}`1.01^{36} \approx 1.43`), and a discount factor of 0.96 a year, discounting at about 4 percent a year, is about {math}`2^{-2} = 1/4` a period (exactly {math}`0.96^{36} \approx 0.23`).
+:::{margin}
+Since {math}`2 \times 36 = 72`, the [rule of 72](#fact:ruleof72) does the compounding: {math}`x` percent a year multiplies a quantity by about {math}`2^{x/2}` a period. So population growth of 2 percent a year makes each generation about twice the last ({math}`1.02^{36} \approx 2.04`).
+:::
+
+1. Two generations are alive at any point in time, the young (age 1) and old (age 2). A period is a generation, taken to be 36 years.
 
 2. The size of the *young* generation in period {math}`t` is given by {math}`\PopnLvl_{t}=\PopnLvl_{0}\PopGroFac^{t}` (note that {math}`\PopnLvl` denotes only the young population, not the entire population, and this formula assumes constant population growth since time 0).
 
