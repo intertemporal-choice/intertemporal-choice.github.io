@@ -12,97 +12,33 @@
 version: 1
 project:
   math:
-    # --- overrides (102): renderings that differ from the registry's; the course's kept until the sources are substituted
-    '\CLev': 'C'  # registry: \boldsymbol{C} via \CLvl; uses book 63 questions 200
+    # --- overrides (38): renderings that differ from the registry's; the course's kept until the sources are substituted
     '\CARA': '\alpha'  # registry: \upsilon [cara]; uses book 35 questions 98
-    '\cLev': 'c'  # registry: \boldsymbol{c} via \cLvl; uses book 43 questions 46
-    '\kLev': 'k'  # registry: \boldsymbol{k} via \kLvl; uses book 82 questions 0
     '\Cons': 'C'  # registry: \boldsymbol{C} via \CLvl; uses book 25 questions 46
     '\Pop': 'L'  # registry: \boldsymbol{N} via \PopnLvl; uses book 3 questions 66
-    '\PLev': 'P'  # registry: \boldsymbol{P} via \PLvl; uses book 31 questions 30
-    '\YLev': 'Y'  # registry: \boldsymbol{Y} via \YLvl; uses book 4 questions 50
     '\Inc': 'Y'  # registry: \boldsymbol{Y} via \YLvl; uses book 28 questions 18
-    '\KLev': 'K'  # registry: \boldsymbol{K} via \KLvl; uses book 27 questions 10
     '\rport': '\tilde{r}'  # registry: \mathfrak{r}; uses book 30 questions 3
     '\patr': '\text{þ}_{\rfree}'  # registry: \text{\thorn}_{\rfree} via \RPRte; uses book 2 questions 26
     '\cov': '\operatorname{cov}'  # registry: \textup{cov}; uses book 16 questions 10
-    '\aLev': 'a'  # registry: \boldsymbol{a} via \aLvl; uses book 13 questions 12
     '\itc': '\zeta'  # registry: \chi via \itcRte [investment-tax-credit]; uses book 12 questions 12
     '\Rport': '\tilde{R}'  # registry: \mathfrak{R}; uses book 16 questions 3
-    '\bLev': 'b'  # registry: \boldsymbol{b} via \bLvl; uses book 4 questions 14
-    '\BLev': 'B'  # registry: \boldsymbol{B} via \BLvl; uses book 8 questions 6
-    '\MLev': 'M'  # registry: \boldsymbol{M} via \MLvl; uses book 0 questions 14
-    '\PopLev': '\pmb{N}'  # registry: \boldsymbol{N} via \PopnLvl; uses book 13 questions 0
-    '\WAllLev': '\mathbf{O}'  # registry: \boldsymbol{O} via \OLvl; uses book 9 questions 0
-    '\mLev': 'm'  # registry: \boldsymbol{m} via \mLvl; uses book 0 questions 6
-    '\SLev': 'S'  # registry: \boldsymbol{S} via \SLvl; uses book 0 questions 6
-    '\LLev': 'L'  # registry: \boldsymbol{L} via \LLvl; uses book 5 questions 0
     '\pat': '\text{þ}'  # registry: \text{\thorn} via \APRte; uses book 1 questions 4
-    '\BLevBF': '\mathbf{B}'  # registry: \boldsymbol{B} via \BLvl; uses book 4 questions 0
-    '\sLev': 's'  # registry: \boldsymbol{s} via \sLvl; uses book 0 questions 4
-    '\yLev': 'y'  # registry: \boldsymbol{y} via \yLvl; uses book 4 questions 0
-    '\ALevBF': '\mathbf{A}'  # registry: \boldsymbol{A} via \ALvl; uses book 3 questions 0
-    '\HLev': 'H'  # registry: \boldsymbol{H} via \HLvl; uses book 3 questions 0
-    '\wAllLev': '\mathbf{o}'  # registry: \boldsymbol{o} via \oLvl; uses book 3 questions 0
-    '\WHum': '\HLev'  # registry: \boldsymbol{H} via \HLvl; uses book 0 questions 3
-    '\hLev': 'h'  # registry: \boldsymbol{h} via \hLvl; uses book 2 questions 0
+    '\WHum': '\HNrm'  # registry: \boldsymbol{H} via \HLvl; uses book 0 questions 3
     '\vInv': '\scriptstyle \Lambda \displaystyle'  # registry: {\scriptstyle \VInv \displaystyle}; uses book 2 questions 0
-    '\vLev': 'v'  # registry: \boldsymbol{v} via \vLvl; uses book 2 questions 0
-    '\CLevBF': '\mathbf{C}'  # registry: \boldsymbol{C} via \CLvl; uses book 1 questions 0
-    '\VLev': 'V'  # registry: \boldsymbol{V} via \VLvl; uses book 1 questions 0
-    '\ALev': 'A'  # registry: \boldsymbol{A} via \ALvl; uses book 0 questions 0
     '\cFuncAbove': '\bar{\mathrm{c}}'  # registry: \Max{\cFunc}; uses book 0 questions 0
     '\cFuncBelow': '\uline{\mathrm{c}}'  # registry: \Min{\cFunc}; uses book 0 questions 0
     '\cncl': ''  # registry: {\cancel{#1}}; uses book 0 questions 0
-    '\DLev': 'D'  # registry: \boldsymbol{D} via \DLvl; uses book 0 questions 0
-    '\ELev': 'E'  # registry: \boldsymbol{E} via \ELvl; uses book 0 questions 0
     '\EpShkInv': '\Ex[\pShk^{-1}]'  # registry: \Ex[\permShk^{-1}] via \EPermShkInv [e-perm-shk-inv]; uses book 0 questions 0
     '\fDist': '\mathcal{f}'  # registry: {\mathrm{f}}; uses book 0 questions 0
-    '\FLev': 'F'  # registry: \boldsymbol{F} via \FLvl; uses book 0 questions 0
-    '\fLev': 'f'  # registry: \boldsymbol{f} via \fLvl; uses book 0 questions 0
-    '\GLev': 'G'  # registry: \boldsymbol{G} via \GLvl; uses book 0 questions 0
-    '\HLevBF': '\mathbf{H}'  # registry: \boldsymbol{H} via \HLvl; uses book 0 questions 0
-    '\ILev': 'I'  # registry: \boldsymbol{I} via \ILvl; uses book 0 questions 0
-    '\iLev': 'i'  # registry: \boldsymbol{i} via \iLvl; uses book 0 questions 0
     '\InvEpShkInv': '\underline{\psi}'  # registry: {\PowMean_{-1}[\permShk]} via \InvEPermShkInv [inv-e-perm-shk-inv]; uses book 0 questions 0
-    '\JLev': 'J'  # registry: \boldsymbol{J} via \JLvl; uses book 0 questions 0
-    '\KLevBF': '\mathbf{K}'  # registry: \boldsymbol{K} via \KLvl; uses book 0 questions 0
-    '\kLevBF': '\mathbf{k}'  # registry: \boldsymbol{k} via \kLvl; uses book 0 questions 0
-    '\lLev': '\ell'  # registry: \boldsymbol{l} via \lLvl; uses book 0 questions 0
-    '\LLevBF': '\mathbf{L}'  # registry: \boldsymbol{L} via \LLvl; uses book 0 questions 0
-    '\lLevBF': '\pmb{\ell}'  # registry: \boldsymbol{l} via \lLvl; uses book 0 questions 0
     '\MaxMaxMPC': '\bar{\bar{\kappa}}'  # registry: \Max{\Max{\MPC}} via \MPCmaxmax; uses book 0 questions 0
     '\MaxMinMPC': '\hat{\underline{\kappa}}'  # registry: \Max{\Min{\MPC}} via \MPCmaxmin; uses book 0 questions 0
     '\MaxMPC': '\bar{\kappa}'  # registry: \Max{\MPC} via \MPCmax [mpc-max]; uses book 0 questions 0
     '\MinMinMPC': '\underline{\kappa}'  # registry: \Min{\Min{\MPC}} via \MPCminmin; uses book 0 questions 0
     '\MinMPC': '\uline{\kappa}'  # registry: \Min{\MPC} via \MPCmin [mpc-min]; uses book 0 questions 0
-    '\MLevBF': '\mathbf{M}'  # registry: \boldsymbol{M} via \MLvl; uses book 0 questions 0
-    '\NLev': 'N'  # registry: \boldsymbol{N} via \NLvl; uses book 0 questions 0
-    '\nLev': 'n'  # registry: \boldsymbol{n} via \nLvl; uses book 0 questions 0
-    '\OLev': 'O'  # registry: \boldsymbol{O} via \OLvl; uses book 0 questions 0
-    '\OLevBF': '\mathbf{O}'  # registry: \boldsymbol{O} via \OLvl; uses book 0 questions 0
-    '\oLevBF': '\mathbf{o}'  # registry: \boldsymbol{o} via \oLvl; uses book 0 questions 0
-    '\PLevBF': '\mathbf{P}'  # registry: \boldsymbol{P} via \PLvl; uses book 0 questions 0
     '\pNotZero': '\cancel{\wp}'  # registry: (1-\pZero); uses book 0 questions 0
-    '\QLev': 'Q'  # registry: \boldsymbol{Q} via \QLvl; uses book 0 questions 0
-    '\RLev': 'R'  # registry: \boldsymbol{R} via \RLvl; uses book 0 questions 0
-    '\SLevBF': '\mathbf{S}'  # registry: \boldsymbol{S} via \SLvl; uses book 0 questions 0
     '\TaxRate': 't'  # registry: \tau via \TaxRte; uses book 0 questions 0
-    '\TLev': 'T'  # registry: \boldsymbol{T} via \TLvl; uses book 0 questions 0
     '\TMap': '\mathscr{T}'  # registry: \mathbb{T}; uses book 0 questions 0
-    '\ULev': 'U'  # registry: \boldsymbol{U} via \ULvl; uses book 0 questions 0
-    '\uLev': 'u'  # registry: \boldsymbol{u} via \uLvl; uses book 0 questions 0
-    '\vLevBF': '\mathbf{v}'  # registry: \boldsymbol{v} via \vLvl; uses book 0 questions 0
-    '\WLev': 'W'  # registry: \boldsymbol{W} via \WLvl; uses book 0 questions 0
-    '\wLev': '\pmb{w}'  # registry: \boldsymbol{w} via \wLvl; uses book 0 questions 0
-    '\XLev': 'X'  # registry: \boldsymbol{X} via \XLvl; uses book 0 questions 0
-    '\xLev': 'x'  # registry: \boldsymbol{x} via \xLvl; uses book 0 questions 0
-    '\YLevBF': '\mathbf{Y}'  # registry: \boldsymbol{Y} via \YLvl; uses book 0 questions 0
-    '\yLevBF': '\mathbf{y}'  # registry: \boldsymbol{y} via \yLvl; uses book 0 questions 0
-    '\ZLev': 'Z'  # registry: \boldsymbol{Z} via \ZLvl; uses book 0 questions 0
-    '\zLev': 'z'  # registry: \boldsymbol{z} via \zLvl; uses book 0 questions 0
-    '\ZLevBF': '\mathbf{Z}'  # registry: \boldsymbol{Z} via \ZLvl; uses book 0 questions 0
-    '\zLevBF': '\mathbf{z}'  # registry: \boldsymbol{z} via \zLvl; uses book 0 questions 0
     # --- local-upstream (33): objects the registry lacks: candidates for registry rows
     '\Price': '\mathsf{P}'  # uses book 190 questions 206
     '\dvdnd': 'd'  # uses book 151 questions 213
@@ -126,7 +62,7 @@ project:
     '\rev': '\pi'  # uses book 5 questions 0
     '\divGro': '\mathsf{g}'  # uses book 4 questions 0
     '\DivGro': '\mathrm{G}'  # uses book 2 questions 0
-    # --- local-local (62): objects the registry lacks: course-local for now
+    # --- local-local (61): objects the registry lacks: course-local for now
     '\tNow': 't'  # uses book 347 questions 55
     '\bE': '\bRat^{e}'  # uses book 0 questions 91
     '\cNbr': 'c'  # uses book 90 questions 0
@@ -139,7 +75,6 @@ project:
     '\sigAll': '\Sigma'  # uses book 46 questions 0
     '\cRatE': '\cRat^{e}'  # uses book 0 questions 44
     '\mRatE': '\mRat^{e}'  # uses book 0 questions 40
-    '\pLev': '\pmb{p}'  # uses book 0 questions 40
     '\TShk': '\Xi'  # uses book 0 questions 40
     '\Stocks': 'S'  # uses book 18 questions 20
     '\mE': '\mRat^{e}'  # uses book 0 questions 37
