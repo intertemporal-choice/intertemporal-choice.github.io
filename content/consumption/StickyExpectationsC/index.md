@@ -66,7 +66,7 @@ Now assume that the economy is populated by a set of measure one of consumers in
 This equation implies that an aggregate version of equation {eq}`eq:StickyE-rwc` holds,
 
 :::{margin}
-The crucial feature of the model that allows us to aggregate analytically is the linearity of the consumption rule in {math}`p, b,` and {math}`\TranShkEmp`.
+The crucial feature of the model that allows us to aggregate analytically is the linearity of the consumption rule in {math}`\pLvl`, {math}`\bLvl`, and {math}`\TranShkEmp`.
 :::
 
 ```{math}
@@ -248,7 +248,7 @@ To pursue this interpretation, it is useful to write the budget constraint more 
 ```{math}
 \begin{aligned}
 \BLvl_{t+1} & = \ALvl_{t} \Rfree_{t+1}
-\\  \BNrm_{t+1}P_{t+1} & = \ANrm_{t}P_{t} \Rfree_{t+1}
+\\  \BNrm_{t+1}\PLvl_{t+1} & = \ANrm_{t}\PLvl_{t} \Rfree_{t+1}
 \\  \BNrm_{t+1} & = \ANrm_{t} \underbrace{(\Rfree_{t+1}/\WGroFac_{t+1})}_{\equiv \Rnorm_{t+1}}
 \end{aligned}
 ```
@@ -262,8 +262,8 @@ First we examine the case where neither {math}`\Rfree` nor {math}`\WGroFac` can 
 ```{math}
 \begin{aligned}
 \bar{\BLvl}_{t+1} & = \Pi \BLvl_{t+1} + (1-\Pi) \bar{\ALvl}_{t} \Rfree
-\\ \bar{\BNrm}_{t+1}\bar{P}_{t+1} & = \Pi \BNrm_{t+1}P_{t+1} + (1-\Pi) \bar{\ANrm}_{t}\bar{P}_{t} \Rfree
-\\ \bar{\BNrm}_{t+1} & = \Pi \BNrm_{t+1}\underbrace{(P_{t+1}/\bar{P}_{t+1})}_{\equiv Q_{t+1}} + (1-\Pi)\bar{\ANrm}_{t} \underbrace{(\Rfree/\WGroFac \bar{\hat{\Psi}}_{t+1})}_{\equiv \bar{\Rnorm}_{t+1}}
+\\ \bar{\BNrm}_{t+1}\bar{\PLvl}_{t+1} & = \Pi \BNrm_{t+1}\PLvl_{t+1} + (1-\Pi) \bar{\ANrm}_{t}\bar{\PLvl}_{t} \Rfree
+\\ \bar{\BNrm}_{t+1} & = \Pi \BNrm_{t+1}\underbrace{(\PLvl_{t+1}/\bar{\PLvl}_{t+1})}_{\equiv Q_{t+1}} + (1-\Pi)\bar{\ANrm}_{t} \underbrace{(\Rfree/\WGroFac \bar{\hat{\Psi}}_{t+1})}_{\equiv \bar{\Rnorm}_{t+1}}
 \end{aligned}
 ```
 
@@ -271,8 +271,8 @@ where capturing the dynamics of the ratio of true permanent income to believed p
 
 ```{math}
 \begin{aligned}
-\bar{P}_{t+1} & = \left(\Pi \Psi_{t+1} P_{t} + (1-\Pi) \bar{P}_{t}\right)\WGroFac
-\\ \bar{\Psi}_{t+1} & \equiv \bar{P}_{t+1}/(\bar{P}_{t} \WGroFac)
+\bar{\PLvl}_{t+1} & = \left(\Pi \Psi_{t+1} \PLvl_{t} + (1-\Pi) \bar{\PLvl}_{t}\right)\WGroFac
+\\ \bar{\Psi}_{t+1} & \equiv \bar{\PLvl}_{t+1}/(\bar{\PLvl}_{t} \WGroFac)
 \\ Q_{t+1} & = (\Psi_{t+1}/\bar{\Psi}_{t+1}) Q_{t}
 \end{aligned}
 ```
@@ -281,7 +281,7 @@ and so
 
 ```{math}
 \begin{aligned}
-(\bar{\TranShkEmp}_{t+1}-1)\bar{P}_{t+1} & = \Pi (\TranShkEmp_{t+1}-1) P_{t+1} + (1-\Pi) (1-1) \bar{P}_{t} \WGroFac
+(\bar{\TranShkEmp}_{t+1}-1)\bar{\PLvl}_{t+1} & = \Pi (\TranShkEmp_{t+1}-1) \PLvl_{t+1} + (1-\Pi) (1-1) \bar{\PLvl}_{t} \WGroFac
 \\  \bar{\TranShkEmp}_{t+1}-1 & = \Pi (\TranShkEmp_{t+1}-1) Q_{t+1}
 \end{aligned}
 ```
@@ -296,9 +296,9 @@ so that
 
 ```{math}
 \begin{aligned}
-\bar{\HLvl}_{t} & = \hNrm \bar{P}_{t}
-\\ \HLvl_{t} & = \hNrm P_{t}
-\\ \bar{\HLvl}_{t+1} & = \left(\Pi Q_{t+1} + (1-\Pi)/\bar{\Psi}_{t+1} \right) \hNrm \bar{P}_{t+1}
+\bar{\HLvl}_{t} & = \hNrm \bar{\PLvl}_{t}
+\\ \HLvl_{t} & = \hNrm \PLvl_{t}
+\\ \bar{\HLvl}_{t+1} & = \left(\Pi Q_{t+1} + (1-\Pi)/\bar{\Psi}_{t+1} \right) \hNrm \bar{\PLvl}_{t+1}
 \end{aligned}
 ```
 
@@ -320,14 +320,14 @@ Suppose, however, that in some period {math}`n>0` the economy's "true" values of
 
 We capture this modification to the model by keeping track of the aggregate values of the variables for the set of consumers who adhere to each differing opinion, along with the population mass associated with the different opinions. Specifically, suppose there are {math}`J` different opinions in the population, each of whom constitutes population mass {math}`\mathcal{L}^{j}_{t}` such that {math}`\sum_{j} \mathcal{L}^{j}_{t} = 1~\forall~t`. Then for each such population, it will be necessary to keep track of their average beliefs about macroeconomic variables.
 
-Suppose, for example, that through period {math}`x` there have been only {math}`j-1` different opinion groups in the population. In period {math}`x+1` either {math}`\WGroFac` or {math}`\Rfree` changes. We need then to define group {math}`j` by {math}`\Rfree^{j}=\Rfree_{x}` and {math}`\WGroFac^{j}=\WGroFac_{x}` and to define {math}`\bar{\ANrm}^{j}_{x} \equiv \ANrm_{x}`, {math}`\bar{P}^{j}_{x}=P_{x}`, and so on. We will henceforth need to keep track of dynamics of the consumers who remain in belief group {math}`j` by, e.g.,
+Suppose, for example, that through period {math}`x` there have been only {math}`j-1` different opinion groups in the population. In period {math}`x+1` either {math}`\WGroFac` or {math}`\Rfree` changes. We need then to define group {math}`j` by {math}`\Rfree^{j}=\Rfree_{x}` and {math}`\WGroFac^{j}=\WGroFac_{x}` and to define {math}`\bar{\ANrm}^{j}_{x} \equiv \ANrm_{x}`, {math}`\bar{\PLvl}^{j}_{x}=\PLvl_{x}`, and so on. We will henceforth need to keep track of dynamics of the consumers who remain in belief group {math}`j` by, e.g.,
 
 ```{math}
 \begin{aligned}
 \bar{\BLvl}^{j}_{t+1} & = \ALvl^{j}_{t} \Rfree^{j}
-\\ \bar{\BNrm}^{j}_{t+1}\bar{P}^{j}_{t+1} & = \bar{\ANrm}^{j}_{t}\bar{P}^{j}_{t} \Rfree^{j}
+\\ \bar{\BNrm}^{j}_{t+1}\bar{\PLvl}^{j}_{t+1} & = \bar{\ANrm}^{j}_{t}\bar{\PLvl}^{j}_{t} \Rfree^{j}
 \\ \bar{\BNrm}^{j}_{t+1} & = \bar{\ANrm}^{j}_{t} \underbrace{(\Rfree^{j}/\WGroFac^{j} \bar{\Psi}^{j}_{t+1})}^{j}_{\equiv \bar{\Rnorm}^{j}}
-\\ \bar{P}^{j}_{t+1} & = \bar{P}^{j} \WGroFac^{j}
+\\ \bar{\PLvl}^{j}_{t+1} & = \bar{\PLvl}^{j} \WGroFac^{j}
 \end{aligned}
 ```
 
@@ -346,7 +346,7 @@ and so on. These population dynamics continue forever, but the population of hou
 Aggregate variables for the population as a whole can be constructed as the population-weighted sums across all the differing belief groups, weighted by their masses:
 
 ```{math}
-\bar{P}_{t} = \Pi P_{t} + (1-\Pi) \sum_{j} \mathcal{L}^{j}_{t} \bar{P}^{j}_{t}
+\bar{\PLvl}_{t} = \Pi \PLvl_{t} + (1-\Pi) \sum_{j} \mathcal{L}^{j}_{t} \bar{\PLvl}^{j}_{t}
 ```
 
 and note that if beliefs change back to a configuration that has been seen before it is possible to add the population mass and aggregate values of the variables associated with the new population with that belief configuration to the corresponding figures for the old population that holds the same beliefs. This reduces the number of groups that the simulations must track in the case where beliefs switch between a limited number of distinct values.
