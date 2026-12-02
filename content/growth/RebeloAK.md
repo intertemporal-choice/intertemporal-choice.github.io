@@ -79,7 +79,7 @@ This is the continuous-time counterpart of the perfect foresight consumer's [mar
 Patience and the return set both the saving rate and growth, which are tied by {math}`\balGroEndog = \savRte\PtyAgg`. A Rebelo economy is the [constant-returns case](#tab:Endogenous-SteadyStateGrowth) in the [Endogenous chapter's](#sec:Endogenous) table, {math}`\balGroEndog = \savRte\PtyAgg - \deprRte - \PopnGroRte`, here with {math}`\deprRte = \PopnGroRte = 0`; that chapter assumed a constant saving rate, while here the planner chooses the saving rate, and it is constant.
 
 :::{margin}
-Rebelo's own point is about policy. In the market economy, a tax at the rate {math}`\TaxRte` on capital income lowers the after-tax return to {math}`(1-\TaxRte)\PtyAgg`, and growth for good, to {math}`\balGroEndog = \CRRA^{-1}((1-\TaxRte)\PtyAgg - \discRte)`. In the [RCK model with government](#sec:RCKGov-CapitalTax), the same tax changes the steady state instead. There the after-tax return must equal the time preference rate, as its [steady-state condition](#eq:RCKGov-kTaxSteady) says: {math}`(1-\TaxRte)(\fFunc^{\prime}(\Steady{\kNrm}_{\TaxRte})-\deprRte) = \discRte`, so {math}`\fFunc^{\prime}(\Steady{\kNrm}_{\TaxRte}) = \deprRte + \discRte/(1-\TaxRte)`. A higher marginal product means a lower capital stock, and growth returns to the rate of productivity growth, zero in that chapter. So differences in policy can explain lasting differences in growth across countries.
+Rebelo's own point is about policy. In the market economy, a tax at the rate {math}`\TaxRte` on capital income lowers the after-tax return to {math}`(1-\TaxRte)\PtyAgg`, and growth for good, to {math}`\balGroEndog = \CRRA^{-1}((1-\TaxRte)\PtyAgg - \discRte)`. In the [RCK model with government](#sec:RCKGov-CapitalTax) the same tax only lowers the steady-state capital stock, until the after-tax return is back at the time preference rate, as its [steady-state condition](#eq:RCKGov-kTaxSteady) says, and growth returns to the rate of productivity growth. So differences in policy can explain lasting differences in growth across countries.
 :::
 
 A further requirement for the Rebelo model to have a well-defined
@@ -104,5 +104,5 @@ capital income, whereas the Rebelo model rules out
 labor income by assumption.
 
 :::{margin}
-Labor earns about two-thirds of GDP, so ruling out labor income looks crazy. The [Lucas model](#sec:LucasGrowth) gives an interpretation that makes it less so: {math}`\kLvl` is broad capital, human as well as physical, and what looks like labor income is a return to human capital.
+Labor earns about two-thirds of GDP, so ruling out labor income looks crazy. The [Lucas model](#sec:LucasGrowth) makes it less so: {math}`\kLvl` is broad capital, human as well as physical, and what looks like labor income is a return to human capital.
 :::

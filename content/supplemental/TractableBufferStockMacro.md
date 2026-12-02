@@ -11,13 +11,13 @@ where the first subscript denotes the date being examined and the second denotes
 
 :::{margin}
 (TractableBufferStockMacro-FigureNotebook)=
-This note's figures are drawn by the chapter's [notebook](../consumption/TractableBufferStock/TractableBufferStock.ipynb); run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/TractableBufferStock/TractableBufferStock.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/TractableBufferStock/TractableBufferStock.ipynb).
+The chapter's [notebook](../consumption/TractableBufferStock/TractableBufferStock.ipynb) draws these figures: run it in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=TractableBufferStock.ipynb), [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/TractableBufferStock/TractableBufferStock.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/TractableBufferStock/TractableBufferStock.ipynb).
 :::
 
 We make strong assumptions that permit straightforward aggregation. The first such assumption is that newly unemployed households immediately migrate out of the country (think of British retirees moving to southern Spain). This means that macroeconomic variables will reflect only the circumstances of employed consumers, rather than a blend of the employed and the unemployed.
 
 :::{margin}
-The qualitative story is not changed if the unemployed stay at home and live off their savings; since they have a simple linear decision rule (they spend a constant proportion of their resources), accounting for their behavior is straightforward but complicates the exposition without adding much substance. See {cite:t}`cjSOE` for a model that incorporates a stay-at-home unemployed population.
+The qualitative story is the same if the unemployed stay at home and live off their savings: they spend a constant proportion of their resources, so accounting for them is straightforward but complicates the exposition. {cite:t}`cjSOE` model a stay-at-home unemployed population.
 :::
 
 Each person is part of a single "generation" of households born at the same time, and every new generation is larger by the factor {math}`\PopnGroFac` than the newborn generation in the previous period:

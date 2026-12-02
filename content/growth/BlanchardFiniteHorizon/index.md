@@ -53,7 +53,7 @@ Utility is logarithmic, {math}`\uFunc(\cNrm) = \lcNrm`, where {math}`\lnat` is t
 where {math}`\discRteEff \equiv \discRte+\diePrb` is the survival-inclusive time preference rate. The ring marks a rate that includes survival.
 
 :::{margin}
-The same holds, approximately, in discrete time: a consumer who dies with probability {math}`\diePrb` each period behaves almost exactly like one who never dies but has the time preference rate {math}`\discRte+\diePrb`, as the [appendix](#sec:BlanchardFiniteHorizon-DiscreteTime) shows.
+The same holds, approximately, in discrete time, as the [appendix](#sec:BlanchardFiniteHorizon-DiscreteTime) shows: a death probability {math}`\diePrb` per period acts like adding {math}`\diePrb` to the time preference rate.
 :::
 
 (sec:BFH-Insurance)=
@@ -62,9 +62,9 @@ The same holds, approximately, in discrete time: a consumer who dies with probab
 Consumers have no bequest motive: whatever they own when they die gives them no utility. So if someone offered to pay them, while they live, for the right to inherit their net worth when they die, they would gladly take the deal. For a consumer with net worth {math}`\netWorth(s,t)`, who dies at the rate {math}`\diePrb`, that right is worth a flow of {math}`\diePrb\netWorth(s,t)`. Suppose, then, that competitive insurance companies pay each living consumer {math}`\diePrb\netWorth(s,t)` per unit of time in exchange for the consumer's net worth at death: a [life annuity](https://en.wikipedia.org/wiki/Life_annuity). A company with many customers inherits, per unit of time, the net worth of the fraction {math}`\diePrb` of them who die, which pays exactly for its payments to the living, so it makes zero profits.
 
 :::{margin}
-The annuity is {cite:t}`yaari1965uncertain`'s. With a large cohort the fraction that dies is exactly {math}`\diePrb`, so a company with many customers bears no risk, and free entry drives the rate it pays up to {math}`\diePrb`. Blanchard's step was to make that rate the same at every age, so that every consumer spends the same fraction of overall wealth.
+The annuity is {cite:t}`yaari1965uncertain`'s. With a large cohort exactly the fraction {math}`\diePrb` dies, so a company bears no risk, and free entry drives the rate it pays up to {math}`\diePrb`. Blanchard's step was to make that rate the same at every age, so that every consumer spends the same fraction of overall wealth.
 
-The contract covers debt as well. A consumer with negative net worth pays the company {math}`\diePrb` times the debt, and the company repays the debt when the consumer dies, so lenders are always repaid, and the consumer borrows at {math}`\rfree+\diePrb`.
+The contract covers debt too: a consumer in debt pays the company {math}`\diePrb` times the debt, which the company repays at death, so the consumer borrows at {math}`\rfree+\diePrb`.
 :::
 
 From the consumer's standpoint, the insurance raises the interest rate on net worth by {math}`\diePrb`, to the survival-inclusive interest rate {math}`\rfreeEff \equiv \rfree+\diePrb`. A consumer born at {math}`s` receives noncapital (labor) income {math}`\wage(s,t)` at date {math}`t` and takes the path of the interest rate {math}`\rfree_{t}` as given, so, with the insurance, the consumer's net worth evolves as
@@ -143,13 +143,13 @@ and the intertemporal budget constraint becomes the consumption function
 ```
 
 :::{margin}
-The interest rate still moves consumption, through human wealth: the [human wealth effect](#eq:dlogcdr) of the perfect foresight model.
+The interest rate still acts through [human wealth](#eq:dlogcdr).
 :::
 
 With logarithmic utility, the consumer spends a constant fraction of overall wealth, net worth plus human wealth, whatever the path of interest rates, as in the [perfect foresight model](#eq:PFCRRA-cOfw) with logarithmic utility, whose marginal propensity to consume out of overall wealth does not depend on the interest rate either. Here the fraction is the survival-inclusive time preference rate {math}`\discRteEff`: the shorter the horizon, the larger the share of wealth the consumer spends.
 
 :::{margin}
-With CRRA utility the fraction of overall wealth spent depends on the path of interest rates. But it is the same for every consumer alive, since all face the same rates and the same death rate at every age, so aggregation stays exact; only the aggregate equation for consumption loses its simple form.
+With CRRA utility the fraction spent depends on the path of interest rates, but it is the same for every consumer alive, so aggregation stays exact; only the aggregate consumption equation loses its simple form.
 :::
 
 (sec:BFH-Aggregation)=
@@ -271,7 +271,7 @@ As {math}`\diePrb \rightarrow 0`, the last term of {eq}`eq:BFH-aggCdot` vanishes
 {numref}`fig:BFH-Phase` shows the two loci. They cross at the steady state A, where the capital stock {math}`\Steady{\kNrm}` is below {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, which is itself below the golden rule, and where the interest rate exceeds the time preference rate: by {eq}`eq:BFH-aggCdot`, {math}`(\Steady{\rfree}-\discRte)\Steady{\CNrm} = \diePrb\discRteEff\Steady{\kNrm} > 0`. The economy approaches A along the saddle path, as the RCK economy approaches its steady state along [its saddle path](#fig:RamseySaddlePlot).
 
 :::{margin}
-A is a saddle point. The slope of the {math}`\dot{\kNrm}=0` locus at A is the interest rate, {math}`\Steady{\rfree} = \kapShare\Steady{\kNrm}^{\kapShare-1}-\deprRte`. By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus is {math}`\CNrm/\kNrm - \rfree^{\prime}(\kNrm)\CNrm/(\rfree-\discRte)`, which exceeds {math}`\CNrm/\kNrm`, since {math}`\rfree^{\prime}(\kNrm) < 0`; and at A, {math}`\Steady{\CNrm}/\Steady{\kNrm} = \Steady{\kNrm}^{\kapShare-1}-\deprRte` exceeds {math}`\Steady{\rfree}`. The determinant of the system linearized at A, {math}`\Steady{\rfree}-\discRte` times the difference between the first slope and the second, is therefore negative, and its eigenvalues have opposite signs, as in [the RCK model](#fig:RamseySaddlePlot). The comparison holds wherever the loci cross, so they cross only once; and they do cross, since near the origin the {math}`\dot{\CNrm}=0` locus lies below the {math}`\dot{\kNrm}=0` locus, and it rises without bound before {math}`\Steady{\kNrm}_{\mathrm{RCK}}`, where the {math}`\dot{\kNrm}=0` locus is still positive.
+A is a saddle point, as in [the RCK model](#fig:RamseySaddlePlot). By {eq}`eq:BFH-CdotEq0`, the slope of the {math}`\dot{\CNrm}=0` locus exceeds {math}`\CNrm/\kNrm`, which at A exceeds {math}`\Steady{\rfree}`, the slope of the {math}`\dot{\kNrm}=0` locus, so the linearized system's determinant is negative.
 :::
 
 Why does a finite horizon lower the capital stock? Finite-horizon consumers discount the future more than the infinitely lived household of the RCK model does, because they die and it does not. Within each life the annuity offsets the extra discounting, so each consumer's consumption grows at {math}`\rfree-\discRte`. But the consumers who hold the economy's net worth are continually replaced by newborns who hold none, and aggregate consumption can be constant only if each consumer's consumption rises, fast enough to offset that turnover. That takes an interest rate above the time preference rate, and so less capital than in the RCK model.
