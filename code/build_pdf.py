@@ -27,9 +27,10 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
   5. tidy the bibliography, map each character the text font lacks (the prime in E′) to
      something it can print, put the title of each figure marked note-under above it and its
      "Note:" in small type just under it, and set each named list-table's columns ragged right at
-     the widths its `:widths:` option gives; then rerun MyST's own latexmk command, copy the PDF (with its
-     .tex and logs) back to exports/, and fail if LaTeX's log says a character was still
-     left out
+     the widths its `:widths:` option gives, and keep each equation in the paragraph around it
+     (MyST sets it apart with blank lines, so the text after it began a new, indented
+     paragraph); then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
+     back to exports/, and fail if LaTeX's log says a character was still left out
 
 `--strict` also fails if LaTeX's log has an error, an undefined reference or citation, a
 label defined twice, or an overfull line or page; without it they are reported but do not
@@ -758,6 +759,58 @@ def ragged_tables_tex() -> list[str]:
     return []
 
 
+# A paragraph that an equation interrupts goes on after it. MyST's export puts a blank line before and after every
+# display equation, and in LaTeX a blank line ends a paragraph: the equation opened a paragraph of its own and the text
+# after it started a new, indented one. Chris, 2026-12-02: "Since it is part of the same paragraph that began before
+# the equation, the continuation should NOT be indented." The blank line goes wherever the equation's neighbor is text
+# or another equation; it stays where a heading, list item, caption or other environment begins or ends.
+BLANK_BEFORE_EQUATION = re.compile(r"\n(?:[ \t]*\n)+(?=\\begin\{equation\})")
+BLANK_AFTER_EQUATION = re.compile(r"(?<=\\end\{equation\})\n(?:[ \t]*\n)+")
+NOT_PROSE = re.compile(
+    r"\\(?:begin|end)\{(?!equation\})|\\(?:part|chapter|section|subsection|subsubsection|paragraph|subparagraph|item"
+    r"|caption|centering|includegraphics|label|clearpage|newpage|vspace|bigskip|medskip|smallskip)\b|%")
+
+
+def is_prose(line: str) -> bool:
+    """Whether a line of the generated LaTeX is a paragraph's text (or an equation's edge), not structure."""
+    line = line.strip()
+    return bool(line) and not NOT_PROSE.match(line)
+
+
+def equations_in_paragraphs(tex: str) -> tuple[str, int]:
+    """Each blank line between an equation and the text or equation beside it removed, with the count removed."""
+    count = 0
+
+    def before(m):
+        nonlocal count
+        if is_prose(m.string[:m.start()].rsplit("\n", 1)[-1]):
+            count += 1
+            return "\n"
+        return m.group(0)
+
+    def after(m):
+        nonlocal count
+        if is_prose(m.string[m.end():].split("\n", 1)[0]):
+            count += 1
+            return "\n"
+        return m.group(0)
+
+    tex = BLANK_BEFORE_EQUATION.sub(before, tex)
+    return BLANK_AFTER_EQUATION.sub(after, tex), count
+
+
+def equations_in_paragraphs_tex() -> list[str]:
+    """Step 9: in the generated LaTeX, each equation kept in the paragraph around it (BLANK_BEFORE_EQUATION)."""
+    done = 0
+    for tex_file in (STAGE / TEX_DIR).glob("*.tex"):
+        new, n = equations_in_paragraphs(tex_file.read_text())
+        if n:
+            tex_file.write_text(new)
+            done += n
+    log.info("equations kept in their paragraphs: %d blank lines removed", done)
+    return []
+
+
 def missing_glyphs(latex_log: str) -> list[str]:
     """Each character LaTeX's log says a font lacks, which the PDF therefore leaves out, once, with its count."""
     found: dict[tuple[str, str, str], int] = {}
@@ -828,7 +881,7 @@ def build_steps(root: Path) -> list[str]:
     rewrite_staged_link_words()
     if run(["myst", "build", "--pdf"], STAGE, root / MYST_LOG):
         return [f"myst build --pdf failed; see {MYST_LOG}"]
-    return internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex() or ragged_tables_tex() or compile_and_copy(root)
+    return internalize_tex() or absolutize_tex() or tidy_bib() or map_glyphs_tex() or notes_under_tex() or ragged_tables_tex() or equations_in_paragraphs_tex() or compile_and_copy(root)
 
 
 def raises_key_error(fn, *args) -> bool:
@@ -1179,6 +1232,27 @@ def ragged_tables_failures() -> list[str]:
     return [msg for bad, msg in cases if bad]
 
 
+def equation_failures() -> list[str]:
+    """Failures of equations_in_paragraphs: text and equations around an equation join it; structure does not."""
+    eq = "\\begin{equation}\nx = y\n\\end{equation}"
+    cases = [
+        (f"Text before\n\n{eq}\n\nwhere x is.\n", f"Text before\n{eq}\nwhere x is.\n", 2, "text on both sides"),
+        (f"So\n\n{eq}\n\nThis is it.\n", f"So\n{eq}\nThis is it.\n", 2, "a new sentence after it"),
+        (f"So\n\n{eq}\n\n{eq}\n\nand so.\n", f"So\n{eq}\n{eq}\nand so.\n", 3, "two equations in a row"),
+        (f"\\begin{{framed}}\n\n{eq}\n\n\\end{{framed}}\n", f"\\begin{{framed}}\n\n{eq}\n\n\\end{{framed}}\n", 0,
+         "an environment's edges"),
+        (f"Text\n\n{eq}\n\n\\subsection{{Next}}\n", f"Text\n{eq}\n\n\\subsection{{Next}}\n", 1, "a heading after it"),
+        (f"Text\n\n{eq}\n\n\\citet{{a}} shows.\n", f"Text\n{eq}\n\\citet{{a}} shows.\n", 2,
+         "text that opens with a command"),
+    ]
+    failures = []
+    for given, want, n, name in cases:
+        got, k = equations_in_paragraphs(given)
+        if (got, k) != (want, n):
+            failures.append(f"equations_in_paragraphs, {name}: {got!r} ({k} removed), not {want!r} ({n})")
+    return failures
+
+
 def latex_failures() -> list[str]:
     """--strict must pass a clean log and catch each kind of problem, an error in either form included."""
     clean = ("This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023)\n"
@@ -1203,7 +1277,7 @@ def self_test() -> bool:
     """Every rewrite and check must act on input it is supposed to act on."""
     failures = (fact_failures() + web_only_failures() + margin_failures() + link_words_failures() + title_label_failures() + href_failures()
                 + url_failures() + clear_failures() + bib_failures() + glyph_failures() + notes_under_failures()
-                + ragged_tables_failures() + latex_failures())
+                + ragged_tables_failures() + equation_failures() + latex_failures())
     for f in failures:
         log.error("SELF-TEST FAIL: %s", f)
     log.info("self-test %s", "FAILED" if failures else "passed")
