@@ -67,6 +67,28 @@ def png_bytes(fig) -> bytes:
     return buffer.getvalue()
 
 
+# Matplotlib draws \underline from 3.11 on. The browser's (JupyterLite's Pyodide) is older, and stops at it, so there
+# \underline{x} in a figure's text is drawn as \underset{\_}{x}, the nearest it can: x over a low rule.
+UNDERLINE = re.compile(r"\\underline\{((?:[^{}]|\{[^{}]*\})*)\}")
+HAS_UNDERLINE = tuple(matplotlib.__version_info__[:2]) >= (3, 11)
+
+
+def without_underline(text: str) -> str:
+    """`text` with each \\underline{x} written \\underset{\\_}{x}, which matplotlib before 3.11 can draw."""
+    return UNDERLINE.sub(lambda m: r"\underset{\_}{" + m.group(1) + "}", text)
+
+
+def portable_mathtext(fig) -> None:
+    """In place, before `fig` is drawn: its texts written so that this matplotlib can draw them (UNDERLINE)."""
+    if HAS_UNDERLINE:
+        return
+    from matplotlib.text import Text
+
+    for t in fig.findobj(Text):
+        if "\\underline" in t.get_text():
+            t.set_text(without_underline(t.get_text()))
+
+
 def save(fig, name: str, folder: str | Path = FOLDER) -> None:
     """Write `<folder>/<name>.png`, show it as the cell's only output, close `fig`.
 
@@ -75,6 +97,7 @@ def save(fig, name: str, folder: str | Path = FOLDER) -> None:
     """
     if not NAME.match(name):
         raise ValueError(f"figure name {name!r}: letters, digits, - and _ only")
+    portable_mathtext(fig)
     data = png_bytes(fig)
     plt.close(fig)
     path = Path(folder) / f"{name}.png"
@@ -134,4 +157,9 @@ def self_test() -> list[str]:
         warnings.warn("Another deprecation", matplotlib.MatplotlibDeprecationWarning)
     if [str(w.message) for w in caught] != ["Another deprecation"]:
         failures.append("style: the browser filter does not silence exactly matplotlib's float-parameter false alarm")
+    got = without_underline(r"$\underline{\mathrm{v}}(m, c) + \underline{x}$")
+    if got != r"$\underset{\_}{\mathrm{v}}(m, c) + \underset{\_}{x}$":
+        failures.append(f"style: \\underline was not rewritten for an older matplotlib: {got}")
+    if without_underline(r"$\bar{v}$") != r"$\bar{v}$":
+        failures.append("style: a label without \\underline was changed")
     return failures
