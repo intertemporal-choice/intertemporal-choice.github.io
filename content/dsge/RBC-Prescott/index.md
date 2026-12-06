@@ -70,7 +70,7 @@ estimated using household data). So how is {math}`\leiShare` calibrated?
 :::
 
 If consumption roughly equals labor income, {math}`\cNrm = (1-\leisure)\Wage`, {eq}`eq:wlc` gives {math}`\leisure = \leiShare`, so {math}`\leiShare` should be calibrated to the proportion of their available (i.e. non-sleep) time people spend not working. A 40-hour
-work week (along with 8 hours of sleep a day) leaves 72 of 112 waking hours for leisure, so {math}`\leiShare = 72/112 \approx 0.64`; Prescott uses {math}`\leiShare = 2/3`, from Ghez and Becker's (1975) finding that households give a third of their productive time to the market. Among other taste parameters, Prescott chooses log utility
+work week (along with 8 hours of sleep a day) leaves 72 of 112 waking hours for leisure, so {math}`\leiShare = 72/112 \approx 0.64`; Prescott uses {math}`\leiShare = 2/3`, from the finding of {cite:t}`ghezBeckerAllocation` that households give a third of their productive time to the market. Among other taste parameters, Prescott chooses log utility
 ({math}`\lim_{\CRRA \rightarrow 1}\uFunc(\cNrm)`) and {math}`\DiscFac = 0.96` per year (0.99 per quarter, the model's period).
 
 :::{margin}
@@ -134,7 +134,7 @@ Prescott 'estimates' a productivity process that takes the form
 \end{aligned}\end{gathered}
 ```
 
-with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter. That describes the data. The model he simulates, like Hansen's (1985), instead makes productivity stationary and highly persistent, {math}`\log \PtyAgg_{t+1} = \rho \log \PtyAgg_{t} + \epsilon_{t+1}` with {math}`\rho` near one, and keeps {math}`\sigma_{\epsilon} = 0.76`.
+with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter. That describes the data. The model he simulates, like that of {cite:t}`hansenIndivisible`, instead makes productivity stationary and highly persistent, {math}`\log \PtyAgg_{t+1} = \rho \log \PtyAgg_{t} + \epsilon_{t+1}` with {math}`\rho` near one, and keeps {math}`\sigma_{\epsilon} = 0.76`.
 
 Prescott makes sufficient assumptions (perfect competition, etc.) so
 that the social planner's problem is the same as the decentralized
