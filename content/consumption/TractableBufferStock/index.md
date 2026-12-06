@@ -507,6 +507,10 @@ The figures use a benchmark calibration chosen to show the model's features clea
 
 {numref}`fig:TBS-PhaseDiag` presents the phase diagram.
 
+:::{margin}
+**The saddle path.** The stable arm is also called the saddle path. The target is a saddle point: exactly one path leads to it, and every other path eventually moves away. The [Ramsey–Cass–Koopmans model](#fig:RamseySaddlePlot) has one too, and Wikipedia's [article on that model](https://en.wikipedia.org/wiki/Ramsey%E2%80%93Cass%E2%80%93Koopmans_model#Graphical_analysis_in_phase_space) explains the idea with its phase diagram.
+:::
+
 :::{figure} figures/PhaseDiag.png
 :name: fig:TBS-PhaseDiag
 :class: note-under
