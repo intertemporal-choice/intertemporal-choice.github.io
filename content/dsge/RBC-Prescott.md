@@ -6,7 +6,7 @@ Real Business Cycle model of aggregate fluctuations, as laid out
 by {cite:t}`prescottTheoryAhead`, along with a few critiques articulated by {cite:t}`summers:skeptical` and others.
 
 :::{margin}
-The good news is that you already understand the subtlest and hardest parts of the model: the intertemporal consumption problem ([perfect foresight CRRA](#sec:PerfForesightCRRA)) and the choice of hours ([Consumption and Labor Supply](#sec:ConsAndLaborSupply)).
+The good news: you already know the hardest parts, the [consumption problem](#sec:PerfForesightCRRA) and the [choice of hours](#sec:ConsAndLaborSupply).
 :::
 
 Consider a representative household whose goal is to maximize
@@ -42,10 +42,6 @@ Assume that the structure of the utility function is
 Think about the maximum amount of income that could be gained if the representative agent
 worked every waking hour:
 
-:::{margin}
-Since the time endowment is one, resources are {math}`\Wage_{t} \cdot 1`.
-:::
-
 ```{math}
 \begin{gathered}\begin{aligned}
         x_{t} & =  \Wage_{t}.
@@ -65,10 +61,6 @@ utility is obtained from a Cobb-Douglas aggregate of consumption and
 leisure is consistent with the lack of a strong trend in hours worked per
 worker.
 
-:::{margin}
-**Cobb-Douglas keeps hours flat.** In [Consumption and Labor Supply](#sec:ConsAndLaborSupply), leisure's share of the budget is the same whatever the wage.
-:::
-
 Since workers are choosing how many hours to work
 as well as how much to consume, a first order condition
 will characterize the optimal choice  between consumption
@@ -78,7 +70,7 @@ marginal utility of leisure to the marginal utility of consumption
 should be
 
 :::{margin}
-**The intratemporal condition.** The [same condition](#eq:CLS-focwucul) as for a single consumer: the price ratio equals the ratio of marginal utilities.
+**The intratemporal condition.** The [same condition](#eq:CLS-focwucul) as for a single consumer: trading one unit of leisure for {math}`\Wage_{t}` of consumption leaves utility unchanged.
 :::
 
 ```{math}
@@ -101,7 +93,7 @@ With the utility function above, this becomes
 or
 
 :::{margin}
-**A constant leisure share.** [Consumption and Labor Supply's](#eq:23) result for Cobb-Douglas utility.
+**A constant leisure share.** [Consumption and Labor Supply's](#eq:23) result for Cobb-Douglas utility, which keeps hours from trending as wages rise.
 :::
 
 ```{math}
@@ -281,10 +273,6 @@ Thus the 1930s in the US could be characterized as 'The Great Vacation ...'
 
 To see this formally, consider again the first order conditions from
 the maximization problem. We showed in {eq}`eq:wlc` that
-
-:::{margin}
-Intuition: u must be unchanged if {math}`\leisure` increases one and {math}`\cNrm` decreases by {math}`\Wage_{t}`.
-:::
 
 ```{math}
 :label: eq:wlcttp1

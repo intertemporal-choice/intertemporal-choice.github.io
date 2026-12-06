@@ -53,11 +53,7 @@ to the usual consumption Euler equation (and you should think about why this is 
 right definition of the interest factor in this model).
 
 :::{margin}
-**The Euler equation with a risky return.** As in the [C-CAPM](#eq:CCAPM-ceuler), with capital's return in place of the portfolio's.
-:::
-
-:::{margin}
-**The return is the marginal product.** With full depreciation, the gross return on capital is {math}`\fFunc^{\prime}(\kNrm)`, as in the [decentralized RCK model's prices](#eq:DecRCK-prices).
+**A risky return.** The [C-CAPM's Euler equation](#eq:CCAPM-ceuler), with capital's return: under full depreciation, the [marginal product](#eq:DecRCK-prices) {math}`\fFunc^{\prime}(\kNrm)`.
 :::
 
 Now we show that this FOC is satisfied by the consumption function {math}`\cNrm_{t} = \MPC \yNrm_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note
@@ -204,7 +200,7 @@ interest rate must take on the value such that {math}`\cNrm_{t+1}/\cNrm_{t}=1`. 
 must have {math}`\DiscFac \Rfree = 1` or {math}`\Rfree = 1/\DiscFac`.
 
 :::{margin}
-**The modified golden rule.** [RCK's](#eq:RCK-modGoldenRule), with no growth and full depreciation, {math}`\deprRte=1`: {math}`\fFunc^{\prime}(\kNrm) = 1+\discRte = 1/\DiscFac`.
+**The modified golden rule.** The [RCK steady state](#eq:RCK-modGoldenRule), with no growth and full depreciation.
 :::
 
 We can further derive the steady state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
@@ -223,7 +219,7 @@ from {eq}`eq:BM-kDyn`:
 The nonstochastic version of the model is of course not very interesting, except as a point of comparison to the stochastic version of the model. But what could be meant by the 'steady state' of a stochastic model that never settles down? We can define a 'stochastic steady state' for such models in a number of (potentially) different ways:
 
 :::{margin}
-**As in buffer-stock saving.** The [target](#sec:TBS-FindingTarget) of tractable buffer stock is the no-shock limit: where wealth settles if no shock arrives, though one is expected.
+**The no-shock limit.** Tractable buffer stock's [target](#sec:TBS-FindingTarget) is of this kind.
 :::
 
 *   **The no-shock limit:** the location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}~\forall~t` (even if in every period agents *expect* that shocks will occur)
