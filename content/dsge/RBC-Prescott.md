@@ -1,18 +1,18 @@
 (sec:RBC-Prescott)=
 # The Prescott Real Business Cycle Model
 
-This section presents the elements of the original
+This chapter presents the elements of the original
 Real Business Cycle model of aggregate fluctuations, as laid out
 by {cite:t}`prescottTheoryAhead`, along with a few critiques articulated by {cite:t}`summers:skeptical` and others.
 
 :::{margin}
-The good news is that you already understand the subtlest and hardest parts of the model: the intertemporal consumption optimization problem.
+The good news is that you already understand the subtlest and hardest parts of the model: the intertemporal consumption problem ([perfect foresight CRRA](#sec:PerfForesightCRRA)) and the choice of hours ([Consumption and Labor Supply](#sec:ConsAndLaborSupply)).
 :::
 
 Consider a representative household whose goal is to maximize
 
 ```{math}
-\Ex_{t} \left[\sum_{t=0}^{\infty} \DiscFac^{t}\uFunc(\cNrm_{t},\leisure_{t})      \right]
+\Ex_{t} \left[\sum_{n=0}^{\infty} \DiscFac^{n}\uFunc(\cNrm_{t+n},\leisure_{t+n})      \right]
 ```
 
 where {math}`\leisure_{t}` is the fraction of time the representative agent spends at leisure (not working); the
@@ -33,9 +33,9 @@ Assume that the structure of the utility function is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \uFunc(\cNrm,\leisure) & =  \left(\frac{(\cNrm^{1-\zeta}\leisure^{\zeta})^{1-\CRRA}}{1-\CRRA}\right)
-\\  \uFunc^{\cNrm}     & =  (\cNrm^{1-\zeta}\leisure^{\zeta})^{-\CRRA}\cNrm^{-\zeta}\leisure^{\zeta}(1-\zeta)
-\\  \uFunc^{\leisure }  & =  (\cNrm^{1-\zeta}\leisure^{\zeta})^{-\CRRA}\cNrm^{1-\zeta}\leisure^{\zeta-1}\zeta.
+        \uFunc(\cNrm,\leisure) & =  \left(\frac{(\cNrm^{1-\leiShare}\leisure^{\leiShare})^{1-\CRRA}}{1-\CRRA}\right)
+\\  \uFunc^{\cNrm}     & =  (\cNrm^{1-\leiShare}\leisure^{\leiShare})^{-\CRRA}\cNrm^{-\leiShare}\leisure^{\leiShare}(1-\leiShare)
+\\  \uFunc^{\leisure }  & =  (\cNrm^{1-\leiShare}\leisure^{\leiShare})^{-\CRRA}\cNrm^{1-\leiShare}\leisure^{\leiShare-1}\leiShare.
 \end{aligned}\end{gathered}
 ```
 
@@ -57,7 +57,7 @@ endowment of income: leisure {math}`\leisure_{t}` whose price is {math}`\Wage_{t
 consumption, whose price is normalized to one.
 
 Over the past century in the U.S., wages have risen very substantially, but hours
-worked have not declined much if at all. ({cite:t}`rameyFrancisLeisure`). What kind of utility
+worked have not declined much if at all {cite:p}`rameyFrancisLeisure`. What kind of utility
 function implies that the budget share of a good
 (leisure) remains constant even as the price of the good changes
 sharply? A Cobb-Douglas utility function. Hence the assumption that
@@ -65,13 +65,21 @@ utility is obtained from a Cobb-Douglas aggregate of consumption and
 leisure is consistent with the lack of a strong trend in hours worked per
 worker.
 
+:::{margin}
+**Cobb-Douglas keeps hours flat.** In [Consumption and Labor Supply](#sec:ConsAndLaborSupply), leisure's share of the budget is the same whatever the wage.
+:::
+
 Since workers are choosing how many hours to work
-as well how much to consume, a first order condition
+as well as how much to consume, a first order condition
 will characterize the optimal choice  between consumption
 and leisure  within a period. In particular, the price of leisure
 is {math}`\Wage_{t}` and the price of consumption is 1, so the ratio of the
 marginal utility of leisure to the marginal utility of consumption
 should be
+
+:::{margin}
+**The intratemporal condition.** The [same condition](#eq:CLS-focwucul) as for a single consumer: the price ratio equals the ratio of marginal utilities.
+:::
 
 ```{math}
 :label: eq:RBC-focwucul
@@ -81,57 +89,26 @@ should be
 \end{aligned}\end{gathered}
 ```
 
-To see this, note that the consumer's goal is to
-
-```{math}
-:label: eq:RBC-intramax
-
-\max_{\{\cNrm_{t},\leisure_{t}\}} \uFunc(\cNrm_{t},\leisure_{t})     .
-```
-
-Suppose the consumer has decided to spend a given amount {math}`x_{t}` in period {math}`t`
-on a combination of consumption and leisure,
+With the utility function above, this becomes
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \cNrm_{t}+\Wage_{t}\leisure_{t} & =  x_{t}
-\end{aligned}\end{gathered}
-```
-
-Then {eq}`eq:RBC-intramax` becomes
-
-```{math}
-:label: eq:RBC-intramax2
-
-\max_{\{ \leisure_{t} \}} \uFunc(x_{t}-\Wage_{t}\leisure_{t},\leisure_{t})
-```
-
-for which the FOC is
-
-```{math}
-\begin{gathered}\begin{aligned}
-        - \uFunc^{\cNrm}_{t}\Wage_{t} + \uFunc_{t}^{\leisure } & =  0
-\\      \Wage_{t} & =  (\uFunc^{\leisure }_{t}/\uFunc_{t}^{\cNrm}).
-\end{aligned}\end{gathered}
-```
-
-Returning to {eq}`eq:RBC-focwucul`
-
-```{math}
-\begin{gathered}\begin{aligned}
-        \left(\frac{\Wage_{t}}{1}\right) & =  \left(\frac{\uFunc^{\leisure }_{t}}{\uFunc^{\cNrm}_{t}}\right)
-\\ \Wage_{t} & =  \left(\frac{\cNrm_{t}^{1-\zeta}\leisure_{t}^{\zeta-1}}{\cNrm_{t}^{-\zeta}\leisure^{\zeta}_{t}}\right)\left(\frac{\zeta}{1-\zeta}\right)
-\\  & =  \left(\frac{\cNrm_{t}}{\leisure_{t}}\right)\left(\frac{\zeta}{1-\zeta}\right)
+        \Wage_{t} & =  \left(\frac{\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare-1}}{\cNrm_{t}^{-\leiShare}\leisure^{\leiShare}_{t}}\right)\left(\frac{\leiShare}{1-\leiShare}\right)
+\\  & =  \left(\frac{\cNrm_{t}}{\leisure_{t}}\right)\left(\frac{\leiShare}{1-\leiShare}\right)
 \end{aligned}\end{gathered}
 ```
 
 or
 
+:::{margin}
+**A constant leisure share.** [Consumption and Labor Supply's](#eq:23) result for Cobb-Douglas utility.
+:::
+
 ```{math}
 :label: eq:wlc
 
 \begin{gathered}\begin{aligned}
-        \Wage_{t}\leisure_{t}/\cNrm_{t} & =  \left(\frac{\zeta}{1-\zeta}\right)      .
+        \Wage_{t}\leisure_{t}/\cNrm_{t} & =  \left(\frac{\leiShare}{1-\leiShare}\right)      .
 \end{aligned}\end{gathered}
 ```
 
@@ -139,27 +116,31 @@ Since we know that {math}`\leisure` has been roughly constant over long periods
 of time, this implies that as wages rise, consumption rises by roughly
 the same amount.
 
-One of the original proimises of the DSGE literature was to calibrate
+One of the original promises of the DSGE literature was to calibrate
 its business-cycle models based on either long-run facts (like the lack
 of a trend in {math}`\leisure`) or on micro data (like intertemporal elasticities
-estimated using household data). So how is {math}`\zeta` calibrated?
+estimated using household data). So how is {math}`\leiShare` calibrated?
 
 If wages are defined as per unit of labor, then if on average consumption
 roughly equals labor income {math}`\cNrm = (1-\leisure)\Wage` we have
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \left(\frac{\Wage  \leisure}{\Wage (1-\leisure)}\right) & =  \left(\frac{\zeta}{1-\zeta}\right)  \\
-        \left(\frac{1-\leisure}{\leisure }\right) & =  \left(\frac{1-\zeta}{\zeta}\right)
-\\      1/\leisure - 1 & =  1/\zeta - 1
-\\  \leisure & =  \zeta     .
+        \left(\frac{\Wage  \leisure}{\Wage (1-\leisure)}\right) & =  \left(\frac{\leiShare}{1-\leiShare}\right)  \\
+        \left(\frac{1-\leisure}{\leisure }\right) & =  \left(\frac{1-\leiShare}{\leiShare}\right)
+\\      1/\leisure - 1 & =  1/\leiShare - 1
+\\  \leisure & =  \leiShare     .
 \end{aligned}\end{gathered}
 ```
 
-So {math}`\zeta` should be calibrated to be equal to the proportion of their
+So {math}`\leiShare` should be calibrated to be equal to the proportion of their
 available (i.e.  non-sleep) time people spend not working. A 40-hour
-work week (along with 8 hours of sleep a day) would yield {math}`\zeta = 2/3`. Among other taste parameters, Prescott chooses log utility
+work week (along with 8 hours of sleep a day) would yield {math}`\leiShare \approx 2/3`. Among other taste parameters, Prescott chooses log utility
 ({math}`\lim_{\CRRA \rightarrow 1}\uFunc(\cNrm)`) and {math}`\DiscFac = 0.96.`
+
+:::{margin}
+**Log utility.** The limit of CRRA utility as {math}`\CRRA \rightarrow 1`: [CRRALim](#fact:crralim).
+:::
 
 The aggregate production function is assumed to be Cobb-Douglas,
 
@@ -176,9 +157,13 @@ population and {math}`\lLvl_{t} = \labor_{t}\NLvl_{t}` is aggregate labor input,
 hours available to members of the working population. Per member of the working population, capital and consumption are the plain letters {math}`\kNrm = \kLvl/\NLvl` and {math}`\cNrm = \cLvl/\NLvl`. Constant income
 shares and perfect competition imply
 
+:::{margin}
+**Factor shares are exponents.** Competitive factors earn their marginal products, which exhaust output by [Euler's theorem](#fact:eulerstheorem).
+:::
+
 ```{math}
 \begin{gathered}\begin{aligned}
-        \FFunc_{\lLvl}\lLvl/\yLvl & =  \labShare \PtyAgg_{t}\kLvl_{t}^{1-\labShare}\lLvl^{\labShare-1}\lLvl_{t}/\yLvl_{t}  \\
+        \FFunc_{\lLvl}\lLvl/\yLvl & =  \labShare \PtyAgg_{t}\kLvl_{t}^{1-\labShare}\lLvl_{t}^{\labShare-1}\lLvl_{t}/\yLvl_{t}  \\
          & =  \labShare
 \end{aligned}\end{gathered}
 ```
@@ -200,6 +185,10 @@ Prescott defines the 'hat' operator {math}`\hat{}` as:
 
 which implies from the production function that
 
+:::{margin}
+**Growth rates of a product add.** By [TaylorOne](#fact:taylorone) and [MultPlus](#fact:multplus).
+:::
+
 ```{math}
 \begin{gathered}\begin{aligned}
         \hat{\PtyAgg}_{t} & \approx  \hat{\yLvl}_{t}-\labShare \hat{\lLvl}_{t} - (1-\labShare)\hat{\kLvl}_{t}.
@@ -212,7 +201,7 @@ Prescott 'estimates' a productivity process that takes the form
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \hat{\PtyAgg}_{t} & =  \ptyGroRte_{t} + \epsilon_{t}
+        \hat{\PtyAgg}_{t} & =  \ptyGroRte + \epsilon_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -222,10 +211,14 @@ Prescott makes sufficient assumptions (perfect competition, etc.) so
 that the social planner's problem is the same as the decentralized
 solution. With log utility, the social planner's problem is
 
+:::{margin}
+**The planner and the market agree.** As in [the decentralized RCK model](#sec:DecRCK-PlannerSolution).
+:::
+
 ```{math}
 :label: eq:objlog
 
-\max \Ex_{t}\left[\sum_{t=0}^{\infty}\DiscFac^{t} \left((1-\zeta) \log \cNrm_{t} + \zeta \log (1-\labor_{t})\right)\right]
+\max \Ex_{t}\left[\sum_{n=0}^{\infty}\DiscFac^{n} \left((1-\leiShare) \log \cNrm_{t+n} + \leiShare \log (1-\labor_{t+n})\right)\right]
 ```
 
 subject to
@@ -259,11 +252,11 @@ key variables. He produces a table that argues it does:
     -   0.76
 :::
 
-Since the first column is calibrated, it isn't a test of the model.
+Since the shock's standard deviation is calibrated, it isn't a test of the model.
 
-The second column comes out of the model, and isn't too bad a fit.
+Output's standard deviation comes out of the model, and isn't too bad a fit.
 
-However, the third column is a terrible fit. What it says is that
+However, the standard deviation of hours is a terrible fit. What it says is that
 labor input is much more variable over the course of the business
 cycle than this model would suggest.
 
@@ -297,13 +290,17 @@ Intuition: u must be unchanged if {math}`\leisure` increases one and {math}`\cNr
 :label: eq:wlcttp1
 
 \begin{gathered}\begin{aligned}
-        \Wage_{t}\leisure_{t}/\cNrm_{t} & =  \left(\frac{\zeta}{1-\zeta}\right)  \\
+        \Wage_{t}\leisure_{t}/\cNrm_{t} & =  \left(\frac{\leiShare}{1-\leiShare}\right)  \\
          & =  \Wage_{t+1}\leisure_{t+1}/\cNrm_{t+1}.
 \end{aligned}\end{gathered}
 ```
 
 Now note that since {eq}`eq:objlog` is separable in consumption
 and leisure the intertemporal FOC will imply that
+
+:::{margin}
+**The Euler equation with log utility.** Separability leaves the [usual Euler equation](#eq:CLS-logEuler).
+:::
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -313,6 +310,10 @@ and leisure the intertemporal FOC will imply that
 ```
 
 Combining this with {eq}`eq:wlcttp1` gives
+
+:::{margin}
+**Intertemporal substitution of leisure.** [Consumption and Labor Supply's](#eq:LabSup) two-period result, in growth rates by [LogEps](#fact:logeps).
+:::
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -328,7 +329,6 @@ What this equation tells us is that there are two ways to make {math}`\leisure_{
 1.  Make transitory movements in real wages induce a strong labor supply response
 
     *   Problem: A large number of microeconomic studies have estimated
-
         the elasticity of labor supply with respect to wages to be much too small to explain
         the observed fluctuations in hours over the business cycle. Indeed, there is even controversy
         about whether real wages rise or fall over the business cycle. But even if we accept that
@@ -336,7 +336,6 @@ What this equation tells us is that there are two ways to make {math}`\leisure_{
         to dramatically change their work hours in response to transitory fluctuations in wages
 
 2.  Make movements in interest rates induce a strong labor
-
     supply response (the idea is that you will work hard during the
     period of high interest rates in order to earn more cash
     which can be invested to take advantage of the high interest rate; in thinking about this,
@@ -345,7 +344,6 @@ What this equation tells us is that there are two ways to make {math}`\leisure_{
     {math}`t`)
 
     *   Problem: If this is the mechanism, there should at the same time be a strong consumption
-
         response:
 
         ```{math}
