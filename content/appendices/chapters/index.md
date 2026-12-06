@@ -19,3 +19,5 @@ Each page in this part is the appendix to one chapter. It holds the derivations 
   - [The consumption function as wealth grows large](#sec:TBS-PGroGEQRfree)
 - [The Blanchard (1985) Model of Perpetual Youth](#sec:BlanchardFiniteHorizon-Appendix)
   - [The survival-inclusive time preference rate in discrete time](#sec:BlanchardFiniteHorizon-DiscreteTime)
+  - [How low the interest rate can go when income falls with age](#sec:BlanchardFiniteHorizon-LowestRate)
+  - [Government debt when income falls with age](#sec:BlanchardFiniteHorizon-DebtFallingIncome)
