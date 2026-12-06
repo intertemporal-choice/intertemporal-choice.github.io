@@ -197,7 +197,7 @@ Prescott 'estimates' a productivity process that takes the form
 \end{aligned}\end{gathered}
 ```
 
-with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter. That describes the data. The model he simulates, like Hansen's (1985), instead makes productivity stationary and highly persistent, {math}`\log \PtyAgg_{t+1} = \tau \log \PtyAgg_{t} + \epsilon_{t+1}` with {math}`\tau` near one, and keeps {math}`\sigma_{\epsilon} = 0.76`.
+with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter. That describes the data. The model he simulates, like Hansen's (1985), instead makes productivity stationary and highly persistent, {math}`\log \PtyAgg_{t+1} = \rho \log \PtyAgg_{t} + \epsilon_{t+1}` with {math}`\rho` near one, and keeps {math}`\sigma_{\epsilon} = 0.76`.
 
 Prescott makes sufficient assumptions (perfect competition, etc.) so
 that the social planner's problem is the same as the decentralized
@@ -218,13 +218,13 @@ subject to
 ```{math}
 \begin{gathered}\begin{aligned}
         \kNrm_{t+1} & =  \daleth \kNrm_{t}+\PtyAgg_{t}\kNrm_{t}^{1-\labShare}\labor_{t}^{\labShare} - \cNrm_{t}  \\
-        \log \PtyAgg_{t+1} & =  \tau \log \PtyAgg_{t} + \epsilon_{t+1}.
+        \log \PtyAgg_{t+1} & =  \rho \log \PtyAgg_{t} + \epsilon_{t+1}.
 \end{aligned}\end{gathered}
 ```
 
 Prescott argues that the way to judge the model is by whether it
 produces plausible statistics for standard deviations of the
-key variables. He produces a table that argues it does:
+key variables. The statistics he reports, gathered in the table, argue that it does:
 
 :::{list-table} Standard deviations of key variables, data versus model
 :header-rows: 1
