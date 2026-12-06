@@ -3,6 +3,10 @@
 
 {cite:t}`brockmirman:growth` provided the first optimizing growth model with unpredictable (stochastic) shocks.
 
+:::{margin}
+**What it builds on.** The [RCK model](#sec:RamseyCassKoopmans) in discrete time, with log utility, full depreciation and productivity shocks.
+:::
+
 The social planner's goal is to solve the problem:
 
 ```{math}
@@ -28,23 +32,22 @@ In this model the capital stock is not useful as a state variable: Because capit
 **Bellman's equation.** The same recursive form as the consumer's [Bellman equation](#eq:bellman).
 :::
 
-The first step is to rewrite the problem in Bellman equation form
+The first step is to rewrite the problem in Bellman equation form:
 
 ```{math}
 \VFunc_{t}(\yNrm_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\yNrm_{t+1})]
 ```
 
-and take the first order condition:
+As for the consumer, the first-order condition and the envelope theorem give the Euler equation:
 
 :::{margin}
-**The envelope theorem.** The first-order condition and the [envelope theorem](#eq:eulerv) give this Euler equation, as for the consumer.
+**The envelope theorem.** As in the consumer's [Euler equation](#eq:eulerv).
 :::
 
 ```{math}
 \begin{gathered}\begin{aligned}
-        \uP(\cNrm_{t}) & =  \DiscFac \Ex_{t}\left[\PtyAgg_{t+1} \kapShare \kNrm_{t+1}^{\kapShare-1} \uP(\cNrm_{t+1})\right]  \\
-        \frac{1}{\cNrm_{t}} & =  \DiscFac \Ex_{t}\left[\frac{\PtyAgg_{t+1} \kapShare \kNrm_{t+1}^{\kapShare-1}}{\cNrm_{t+1}}\right]  \\
-        1 & =  \DiscFac \Ex_{t} \left[\underbrace{\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}}\frac{\cNrm_{t}}{\cNrm_{t+1}}\right]
+        \uP(\cNrm_{t}) & =  \DiscFac \Ex_{t}\left[\underbrace{\kapShare \PtyAgg_{t+1} \kNrm_{t+1}^{\kapShare-1}}_{\equiv \Risky_{t+1}} \uP(\cNrm_{t+1})\right]  \\
+        1 & =  \DiscFac \Ex_{t} \left[\Risky_{t+1}\frac{\cNrm_{t}}{\cNrm_{t+1}}\right]
 \end{aligned}\end{gathered}
 ```
 
@@ -92,7 +95,7 @@ this model says that the dynamics of the capital stock are given by
 \begin{gathered}\begin{aligned}
    \kNrm_{t+1} & =  (1-\MPC) \yNrm_{t}
 \\ & =  \kapShare\DiscFac \PtyAgg_{t}\kNrm_{t}^{\kapShare}
-\\ \lnat\kNrm_{t+1} & =  \log \kapShare\DiscFac + \lPtyAgg_{t} + \kapShare \lnat\kNrm_{t}
+\\ \lnat\kNrm_{t+1} & =  \lnat(\kapShare\DiscFac) + \lPtyAgg_{t} + \kapShare \lnat\kNrm_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -108,9 +111,8 @@ of output can be obtained from
 ```{math}
 \begin{gathered}\begin{aligned}
   \lnat\yNrm_{t+1} & =  \lPtyAgg_{t+1} + \kapShare \lnat\kNrm_{t+1}
-\\ & =  \kapShare \lnat\kNrm_{t+1} + \lPtyAgg_{t+1}
-\\ & =  \kapShare (\log \kapShare \DiscFac \yNrm_{t}) + \lPtyAgg_{t+1}
-\\ & =  \kapShare (\lnat\yNrm_{t} + \log \kapShare \DiscFac ) + \lPtyAgg_{t+1}
+\\ & =  \kapShare \lnat(\kapShare \DiscFac \yNrm_{t}) + \lPtyAgg_{t+1}
+\\ & =  \kapShare (\lnat\yNrm_{t} + \lnat(\kapShare \DiscFac)) + \lPtyAgg_{t+1}
 \end{aligned}\end{gathered}
 ```
 
@@ -130,15 +132,15 @@ is that its log follows a random walk:
 Under this assumption, consider the dynamic effects on the level of
 output from a unit positive shock to
 the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
-the economy had been at its original steady-state log output {math}`\lnat\TargetNrm{\yNrm}`
+the economy had been at its original steady-state log output {math}`\lnat\Steady{\yNrm}`
 in the prior period. Then the expected dynamics of output would be given
 by
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \lnat\yNrm_{t} & =  \lnat\TargetNrm{\yNrm} + \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\yNrm_{t+1}] & =  \lnat\TargetNrm{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\yNrm_{t+2}] & =  \lnat\TargetNrm{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}+\kapShare^{2} \lPtyAgg_{t}
+  \lnat\yNrm_{t} & =  \lnat\Steady{\yNrm} + \lPtyAgg_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+1}] & =  \lnat\Steady{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+2}] & =  \lnat\Steady{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}+\kapShare^{2} \lPtyAgg_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -155,7 +157,7 @@ This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Op
 
 Dynamics of Output With a Random Walk Shock
 
-[[live version]](#BrockMirman-FigureNotebook)
+Note: Log output's deviation from its original steady state after a permanent rise of one in log productivity at {math}`t`. It rises 1, {math}`1+\kapShare`, {math}`1+\kapShare+\kapShare^{2}`, …, converging to {math}`1/(1-\kapShare)`. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 Also interesting is the case where the level of
@@ -163,7 +165,7 @@ technology follows a white noise process,
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \lPtyAgg_{t+1} & =  \lnat\TargetNrm{\PtyAgg} + \epsilon_{t+1}.
+  \lPtyAgg_{t+1} & =  \lnat\Steady{\PtyAgg} + \epsilon_{t+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -175,7 +177,7 @@ The dynamics of income in this case are depicted in {numref}`fig:zWhiteNoise`.
 
 Dynamics of Output With A White Noise Shock
 
-[[live version]](#BrockMirman-FigureNotebook)
+Note: After a one-period rise of one in log productivity at {math}`t`, the deviation is 1, {math}`\kapShare`, {math}`\kapShare^{2}`, …, shrinking by the factor {math}`\kapShare` each period. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 The key point of this analysis, again, is that the dynamics of the model
@@ -183,25 +185,17 @@ are governed by two components: The dynamics of the technology shock, and
 the assumption about the saving/accumulation process.
 
 For further analysis, consider a nonstochastic version of this model,
-with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. The consumption Euler equation is
+with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. With log utility the Euler equation is
 
 :::{margin}
-**The CRRA Euler equation.** [Perfect foresight CRRA's](#eq:PFCRRA-cgrow); here {math}`\CRRA=1`.
+**The modified golden rule.** [Perfect foresight CRRA's Euler equation](#eq:PFCRRA-cgrow) with {math}`\CRRA = 1` and no growth gives the [RCK steady state](#eq:RCK-modGoldenRule), here with full depreciation.
 :::
 
 ```{math}
-\begin{gathered}\begin{aligned}
-        \frac{\cNrm_{t+1}}{\cNrm_{t}} & =  (\DiscFac \Rfree_{t+1})^{1/\CRRA}  \\
-\end{aligned}\end{gathered}
+\cNrm_{t+1}/\cNrm_{t} = \DiscFac \Rfree_{t+1},
 ```
 
-But this is an economy with no technological progress, so the steady-state
-interest rate must take on the value such that {math}`\cNrm_{t+1}/\cNrm_{t}=1`. Thus we
-must have {math}`\DiscFac \Rfree = 1` or {math}`\Rfree = 1/\DiscFac`.
-
-:::{margin}
-**The modified golden rule.** The [RCK steady state](#eq:RCK-modGoldenRule), with no growth and full depreciation.
-:::
+so with no growth the steady state needs {math}`\DiscFac \Rfree = 1`, or {math}`\Rfree = 1/\DiscFac`.
 
 We can further derive the steady state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
 from {eq}`eq:BM-kDyn`:
@@ -210,9 +204,9 @@ from {eq}`eq:BM-kDyn`:
 :label: eq:BM-kSS
 
 \begin{gathered}\begin{aligned}
-  \lnat\kNrm & =  \log \kapShare\DiscFac  + \lPtyAgg + \kapShare \lnat\kNrm
-  \\ (1-\kapShare) \lnat\kNrm & =  \log \kapShare\DiscFac + \lPtyAgg
-\\ \lnat\kNrm & =  \frac{\log \kapShare\DiscFac + \lPtyAgg}{1-\kapShare}
+  \lnat\Steady{\kNrm} & =  \lnat(\kapShare\DiscFac)  + \lPtyAgg + \kapShare \lnat\Steady{\kNrm}
+  \\ (1-\kapShare) \lnat\Steady{\kNrm} & =  \lnat(\kapShare\DiscFac) + \lPtyAgg
+\\ \lnat\Steady{\kNrm} & =  \frac{\lnat(\kapShare\DiscFac) + \lPtyAgg}{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 
@@ -226,9 +220,9 @@ The nonstochastic version of the model is of course not very interesting, except
 
 *   **The mean:** the mean value of some variable in the model (say, {math}`\kNrm`)
 
-*   **The expected-stationary point:** the value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
+*   **The pseudo steady state:** the value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
 
-We consider here the expected-stationary point, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
+We consider here the pseudo steady state, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -244,10 +238,10 @@ where the expectations operator disappears because no variables are stochastic (
 ```{math}
 \begin{gathered}\begin{aligned}
   1 & =  \DiscFac \kapShare \PtyAgg_{t} \TargetNrm{\kNrm}_{t}^{\kapShare-1}
-\\ \lnat\TargetNrm{\kNrm} & =  \frac{\log \DiscFac \kapShare + \lPtyAgg_{t}}{1-\kapShare}
+\\ \lnat\TargetNrm{\kNrm} & =  \frac{\lnat(\kapShare\DiscFac) + \lPtyAgg_{t}}{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 
 which is the generalization of the nonstochastic solution derived in {eq}`eq:BM-kSS`.
 
-The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because of the linearity of the consumption function, among other special assumptions. Furthermore, the expected-stationary point will generally differ at least a little from the no-shock limit and the mean.
+The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because of the linearity of the consumption function, among other special assumptions. Furthermore, the pseudo steady state will generally differ at least a little from the no-shock limit and the mean.

@@ -137,6 +137,8 @@ c_{t} & = \Wage_{t}/(1+\eta)
 implying that leisure is
 
 ```{math}
+:label: eq:CLS-leisureShare
+
 \begin{aligned}
 \leisure_{t} & = \eta c_{t}/\Wage_{t} \\
 & = \eta/(1+\eta)
