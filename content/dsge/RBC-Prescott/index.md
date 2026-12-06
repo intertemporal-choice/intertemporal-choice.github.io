@@ -127,8 +127,8 @@ roughly equals labor income {math}`\cNrm = (1-\leisure)\Wage` we have
 
 So {math}`\leiShare` should be calibrated to be equal to the proportion of their
 available (i.e.  non-sleep) time people spend not working. A 40-hour
-work week (along with 8 hours of sleep a day) would yield {math}`\leiShare \approx 2/3`. Among other taste parameters, Prescott chooses log utility
-({math}`\lim_{\CRRA \rightarrow 1}\uFunc(\cNrm)`) and {math}`\DiscFac = 0.96.`
+work week (along with 8 hours of sleep a day) leaves 72 of 112 waking hours for leisure, so {math}`\leiShare = 72/112 \approx 0.64`; Prescott uses {math}`\leiShare = 2/3`, from Ghez and Becker's (1975) finding that households give a third of their productive time to the market. Among other taste parameters, Prescott chooses log utility
+({math}`\lim_{\CRRA \rightarrow 1}\uFunc(\cNrm)`) and {math}`\DiscFac = 0.96` per year (0.99 per quarter, the model's period).
 
 :::{margin}
 **Log utility.** The limit of CRRA utility as {math}`\CRRA \rightarrow 1`: [CRRALim](#fact:crralim).
@@ -162,7 +162,7 @@ shares and perfect competition imply
 
 so that labor's share of GDP is roughly constant. Prescott sets
 labor's share to a constant 64 percent, and chooses a depreciation
-rate of {math}`\deprRte = 0.10`.
+rate of {math}`\deprRte = 0.10` per year (0.025 per quarter).
 
 The crucial assumption, however, is about the productivity process,
 since 'technology shocks' are assumed to drive business cycles.
@@ -197,7 +197,7 @@ Prescott 'estimates' a productivity process that takes the form
 \end{aligned}\end{gathered}
 ```
 
-with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter.
+with a standard deviation of {math}`\sigma_{\epsilon} = 0.76` per quarter. That describes the data. The model he simulates, like Hansen's (1985), instead makes productivity stationary and highly persistent, {math}`\log \PtyAgg_{t+1} = \tau \log \PtyAgg_{t} + \epsilon_{t+1}` with {math}`\tau` near one, and keeps {math}`\sigma_{\epsilon} = 0.76`.
 
 Prescott makes sufficient assumptions (perfect competition, etc.) so
 that the social planner's problem is the same as the decentralized
@@ -218,7 +218,7 @@ subject to
 ```{math}
 \begin{gathered}\begin{aligned}
         \kNrm_{t+1} & =  \daleth \kNrm_{t}+\PtyAgg_{t}\kNrm_{t}^{1-\labShare}\labor_{t}^{\labShare} - \cNrm_{t}  \\
-        \hat{\PtyAgg}_{t} & =  \ptyGroRte + \epsilon_{t}.
+        \log \PtyAgg_{t+1} & =  \tau \log \PtyAgg_{t} + \epsilon_{t+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -241,14 +241,16 @@ key variables. He produces a table that argues it does:
 *   -   Model
     -   0.76
     -   1.48
-    -   0.76
+    -   0.77
 :::
 
-Since the shock's standard deviation is calibrated, it isn't a test of the model.
+Prescott gives these numbers in his text: the model's output varies 1.48 percent and the data's 1.76; the model's hours vary 52 percent as much as its output, the data's 95 percent. All are quarterly deviations from the Hodrick–Prescott trend.
 
-Output's standard deviation comes out of the model, and isn't too bad a fit.
+:::{margin}
+**Computational versions.** The chapter's [notebook](RBC-Prescott.ipynb) provides computational versions of the model, under both processes for productivity, and simulates the table. Run it in your browser in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RBC-Prescott.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/RBC-Prescott/RBC-Prescott.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/RBC-Prescott/RBC-Prescott.ipynb).
+:::
 
-However, the standard deviation of hours is a terrible fit. What it says is that
+Since the shock's standard deviation is calibrated, it isn't a test of the model. Output's standard deviation comes out of the model, and isn't too bad a fit. However, the standard deviation of hours is a terrible fit. What it says is that
 labor input is much more variable over the course of the business
 cycle than this model would suggest.
 

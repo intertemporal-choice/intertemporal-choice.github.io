@@ -98,7 +98,9 @@ project:
         - file: content/dsge/BrockMirman/index.md
           children:
             - file: content/dsge/BrockMirman/BrockMirman.ipynb
-        - file: content/dsge/RBC-Prescott.md
+        - file: content/dsge/RBC-Prescott/index.md
+          children:
+            - file: content/dsge/RBC-Prescott/RBC-Prescott.ipynb
     - file: content/appendices/mathematical/index.md
       children:
         - file: content/appendices/mathematical/Aggregation.md
