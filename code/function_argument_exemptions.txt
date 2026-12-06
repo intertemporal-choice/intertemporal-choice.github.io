@@ -59,13 +59,11 @@
 /content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}  # 1
 /content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}^{\prime\prime\prime}  # 2
 /content/consumption/UncertaintyRiskAversionAndPrudence/index.md \vFunc_{t+1}^{\prime\prime}  # 2
-/content/dsge/RBC-Prescott.md \FFunc_{\lLvl}  # 1
-/content/dsge/RBC-Prescott.md \uFunc^{\cNrm}  # 1
-/content/dsge/RBC-Prescott.md \uFunc^{\cNrm}_{t}  # 3
-/content/dsge/RBC-Prescott.md \uFunc^{\leisure }  # 1
-/content/dsge/RBC-Prescott.md \uFunc^{\leisure }_{t}  # 3
-/content/dsge/RBC-Prescott.md \uFunc_{t}^{\cNrm}  # 1
-/content/dsge/RBC-Prescott.md \uFunc_{t}^{\leisure }  # 1
+/content/dsge/RBC-Prescott/index.md \FFunc_{\lLvl}  # 1
+/content/dsge/RBC-Prescott/index.md \uFunc^{\cNrm}  # 1
+/content/dsge/RBC-Prescott/index.md \uFunc^{\cNrm}_{t}  # 1
+/content/dsge/RBC-Prescott/index.md \uFunc^{\leisure }  # 1
+/content/dsge/RBC-Prescott/index.md \uFunc^{\leisure }_{t}  # 1
 /content/growth/Endogenous.md \FFunc_{\NLvl}  # 1
 /content/growth/Endogenous.md \FFunc_{\kLvl}  # 1
 /content/growth/RamseyCassKoopmans/index.md \FFunc_{\NLvl}  # 2

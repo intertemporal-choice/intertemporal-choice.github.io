@@ -125,6 +125,7 @@ where, with a unit mass of workers, capital per worker {math}`\kNrm_{t}` is also
 
 A perfect foresight equilibrium is a path of capital {math}`\{\kNrm_{t}\}_{0}^{\infty}` from the given {math}`\kNrm_{0}`, with the interest rates and wages it implies through {eq}`eq:DecRCK-r` and {eq}`eq:DecRCK-prices`, such that households who expect those prices and optimize hold, in total, exactly that capital. Their expectations of the path of capital are then self-fulfilling.
 
+(sec:DecRCK-PlannerSolution)=
 ## The Equilibrium Is the Planner's Solution
 
 Write {math}`\CNrm_{t} \equiv \int_{0}^{1}\cNrm_{i,t}\,di` for aggregate consumption, which grows at the rate every household's does; it is a capital to tell it from the household's own {math}`\cNrm_{i,t}`. Integrating the households' budget constraints over {math}`i` and substituting market clearing and the prices into them and into the Euler equation gives

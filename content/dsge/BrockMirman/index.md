@@ -22,7 +22,11 @@ The social planner's goal is to solve the problem:
 where {math}`\PtyAgg_{t}` is the level of productivity in period {math}`t`, which is now allowed to be stochastic (alternative assumptions about the nature of productivity shocks are explored below). Note the key assumption
 that the depreciation rate on capital is 100 percent. Nothing here is divided by population or by productivity: the normalizer is 1, so capital, output and consumption are written as plain letters, {math}`\kNrm`, {math}`\yNrm` and {math}`\cNrm`.
 
-In this model the capital stock is not useful as a state variable: Because capital has a 100 percent depreciation rate, all that matters to the consumer when choosing how much to consume is how much income they have now, and not how that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`.
+In this model the capital stock is not useful as a state variable: Because capital has a 100 percent depreciation rate, all that matters to the consumer when choosing how much to consume is how much income they have now, and not how that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`. The consumption rule depends on {math}`\yNrm_{t}` alone. When productivity is persistent, as in the random walk below, {math}`\PtyAgg_{t}` also forecasts {math}`\PtyAgg_{t+1}`, so the value function depends on it too.
+
+:::{margin}
+**Bellman's equation.** The same recursive form as the consumer's [Bellman equation](#eq:bellman).
+:::
 
 The first step is to rewrite the problem in Bellman equation form
 
@@ -31,6 +35,10 @@ The first step is to rewrite the problem in Bellman equation form
 ```
 
 and take the first order condition:
+
+:::{margin}
+**The envelope theorem.** The first-order condition and the [envelope theorem](#eq:eulerv) give this Euler equation, as for the consumer.
+:::
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -43,6 +51,10 @@ and take the first order condition:
 where our definition of {math}`\Risky_{t+1}` helps clarify the relationship of this equation
 to the usual consumption Euler equation (and you should think about why this is the
 right definition of the interest factor in this model).
+
+:::{margin}
+**A risky return.** The [C-CAPM's Euler equation](#eq:CCAPM-ceuler), with capital's return: under full depreciation, the [marginal product](#eq:DecRCK-prices) {math}`\fFunc^{\prime}(\kNrm)`.
+:::
 
 Now we show that this FOC is satisfied by the consumption function {math}`\cNrm_{t} = \MPC \yNrm_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note
 first that the proposed consumption rule implies that {math}`\kNrm_{t+1} = (1-\MPC) \yNrm_{t}`.
@@ -117,7 +129,7 @@ is that its log follows a random walk:
 
 Under this assumption, consider the dynamic effects on the level of
 output from a unit positive shock to
-the log of technology in period {math}`t` (that is, {math}`\epsilon_{t+1}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t+1`). Suppose that
+the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
 the economy had been at its original steady-state log output {math}`\lnat\TargetNrm{\yNrm}`
 in the prior period. Then the expected dynamics of output would be given
 by
@@ -173,6 +185,10 @@ the assumption about the saving/accumulation process.
 For further analysis, consider a nonstochastic version of this model,
 with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. The consumption Euler equation is
 
+:::{margin}
+**The CRRA Euler equation.** [Perfect foresight CRRA's](#eq:PFCRRA-cgrow); here {math}`\CRRA=1`.
+:::
+
 ```{math}
 \begin{gathered}\begin{aligned}
         \frac{\cNrm_{t+1}}{\cNrm_{t}} & =  (\DiscFac \Rfree_{t+1})^{1/\CRRA}  \\
@@ -182,6 +198,10 @@ with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. The consumption Euler equation is
 But this is an economy with no technological progress, so the steady-state
 interest rate must take on the value such that {math}`\cNrm_{t+1}/\cNrm_{t}=1`. Thus we
 must have {math}`\DiscFac \Rfree = 1` or {math}`\Rfree = 1/\DiscFac`.
+
+:::{margin}
+**The modified golden rule.** The [RCK steady state](#eq:RCK-modGoldenRule), with no growth and full depreciation.
+:::
 
 We can further derive the steady state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
 from {eq}`eq:BM-kDyn`:
@@ -198,13 +218,17 @@ from {eq}`eq:BM-kDyn`:
 
 The nonstochastic version of the model is of course not very interesting, except as a point of comparison to the stochastic version of the model. But what could be meant by the 'steady state' of a stochastic model that never settles down? We can define a 'stochastic steady state' for such models in a number of (potentially) different ways:
 
-*   The location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}~\forall~t` (even if in every period agents *expect* that shocks will occur)
+:::{margin}
+**The no-shock limit.** Tractable buffer stock's [target](#sec:TBS-FindingTarget) is of this kind.
+:::
 
-*   The mean value of some variable in the model (say, {math}`\kNrm`)
+*   **The no-shock limit:** the location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}~\forall~t` (even if in every period agents *expect* that shocks will occur)
 
-*   The value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
+*   **The mean:** the mean value of some variable in the model (say, {math}`\kNrm`)
 
-We consider here the last of these, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
+*   **The expected-stationary point:** the value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
+
+We consider here the expected-stationary point, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -226,4 +250,4 @@ where the expectations operator disappears because no variables are stochastic (
 
 which is the generalization of the nonstochastic solution derived in {eq}`eq:BM-kSS`.
 
-The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because the linearity of the consumption function, among other special assumptions. Furthermore, the third of our possible definitions of a steady state will generally differ at least a little bit from either of the first two.
+The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because of the linearity of the consumption function, among other special assumptions. Furthermore, the expected-stationary point will generally differ at least a little from the no-shock limit and the mean.

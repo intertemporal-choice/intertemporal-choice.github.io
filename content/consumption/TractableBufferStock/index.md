@@ -281,6 +281,7 @@ Expected consumption grows faster than in the perfect foresight model by an amou
 
 Furthermore, under the (compelling) assumption that {math}`\CRRA > 1`, {eq}`eq:TBS-cedelapprox` implies that a consumer with a higher degree of prudence (larger {math}`\CRRA` and therefore larger {math}`\prudEx`) will anticipate a greater increment to consumption growth as a consequence of the introduction of uncertainty. This reflects the greater precautionary saving motive induced by a higher degree of prudence.
 
+(sec:TBS-FindingTarget)=
 #### Finding the Target
 
 The target level of {math}`\mNrm^{\EmpLbl}` (if one exists) will be the point of intersection between the {math}`\dcEqZero` and {math}`\dmEqZero` loci. Here and below, a variable without a time subscript denotes its value on a locus along which it does not change from one period to the next; the target itself is marked with a hat, as in {math}`\mTrgNrm^{\EmpLbl}`.
