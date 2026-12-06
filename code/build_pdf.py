@@ -32,7 +32,7 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
      "Note:" in small type just under it, and set each named list-table's columns ragged right at
      the widths its `:widths:` option gives, and keep each equation in the paragraph around it
      (MyST sets it apart with blank lines, so the text after it began a new, indented
-     paragraph), and set the links in dark blue (MyST's template sets them in black, so
+     paragraph), and set the links in muted blue and burgundy (MyST's template sets them in black, so
      none shows as a link); then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
      back to exports/, and fail if LaTeX's log says a character was still left out
 
@@ -819,9 +819,15 @@ def ragged_tables_tex() -> list[str]:
 
 
 # MyST's template sets every link in black (colorlinks with linkcolor, citecolor and urlcolor black), so a reader can't
-# see that a cross-reference, citation or URL is a link. Chris, 2026-12-02, chose dark blue for all three.
-LINK_COLORS = ("\\definecolor{linkblue}{rgb}{0.0, 0.0, 0.55}\n"
-               "\\hypersetup{linkcolor={linkblue}, citecolor={linkblue}, urlcolor={linkblue}}\n")
+# see that a cross-reference, citation or URL is a link. Chris chose dark blue for all of them on 2026-12-02. On
+# 2026-12-06 he asked for links "subtly different" from the text, unmissable but "not something that knocks you in the
+# face", and chose a muted blue for links that stay inside the document (cross-references, equations, sections,
+# citations) and burgundy for links that leave it (web addresses, and any file or program a link opens). colorlinks
+# keeps them as colored text, with no boxes.
+LINK_COLORS = ("\\definecolor{linkblue}{HTML}{1F4D94}\n"
+               "\\definecolor{linkburgundy}{HTML}{8B1E3F}\n"
+               "\\hypersetup{linkcolor={linkblue}, citecolor={linkblue}, "
+               "urlcolor={linkburgundy}, filecolor={linkburgundy}, runcolor={linkburgundy}}\n")
 
 
 def color_links(tex: str) -> str:
@@ -844,13 +850,13 @@ def use_mathtools(tex: str) -> str:
 
 
 def color_links_tex() -> list[str]:
-    """Step 10: the PDF's links in dark blue (LINK_COLORS)."""
+    """Step 10: the PDF's links in muted blue and burgundy (LINK_COLORS)."""
     main = STAGE / TEX_DIR / f"{NAME}.tex"
     tex = main.read_text()
     if "\\begin{document}" not in tex:
         return [f"{main} has no \\begin{{document}} to set the link colors before"]
     main.write_text(use_mathtools(color_links(tex)))
-    log.info("links set in dark blue; mathtools loaded")
+    log.info("links set in muted blue (inside the document) and burgundy (leaving it); mathtools loaded")
     return []
 
 
@@ -1376,6 +1382,9 @@ def fact_label_failures() -> list[str]:
         (colored.count("\\hypersetup{linkcolor={linkblue}") != 1
          or colored.index("linkblue}, citecolor") > colored.index("\\begin{document}"),
          "the link colors are not set once, before \\begin{document}"),
+        (any(f"{key}={{{color}}}" not in colored for key, color in (("linkcolor", "linkblue"), ("citecolor", "linkblue"),
+             ("urlcolor", "linkburgundy"), ("filecolor", "linkburgundy"), ("runcolor", "linkburgundy"))),
+         "links inside the document are not blue, or links that leave it are not burgundy"),
         (use_mathtools(use_mathtools(main)).count("\\usepackage{mathtools}") != 1
          or use_mathtools(main).index("mathtools") > use_mathtools(main).index("\\begin{document}"),
          "mathtools is not loaded once, before \\begin{document}"),
