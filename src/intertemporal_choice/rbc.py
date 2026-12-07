@@ -23,15 +23,22 @@ SERIES = {
     "hours": r"Hours $\labor$",
 }
 
+# Output's dots are filled and hours' are rings around them, so where the two coincide, as at zero
+# before the shock, both show, in print as well as in color.
+MARKERS = {
+    "output": dict(markersize=4),
+    "hours": dict(markersize=7, markerfacecolor="none", markeredgewidth=1.2),
+}
+
 
 def draw_experiment(quarters, responses, levels=None):
     """One experiment, drawn as Brock-Mirman's figures draw theirs: output and hours, in percent deviations
-    from their paths without the shock, one dot per quarter, the shock arriving in quarter t (0).
+    from their paths without the shock, one mark per quarter, the shock arriving in quarter t (0).
     `responses` holds the path of each variable in SERIES; `levels` maps values to mark with a dashed
     line to their labels, such as the level output approaches."""
     fig, ax = plt.subplots(figsize=(8.5, 8.5 / 1.618))
     for i, (variable, label) in enumerate(SERIES.items()):
-        ax.plot(quarters, responses[variable], "o", color=f"C{i}", markersize=4, label=notation.tex(label))
+        ax.plot(quarters, responses[variable], "o", color=f"C{i}", label=notation.tex(label), **MARKERS[variable])
     ax.axhline(0, color="gray", linestyle="--", linewidth=0.6)
     for level, label in (levels or {}).items():
         ax.axhline(level, color="gray", linestyle="--", linewidth=0.6)
@@ -59,7 +66,11 @@ def self_test() -> list[str]:
     for line, variable in zip(series, SERIES):
         if not np.allclose(line.get_ydata(), responses[variable]):
             failures.append(f"rbc: the {variable} series is not the path it was given")
-    levels = sorted(line.get_ydata()[0] for line in ax.lines if line.get_linestyle() == "--")
+    dots = dict(zip(SERIES, series))
+    if len(dots) == len(SERIES) and not (dots["hours"].get_markerfacecolor() == "none"
+                                         and dots["hours"].get_markersize() > dots["output"].get_markersize()):
+        failures.append("rbc: hours' marks are not rings around output's dots, so where the two coincide one hides the other")
+    levels =sorted(line.get_ydata()[0] for line in ax.lines if line.get_linestyle() == "--")
     if levels != [0, 1.5]:
         failures.append(f"rbc: the dashed levels are {levels}, not the zero line and the level asked for")
     labels = [t.get_text() for t in ax.get_xticklabels()]
