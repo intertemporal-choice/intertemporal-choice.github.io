@@ -88,7 +88,7 @@ Q = \left(\frac{\text{Stock Mkt Val of Firm}}{\text{Replacement Cost of K}}\righ
 and proposed that investment should obey the rule
 
 ```{math}
-:label: eq:InvNotes-1
+:label: eq:InvNotes-QRule
 
 \begin{cases}
  i_{t}-\deprRte k_{t} > 0 & \text{if $Q_{t} > 1$}

@@ -45,7 +45,7 @@ worker.
 Within each period the household 'buys' leisure, at price {math}`\Wage_{t}`, and consumption, at price 1, so the ratio of the marginal utilities of leisure and consumption equals the wage. With this utility function, that condition says that spending on leisure is a fixed multiple of consumption:
 
 :::{margin}
-**The intratemporal condition.** Derived in [Consumption and Labor Supply](#eq:CLS-focwucul), with [Cobb-Douglas utility](#eq:23): trading one unit of leisure for {math}`\Wage_{t}` of consumption leaves utility unchanged.
+**The intratemporal condition.** Derived in [Consumption and Labor Supply](#eq:CLS-focwucul), with [Cobb-Douglas utility](#eq:CLS-CobbDouglasFOC): trading one unit of leisure for {math}`\Wage_{t}` of consumption leaves utility unchanged.
 :::
 
 ```{math}

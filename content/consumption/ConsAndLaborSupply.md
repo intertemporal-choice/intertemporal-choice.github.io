@@ -100,7 +100,7 @@ To see this, note that the maximization problem is
 FOC:
 
 ```{math}
-:label: eq:23
+:label: eq:CLS-CobbDouglasFOC
 
 \begin{aligned}
 (1-\leiShare) \Wage_{t}(x_{t}-\leisure_{t}\Wage_{t})^{-\leiShare}\leisure_{t}^{\leiShare}{f}^{\prime} & = \leiShare (x_{t}-\leisure_{t}\Wage_{t})^{1-\leiShare}\leisure_{t}^{\leiShare-1}{f}^{\prime} \\
@@ -111,7 +111,7 @@ FOC:
 so
 
 ```{math}
-:label: eq:CLS-5
+:label: eq:CLS-utilityInC
 
 \begin{aligned}
 {f}(c_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}) & = {f}(c_{t}^{1-\leiShare}(\eta c_{t}/\Wage_{t})^{\leiShare}) \\
@@ -150,7 +150,7 @@ which is a constant (i.e. the amount of leisure does not trend up or down with t
 Now consider a two period lifetime version of the model in which each period of life is characterized by a utility function of the same form and the lifetime optimization problem is
 
 ```{math}
-:label: eq:26
+:label: eq:CLS-twoPeriodProblem
 
 \max \uFunc(c_{1},\leisure_{1}) + \DiscFac \uFunc(c_{2},\leisure_{2})
 ```
