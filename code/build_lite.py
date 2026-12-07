@@ -60,6 +60,7 @@ NOTEBOOKS = [
     "content/growth/BlanchardFiniteHorizon/BlanchardFiniteHorizon.ipynb",
     "content/investment/qModel/qModel.ipynb",
     "content/consumption/TractableBufferStock/TractableBufferStock.ipynb",
+    "content/dsge/BrockMirman/BrockMirman.ipynb",
     "content/dsge/RBC-Prescott/RBC-Prescott.ipynb",
 ]
 BROWSER_KERNEL = {"name": "python", "display_name": "Python (Pyodide)", "language": "python"}

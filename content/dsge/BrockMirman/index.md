@@ -148,7 +148,7 @@ and so on, as depicted in {numref}`fig:zRandWalk`.
 
 :::{margin}
 (BrockMirman-FigureNotebook)=
-This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/BrockMirman/BrockMirman.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/BrockMirman/BrockMirman.ipynb).
+This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=BrockMirman.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/BrockMirman/BrockMirman.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/BrockMirman/BrockMirman.ipynb).
 :::
 
 :::{figure} figures/RandomWalkShock.png
