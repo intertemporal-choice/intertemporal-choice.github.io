@@ -62,7 +62,7 @@ right definition of the interest factor in this model).
 Now we show that this FOC is satisfied by the consumption function {math}`\cNrm_{t} = \MPC \yNrm_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note
 first that the proposed consumption rule implies that {math}`\kNrm_{t+1} = (1-\MPC) \yNrm_{t}`.
 
-The first order condition says
+The first-order condition says
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -130,17 +130,17 @@ is that its log follows a random walk:
 ```
 
 Under this assumption, consider the dynamic effects on the level of
-output from a unit positive shock to
-the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
+output from a unit negative shock to
+the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=-1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
 the economy had been at its original steady-state log output {math}`\lnat\Steady{\yNrm}`
 in the prior period. Then the expected dynamics of output would be given
 by
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \lnat\yNrm_{t} & =  \lnat\Steady{\yNrm} + \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\yNrm_{t+1}] & =  \lnat\Steady{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}
-\\ \Ex_{t}[\lnat\yNrm_{t+2}] & =  \lnat\Steady{\yNrm}+\lPtyAgg_{t}+\kapShare \lPtyAgg_{t}+\kapShare^{2} \lPtyAgg_{t}
+  \lnat\yNrm_{t} & =  \lnat\Steady{\yNrm} + \epsilon_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+1}] & =  \lnat\Steady{\yNrm}+\epsilon_{t}+\kapShare \epsilon_{t}
+\\ \Ex_{t}[\lnat\yNrm_{t+2}] & =  \lnat\Steady{\yNrm}+\epsilon_{t}+\kapShare \epsilon_{t}+\kapShare^{2} \epsilon_{t}
 \end{aligned}\end{gathered}
 ```
 
@@ -157,7 +157,7 @@ This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Ru
 
 Dynamics of Output With a Random Walk Shock
 
-Note: Log output's deviation from its original steady state after a permanent rise of one in log productivity at {math}`t`. It rises 1, {math}`1+\kapShare`, {math}`1+\kapShare+\kapShare^{2}`, …, converging to {math}`1/(1-\kapShare)`. [[live version]](#BrockMirman-FigureNotebook)
+Note: Log output's deviation from its original steady state after a permanent fall of one in log productivity at {math}`t`. It is {math}`-1, -(1+\kapShare), -(1+\kapShare+\kapShare^{2}), \dots`, converging to {math}`-1/(1-\kapShare)`. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 Also interesting is the case where the level of
@@ -175,9 +175,9 @@ The dynamics of income in this case are depicted in {numref}`fig:zWhiteNoise`.
 :name: fig:zWhiteNoise
 :class: note-under
 
-Dynamics of Output With A White Noise Shock
+Dynamics of Output With a White Noise Shock
 
-Note: After a one-period rise of one in log productivity at {math}`t`, the deviation is 1, {math}`\kapShare`, {math}`\kapShare^{2}`, …, shrinking by the factor {math}`\kapShare` each period. [[live version]](#BrockMirman-FigureNotebook)
+Note: After a one-period fall of one in log productivity at {math}`t`, the deviation is {math}`-1, -\kapShare, -\kapShare^{2}, \dots`, shrinking by the factor {math}`\kapShare` each period. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 The key point of this analysis, again, is that the dynamics of the model
@@ -197,7 +197,7 @@ with {math}`\PtyAgg_{t} = 1 ~ \forall ~ t`. With log utility the Euler equation 
 
 so with no growth the steady state needs {math}`\DiscFac \Rfree = 1`, or {math}`\Rfree = 1/\DiscFac`.
 
-We can further derive the steady state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
+We can further derive the steady-state level of capital of a nonstochastic version of the model in which {math}`\lPtyAgg_{t}=\lPtyAgg~\forall~t`
 from {eq}`eq:BM-kDyn`:
 
 ```{math}
@@ -216,11 +216,11 @@ The nonstochastic version of the model is of course not very interesting, except
 **The no-shock limit.** Tractable buffer stock's [target](#sec:TBS-FindingTarget) is of this kind.
 :::
 
-*   **The no-shock limit:** the location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}~\forall~t` (even if in every period agents *expect* that shocks will occur)
+*   **The no-shock limit:** the location (if one exists) to which the model will converge after an arbitrarily long period in which no shocks occurred, so that {math}`\lPtyAgg_{t+1}=\lPtyAgg_{t}` for all {math}`t` (even if in every period agents *expect* that shocks will occur)
 
 *   **The mean:** the mean value of some variable in the model (say, {math}`\kNrm`)
 
-*   **The pseudo steady state:** the value of some state variable, say {math}`\TargetNrm{\kNrm}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}`.
+*   **The pseudo steady state:** the value of some state variable, say {math}`\TargetNrm{\kNrm}_{t}`, such that {math}`\Ex_{t}[\kNrm_{t+1}] = \kNrm_{t}` if {math}`\kNrm_{t}=\TargetNrm{\kNrm}_{t}`.
 
 We consider here the pseudo steady state, which we will show reduces (in this special case) to the same equation as for the nonstochastic version of the model, {math}`\kNrm_{t+1}=\kNrm_{t}`. To see this, rewrite the Euler equation as:
 
@@ -233,12 +233,12 @@ We consider here the pseudo steady state, which we will show reduces (in this sp
 \end{aligned}\end{gathered}
 ```
 
-where the expectations operator disappears because no variables are stochastic (the {math}`\PtyAgg_{t+1}` terms in the numerator and denominator cancel, and {math}`\kNrm_{t+1}` is directly chosen in {math}`t` so is known). For any given {math}`\PtyAgg_{t}`, the steady state where {math}`\kNrm_{t+1}=\kNrm_{t}=\TargetNrm{\kNrm}` is then where
+where the expectations operator disappears because no variables are stochastic (the {math}`\PtyAgg_{t+1}` terms in the numerator and denominator cancel, and {math}`\kNrm_{t+1}` is directly chosen in {math}`t` so is known). For any given {math}`\PtyAgg_{t}`, the steady state where {math}`\kNrm_{t+1}=\kNrm_{t}=\TargetNrm{\kNrm}_{t}` is then where
 
 ```{math}
 \begin{gathered}\begin{aligned}
   1 & =  \DiscFac \kapShare \PtyAgg_{t} \TargetNrm{\kNrm}_{t}^{\kapShare-1}
-\\ \lnat\TargetNrm{\kNrm} & =  \frac{\lnat(\kapShare\DiscFac) + \lPtyAgg_{t}}{1-\kapShare}
+\\ \lnat\TargetNrm{\kNrm}_{t} & =  \frac{\lnat(\kapShare\DiscFac) + \lPtyAgg_{t}}{1-\kapShare}
 \end{aligned}\end{gathered}
 ```
 
