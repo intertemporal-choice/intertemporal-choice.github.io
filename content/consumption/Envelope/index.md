@@ -118,7 +118,7 @@ The general principle can be condensed into a rule of thumb by realizing that th
 
 :::{margin}
 (Envelope-FigureNotebook)=
-This chapter's figures are drawn by its [figure notebook](Envelope.ipynb). Open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Envelope/Envelope.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Envelope/Envelope.ipynb).
+This chapter's figures are drawn by its [figure notebook](Envelope.ipynb). Run it in your browser, with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=Envelope.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Envelope/Envelope.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Envelope/Envelope.ipynb).
 :::
 
 :::{figure} figures/Envelope.png

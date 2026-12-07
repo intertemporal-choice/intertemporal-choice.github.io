@@ -62,6 +62,7 @@ NOTEBOOKS = [
     "content/consumption/TractableBufferStock/TractableBufferStock.ipynb",
     "content/dsge/BrockMirman/BrockMirman.ipynb",
     "content/dsge/RBC-Prescott/RBC-Prescott.ipynb",
+    "content/consumption/Envelope/Envelope.ipynb",
 ]
 BROWSER_KERNEL = {"name": "python", "display_name": "Python (Pyodide)", "language": "python"}
 RUN_FIRST = "**First, choose Run \u2192 Run All Cells in the menu above.**"
