@@ -188,6 +188,11 @@ key variables. The statistics he reports, gathered in the table, argue that it d
     -   1.40
     -   0.69
     -   0.50
+*   -   Model, {math}`\rho = 0.999`
+    -   0.76
+    -   1.19
+    -   0.38
+    -   0.32
 *   -   Model, random walk
     -   0.76
     -   1.18
@@ -195,11 +200,11 @@ key variables. The statistics he reports, gathered in the table, argue that it d
     -   0.31
 :::
 
-Prescott gives these numbers in his text: the model's output varies 1.48 percent and the data's 1.76; the model's hours vary 52 percent as much as its output, the data's 95 percent. All are quarterly deviations from the Hodrick–Prescott trend. The last two rows are this chapter's calibration, measured the same way. With {math}`\rho = 0.95` the model comes close to Prescott's statistics. With a random walk, hours vary less than a third as much as output: a permanent rise in productivity mostly moves the trend, which the filter removes, and it gives little reason to work more now rather than later.
+Prescott gives these numbers in his text: the model's output varies 1.48 percent and the data's 1.76; the model's hours vary 52 percent as much as its output, the data's 95 percent. All are quarterly deviations from the Hodrick–Prescott trend. The last three rows are this chapter's calibration, measured the same way. With {math}`\rho = 0.95` the model comes close to Prescott's statistics. With a random walk, hours vary less than a third as much as output: a permanent rise in productivity mostly moves the trend, which the filter removes, and it gives little reason to work more now rather than later. With {math}`\rho = 0.999` the statistics are almost the random walk's: a rise that lasts almost for good works almost like one that lasts for good.
 
 :::{margin}
 (RBC-Prescott-FigureNotebook)=
-**Computational versions.** The chapter's [notebook](RBC-Prescott.ipynb) provides computational versions of the model, under both processes for productivity, and simulates the table. Run it in your browser in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RBC-Prescott.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/RBC-Prescott/RBC-Prescott.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/RBC-Prescott/RBC-Prescott.ipynb).
+**Computational versions.** The chapter's [notebook](RBC-Prescott.ipynb) provides computational versions of the model, under each process for productivity, simulates the table, and runs the figures' two experiments. Run it in your browser in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=RBC-Prescott.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/dsge/RBC-Prescott/RBC-Prescott.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/dsge/RBC-Prescott/RBC-Prescott.ipynb).
 :::
 
 Since the shock's standard deviation is calibrated, it isn't a test of the model. Output's standard deviation comes out of the model, and isn't too bad a fit. However, the standard deviation of hours is a terrible fit. What it says is that
@@ -225,16 +230,25 @@ wants to take a vacation.
 Thus the 1930s in the US could be characterized as 'The Great Vacation ...'
 :::
 
-:::{figure} figures/ImpulseResponses.png
-:name: fig:RBC-ImpulseResponses
+:::{figure} figures/RandomWalkShock.png
+:name: fig:RBC-RandomWalkShock
 :class: note-under
 
-Responses to a One Percent Rise in Productivity
+Dynamics of Output and Hours With a Random Walk Shock
 
-Note: Percent deviations from the path without the shock, by quarter. (a) A random walk: the rise is permanent. (b) A persistent but stationary process, {math}`\rho = 0.95`: the rise fades. [[live version]](#RBC-Prescott-FigureNotebook)
+Note: Percent deviations from the paths without the shock, by quarter, after a permanent rise of 1 percent in productivity at {math}`t`. Output climbs toward {math}`1/\labShare` percent as capital catches up; hours rise, then return to normal. Brock-Mirman's {numref}`fig:zRandWalk` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
 :::
 
-As {numref}`fig:RBC-ImpulseResponses` shows, hours rise about twice as much on impact when the rise in productivity is temporary (0.72 percent against 0.39), because the high wage will not last and it pays to work now. When the rise is permanent, the wage and consumption keep rising toward their new, higher levels, and hours stay above normal only while capital is below its new steady state, which keeps the return on capital high.
+:::{figure} figures/WhiteNoiseShock.png
+:name: fig:RBC-WhiteNoiseShock
+:class: note-under
+
+Dynamics of Output and Hours With a White Noise Shock
+
+Note: Percent deviations from the paths without the shock, by quarter, after a rise of 1 percent in productivity at {math}`t` that lasts one quarter ({math}`\rho = 0`). Both jump at {math}`t`; from the next quarter both are close to normal, hours slightly below it. Brock-Mirman's {numref}`fig:zWhiteNoise` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
+:::
+
+{numref}`fig:RBC-RandomWalkShock` and {numref}`fig:RBC-WhiteNoiseShock` run the two experiments of [the Brock-Mirman chapter](#sec:BrockMirman), following hours as well as output. Hours rise nearly three times as much on impact when the rise in productivity lasts one quarter (1.08 percent against 0.39), because the high wage will not last and it pays to work now; afterward they dip slightly below normal while the capital saved from the windfall is run down. When the rise is permanent, the wage and consumption keep rising toward their new, higher levels, and hours stay above normal only while capital is below its new steady state, which keeps the return on capital high.
 
 To see this formally, combine the two first-order conditions. The intratemporal condition {eq}`eq:wlc` holds in every period, and because {eq}`eq:objlog` is separable in consumption and leisure, the intertemporal condition is the log-utility Euler equation, {math}`\cNrm_{t+1} = \Rfree_{t+1}\DiscFac\cNrm_{t}`. Together they give the growth of leisure:
 
