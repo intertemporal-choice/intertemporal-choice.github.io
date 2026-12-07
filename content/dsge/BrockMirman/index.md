@@ -26,7 +26,7 @@ The social planner's goal is to solve the problem:
 where {math}`\PtyAgg_{t}` is the level of productivity in period {math}`t`, which is now allowed to be stochastic (alternative assumptions about the nature of productivity shocks are explored below). Note the key assumption
 that the depreciation rate on capital is 100 percent. Nothing here is divided by population or by productivity: the normalizer is 1, so capital, output and consumption are written as plain letters, {math}`\kNrm`, {math}`\yNrm` and {math}`\cNrm`.
 
-In this model the capital stock is not useful as a state variable: Because capital has a 100 percent depreciation rate, all that matters to the consumer when choosing how much to consume is how much income they have now, and not how that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`. The consumption rule depends on {math}`\yNrm_{t}` alone. When productivity is persistent, as in the random walk below, {math}`\PtyAgg_{t}` also forecasts {math}`\PtyAgg_{t+1}`, so the value function depends on it too.
+In this model the capital stock is not needed as a state variable: Because capital has a 100 percent depreciation rate, the resources to be divided in period {math}`t` are that period's income {math}`\yNrm_{t}`, however that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`. The level of productivity matters separately only for what it says about the future. If productivity is white noise, it says nothing, and {math}`\yNrm_{t}` is the only state variable. If productivity is persistent, as in the random walk below, {math}`\PtyAgg_{t}` forecasts {math}`\PtyAgg_{t+1}`, so it is a second state variable.
 
 :::{margin}
 **Bellman's equation.** The same recursive form as the consumer's [Bellman equation](#eq:bellman).
@@ -35,7 +35,7 @@ In this model the capital stock is not useful as a state variable: Because capit
 The first step is to rewrite the problem in Bellman equation form:
 
 ```{math}
-\VFunc_{t}(\yNrm_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\yNrm_{t+1})]
+\VFunc_{t}(\yNrm_{t},\PtyAgg_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\yNrm_{t+1},\PtyAgg_{t+1})]
 ```
 
 As for the consumer, the first-order condition and the envelope theorem give the Euler equation:
@@ -74,6 +74,10 @@ The first-order condition says
 ```
 
 and, by the proposed consumption rule,
+
+:::{margin}
+**Still a state variable.** The first-order condition loses {math}`\PtyAgg_{t+1}` when {math}`\yNrm_{t+1}` cancels, so the consumption rule ignores {math}`\PtyAgg_{t}`. Value does not: under the random walk, up to a constant, {math}`\VFunc_{t}(\yNrm_{t},\PtyAgg_{t}) = \log \yNrm_{t}/\MPC + \DiscFac \log \PtyAgg_{t}/((1-\DiscFac)\MPC)`. Productivity raises value without changing the marginal value of income, {math}`1/(\MPC \yNrm_{t})`, which is all the Euler equation uses. Under white noise the {math}`\PtyAgg_{t}` term drops out.
+:::
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -244,4 +248,4 @@ where the expectations operator disappears because no variables are stochastic (
 
 which is the generalization of the nonstochastic solution derived in {eq}`eq:BM-kSS`.
 
-The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because of the linearity of the consumption function, among other special assumptions. Furthermore, the pseudo steady state will generally differ at least a little from the no-shock limit and the mean.
+The result that the nonstochastic and stochastic steady states are the same is special to the Brock-Mirman model; it is NOT true of many other models of growth; it occurs here because of the linearity of the consumption function, among other special assumptions. Here, moreover, the pseudo steady state is also the no-shock limit: with productivity held at {math}`\PtyAgg_{t}`, capital converges to {math}`\TargetNrm{\kNrm}_{t}`. The mean is another matter. Under white noise, the mean of {math}`\lnat\kNrm` is the value {math}`\lnat\TargetNrm{\kNrm}_{t}` takes at mean log productivity, {math}`(\lnat(\kapShare\DiscFac) + \lnat\Steady{\PtyAgg})/(1-\kapShare)`, and the mean of {math}`\kNrm` itself is a little higher; under the random walk, {math}`\lnat\kNrm` wanders with productivity and has no mean. In other models the three generally differ, at least a little.
