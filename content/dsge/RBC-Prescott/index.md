@@ -236,7 +236,7 @@ Thus the 1930s in the US could be characterized as 'The Great Vacation ...'
 
 Dynamics of Output and Hours With a Random Walk Shock
 
-Note: Percent deviations from the paths without the shock, by quarter, after a permanent rise of 1 percent in productivity at {math}`t`. Output climbs toward {math}`1/\labShare` percent as capital catches up; hours rise, then return to normal. Brock-Mirman's {numref}`fig:zRandWalk` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
+Note: Percent deviations from the paths without the shock, by quarter, after a permanent fall of 1 percent in productivity at {math}`t`. Output keeps falling toward {math}`-1/\labShare` percent as capital falls to match productivity; hours fall, then return to normal. Brock-Mirman's {numref}`fig:zRandWalk` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
 :::
 
 :::{figure} figures/WhiteNoiseShock.png
@@ -245,10 +245,10 @@ Note: Percent deviations from the paths without the shock, by quarter, after a p
 
 Dynamics of Output and Hours With a White Noise Shock
 
-Note: Percent deviations from the paths without the shock, by quarter, after a rise of 1 percent in productivity at {math}`t` that lasts one quarter ({math}`\rho = 0`). Both jump at {math}`t`; from the next quarter both are close to normal, hours slightly below it. Brock-Mirman's {numref}`fig:zWhiteNoise` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
+Note: Percent deviations from the paths without the shock, by quarter, after a fall of 1 percent in productivity at {math}`t` that lasts one quarter ({math}`\rho = 0`). Both drop at {math}`t`; from the next quarter both are close to normal, hours slightly above it. Brock-Mirman's {numref}`fig:zWhiteNoise` runs the same experiment. [[live version]](#RBC-Prescott-FigureNotebook)
 :::
 
-{numref}`fig:RBC-RandomWalkShock` and {numref}`fig:RBC-WhiteNoiseShock` run the two experiments of [the Brock-Mirman chapter](#sec:BrockMirman), following hours as well as output. Hours rise nearly three times as much on impact when the rise in productivity lasts one quarter (1.08 percent against 0.39), because the high wage will not last and it pays to work now; afterward they dip slightly below normal while the capital saved from the windfall is run down. When the rise is permanent, the wage and consumption keep rising toward their new, higher levels, and hours stay above normal only while capital is below its new steady state, which keeps the return on capital high.
+{numref}`fig:RBC-RandomWalkShock` and {numref}`fig:RBC-WhiteNoiseShock` run the two experiments of [the Brock-Mirman chapter](#sec:BrockMirman), following hours as well as output. Hours fall nearly three times as much on impact when the fall in productivity lasts one quarter (1.08 percent against 0.39), because the low wage will not last and it pays to take the time off now; afterward they rise slightly above normal while the capital run down in the bad quarter is rebuilt. When the fall is permanent, the wage and consumption keep falling toward their new, lower levels, and hours stay below normal only while capital is above its new steady state, which keeps the return on capital low.
 
 To see this formally, combine the two first-order conditions. The intratemporal condition {eq}`eq:wlc` holds in every period, and because {eq}`eq:objlog` is separable in consumption and leisure, the intertemporal condition is the log-utility Euler equation, {math}`\cNrm_{t+1} = \Rfree_{t+1}\DiscFac\cNrm_{t}`. Together they give the growth of leisure:
 

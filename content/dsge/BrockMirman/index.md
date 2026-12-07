@@ -130,8 +130,8 @@ is that its log follows a random walk:
 ```
 
 Under this assumption, consider the dynamic effects on the level of
-output from a unit positive shock to
-the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
+output from a unit negative shock to
+the log of technology in period {math}`t` (that is, {math}`\epsilon_{t}=-1` where {math}`\epsilon_{s} = 0~\forall~s \neq t`). Suppose that
 the economy had been at its original steady-state log output {math}`\lnat\Steady{\yNrm}`
 in the prior period. Then the expected dynamics of output would be given
 by
@@ -157,7 +157,7 @@ This chapter's figures are drawn by its [figure notebook](BrockMirman.ipynb). Ru
 
 Dynamics of Output With a Random Walk Shock
 
-Note: Log output's deviation from its original steady state after a permanent rise of one in log productivity at {math}`t`. It rises 1, {math}`1+\kapShare`, {math}`1+\kapShare+\kapShare^{2}`, …, converging to {math}`1/(1-\kapShare)`. [[live version]](#BrockMirman-FigureNotebook)
+Note: Log output's deviation from its original steady state after a permanent fall of one in log productivity at {math}`t`. It is {math}`-1, -(1+\kapShare), -(1+\kapShare+\kapShare^{2}), \dots`, converging to {math}`-1/(1-\kapShare)`. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 Also interesting is the case where the level of
@@ -177,7 +177,7 @@ The dynamics of income in this case are depicted in {numref}`fig:zWhiteNoise`.
 
 Dynamics of Output With A White Noise Shock
 
-Note: After a one-period rise of one in log productivity at {math}`t`, the deviation is 1, {math}`\kapShare`, {math}`\kapShare^{2}`, …, shrinking by the factor {math}`\kapShare` each period. [[live version]](#BrockMirman-FigureNotebook)
+Note: After a one-period fall of one in log productivity at {math}`t`, the deviation is {math}`-1, -\kapShare, -\kapShare^{2}, \dots`, shrinking by the factor {math}`\kapShare` each period. [[live version]](#BrockMirman-FigureNotebook)
 :::
 
 The key point of this analysis, again, is that the dynamics of the model

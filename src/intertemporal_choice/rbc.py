@@ -2,7 +2,7 @@
 
 The chapter's notebook, content/dsge/RBC-Prescott/RBC-Prescott.ipynb, shows the economics: it
 calibrates the planner's problem, solves it, simulates it, and runs the Brock-Mirman chapter's two
-experiments, a rise in productivity that lasts for good and one that lasts a single quarter. This
+experiments, a fall in productivity that lasts for good and one that lasts a single quarter. This
 module only draws each experiment's output and hours, so the notebook carries no plotting code (the
 book's rule: drawing is "mechanics, not insight", and collapsing a cell does not hide it in every
 viewer).
