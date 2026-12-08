@@ -384,8 +384,10 @@ FENCE_LINE = re.compile(r"^\s*(`{3,}|:{3,})")
 
 def margins_to_footnotes(text: str) -> tuple[str, int]:
     """Each `{margin}` note as a footnote: its marker at the end of the last line of prose before
-    it (outside any fenced block, and not a heading or a label), its text as the definition, where
+    it (outside any fenced block, and not a heading, a label or a table's row), its text as the definition, where
     the note was. MyST's PDF export drops margin notes; the site keeps them in the margin.
+    A marker after a table row's last `|` would break the table, so a note just below a table is marked on the
+    prose above the table (2026-12-08, qModel's note on the investment tax credit, moved below its symbols table).
     A target line `(label)=` as the note's first line (where the site gives the note's paragraph the id),
     or just above the note, moves into its footnote as a raw \\label, so links to
     the note land on the footnote: MyST's LaTeX writes no \\label for a target on a paragraph or a
@@ -417,7 +419,7 @@ def margins_to_footnotes(text: str) -> tuple[str, int]:
         if target:
             lines[above] = ""
         anchor = next((j for j in range(first - 1, -1, -1)
-                       if lines[j].strip() and not fenced[j] and not comment[j] and not lines[j].lstrip().startswith("#")
+                       if lines[j].strip() and not fenced[j] and not comment[j] and not lines[j].lstrip().startswith(("#", "|"))
                        and not re.fullmatch(r"\(\S+\)=", lines[j].strip())), None)
         if anchor is None:
             raise ValueError(f"the margin note at line {first + 1} has no prose before it to attach a footnote to")
@@ -1116,6 +1118,8 @@ def margin_failures() -> list[str]:
                                      "P.[^marginnote1]\n\n[^marginnote1]: First.\n\n    Second, $x$.\n"),
         "a note after a heading": ("Earlier.\n\n## Head\n\n:::{margin}\nN.\n:::\n",
                                    "Earlier.[^marginnote1]\n\n## Head\n\n[^marginnote1]: N.\n"),
+        "a note after a table": ("Prose.\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n:::{margin}\nOn the table.\n:::\n",
+                                 "Prose.[^marginnote1]\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n[^marginnote1]: On the table.\n"),
         "a note after an HTML comment": ("Text one.\n\n<!-- a comment\nover two lines -->\n\n:::{margin}\nA note.\n:::\n",
                                          "Text one.[^marginnote1]\n\n<!-- a comment\nover two lines -->\n\n[^marginnote1]: A note.\n"),
         "a note whose first line is a target": ("Text.\n\n:::{margin}\n(note-y)=\nRun it.\n:::\n",

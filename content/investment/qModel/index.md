@@ -16,12 +16,6 @@ This simplifies the discrete-time algebra. Continuous time is simpler to present
 
 Adjustment costs are priced the same way. We repeatedly make approximations motivated by results from the continuous-time model; the key approximation will be the usual calculus result that if {math}`\epsilon` and {math}`\gamma` are "small" then {math}`\epsilon\gamma` can be approximated by zero. (We will call this fact [SmallSmallZero](#fact:smallsmallzero) in the MathFactsList.)
 
-:::{margin}
-To avoid arbitrage opportunities, assume that if you claimed an investment tax credit on a unit of investment in period {math}`t`, then if you resell the portion that remains after depreciation in a future period, you must repay the ITC corresponding to the remaining capital. Actual tax treatment of depreciation is too complicated to be worth incorporating into the model; these assumptions capture the core of it.
-
-We neglect tax depreciation because, as shown in the [Hall-Jorgenson](#HallJorgensonTaxes) section, it matters only through the after-tax price of capital: deductions worth {math}`z` per dollar of investment work exactly like an investment tax credit at the rate {math}`{\taxRte} z`, for a given tax rate. So the ITC here can be read as including them, and including tax depreciation separately would add complication without adding any fundamental insights to the analysis. See {cite:t}`hsITC` for elaboration.
-:::
-
 | Symbol | | Definition |
 | --- | --- | --- |
 | {math}`k_{t}` | - | Firm's capital stock at the beginning of period {math}`t` |
@@ -34,6 +28,12 @@ We neglect tax depreciation because, as shown in the [Hall-Jorgenson](#HallJorge
 | {math}`\DiscFac=\Rfree^{-1}` | - | Discount factor for future profits (inverse of interest factor) |
 | {math}`\itc` | - | Investment tax credit (ITC) |
 | {math}`\PostITC` | - | {math}`=1-\itc` = Cost of investment after ITC |
+
+:::{margin}
+To avoid arbitrage opportunities, assume that if you claimed an investment tax credit on a unit of investment in period {math}`t`, then if you resell the portion that remains after depreciation in a future period, you must repay the ITC corresponding to the remaining capital. Actual tax treatment of depreciation is too complicated to be worth incorporating into the model; these assumptions capture the core of it.
+
+We neglect tax depreciation because, as shown in the [Hall-Jorgenson](#HallJorgensonTaxes) section, it matters only through the after-tax price of capital: deductions worth {math}`z` per dollar of investment work exactly like an investment tax credit at the rate {math}`{\taxRte} z`, for a given tax rate. So the ITC here can be read as including them, and including tax depreciation separately would add complication without adding any fundamental insights to the analysis. See {cite:t}`hsITC` for elaboration.
+:::
 
 The price of one unit of investment is {math}`\kPrice_{t}`: what the firm pays for a new unit of capital (a machine, say), a price it takes as given. It is not the firm's share price, which is the value of a unit of capital once it is inside the firm, {math}`\vk` below. The effective after-tax price of one unit of investment is then {math}`\kPriceAfterITC_{t}=\PostITC \kPrice_{t}`. (In the special case of a constant price {math}`\kPrice_{t}=1`, this collapses to {math}`\PostITC`.)
 
