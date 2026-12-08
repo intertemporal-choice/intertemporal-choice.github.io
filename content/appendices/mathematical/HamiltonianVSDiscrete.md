@@ -170,7 +170,7 @@ A unit of capital is worth {math}`\vk`, in utility. Holding it pays a dividend, 
 
 The same steps work for any problem with one state variable and one control. The Hamiltonian is the payoff plus the costate times the right-hand side of the accumulation equation; the control maximizes it; and the costate satisfies {math}`\dot{\vk} = \discRte\vk - \partial\Ham/\partial\kNrm`, with the problem's own discount rate in place of {math}`\discRte`. [The RCK chapter](#sec:RamseyCassKoopmans) applies them to the model with productivity growth.
 
-The next two derivations reach the costate equation by other routes: as the limit of the discrete-time Euler equation, and, from [the HJB equation](#eq:HVD-hjb), by the envelope theorem.
+Two derivations below reach the costate equation by other routes: as the limit of the discrete-time Euler equation, and, from [the HJB equation](#eq:HVD-hjb), by the envelope theorem.
 
 ## The Costate Equation as a Limit
 
