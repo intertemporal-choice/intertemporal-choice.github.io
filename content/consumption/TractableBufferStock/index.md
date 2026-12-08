@@ -95,9 +95,7 @@ which deserves its name because it is the condition that guarantees that {math}`
 
 :::{margin}
 "Pathologically patient" consumers who do not satisfy this condition can be thought of as people who would hoard any incremental resources in order to enable even more extra spending in the distant future.
-:::
 
-:::{margin}
 For a perfect foresight consumer, [perfect foresight CRRA](#sec:PerfForesightCRRA) shows that consumption grows by the factor {math}`\APFac = (\Rfree\DiscFac)^{1/\CRRA}`, so if we do not impose the RIC, consumption would "want" to grow by a factor greater than the factor {math}`\Rfree` by which it is being discounted.
 :::
 
