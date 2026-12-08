@@ -172,6 +172,7 @@ The same steps work for any problem with one state variable and one control. The
 
 Two derivations below reach the costate equation by other routes: as the limit of the discrete-time Euler equation, and, from [the HJB equation](#eq:HVD-hjb), by the envelope theorem.
 
+(sec:HVD-CostateLimit)=
 ## The Costate Equation as a Limit
 
 Up to now in this book we haven't thought very much about what the
