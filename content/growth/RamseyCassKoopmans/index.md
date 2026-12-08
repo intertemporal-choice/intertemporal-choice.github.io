@@ -223,6 +223,10 @@ which can be differentiated with respect to time to obtain
 
 The [current-value Hamiltonian optimization condition](#eq:lamgrow) for capital, the costate equation, requires:
 
+:::{margin}
+Intuitively, {math}`\vk` is the price of capital, in utility, and the equation prices it like any asset: its dividend, {math}`\partial\Ham/\partial\kNrm`, plus its capital gain, {math}`\dot{\vk}`, equals the required return, {math}`(\discRte-(1-\CRRA)\PtyGroRte)\vk`. When the dividend is more than that, the price falls and, since {math}`\vk=\cNrm^{-\CRRA}`, consumption rises. In the steady state the dividend alone pays the required return: the [modified golden rule](#eq:RCK-modGoldenRule).
+:::
+
 ```{math}
 \begin{gathered}\begin{aligned}
   \dot{\vk} & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \partial \Ham/\partial \kNrm  \\
