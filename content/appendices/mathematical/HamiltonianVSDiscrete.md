@@ -82,15 +82,13 @@ The condition for optimal consumption is
 \frac{\partial \Ham}{\partial \cNrm} = 0 ,
 ```
 
-that is,
+which gives {math}`\uFunc^{\prime}(\cNrm) = \vk`. Since {math}`\vk` is the Lagrange multiplier on the budget constraint for capital accumulation, it reveals the value of having one more unit of capital: {math}`\vk = \VFuncCts'(\kNrm)`. So
 
 ```{math}
 :label: eq:uceqvk
 
 \uFunc^{\prime}(\cNrm) = \vk = \VFuncCts'(\kNrm) .
 ```
-
-Since {math}`\vk` is the Lagrange multiplier on the budget constraint for capital accumulation, it reveals the value of having one more unit of capital.
 
 The equality {math}`\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)` is the counterpart of the discrete-time [first-order condition](#eq:HVD-discFOC), {math}`\uFunc^{\prime}(\cNrm_{t})=\VFunc^{\prime}(\mNrm_{t})`, so the intuition for why the marginal utility of consumption should equal the marginal value of extra resources carries over to it.
 
