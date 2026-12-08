@@ -98,13 +98,14 @@ The equality {math}`\uFunc^{\prime}(\cNrm) = \VFuncCts'(\kNrm)` is the counterpa
 In discrete time the identity holds for market resources {math}`\mNrm_{t}`; as the period shrinks, the output produced within it vanishes and {math}`\mNrm_{t}` becomes {math}`\kNrm_{t}`, so in continuous time capital is the right measure.
 :::
 
-The costate equation is
+The costate equation says how the value of a unit of capital changes over time: its rate of change is the discount rate times the costate, less the derivative of the Hamiltonian with respect to the state variable. Capital appears in the Hamiltonian only in the accumulation term, so {math}`\partial\Ham/\partial\kNrm = \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))`, and the costate equation is
 
 ```{math}
 :label: eq:lamgrow
 
 \begin{gathered}\begin{aligned}
-        \dot{\vk} & =  \discRte\vk - \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
+        \dot{\vk} & =  \discRte\vk - \partial\Ham/\partial\kNrm
+\\      & =  \discRte\vk - \vk(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte))
 \\      \dot{\vk}/\vk & =  \discRte-(\rfree-\PopnGroRte) .
 \end{aligned}\end{gathered}
 ```
@@ -118,6 +119,58 @@ The accumulation equation for capital must also hold,
 ```
 
 the continuous-time counterpart of the [discrete-time accumulation equation](#eq:HVD-bellman), which we have previously called the Dynamic Budget Constraint.
+
+(sec:HVD-CostateSource)=
+## Where the Costate Equation Comes From
+
+The costate equation is a first-order condition, as the condition for optimal consumption is: it is the condition for the best amount of capital to hold at each date. To see this, attach a multiplier to the accumulation equation at each date, and write it {math}`\vk e^{-\discRte t}`, so that {math}`\vk` is measured in utility at date {math}`t`. The planner then maximizes
+
+```{math}
+:label: eq:HVD-multiplierObjective
+
+\begin{gathered}\begin{aligned}
+        & \int_{0}^{\infty} \left(\uFunc(\cNrm) + \vk(\fFunc(\kNrm)-\cNrm-(\PopnGroRte+\deprRte)\kNrm - \dot{\kNrm})\right) e^{-\discRte t}\,dt
+\\      & \qquad =  \int_{0}^{\infty} \left(\Ham(\kNrm,\cNrm,\vk) - \vk\dot{\kNrm}\right) e^{-\discRte t}\,dt ,
+\end{aligned}\end{gathered}
+```
+
+which equals the objective on any path that satisfies the accumulation equation. The term in {math}`\dot{\kNrm}` is in the way, because capital's rate of change cannot be chosen apart from its level. Integrating that term by parts moves the time derivative from capital to the multiplier:
+
+```{math}
+-\int_{0}^{\infty} \vk\dot{\kNrm}\, e^{-\discRte t}\,dt = \vk(0)\kNrm(0) - \lim_{t \rightarrow \infty} e^{-\discRte t}\vk\kNrm + \int_{0}^{\infty} (\dot{\vk}-\discRte\vk)\kNrm\, e^{-\discRte t}\,dt .
+```
+
+So the planner maximizes
+
+```{math}
+:label: eq:HVD-multiplierByParts
+
+\int_{0}^{\infty} \left(\Ham(\kNrm,\cNrm,\vk) + (\dot{\vk}-\discRte\vk)\kNrm\right) e^{-\discRte t}\,dt + \vk(0)\kNrm(0) - \lim_{t \rightarrow \infty} e^{-\discRte t}\vk\kNrm ,
+```
+
+in which consumption and capital can be chosen date by date. The first-order condition for {math}`\cNrm` is {math}`\partial\Ham/\partial\cNrm = 0`, [the condition for optimal consumption](#eq:uceqvk). The first-order condition for {math}`\kNrm` is
+
+```{math}
+:label: eq:HVD-costateFOC
+
+\partial\Ham/\partial\kNrm + \dot{\vk} - \discRte\vk = 0 ,
+```
+
+which is [the costate equation](#eq:lamgrow). The limit term is the source of [the transversality condition](#eq:HVD-TVC). These steps show why the conditions take the form they do; {cite:t}`acemogluGrowth`, chapter 7, proves that an optimal path satisfies them.
+
+Rearranged, the costate equation prices capital as an asset:
+
+```{math}
+:label: eq:HVD-costateAsset
+
+\discRte\vk = \partial\Ham/\partial\kNrm + \dot{\vk} = \vk(\rfree-\PopnGroRte) + \dot{\vk} .
+```
+
+A unit of capital is worth {math}`\vk`, in utility. Holding it pays a dividend, {math}`\vk(\rfree-\PopnGroRte)`, which is capital's return per person valued in utility, and a capital gain, {math}`\dot{\vk}`. Along an optimal path the two add up to the return the planner requires on anything valued in utility, {math}`\discRte\vk`. If they came to more, saving more would raise the objective; if less, consuming more would. So when capital's return per person exceeds the time preference rate, {math}`\rfree-\PopnGroRte > \discRte`, the dividend more than pays the required return, and the price must be falling: {math}`\dot{\vk} < 0`. Since {math}`\vk = \uFunc^{\prime}(\cNrm)`, marginal utility is falling, so consumption is rising.
+
+The same steps work for any problem with one state variable and one control. The Hamiltonian is the payoff plus the costate times the right-hand side of the accumulation equation; the control maximizes it; and the costate satisfies {math}`\dot{\vk} = \discRte\vk - \partial\Ham/\partial\kNrm`, with the problem's own discount rate in place of {math}`\discRte`. [The RCK chapter](#sec:RamseyCassKoopmans) applies them to the model with productivity growth.
+
+The next two derivations reach the costate equation by other routes: as the limit of the discrete-time Euler equation, and, from [the HJB equation](#eq:HVD-hjb), by the envelope theorem.
 
 ## The Costate Equation as a Limit
 
@@ -155,6 +208,8 @@ The left side is the change in {math}`\lnat \VFunc^{\prime}` over one period, ex
 Finally, the transversality condition is
 
 ```{math}
+:label: eq:HVD-TVC
+
 \lim_{t \rightarrow \infty} e^{-\discRte t} \vk \kNrm = 0
 ```
 
