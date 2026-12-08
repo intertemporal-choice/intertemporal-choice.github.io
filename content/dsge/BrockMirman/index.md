@@ -41,7 +41,7 @@ The first step is to rewrite the problem in Bellman equation form:
 As for the consumer, the first-order condition and the envelope theorem give the Euler equation:
 
 :::{margin}
-**The envelope theorem.** As in the consumer's [Euler equation](#eq:eulerv).
+**The envelope theorem.** As in the consumer's [Euler equation](#eq:eulerv). The second state variable changes nothing: the theorem is applied to income, and the choice of consumption does not affect productivity.
 :::
 
 ```{math}
