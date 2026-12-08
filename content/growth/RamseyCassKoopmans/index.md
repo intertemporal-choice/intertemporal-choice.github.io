@@ -21,11 +21,11 @@ States and controls are functions of time; time subscripts appear only where cla
 \end{aligned}\end{gathered}
 ```
 
+to produce output using capital and labor. Under perfect competition firms must make zero profits in equilibrium, which means, by [Euler's theorem](#fact:eulerstheorem), that
+
 :::{margin}
 All of output goes to labor and capital; nothing is left to pay for research that raises productivity. [What Endogenous Growth Requires](#sec:Endogenous) starts here.
 :::
-
-to produce output using capital and labor. Under perfect competition firms must make zero profits in equilibrium, which means, by [Euler's theorem](#fact:eulerstheorem), that
 
 ```{math}
 :label: eq:RCK-outputExhausted
@@ -270,11 +270,11 @@ and capital all grow at rate {math}`\PtyGroRte`.
 \fFunc^{\prime}(\Steady{\kNrm}) = \discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte .
 ```
 
-This is what {cite:t}`cassTurnpike` named the "modified golden rule." Comparing it with the [golden rule](#eq:RCK-goldenRule), {math}`\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte`, so {math}`\Steady{\kNrm} < \GoldRule{\kNrm}` exactly when {math}`\discRte > (1-\CRRA)\PtyGroRte`: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.
-
 :::{margin}
 Maximizing per person instead of per efficiency unit doesn't help. The trouble is balanced growth itself, which assumes productivity grows forever. If AI brought a century of rapid progress and then {math}`\PtyLab` stopped growing, the (relative) opulence of the post-transition generations after it would justify consuming much more now. Just sayin'. Unless utility has habit formation, so that generations used to opulence get little extra satisfaction from it.
 :::
+
+This is what {cite:t}`cassTurnpike` named the "modified golden rule." Comparing it with the [golden rule](#eq:RCK-goldenRule), {math}`\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte`, so {math}`\Steady{\kNrm} < \GoldRule{\kNrm}` exactly when {math}`\discRte > (1-\CRRA)\PtyGroRte`: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.
 
 Using {math}`\fFunc^{\prime}(\kNrm) = \kapShare \kNrm^{\kapShare-1}`, the modified golden rule gives an analytical formula for the steady state:
 
