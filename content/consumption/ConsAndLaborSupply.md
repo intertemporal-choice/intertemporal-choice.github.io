@@ -85,10 +85,10 @@ Now, assume there is an "outer" utility function {math}`\fFunc(\bullet)` which d
 \uFunc(\cNrm_{t},\leisure_{t}) = \fFunc\left(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}\right)
 ```
 
-The inner function has the property that {math}`\leisure_{t} \Wage_{t} = \cNrm_{t} \eta` for {math}`\eta=\leiShare/(1-\leiShare)`, which implies utility can be written
+The inner function has the property that {math}`\leisure_{t} \Wage_{t} = \cNrm_{t} \leiShare/(1-\leiShare)`, which implies utility can be written
 
 ```{math}
-\fFunc((\Wage_{t}/\eta)^{-\leiShare}\cNrm_{t}).
+\fFunc((\Wage_{t}(1-\leiShare)/\leiShare)^{-\leiShare}\cNrm_{t}).
 ```
 
 To see this, note that the maximization problem is
@@ -104,7 +104,7 @@ FOC:
 
 \begin{aligned}
 (1-\leiShare) \Wage_{t}(\xNrm_{t}-\leisure_{t}\Wage_{t})^{-\leiShare}\leisure_{t}^{\leiShare}\fFunc^{\prime} & = \leiShare (\xNrm_{t}-\leisure_{t}\Wage_{t})^{1-\leiShare}\leisure_{t}^{\leiShare-1}\fFunc^{\prime} \\
-\Wage_{t} \leisure_{t} & = \cNrm_{t} \underbrace{\leiShare/(1-\leiShare)}_{\equiv \eta}
+\Wage_{t} \leisure_{t} & = \cNrm_{t} \leiShare/(1-\leiShare)
 \end{aligned}
 ```
 
@@ -114,8 +114,8 @@ so
 :label: eq:CLS-utilityInC
 
 \begin{aligned}
-\fFunc(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}) & = \fFunc(\cNrm_{t}^{1-\leiShare}(\eta \cNrm_{t}/\Wage_{t})^{\leiShare}) \\
-& = \fFunc((\Wage_{t}/\eta)^{-\leiShare}\cNrm_{t})
+\fFunc(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}) & = \fFunc(\cNrm_{t}^{1-\leiShare}(\leiShare \cNrm_{t}/((1-\leiShare)\Wage_{t}))^{\leiShare}) \\
+& = \fFunc((\Wage_{t}(1-\leiShare)/\leiShare)^{-\leiShare}\cNrm_{t})
 \end{aligned}
 ```
 
@@ -129,8 +129,8 @@ We can solve for the level of consumption over the lifetime as
 
 ```{math}
 \begin{aligned}
-\Wage_{t} & = (1+\eta)\cNrm_{t} \\
-\cNrm_{t} & = \Wage_{t}/(1+\eta)
+\Wage_{t} & = \cNrm_{t}/(1-\leiShare) \\
+\cNrm_{t} & = (1-\leiShare)\Wage_{t}
 \end{aligned}
 ```
 
@@ -140,8 +140,8 @@ implying that leisure is
 :label: eq:CLS-leisureShare
 
 \begin{aligned}
-\leisure_{t} & = \eta \cNrm_{t}/\Wage_{t} \\
-& = \eta/(1+\eta)
+\leisure_{t} & = \leiShare \cNrm_{t}/((1-\leiShare)\Wage_{t}) \\
+& = \leiShare
 \end{aligned}
 ```
 
@@ -169,8 +169,8 @@ If the "outer" utility function is of the CRRA form {math}`\fFunc(\chi) = \chi^{
 :label: eq:CLS-CRRAEuler
 
 \begin{aligned}
-(\Wage_{1}/\eta)^{-\leiShare} \fFunc^{\prime}_{1} & = \Rfree \DiscFac (\Wage_{2}/\eta)^{-\leiShare} \fFunc^{\prime}_{2} \\
-\Wage_{1}^{-\leiShare} (\cNrm_{1}(\Wage_{1}/\eta)^{-\leiShare})^{-\CRRA} & = \Rfree\DiscFac \Wage_{2}^{-\leiShare} (\cNrm_{2}(\Wage_{2}/\eta)^{-\leiShare})^{-\CRRA} \\
+(\Wage_{1}(1-\leiShare)/\leiShare)^{-\leiShare} \fFunc^{\prime}_{1} & = \Rfree \DiscFac (\Wage_{2}(1-\leiShare)/\leiShare)^{-\leiShare} \fFunc^{\prime}_{2} \\
+\Wage_{1}^{-\leiShare} (\cNrm_{1}\Wage_{1}^{-\leiShare})^{-\CRRA} & = \Rfree\DiscFac \Wage_{2}^{-\leiShare} (\cNrm_{2}\Wage_{2}^{-\leiShare})^{-\CRRA} \\
 \Wage_{1}^{-\leiShare(1-\CRRA)} \cNrm_{1}^{-\CRRA} & = \Rfree\DiscFac \Wage_{2}^{-\leiShare(1-\CRRA)} \cNrm_{2}^{-\CRRA} \\
 \cNrm_{2}/\cNrm_{1} & = (\Rfree\DiscFac)^{1/\CRRA} (\Wage_{2}/\Wage_{1})^{-\leiShare(1-\CRRA)/\CRRA}
 \end{aligned}
@@ -188,9 +188,9 @@ To obtain this result directly, start by noting that the lifetime budget constra
 
 ```{math}
 \begin{aligned}
-\cNrm_{2} & = (\Wage_{1}-\overbrace{\leisure_{1}\Wage_{1}}^{=\eta \cNrm_{1}}-\cNrm_{1})\Rfree + \Wage_{2} - \overbrace{\Wage_{2}\leisure_{2}}^{\eta \cNrm_{2}} \\
-0 & = (\Wage_{1}-(1+\eta) \cNrm_{1})\Rfree+\Wage_{2}-(1+\eta) \cNrm_{2} \\
-\cNrm_{2} & = (\Rfree \Wage_{1}+\Wage_{2})/(1+\eta)- \Rfree \cNrm_{1}
+\cNrm_{2} & = (\Wage_{1}-\overbrace{\leisure_{1}\Wage_{1}}^{=\leiShare \cNrm_{1}/(1-\leiShare)}-\cNrm_{1})\Rfree + \Wage_{2} - \overbrace{\Wage_{2}\leisure_{2}}^{\leiShare \cNrm_{2}/(1-\leiShare)} \\
+0 & = (\Wage_{1}-\cNrm_{1}/(1-\leiShare))\Rfree+\Wage_{2}-\cNrm_{2}/(1-\leiShare) \\
+\cNrm_{2} & = (1-\leiShare)(\Rfree \Wage_{1}+\Wage_{2})- \Rfree \cNrm_{1}
 \end{aligned}
 ```
 
@@ -223,21 +223,21 @@ while the present discounted value of labor income is
 ```{math}
 \begin{aligned}
 \PDV_{1}(\yNrm) & = \Wage_{1}(1-\leisure_{1}) + \Rfree^{-1}(\Wage_{2}(1-\leisure_{2})) \\
-& = \Wage_{1}+\Rfree^{-1}\Wage_{2}-\eta (\cNrm_{1}+\Rfree^{-1} \cNrm_{2})
+& = \Wage_{1}+\Rfree^{-1}\Wage_{2}-(\leiShare/(1-\leiShare)) (\cNrm_{1}+\Rfree^{-1} \cNrm_{2})
 \end{aligned}
 ```
 
-where the second line uses {math}`\Wage_{t}\leisure_{t} = \eta \cNrm_{t}` to replace spending on leisure. Equating the two and defining human wealth {math}`\hNrm_{1}` as the present discounted value of the wage stream,
+where the second line uses {math}`\Wage_{t}\leisure_{t} = \leiShare \cNrm_{t}/(1-\leiShare)` to replace spending on leisure. Equating the two and defining human wealth {math}`\hNrm_{1}` as the present discounted value of the wage stream,
 
 ```{math}
 \begin{aligned}
 \PDV_{1}(\cNrm) & = \PDV_{1}(\yNrm) \\
-\cNrm_{1}(1+\DiscFac)(1+\eta) & = \Wage_{1}+\Rfree^{-1}\Wage_{2} \equiv \hNrm_{1} \\
-\cNrm_{1} & = \hNrm_{1}/((1+\DiscFac)(1+\eta))
+\cNrm_{1}(1+\DiscFac)/(1-\leiShare) & = \Wage_{1}+\Rfree^{-1}\Wage_{2} \equiv \hNrm_{1} \\
+\cNrm_{1} & = (1-\leiShare)\hNrm_{1}/(1+\DiscFac)
 \end{aligned}
 ```
 
-so consumption when young is a fixed fraction of human wealth, and the {math}`(1+\eta)` term in the denominator appears because a constant share of resources goes to leisure rather than to consumption goods.
+so consumption when young is a fixed fraction of human wealth, and the factor {math}`(1-\leiShare)` appears because a constant share {math}`\leiShare` of resources goes to leisure rather than to consumption goods.
 
 Now we want to compare this to the [two period lifetime model](#sec:2PeriodLCModel) with no labor supply decision. In that model, the profile of consumption was unrelated to the profile of labor income over the lifetime, so "Fisherian Separation" held. In this model, the Fisherian Separation proposition is that the profile of {math}`\cNrm` is unrelated to the profile of wages {math}`\Wage`; however, the lifetime profile of *leisure spending* is identical to the lifetime profile of consumption spending,
 
@@ -245,7 +245,7 @@ Now we want to compare this to the [two period lifetime model](#sec:2PeriodLCMod
 :label: eq:LabSup
 
 \begin{aligned}
-\Wage_{2} \leisure_{2}/\Wage_{1}\leisure_{1} & = \eta \cNrm_{2}/\eta \cNrm_{1} = \Rfree\DiscFac \\
+\Wage_{2} \leisure_{2}/\Wage_{1}\leisure_{1} & = \cNrm_{2}/\cNrm_{1} = \Rfree\DiscFac \\
 \leisure_{2}/\leisure_{1} & = \Rfree\DiscFac \Wage_{1}/\Wage_{2} \\
 (1-\labor_{2})/(1-\labor_{1}) & = \Rfree\DiscFac \Wage_{1}/\Wage_{2}
 \end{aligned}
