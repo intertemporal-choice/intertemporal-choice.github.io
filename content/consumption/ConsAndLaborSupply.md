@@ -188,7 +188,7 @@ To obtain this result directly, start by noting that the lifetime budget constra
 
 ```{math}
 \begin{aligned}
-\cNrm_{2} & = (\Wage_{1}-\overbrace{\leisure_{1}\Wage_{1}}^{=\leiShare \cNrm_{1}/(1-\leiShare)}-\cNrm_{1})\Rfree + \Wage_{2} - \overbrace{\Wage_{2}\leisure_{2}}^{\leiShare \cNrm_{2}/(1-\leiShare)} \\
+\cNrm_{2} & = (\Wage_{1}-\overbrace{\leisure_{1}\Wage_{1}}^{\leiShare \cNrm_{1}/(1-\leiShare)}-\cNrm_{1})\Rfree + \Wage_{2} - \overbrace{\Wage_{2}\leisure_{2}}^{\leiShare \cNrm_{2}/(1-\leiShare)} \\
 0 & = (\Wage_{1}-\cNrm_{1}/(1-\leiShare))\Rfree+\Wage_{2}-\cNrm_{2}/(1-\leiShare) \\
 \cNrm_{2} & = (1-\leiShare)(\Rfree \Wage_{1}+\Wage_{2})- \Rfree \cNrm_{1}
 \end{aligned}
