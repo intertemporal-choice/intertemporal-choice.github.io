@@ -123,7 +123,7 @@ Over long periods of time as wages have risen in the U.S., the proportion of tim
 
 These facts motivate the choice of utility function; {cite:t}`kpr:prodn` show that other choices of utility functions produce trends, but no such trends are evident in the data.
 
-To see why the trends are produced, think about a model in which the lifetime lasts only a single period, with a lifetime budget constraint {math}`\Wage_{t} = \cNrm_{t}+\leisure_{t}\Wage_{t}`.
+To see why this choice produces no trend, think about a model in which the lifetime lasts only a single period, with a lifetime budget constraint {math}`\Wage_{t} = \cNrm_{t}+\leisure_{t}\Wage_{t}`.
 
 We can solve for the level of consumption over the lifetime as
 
