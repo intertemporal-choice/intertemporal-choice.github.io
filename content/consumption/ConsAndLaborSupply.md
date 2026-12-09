@@ -82,7 +82,7 @@ This is just the classic condition that says that the ratio of prices of two goo
 Now, assume there is an "outer" utility function {math}`\fFunc(\bullet)` which depends on a Cobb-Douglas aggregate of consumption and leisure
 
 ```{math}
-\uFunc(\cNrm_{t},\leisure_{t}) = \fFunc\left(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}\right)
+\uFunc(\cNrm_{t},\leisure_{t}) = \fFunc\left(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}\right).
 ```
 
 The inner function has the property that {math}`\leisure_{t} \Wage_{t} = \cNrm_{t} \leiShare/(1-\leiShare)`, which implies utility can be written
@@ -94,7 +94,7 @@ The inner function has the property that {math}`\leisure_{t} \Wage_{t} = \cNrm_{
 To see this, note that the maximization problem is
 
 ```{math}
-\max_{\leisure_{t}} \fFunc\left((\xNrm_{t}-\leisure_{t}\Wage_{t})^{1-\leiShare}\leisure_{t}^{\leiShare}\right)
+\max_{\leisure_{t}} \fFunc\left((\xNrm_{t}-\leisure_{t}\Wage_{t})^{1-\leiShare}\leisure_{t}^{\leiShare}\right).
 ```
 
 FOC:
@@ -115,7 +115,7 @@ so
 
 \begin{aligned}
 \fFunc(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}) & = \fFunc(\cNrm_{t}^{1-\leiShare}(\leiShare \cNrm_{t}/((1-\leiShare)\Wage_{t}))^{\leiShare}) \\
-& = \fFunc((\Wage_{t}(1-\leiShare)/\leiShare)^{-\leiShare}\cNrm_{t})
+& = \fFunc((\Wage_{t}(1-\leiShare)/\leiShare)^{-\leiShare}\cNrm_{t}).
 \end{aligned}
 ```
 
@@ -160,7 +160,7 @@ subject to a lifetime budget constraint
 ```{math}
 :label: eq:DBC
 
-\cNrm_{2} = (\Wage_{1}(1-\leisure_{1})-\cNrm_{1})\Rfree + (1-\leisure_{2}) \Wage_{2}
+\cNrm_{2} = (\Wage_{1}(1-\leisure_{1})-\cNrm_{1})\Rfree + (1-\leisure_{2}) \Wage_{2}.
 ```
 
 If the "outer" utility function is of the CRRA form {math}`\fFunc(\chi) = \chi^{1-\CRRA}/(1-\CRRA)`, the first order condition with respect to {math}`\cNrm_{1}` implies that
@@ -245,14 +245,14 @@ Now we want to compare this to the [two period lifetime model](#sec:2PeriodLCMod
 :label: eq:LabSup
 
 \begin{aligned}
-\Wage_{2} \leisure_{2}/\Wage_{1}\leisure_{1} & = \cNrm_{2}/\cNrm_{1} = \Rfree\DiscFac \\
+(\Wage_{2} \leisure_{2})/(\Wage_{1}\leisure_{1}) & = \cNrm_{2}/\cNrm_{1} = \Rfree\DiscFac \\
 \leisure_{2}/\leisure_{1} & = \Rfree\DiscFac \Wage_{1}/\Wage_{2} \\
 (1-\labor_{2})/(1-\labor_{1}) & = \Rfree\DiscFac \Wage_{1}/\Wage_{2}
 \end{aligned}
 ```
 so leisure moves in the opposite direction from wages, which means labor supply {math}`\labor = 1-\leisure` moves in the same direction as wages. This makes intuitive sense: You want to work harder when work pays better.
 
-To make further progress, assume {math}`\Rfree\DiscFac=1` and define wage growth as {math}`\WGroFac=\Wage_{2}/\Wage_{1}=(1+\WGroRte)`. Assume that young people tend to work about half of their waking hours {math}`\labor_{1}=(1/2)` (remember vacations, weekends, etc!). Note that under these assumptions we can rewrite {eq}`eq:LabSup` as
+To make further progress, assume {math}`\Rfree\DiscFac=1` and define wage growth as {math}`\WGroFac=\Wage_{2}/\Wage_{1}=(1+\WGroRte)`. Assume that young people tend to work about half of their waking hours {math}`\labor_{1}=(1/2)` (remember vacations, weekends, etc.!). Note that under these assumptions we can rewrite {eq}`eq:LabSup` as
 
 ```{math}
 :label: eq:LabSupNewer
@@ -261,7 +261,7 @@ To make further progress, assume {math}`\Rfree\DiscFac=1` and define wage growth
 (1-\labor_{2})\WGroFac & = (1-\labor_{1}) \\
 \WGroRte & = (1+\WGroRte) \labor_{2} - \labor_{1} \\
 \labor_{2} & = (\WGroRte + \labor_{1})/(1+\WGroRte) \\
-& = (2 \WGroRte + 1)/(2(1+\WGroRte))
+& = (2 \WGroRte + 1)/(2(1+\WGroRte)).
 \end{aligned}
 ```
 
@@ -275,18 +275,18 @@ so the theory says middle aged people work more than young people by {math}`(2/6
 
 One objection to this analysis is that it assumed {math}`\Rfree\DiscFac=1`, which implies that consumption when young equals consumption when middle aged. In fact, on average consumption grows by about the same amount as wages between youth and middle age. So perhaps the right assumption is {math}`\Rfree\DiscFac/\WGroFac = 1`. Under this assumption, we obviously have {math}`\labor_{2}=\labor_{1}`, matching the empirical fact.
 
-However, there is predictably different wage growth across occupations and education groups. Write {math}`\WGroFac_{i}=\WGroFac\Gamma_{i}`, where {math}`\Gamma_{i}` now will differ for people in different occupations indexed by {math}`i`, and plausible values range from {math}`\Gamma=0.5` (manual laborers) to {math}`\Gamma=1.5` (doctors), leaving the average value of {math}`\Gamma` across the two groups at {math}`\Gamma=1`. It is an empirical fact that the magnitude of variations in labor supply across these groups is rather small, both in youth and in middle age.
+However, there is predictably different wage growth across occupations and education groups. Write {math}`\WGroFac_{i}=\WGroFac\Gamma_{i}`, where {math}`\Gamma_{i}` now will differ for people in different occupations indexed by {math}`i`, and plausible values range from {math}`\Gamma_{i}=0.5` (manual laborers) to {math}`\Gamma_{i}=1.5` (doctors), leaving the average value of {math}`\Gamma_{i}` across the two groups at {math}`1`. It is an empirical fact that the magnitude of variations in labor supply across these groups is rather small, both in youth and in middle age.
 
 Assuming {math}`\Rfree\DiscFac/\WGroFac=1`, rewrite {eq}`eq:LabSup` for each occupation as
 ```{math}
-(1-\labor_{2})\Gamma_{i} = (1-\labor_{1})
+(1-\labor_{2})\Gamma_{i} = (1-\labor_{1}).
 ```
 
 For {math}`\Gamma_{i}=0.5`, if {math}`\labor_{1} = 1/2` we have
 ```{math}
 (1-\labor_{2})0.5 = 1/2
 ```
-implying {math}`\labor_{2} = 0`: manual laborers would work zero hours. However, if {math}`\Gamma=1.5` so that
+implying {math}`\labor_{2} = 0`: manual laborers would work zero hours. However, if {math}`\Gamma_{i}=1.5` we have
 ```{math}
 \begin{aligned}
 (1-\labor_{2}) (3/2) & = 1/2 \\
