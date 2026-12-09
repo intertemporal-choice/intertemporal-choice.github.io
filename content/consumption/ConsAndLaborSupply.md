@@ -9,10 +9,6 @@ Consider a consumer who has a utility function
 
 where {math}`\leisure_{t}` is leisure (mnemonic: {math}`\leisure` for laZiness) and {math}`\cNrm_{t}` is consumption. Normalize the maximum possible labor supply to {math}`1`; actual labor supply is {math}`\labor_{t}`, so that
 
-:::{margin}
-{math}`\uFunc^{\cNrm}` and {math}`\uFunc^{\leisure}` are the derivatives of {math}`\uFunc` with respect to {math}`\cNrm` and {math}`\leisure`, evaluated at the period's values {math}`(\cNrm_{t},\leisure_{t})`.
-:::
-
 ```{math}
 \labor_{t} + \leisure_{t} = 1.
 ```
@@ -37,6 +33,10 @@ Suppose the consumer has a fixed amount {math}`\xNrm_{t}` to spend in period {ma
 where {math}`\xNrm_{t}` can differ from income {math}`\yNrm_{t}` because this might be a single period in a multi-period problem.
 
 The price of leisure is {math}`\Wage_{t}` (your income is lower by this amount for every extra unit of time you spend not working) and the price of consumption is 1, so the first order condition from the optimal choice of leisure says that the ratio of the marginal utility of leisure to the marginal utility of consumption should be
+
+:::{margin}
+{math}`\uFunc^{\cNrm}` and {math}`\uFunc^{\leisure}` are the derivatives of {math}`\uFunc` with respect to {math}`\cNrm` and {math}`\leisure`, evaluated at the period's values {math}`(\cNrm_{t},\leisure_{t})`.
+:::
 
 ```{math}
 :label: eq:CLS-focwucul
