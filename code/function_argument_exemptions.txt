@@ -4,7 +4,6 @@
 # F_K (the derivative of the upright function, evaluated at that date's values, defined once in each chapter);
 # so do a function's properties and identities (v''_{t+1} < 0, v_{t+1} = u) and a function named in a formula.
 /content/appendices/chapters/PerfForesightCRRA.md \vFunc  # 1
-/content/appendices/mathematical/HamiltonianVSDiscrete.md \VFunc^{\prime}  # 1
 /content/appendices/mathematical/MathFactsList.md \FFunc_{\KLvl}  # 1
 /content/appendices/mathematical/MathFactsList.md \FFunc_{\LLvl}  # 1
 /content/consumption/ConsAndLaborSupply.md \uFunc^{\leisure}  # 3
