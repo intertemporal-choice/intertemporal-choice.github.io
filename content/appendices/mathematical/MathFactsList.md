@@ -22,7 +22,7 @@ $$
 This follows from L'Hopital's rule because for any {math}`\CRRA \neq 1` the derivative exists,
 
 :::{margin}
-Given recent decrees of the relevant authorities, the circumflex may need to be eliminated from future versions of these notes. Which is OK, because the gentleman in question paid someone smarter for the result anyway.
+Given recent decrees of the relevant authorities, the circumflex may need to be eliminated from future versions of this book. Which is OK, because the gentleman in question paid someone smarter for the result anyway.
 :::
 
 ```{math}

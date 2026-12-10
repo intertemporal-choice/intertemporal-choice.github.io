@@ -4,7 +4,7 @@
 This chapter adds a government to the [decentralized RCK economy](#sec:decentralizingrck). Government spending paid for by lump-sum taxes leaves the competitive equilibrium efficient, given the spending; a permanent increase in spending crowds out consumption one for one, while a temporary one crowds out less, runs down capital and raises the interest rate; the timing of lump-sum taxes does not matter, which is Ricardian equivalence; and a tax on capital income lowers the steady-state capital stock below the planner's, even when all its revenue is rebated.
 
 :::{margin}
-{cite:t}`blanchard&fischer:text`, chapter 2, the course reading, add government to this model after the planner and the decentralized economy, and QuantEcon's [Cass-Koopmans model with distorting taxes](https://python.quantecon.org/cass_fiscal.html) computes fiscal experiments like these in discrete time.
+{cite:t}`blanchard&fischer:text`, chapter 2, add government to this model after the planner and the decentralized economy, and QuantEcon's [Cass-Koopmans model with distorting taxes](https://python.quantecon.org/cass_fiscal.html) computes fiscal experiments like these in discrete time.
 :::
 
 There is no population or productivity growth, so per capita quantities are the RCK model's quantities per efficiency unit. Households are identical and form a unit mass ([Aggregation](#sec:Aggregation)), so per capita and aggregate quantities are the same and the household index is dropped. Capital depreciates at the rate {math}`\deprRte`, so the interest rate is {math}`\rfree = \fFunc^{\prime}(\kNrm) - \deprRte` and the wage is {math}`\Wage = \fFunc(\kNrm) - \kNrm\fFunc^{\prime}(\kNrm)`.
