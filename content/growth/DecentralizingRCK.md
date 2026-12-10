@@ -1,5 +1,5 @@
 (sec:decentralizingrck)=
-# Decentralizing the Ramsey/Cass-Koopmans Model
+# Decentralizing the RCK Model
 
 {cite:t}`ramseySave`, {cite:t}`cass:growth` and {cite:t}`koopmans:growth` posed optimal growth as a planner's problem. This chapter shows that, under special conditions, an economy of households and firms trading in competitive markets, each taking prices as given, reaches the allocation chosen by the planner of the [Ramsey/Cass-Koopmans model](#sec:RamseyCassKoopmans). The conditions are infinitely lived households with identical preferences, perfect foresight, perfect capital markets, competitive firms with constant returns to scale, and no externalities or distorting taxes. The chapter follows {cite:t}`blanchard&fischer:text`, section 2.2, which takes up the decentralized economy after the planner and before [government](#sec:RCKWithGov); {cite:t}`romer:text`, chapter 2, and {cite:t}`barro&salaimartin:book`, chapter 2, start from households and firms instead.
 

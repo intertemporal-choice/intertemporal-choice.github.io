@@ -4,7 +4,7 @@
 The [Ramsey/Cass-Koopmans model](#sec:RamseyCassKoopmans) assumes that households live forever. {cite:t}`blanchardFinite` showed how to give them finite lives while keeping the model nearly as tractable: every consumer faces the same constant probability of death, whatever the consumer's age, so that someone who has lived a thousand years is no more likely to die in the next year than someone born yesterday. This chapter works out the model and three of its results. Finite horizons lower the steady-state capital stock below the RCK model's [modified golden rule](#eq:RCK-modGoldenRule). They break the Ricardian equivalence that holds in [the RCK model with government](#sec:RCKGov-Debt), so that government debt is net wealth and crowds out capital. And when income falls with age, they can make the interest rate negative and the economy dynamically inefficient, as the [Diamond OLG model](#sec:OLGModel) can be.
 
 :::{margin}
-[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's.
+[Decentralizing the RCK Model](#sec:decentralizingrck) lists finite lives among the reasons a market economy's allocation can differ from the RCK planner's.
 :::
 
 (sec:BFH-Mortality)=
@@ -67,7 +67,7 @@ From the consumer's standpoint, the insurance raises the interest rate on net wo
 The consumer's problem is [the decentralized RCK household's](#eq:DecRCK-maxprob), with logarithmic utility and the survival-inclusive rates {math}`\discRteEff` and {math}`\rfreeEff_{t}` in place of {math}`\discRte` and {math}`\rfree_{t}`. So its Euler equation is [that household's](#eq:cdotindiv), with {math}`\CRRA=1` and those rates:
 
 :::{margin}
-[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) derives the household's [Euler equation](#eq:cdotindiv) from its current-value Hamiltonian, and its [intertemporal budget constraint](#eq:DecRCK-ibc) from its no-Ponzi and transversality conditions. [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) relates each condition to its discrete-time counterpart.
+[Decentralizing the RCK Model](#sec:decentralizingrck) derives the household's [Euler equation](#eq:cdotindiv) from its current-value Hamiltonian, and its [intertemporal budget constraint](#eq:DecRCK-ibc) from its no-Ponzi and transversality conditions. [Ramsey Growth in Discrete and Continuous Time](#sec:HamiltonianVSDiscrete) relates each condition to its discrete-time counterpart.
 :::
 
 ```{math}
@@ -189,7 +189,7 @@ Each surviving consumer's consumption grows at {math}`\rfree-\discRte`, but aggr
 Production and factor markets are [the decentralized RCK economy's](#sec:decentralizingrck), with no productivity growth and the one unit of labor the population supplies: output is {math}`\kNrm^{\kapShare}`, capital depreciates at the rate {math}`\deprRte`, the interest rate is the net marginal product of capital, and noncapital income is the wage,
 
 :::{margin}
-[Decentralizing the Ramsey/Cass-Koopmans Model](#eq:DecRCK-prices) derives these prices from the firm's problem, and shows that without a government loans between households net out, so that [aggregate net worth is the capital stock](#eq:DecRCK-clear).
+[Decentralizing the RCK Model](#eq:DecRCK-prices) derives these prices from the firm's problem, and shows that without a government loans between households net out, so that [aggregate net worth is the capital stock](#eq:DecRCK-clear).
 :::
 
 ```{math}

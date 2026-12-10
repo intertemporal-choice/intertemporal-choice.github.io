@@ -1,5 +1,5 @@
 (sec:C-CAPM)=
-# The Consumption Capital Asset Pricing Model (C-CAPM)
+# The Consumption Capital Asset Pricing Model
 
 Consider a representative agent solving the joint consumption and portfolio allocation problem:
 

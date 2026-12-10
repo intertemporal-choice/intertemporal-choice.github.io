@@ -8,7 +8,7 @@ math:
   '\straight': '\Pi'
 ---
 (sec:TractableBufferStock-Appendix)=
-# Appendix: A Tractable Model of Buffer Stock Saving
+# Appendix: Tractable Buffer Stock Saving
 
 This is the appendix to the chapter [A Tractable Model of Buffer Stock Saving](#sec:TractableBufferStock), which [states its results](#sec:TractableBufferStock-AppendixResults) without proof. The chapter's [notebook](../../consumption/TractableBufferStock/TractableBufferStock.ipynb) solves the model numerically, by reverse shooting, and draws its figures; the equations it uses are derived here.
 
