@@ -1,5 +1,5 @@
 (sec:TractableBufferStockMacro)=
-# A Macroeconomic Interpretation of the Tractable Buffer Stock Model
+# Buffer Stock Saving in a Small Open Economy
 
 Loosely following {cite:t}`cjSOE` (with some simplifications), this note extends the model of [A Tractable Model of Buffer Stock Saving](#sec:TractableBufferStock) to analyze macroeconomic dynamics in a small open economy with a large number of individuals, where the population statistics reflect the fulfillment of individual consumers' *ex ante* expectations; for example, exactly proportion {math}`\urate` of households who are employed in period {math}`t` become "unemployed" before {math}`t+1`, so that the aggregate labor supply of the "active" (still employed) members of a generation evolves according to
 
