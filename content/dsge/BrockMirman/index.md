@@ -26,7 +26,7 @@ The social planner's goal is to solve the problem:
 where {math}`\PtyAgg_{t}` is the level of productivity in period {math}`t`, which is now allowed to be stochastic (alternative assumptions about the nature of productivity shocks are explored below). Note the key assumption
 that the depreciation rate on capital is 100 percent. Nothing here is divided by population or by productivity: the normalizer is 1, so capital, output and consumption are written as plain letters, {math}`\kNrm`, {math}`\yNrm` and {math}`\cNrm`.
 
-In this model the capital stock is not needed as a state variable: Because capital has a 100 percent depreciation rate, the resources to be divided in period {math}`t` are that period's income {math}`\yNrm_{t}`, however that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`. The level of productivity matters separately only for what it says about the future. If productivity is white noise, it says nothing, and {math}`\yNrm_{t}` is the only state variable. If productivity is persistent, as in the random walk below, {math}`\PtyAgg_{t}` forecasts {math}`\PtyAgg_{t+1}`, so it is a second state variable.
+In this model the state variables in period {math}`t` are the capital stock {math}`\kNrm_{t}` and the level of productivity {math}`\PtyAgg_{t}`. Because capital has a 100 percent depreciation rate, the resources to be divided in period {math}`t` are that period's income {math}`\yNrm_{t} = \PtyAgg_{t}\kNrm_{t}^{\kapShare}`, however that income breaks down into a part due to {math}`\kNrm` and a part due to {math}`\PtyAgg`. Beyond its part in income, the level of productivity matters only for what it says about the future. If productivity is white noise, it says nothing, and {math}`\kNrm_{t}` and {math}`\PtyAgg_{t}` matter only through {math}`\yNrm_{t}`. If productivity is persistent, as in the random walk below, {math}`\PtyAgg_{t}` also forecasts {math}`\PtyAgg_{t+1}`.
 
 :::{margin}
 **Bellman's equation.** The same recursive form as the consumer's [Bellman equation](#eq:bellman).
@@ -35,13 +35,13 @@ In this model the capital stock is not needed as a state variable: Because capit
 The first step is to rewrite the problem in Bellman equation form:
 
 ```{math}
-\VFunc_{t}(\yNrm_{t},\PtyAgg_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\yNrm_{t+1},\PtyAgg_{t+1})]
+\VFunc_{t}(\kNrm_{t},\PtyAgg_{t}) = \max_{\cNrm_{t}} ~~ \log \cNrm_{t} + \DiscFac \Ex_{t} [\VFunc_{t+1}(\kNrm_{t+1},\PtyAgg_{t+1})]
 ```
 
 As for the consumer, the first-order condition and the envelope theorem give the Euler equation:
 
 :::{margin}
-**The envelope theorem.** As in the consumer's [Euler equation](#eq:eulerv). The second state variable changes nothing: the theorem is applied to income, and the choice of consumption does not affect productivity.
+**The envelope theorem.** As in the consumer's [Euler equation](#eq:eulerv). The second state variable changes nothing: the theorem is applied to capital, and the choice of consumption does not affect productivity.
 :::
 
 ```{math}
@@ -76,7 +76,7 @@ The first-order condition says
 and, by the proposed consumption rule,
 
 :::{margin}
-**Still a state variable.** The first-order condition loses {math}`\PtyAgg_{t+1}` when {math}`\yNrm_{t+1}` cancels, so the consumption rule ignores {math}`\PtyAgg_{t}`. Value does not: under the random walk, up to a constant, {math}`\VFunc_{t}(\yNrm_{t},\PtyAgg_{t}) = \log \yNrm_{t}/\MPC + \DiscFac \log \PtyAgg_{t}/((1-\DiscFac)\MPC)`. Productivity raises value without changing the marginal value of income, {math}`1/(\MPC \yNrm_{t})`, which is all the Euler equation uses. Under white noise the {math}`\PtyAgg_{t}` term drops out.
+**Still a state variable.** The first-order condition loses {math}`\PtyAgg_{t+1}` when {math}`\yNrm_{t+1}` cancels, so the consumption rule uses {math}`\PtyAgg_{t}` only through income, {math}`\yNrm_{t} = \PtyAgg_{t}\kNrm_{t}^{\kapShare}`, and not for what it forecasts. Value uses the forecast too: up to a constant, {math}`\VFunc_{t}(\kNrm_{t},\PtyAgg_{t}) = \kapShare \log \kNrm_{t}/\MPC + \log \PtyAgg_{t}/((1-\DiscFac)\MPC)` under the random walk, and the same without the {math}`(1-\DiscFac)` under white noise. Either way productivity raises value without changing the marginal value of capital, {math}`\kapShare/(\MPC \kNrm_{t})`, which is all the Euler equation uses.
 :::
 
 ```{math}
