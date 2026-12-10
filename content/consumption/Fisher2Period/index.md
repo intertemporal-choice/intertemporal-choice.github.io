@@ -223,6 +223,8 @@ Consider equation {eq}`eq:2PLC-euler` with CRRA utility,
 Now note that this equation allows us to calculate the *intertemporal elasticity of substitution* as the change in the ratio of the log of {math}`\cNbr_{2}/\cNbr_{1}` to the log change in the intertemporal price {math}`\Rfree`:
 
 ```{math}
+:label: eq:2PLC-substitutionElasticity
+
 \begin{aligned}
 \left(\frac{d}{d \log \Rfree}\right) \log \left(\frac{\cNbr_{2}}{\cNbr_{1}}\right) & = \left(\frac{d}{d \log \Rfree}\right) \log (\Rfree \DiscFac)^{1/\CRRA} \\
 & = \CRRA^{-1}.
@@ -250,6 +252,7 @@ Now we can use the intertemporal budget constraint:
 
 Thus, we have solved the two-period life cycle saving problem for the *consumption function* {math}`\cFunc_{1}` relating the level of consumption to all of the parameters of the problem.
 
+(par:2PLC-FisherianSeparation)=
 One of the surprising features of the solution goes by the name of "Fisherian Separation": Notice that the *profile* of consumption growth over the lifetime is given by {eq}`eq:c1euler` *regardless of the shape of the income profile*. For two consumers with the same total amount of lifetime wealth (combined {math}`\bNbr_{1}` and {math}`\hNbr_{1}`), the level and growth rates of consumption over the lifetime will be identical whether the consumer's lifetime wealth is entirely concentrated in the first period (that is, {math}`\hNbr_{1}=0`), entirely concentrated in the last period ({math}`\bNbr_{1}=0`), split half-and-half, or organized any other way. Fisherian Separation is a pervasive feature of models that combine perfect foresight and a lack of liquidity constraints.
 
 A common assumption (for simplicity, not realism) is that {math}`\CRRA=1`, which is equivalent to assuming that the utility function is logarithmic:
@@ -265,6 +268,8 @@ See the math fact showing that {math}`\lim_{\CRRA \rightarrow 1} \frac{c^{1-\CRR
 In this case it turns out that we can simply substitute {math}`\CRRA=1` into the solution for consumption, obtaining
 
 ```{math}
+:label: eq:2PLC-cFuncLog
+
 \cFunc_{1}(\bNbr_{1},\hNbr_{1}) = \frac{\bNbr_{1}+\hNbr_{1}}{1+\DiscFac}.
 ```
 

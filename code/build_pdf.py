@@ -18,7 +18,9 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
      PDF has, `[the golden rule](#eq:RCK-goldenRule)`, MyST would print as its number
      alone, "(7)", losing the words; it is pointed at a placeholder address instead, so
      the export keeps the words. A `{margin}` note, which MyST's PDF export leaves out
-     altogether, becomes a footnote on the paragraph before it, so the PDF keeps it
+     altogether, becomes a footnote on the paragraph before it, so the PDF keeps it. A
+     `(par:x)=` target on a paragraph, for which MyST's LaTeX writes no \\label, gets one at
+     the start of its paragraph, so a link to the paragraph has somewhere to land
   3. run `myst build --pdf` in the staged copy
   4. in the generated LaTeX, turn each placeholder link into `\\hyperref[label]{words}`, a
      link inside the PDF that keeps its words; give each page's first heading the labels
@@ -113,6 +115,10 @@ PLAIN_LABEL = re.compile(r"\A[A-Za-z0-9:._/-]+\Z")
 HEADING = re.compile(r"^\\(?:part|chapter|section|subsection|subsubsection)\*?\{.*$", re.MULTILINE)
 INCLUDE = re.compile(r"^\\include\{([^}]+)\}", re.MULTILINE)
 DEFINED_LABEL = re.compile(r"\\label\{([^}]+)\}")
+# A target on a paragraph, `(par:x)=`; the prefix says that it labels no heading, equation, figure or table.
+PARAGRAPH_TARGET = re.compile(r"\((par:[^)\s]+)\)=")
+# What may not follow one: a heading, a directive or fence, a table row, a list item, a quotation, another target, a comment.
+NOT_A_PARAGRAPH = ("#", "`", ":", "|", "- ", "* ", "+ ", ">", "(", "<!--")
 USED_LABEL = re.compile(r"\\hyperref\[([^\]]+)\]")
 SITE_HREF = re.compile(r"\\href\{" + re.escape(SITE) + r"(/[^}#\\]*)")
 # Characters the PDF's text font (Latin Modern, T1) lacks, with what prints in their place. XeLaTeX drops a
@@ -453,6 +459,43 @@ def rewrite_staged_margins() -> None:
             md.write_text(text)
             n_notes += n
     log.info("margin notes made footnotes for the PDF: %d", n_notes)
+
+
+def paragraph_targets_to_labels(text: str) -> tuple[str, int]:
+    """Each `(par:x)=` target on a paragraph gets a raw \\phantomsection\\label{par:x} at the start of that
+    paragraph. MyST's LaTeX writes no \\label for a target on a paragraph, so a link to one, which step 4 makes a
+    \\hyperref, would have none to name; \\phantomsection makes the link land on the paragraph and not on the heading
+    above it. The target line stays, so the label is still found among the PDF's labels (2026-12-10, the Fisher
+    chapter's paragraph on Fisherian Separation, linked from Consumption and Labor Supply)."""
+    lines = text.split("\n")
+    count = 0
+    for i, line in enumerate(lines):
+        m = PARAGRAPH_TARGET.fullmatch(line.strip())
+        if not m:
+            continue
+        j = next((k for k in range(i + 1, len(lines)) if lines[k].strip()), None)
+        if j is None or lines[j].lstrip().startswith(NOT_A_PARAGRAPH):
+            raise ValueError(f"the target {m.group(1)} at line {i + 1} is not on a paragraph")
+        lines[j] = f"{{raw:latex}}`\\phantomsection\\label{{{m.group(1)}}}`" + lines[j]
+        count += 1
+    return "\n".join(lines), count
+
+
+def rewrite_staged_paragraph_targets() -> None:
+    """Step 2, continued: in the pages the PDF has, each paragraph target gets its \\label."""
+    n_targets = 0
+    for rel in sorted(pdf_articles((STAGE / "myst.yml").read_text())):
+        md = STAGE / rel
+        if md.suffix != ".md":
+            continue
+        try:
+            text, n = paragraph_targets_to_labels(md.read_text())
+        except ValueError as e:
+            raise ValueError(f"{rel}: {e}") from None
+        if n:
+            md.write_text(text)
+            n_targets += n
+    log.info("paragraph targets given a \\label for the PDF: %d", n_targets)
 
 
 def absolutize(tex: str) -> tuple[str, int]:
@@ -1008,6 +1051,7 @@ def build_steps(root: Path) -> list[str]:
     rewrite_staged_facts()
     rewrite_staged_web_only()
     rewrite_staged_margins()
+    rewrite_staged_paragraph_targets()
     rewrite_staged_link_words()
     if run(["myst", "build", "--pdf"], STAGE, root / MYST_LOG):
         return [f"myst build --pdf failed; see {MYST_LOG}"]
@@ -1163,6 +1207,31 @@ def margin_failures() -> list[str]:
         failures.append("a margin note with no prose before it was accepted")
     except ValueError:
         pass
+    return failures
+
+
+def paragraph_target_failures() -> list[str]:
+    """Failures of giving a paragraph target its \\label for the PDF."""
+    raw = "{raw:latex}`\\phantomsection\\label{par:x}`"
+    cases = {
+        "a target on a paragraph": ("Before.\n\n(par:x)=\nThe paragraph.\nIts second line.\n",
+                                    f"Before.\n\n(par:x)=\n{raw}The paragraph.\nIts second line.\n"),
+        "a target with a blank line below it": ("(par:x)=\n\nThe paragraph.\n", f"(par:x)=\n\n{raw}The paragraph.\n"),
+        "a target that is not a paragraph's": ("(sec:x)=\n## Head\n\n(eq-like)=\nText.\n", "(sec:x)=\n## Head\n\n(eq-like)=\nText.\n"),
+    }
+    failures = [f"{name} became {paragraph_targets_to_labels(given)[0]!r}"
+                for name, (given, want) in cases.items() if paragraph_targets_to_labels(given)[0] != want]
+    if paragraph_targets_to_labels("Plain.\n") != ("Plain.\n", 0):
+        failures.append("a page with no paragraph target was changed")
+    if set(RAW_LABEL.findall(raw)) | {a or b for a, b in LABEL_DEF.findall("(par:x)=\nText.\n")} != {"par:x"}:
+        failures.append("a paragraph target is not found among a page's labels")
+    for name, given in {"a heading": "(par:x)=\n## Head\n", "a display": "(par:x)=\n```{math}\nx\n```\n",
+                        "a margin note": "(par:x)=\n:::{margin}\nN.\n:::\n", "nothing": "Text.\n\n(par:x)=\n"}.items():
+        try:
+            paragraph_targets_to_labels(given)
+            failures.append(f"a paragraph target above {name} was accepted")
+        except ValueError:
+            pass
     return failures
 
 
@@ -1451,7 +1520,7 @@ def latex_failures() -> list[str]:
 
 def self_test() -> bool:
     """Every rewrite and check must act on input it is supposed to act on."""
-    failures = (fact_failures() + web_only_failures() + margin_failures() + link_words_failures() + title_label_failures() + href_failures()
+    failures = (fact_failures() + web_only_failures() + margin_failures() + paragraph_target_failures() + link_words_failures() + title_label_failures() + href_failures()
                 + url_failures() + clear_failures() + bib_failures() + glyph_failures() + notes_under_failures()
                 + ragged_tables_failures() + equation_failures() + fact_label_failures() + latex_failures())
     for f in failures:

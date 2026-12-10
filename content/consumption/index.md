@@ -11,6 +11,11 @@ equation {math}`\uFunc^{\prime}(\cNbr_{1}) = \Rfree \DiscFac \uFunc^{\prime}(\cN
 sets the ratio of current to future marginal utility equal to the interest factor times
 the time preference factor.
 
+Letting the consumer also choose how much to work changes less than one might expect:
+the problem is Fisher's again, in total spending on consumption and leisure. But the
+model's predictions for hours of work over a lifetime fit the facts badly, a failure
+that returns in the real business cycle model.
+
 Extending that problem in one direction gives the Diamond overlapping generations
 model, which lets us ask how public pensions and government debt shift resources across
 cohorts. Extending Fisher's problem in the other direction,
