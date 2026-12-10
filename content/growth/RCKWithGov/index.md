@@ -1,7 +1,7 @@
 (sec:RCKWithGov)=
 # The RCK Model with Government
 
-This chapter adds a government to the [decentralized RCK economy](#sec:decentralizingrck). Government spending paid for by lump-sum taxes leaves the competitive equilibrium efficient, given the spending; a permanent increase in spending crowds out consumption one for one, while a temporary one crowds out less, runs down capital and raises the interest rate; the timing of lump-sum taxes does not matter, which is Ricardian equivalence; and a tax on capital income lowers the steady-state capital stock below the planner's, even when all its revenue is rebated.
+This chapter adds a government to the [decentralized Ramsey/Cass-Koopmans (RCK) economy](#sec:decentralizingrck). Government spending paid for by lump-sum taxes leaves the competitive equilibrium efficient, given the spending; a permanent increase in spending crowds out consumption one for one, while a temporary one crowds out less, runs down capital and raises the interest rate; the timing of lump-sum taxes does not matter, which is Ricardian equivalence; and a tax on capital income lowers the steady-state capital stock below the planner's, even when all its revenue is rebated.
 
 :::{margin}
 {cite:t}`blanchard&fischer:text`, chapter 2, add government to this model after the planner and the decentralized economy, and QuantEcon's [Cass-Koopmans model with distorting taxes](https://python.quantecon.org/cass_fiscal.html) computes fiscal experiments like these in discrete time.
