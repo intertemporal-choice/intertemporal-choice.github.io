@@ -1,5 +1,5 @@
 (sec:BufferStockAgeProfiles)=
-# Age Consumption/Income Profiles In Data and Theory
+# Age Consumption/Income Profiles
 
 A companion notebook in the Econ-ARK DemARK collection,
 [The Life Cycle Model: Theory vs Data](https://econ-ark.org/materials/lifecyclemodeltheoryvsdata),

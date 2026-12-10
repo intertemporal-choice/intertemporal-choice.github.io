@@ -161,4 +161,4 @@ Both growth rates are the RCK model's [Keynes-Ramsey rule](#eq:cdotOc) with no p
 
 Thus, this model implies that capital accumulation should be subsidized
 if the social planner wants to induce the private economy to move toward
-the social optimum. The externality is the first of the failures of the welfare theorem's assumptions listed in [Decentralizing the Ramsey/Cass-Koopmans Model](#sec:DecRCK-Failures), and it drives the same kind of wedge between the private and the social return to saving as a [tax on capital income](#sec:RCKGov-CapitalTax) does in the RCK model with government.
+the social optimum. The externality is the first of the failures of the welfare theorem's assumptions listed in [Decentralizing the RCK Model](#sec:DecRCK-Failures), and it drives the same kind of wedge between the private and the social return to saving as a [tax on capital income](#sec:RCKGov-CapitalTax) does in the RCK model with government.

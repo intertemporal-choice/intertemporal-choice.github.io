@@ -1,5 +1,5 @@
 (sec:BlanchardFiniteHorizon-Appendix)=
-# Appendix: The Blanchard (1985) Model of Perpetual Youth
+# Appendix: The Blanchard (1985) Model
 
 This is the appendix to the chapter [The Blanchard (1985) Model of Perpetual Youth](#sec:BlanchardFiniteHorizon).
 
