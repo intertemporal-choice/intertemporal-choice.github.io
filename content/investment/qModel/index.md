@@ -1,5 +1,5 @@
 (sec:qModel)=
-# The Abel (1981)-Hayashi (1982) Marginal q Model
+# The Abel-Hayashi Marginal q Model
 
 This section presents a discrete-time version of the Abel-Hayashi marginal {math}`\q` model of investment ({cite:p}`abel:q`; {cite:p}`hayashi:q`).
 
