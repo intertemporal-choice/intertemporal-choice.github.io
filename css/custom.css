@@ -46,3 +46,12 @@ figure.note-under > figcaption.group {
 figure.note-under > figcaption.text-sm {
   margin-top: 0;
 }
+
+/* A page's title at 30 px: one step of the theme's scale below the 36 px it sets, and one step above the 24 px section
+   headings. Chris, 2026-12-10: "If at all possible, section headers should not roll over a single line", chapter
+   titles included. At 36 px, 26 of the 45 chapter titles took two lines in a 1280 px window; at 30 px, with twelve
+   titles shortened, none does. The title is set in the reader's own system font, so widths vary a little by machine. */
+h1.myst-fm-block-title {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
