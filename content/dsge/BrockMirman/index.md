@@ -76,7 +76,7 @@ The first-order condition says
 and, by the proposed consumption rule,
 
 :::{margin}
-**Still a state variable.** The first-order condition loses {math}`\PtyAgg_{t+1}` when {math}`\yNrm_{t+1}` cancels, so the consumption rule uses {math}`\PtyAgg_{t}` only through income, {math}`\yNrm_{t} = \PtyAgg_{t}\kNrm_{t}^{\kapShare}`, and not for what it forecasts. Value uses the forecast too: up to a constant, {math}`\VFunc_{t}(\kNrm_{t},\PtyAgg_{t}) = \kapShare \log \kNrm_{t}/\MPC + \log \PtyAgg_{t}/((1-\DiscFac)\MPC)` under the random walk, and the same without the {math}`(1-\DiscFac)` under white noise. Either way productivity raises value without changing the marginal value of capital, {math}`\kapShare/(\MPC \kNrm_{t})`, which is all the Euler equation uses.
+**Still a state variable.** The first-order condition loses {math}`\PtyAgg_{t+1}` when {math}`\yNrm_{t+1}` cancels, so the consumption rule uses {math}`\PtyAgg_{t}` only through income, {math}`\yNrm_{t} = \PtyAgg_{t}\kNrm_{t}^{\kapShare}`, and not for what it forecasts. Value uses the forecast too: up to a constant, {math}`\VFunc_{t}(\kNrm_{t},\PtyAgg_{t}) = (\kapShare/\MPC) \log \kNrm_{t} + {(1/((1-\DiscFac)\MPC))} \log \PtyAgg_{t}` under the random walk, and the same without the {math}`{(1-\DiscFac)}` under white noise. Either way productivity raises value without changing the marginal value of capital, {math}`\kapShare/(\MPC \kNrm_{t})`, which is all the Euler equation uses.
 :::
 
 ```{math}
