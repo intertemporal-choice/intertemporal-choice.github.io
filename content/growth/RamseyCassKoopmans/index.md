@@ -406,7 +406,7 @@ Note: The same economy, with {math}`\PtyGroRte=0.03`, when {math}`\discRte` fall
 
 More patient households give up consumption now to build capital, and are repaid with more consumption later. Per capita consumption, {math}`\cNrm\PtyLab`, jumps down in the same proportion as {math}`\cNrm`, grows faster than {math}`\PtyGroRte` during the transition, and grows at {math}`\PtyGroRte` again once the economy reaches the new steady state.
 
-[Decentralizing the Ramsey/Cass-Koopmans Model](#sec:decentralizingrck) shows that, under special conditions, competitive households and firms, taking prices as given, reproduce the planner's allocation, and [The Ramsey/Cass-Koopmans (RCK) Model with Government](#sec:RCKWithGov) adds government spending, taxes and debt.
+[Decentralizing the RCK Model](#sec:decentralizingrck) shows that, under special conditions, competitive households and firms, taking prices as given, reproduce the planner's allocation, and [The RCK Model with Government](#sec:RCKWithGov) adds government spending, taxes and debt.
 
 (sec:RCK-notationCrosswalk)=
 ## Notation in Other Treatments

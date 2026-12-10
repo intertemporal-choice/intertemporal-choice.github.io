@@ -35,7 +35,8 @@ whenever a page moves, so the Markdown is left alone and the fix happens here:
      the widths its `:widths:` option gives, and keep each equation in the paragraph around it
      (MyST sets it apart with blank lines, so the text after it began a new, indented
      paragraph), and set the links in muted blue and burgundy (MyST's template sets them in black, so
-     none shows as a link); then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
+     none shows as a link), and set each heading ragged right, so that one too long for its line breaks between
+     words and never inside one; then rerun MyST's own latexmk command, copy the PDF (with its .tex and logs)
      back to exports/, and fail if LaTeX's log says a character was still left out
 
 `--strict` also fails if LaTeX's log has an error, an undefined reference or citation, a
@@ -894,14 +895,40 @@ def use_mathtools(tex: str) -> str:
     return tex.replace("\\begin{document}", MATH_PACKAGES + "\\begin{document}", 1)
 
 
+# The book class sets a heading justified and hyphenated, so a title a little wider than its line was broken inside
+# a word: "Consumption Functions and the Permanent Income Hypothe-", then "sis". Chris, 2026-12-10: "If at all
+# possible, section headers should not roll over a single line"; one that still takes two lines must at least break
+# between words. These are book.cls's own definitions of the three heading levels the book uses, with a ragged right
+# margin and no break at a hyphen added. The sizes and the space around a heading are the class's, and a heading that
+# fits on one line is set exactly as before.
+RAGGED_HEADINGS = (
+    "\\makeatletter\n"
+    "\\renewcommand\\section{\\@startsection{section}{1}{\\z@}{-3.5ex \\@plus -1ex \\@minus -.2ex}{2.3ex \\@plus.2ex}"
+    "{\\normalfont\\Large\\bfseries\\raggedright\\hyphenpenalty\\@M\\exhyphenpenalty\\@M}}\n"
+    "\\renewcommand\\subsection{\\@startsection{subsection}{2}{\\z@}{-3.25ex\\@plus -1ex \\@minus -.2ex}{1.5ex \\@plus .2ex}"
+    "{\\normalfont\\large\\bfseries\\raggedright\\hyphenpenalty\\@M\\exhyphenpenalty\\@M}}\n"
+    "\\renewcommand\\subsubsection{\\@startsection{subsubsection}{3}{\\z@}{-3.25ex\\@plus -1ex \\@minus -.2ex}{1.5ex \\@plus .2ex}"
+    "{\\normalfont\\normalsize\\bfseries\\raggedright\\hyphenpenalty\\@M\\exhyphenpenalty\\@M}}\n"
+    "\\makeatother\n")
+
+
+def ragged_headings(tex: str) -> str:
+    """The main file, with its headings set ragged right and unhyphenated just before \\begin{document}, once."""
+    if RAGGED_HEADINGS in tex:
+        return tex
+    return tex.replace("\\begin{document}", RAGGED_HEADINGS + "\\begin{document}", 1)
+
+
 def color_links_tex() -> list[str]:
-    """Step 10: the PDF's links in muted blue and burgundy (LINK_COLORS)."""
+    """Step 10: the PDF's links in muted blue and burgundy (LINK_COLORS), mathtools, and headings that break only
+    between words (RAGGED_HEADINGS)."""
     main = STAGE / TEX_DIR / f"{NAME}.tex"
     tex = main.read_text()
     if "\\begin{document}" not in tex:
         return [f"{main} has no \\begin{{document}} to set the link colors before"]
-    main.write_text(use_mathtools(color_links(tex)))
-    log.info("links set in muted blue (inside the document) and burgundy (leaving it); mathtools loaded")
+    main.write_text(ragged_headings(use_mathtools(color_links(tex))))
+    log.info("links set in muted blue (inside the document) and burgundy (leaving it); mathtools loaded; "
+             "headings ragged right, broken only between words")
     return []
 
 
@@ -1429,7 +1456,7 @@ def equation_failures() -> list[str]:
 
 
 def fact_label_failures() -> list[str]:
-    """Failures of rewrite_fact_links's keep, fact_entries, label_facts and color_links."""
+    """Failures of rewrite_fact_links's keep, fact_entries, label_facts, color_links, use_mathtools and ragged_headings."""
     targets = {"fact:a": "https://site/m#fact-a", "fact:b": "https://site/m#fact-b"}
     text, n = rewrite_fact_links("[A](#fact:a) and [B](#fact:b)", targets, keep=frozenset({"fact:a"}))
     md = ("(fact:mathfactslist)=\n# Math Facts\n\n(fact:ruleof72)=\n::::{div}\n:::{hint} Fact: RuleOf72\n\nText.\n:::\n"
@@ -1461,6 +1488,12 @@ def fact_label_failures() -> list[str]:
         (use_mathtools(use_mathtools(main)).count("\\usepackage{mathtools}") != 1
          or use_mathtools(main).index("mathtools") > use_mathtools(main).index("\\begin{document}"),
          "mathtools is not loaded once, before \\begin{document}"),
+        (ragged_headings(ragged_headings(main)).count(RAGGED_HEADINGS) != 1
+         or ragged_headings(main).index("\\raggedright") > ragged_headings(main).index("\\begin{document}")
+         or any(RAGGED_HEADINGS.count(f"\\renewcommand\\{level}{{\\@startsection{{{level}}}") != 1
+                for level in ("section", "subsection", "subsubsection"))
+         or RAGGED_HEADINGS.count("\\raggedright\\hyphenpenalty\\@M\\exhyphenpenalty\\@M") != 3,
+         "the three heading levels are not set ragged right and unhyphenated once, before \\begin{document}"),
     ]
     return [msg for bad, msg in cases if bad]
 

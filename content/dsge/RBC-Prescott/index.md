@@ -212,7 +212,7 @@ The rows for the data and for Prescott's numbers are from his text; all are quar
 The shock's standard deviation is calibrated, so it isn't a test of the model. The standard deviation of output comes out of the model, and isn't too bad a fit. But the standard deviation of hours is a terrible fit: hours are much more variable over the business cycle than the model suggests. As Prescott points out, the relative volatilities of hours and output are "the most important deviation from theory".
 
 (sec:RBC-WhyHoursFluctuate)=
-## Hours Move When It Pays to Work Now Rather Than Later
+## Hours Move When It Pays to Work Now
 
 What's going on? To understand the answer, we need to understand why hours fluctuate at all. Cobb-Douglas utility [was chosen](#sec:RBC-Household) to prohibit any long-run response of hours to wages. Since workers choose their hours freely, something must make them willing to vary their hours over the business cycle.
 
@@ -308,7 +308,7 @@ fluctuations in employment over the business cycle are driven by
 voluntary changes in hours worked, or with any model with perfect capital markets and no uncertainty.
 
 (sec:RBC-IndivisibleLabor)=
-## Indivisible Labor Buys the Fit With the Assumption at Issue
+## Indivisible Labor Buys the Fit by Assumption
 
 Prescott himself answers the shortfall in hours with the indivisible labor of {cite:t}`hansenIndivisible`. Most of the variation in aggregate hours, he reports, is in the number of people employed, not in the hours of those who are. So suppose each person must work a fixed shift or not at all, and a lottery decides who works. The economy then behaves as if utility were linear in hours: its Frisch elasticity is infinite, whatever the individual's. With Hansen's persistence of 0.95, its hours vary 76 percent as much as its output ({numref}`tab:PrescottMoments`).
 
@@ -334,7 +334,7 @@ Solow was of the same mind. {cite:t}`solowTechChange` wrote that what belongs in
 *What about exchange failures?* In the Great Depression, Summers wrote, firms had output they wanted to sell and workers had labor they wanted to exchange for it, and the exchanges did not take place; he looked to breakdowns in credit markets for the cause. The financial crisis of 2008 was such a breakdown. A model with one representative agent has nobody who can fail to trade.
 
 (sec:RBC-ToHANK)=
-## The Literature Kept the Method, Not the Representative Agent
+## The Method Outlived the Representative Agent
 
 The literature following Prescott's representative agent DSGE framework kept his method and added what his model left out. Sticky prices and wages gave a role to monetary policy and other shocks to demand {cite:p}`woodfordInterestPrices`. The estimated models central banks took up added [habits](#sec:Habits), [costs of adjusting investment](#sec:qModel) and half a dozen more shocks ({cite:t}`cee:habits`; Smets and Wouters 2007), and the financial crisis added the [financial accelerator](#sec:DynanImperfCapMkts) of {cite:t}`bggAccelerator`. Throughout, the household remained a representative agent.
 

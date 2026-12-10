@@ -1,5 +1,5 @@
 (sec:PerfForesightCRRA)=
-# Consumption Under Perfect Foresight and CRRA Utility
+# Perfect Foresight and CRRA Utility
 
 The perfect foresight (PF) model with [CRRA](#eq:crrautil) utility is the benchmark for the remaining consumption models. It has a closed-form solution, so every question has an exact answer: how much the consumer spends out of wealth, whether spending rises or falls over time, and how both respond to the interest rate.
 

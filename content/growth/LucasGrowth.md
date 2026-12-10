@@ -238,7 +238,7 @@ faster, because the rising average level of human capital raises
 everyone's productivity.
 
 :::{margin}
-The externality is the first of the failures of the welfare theorem's assumptions listed in [Decentralizing the Ramsey/Cass-Koopmans Model](#sec:DecRCK-Failures): the private return to human capital falls short of its social return, the same kind of wedge that a [tax on capital income](#sec:RCKGov-CapitalTax) drives between the private and the social return to saving in the RCK model with government.
+The externality is the first of the failures of the welfare theorem's assumptions listed in [Decentralizing the RCK Model](#sec:DecRCK-Failures): the private return to human capital falls short of its social return, the same kind of wedge that a [tax on capital income](#sec:RCKGov-CapitalTax) drives between the private and the social return to saving in the RCK model with government.
 :::
 
 Lucas also shows that this decentralized solution is suboptimal,

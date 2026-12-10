@@ -1,7 +1,7 @@
 (sec:PerfForesightCRRA-Appendix)=
-# Appendix: Consumption Under Perfect Foresight and CRRA Utility
+# Appendix: Perfect Foresight and CRRA Utility
 
-This is the appendix to the chapter [Consumption Under Perfect Foresight and CRRA Utility](#sec:PerfForesightCRRA), which [states its results](#sec:PerfForesightCRRA-AppendixResults) without proof.
+This is the appendix to the chapter [Perfect Foresight and CRRA Utility](#sec:PerfForesightCRRA), which [states its results](#sec:PerfForesightCRRA-AppendixResults) without proof.
 
 (sec:PFwhenFHWfails)=
 ## The Limiting Solution to the Perfect Foresight Model if the FHWC Fails
