@@ -1,6 +1,6 @@
 # Consumption Theory
 
-The chapter opens with the argument that started the modern theory: Keynes's
+This part opens with the argument that started the modern theory: Keynes's
 consumption function, the evidence it could not explain, and Friedman's answer, that
 consumption follows permanent rather than current income.
 
@@ -15,13 +15,12 @@ Extending that problem in one direction gives the Diamond overlapping generation
 model, which lets us ask how public pensions and government debt shift resources across
 cohorts. Extending Fisher's problem in the other direction,
 toward many periods and uncertain income, gives the perfect foresight CRRA consumption
-function and then the random walk result. Admitting a precautionary motive yields buffer
-stock behavior, which reconciles the theory with observed age profiles of consumption
-and income (the hump the perfect foresight model cannot produce).
+function and then the random walk result. Three departures from that benchmark follow:
+expectations that respond only sluggishly to news, habit formation, and durable goods.
 
-The chapter closes with the leading departures from that benchmark: habit formation,
-durable goods, time inconsistent discounting, and expectations that respond only
-sluggishly to news.
+Admitting a precautionary motive yields buffer stock behavior, which reconciles the
+theory with observed age profiles of consumption and income (the hump the perfect
+foresight model cannot produce). The part closes with time-inconsistent discounting.
 
 <!-- PDF-only setup, ignored by every other export. This is the first article of the
 export, so it runs before any equation or symbol below depends on it. It must sit BELOW
