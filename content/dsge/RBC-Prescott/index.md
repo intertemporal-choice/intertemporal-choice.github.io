@@ -33,7 +33,7 @@ Utility is
 ```
 
 Over the past century in the U.S., wages have risen substantially, but hours
-worked per person have not declined much if at all {cite:p}`rameyFrancisLeisure`. What kind of utility function keeps the budget share of a good (leisure) constant even as its price changes sharply? A Cobb-Douglas one.
+worked per person have not declined much if at all {cite:p}`rameyFrancisLeisure`. What kind of utility function keeps the budget share of a good (leisure) constant even as its price changes sharply? [A Cobb-Douglas one](#sec:CLS-WhyCobbDouglas).
 
 :::{margin}
 **Per person.** {cite:t}`rameyFrancisLeisure` find hours of work for people of prime age essentially unchanged over the century, the rise in women's hours making up for the fall in men's.
@@ -55,7 +55,7 @@ Within each period the household 'buys' leisure at price {math}`\Wage_{t}` and c
 
 Since {math}`\leisure` has been roughly constant over long periods, consumption has risen roughly in proportion to wages.
 
-A wage that is high only for a while hardly changes consumption. Then {eq}`eq:wlc` says that leisure falls 1 percent for each percent the wage is higher, so hours rise {math}`\leisure/\labor` percent. That response of hours to a temporary change in the wage is the model's *Frisch elasticity* of labor supply: about 2, if leisure is twice hours.
+A wage that is high only for a while [hardly changes consumption](#sec:CLS-PermanentTemporary). Then {eq}`eq:wlc` says that leisure falls 1 percent for each percent the wage is higher, so hours rise {math}`\leisure/\labor` percent. That response of hours to a temporary change in the wage is the model's *[Frisch elasticity](#sec:CLS-Elasticity)* of labor supply: about 2, if leisure is twice hours.
 
 The dynamic stochastic general equilibrium (DSGE) literature originally promised to calibrate its models from long-run facts (like the lack of a trend in {math}`\leisure`) or micro data (like elasticities estimated from household data). So how is {math}`\leiShare` calibrated?
 
@@ -276,7 +276,7 @@ So there are two ways to make {math}`\leisure_{t}`
 
     *   The model already assumes one, a Frisch elasticity of 2.3, and even so its hours vary only about half as much as the data's.
 
-    *   Problem: Microeconomic studies such as {cite:t}`macurdyLelasticity`, surveyed by {cite:t}`blundmac99`, find the Frisch elasticity much too small to explain the fluctuations in hours over the business cycle, and [Consumption and Labor Supply](#sec:ConsAndLaborSupply) reached the same verdict from wages and hours over the life cycle. Indeed, there is even controversy
+    *   Problem: Microeconomic studies such as {cite:t}`macurdyLelasticity`, surveyed by {cite:t}`blundmac99`, find the Frisch elasticity much too small to explain the fluctuations in hours over the business cycle, and [Consumption and Labor Supply](#sec:CLS-LifetimeHours) reached the same verdict from wages and hours over the life cycle. Indeed, there is even controversy
         about whether real wages rise or fall over the business cycle (Abraham and Haltiwanger 1995; Solon, Barsky and Parker 1994).
 
 2.  Make movements in interest rates induce a strong labor
