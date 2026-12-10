@@ -13,9 +13,8 @@ project:
   title: A Gentle Introduction to Intertemporal Choice
   short_title: Intertemporal Choice
   description: >-
-    Graduate macroeconomics lecture notes covering consumption theory, asset pricing,
-    investment theory, growth models, and DSGE frameworks. Developed for advanced
-    economics courses at Johns Hopkins University.
+    A textbook on consumption and saving, asset pricing, investment, growth, and business
+    cycles for advanced master's and first-year PhD students in economics.
   subject: Macroeconomics
   keywords:
     - macroeconomics
@@ -29,7 +28,7 @@ project:
     - dynamic optimization
   tags:
     - graduate economics
-    - lecture notes
+    - textbook
     - dynamic macroeconomics
     - computational economics
 
@@ -114,9 +113,9 @@ project:
 
   funding:
     - statement: >-
-        Development of these materials has been supported by the Econ-ARK project,
+        Development of the book has been supported by the Econ-ARK project,
         funded by the Alfred P. Sloan Foundation and T. Rowe Price.
-      open_access: These materials are freely available under open access terms.
+      open_access: The book is freely available under open access terms.
       awards:
         - id: sloan-econ-ark
           name: Econ-ARK Infrastructure Development

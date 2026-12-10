@@ -1,12 +1,10 @@
 # A Gentle Introduction to Intertemporal Choice
 
-A textbook on consumption, saving, growth, and asset pricing for advanced master's and first-year PhD students in economics.
-
-**Authors:** Christopher D. Carroll and Alan E. Lujan Solis
+A textbook on consumption and saving, asset pricing, investment, growth, and business cycles for advanced master's and first-year PhD students in economics.
 
 ## About
 
-Almost every question in macroeconomics turns on how people trade off today against tomorrow. How much of a raise do people spend? Why do the rich save so much more than the poor? Why does the stock market move so much more than dividends do? This book works through the theory that answers such questions, starting with a consumer who lives for two periods and knows everything, and ending with models rich enough to test against data.
+Almost every question in macroeconomics turns on how people trade off today against tomorrow. How much of a raise do people spend? Why do the rich save so much more than the poor? Why does the stock market move so much more than dividends do? This book works through theories that try to answer such questions, starting with a consumer who lives for two periods and knows everything, and ending with models rich enough to test against data.
 
 We keep the math in view, working each result in full. Every chapter starts from the simplest case that contains anything interesting and reaches the harder ones by relaxing one assumption at a time. Where a model has no closed form we say so and compute instead, because a formula nobody can interpret teaches less than a number somebody can check.
 
@@ -22,7 +20,7 @@ The whole book except the Supplemental Notes is also available as a [single PDF]
 The [HARK](https://docs.econ-ark.org/) toolkit provides computational versions of many of the book's models, including buffer-stock consumption, portfolio choice, and lifecycle models.
 :::
 
-## Contents
+## Parts
 
 - [Consumption Theory](content/consumption/index.md): from Keynes's consumption function and Fisher's two-period problem, through the random walk, habits, and durable goods, to precautionary saving, buffer stocks, and time inconsistency.
 - [Asset Pricing](content/asset_pricing/index.md): portfolio choice, Lucas's asset pricing model, the consumption CAPM, the equity premium puzzle, and rational bubbles.
@@ -31,7 +29,7 @@ The [HARK](https://docs.econ-ark.org/) toolkit provides computational versions o
 - [DSGE Models](content/dsge/index.md): the Brock-Mirman stochastic growth model, which has a closed-form solution, and Prescott's real business cycle model.
 - [Mathematical Appendices](content/appendices/mathematical/index.md): aggregation, Ramsey growth in discrete and continuous time, and the math facts the chapters use.
 - [Chapter Appendices](content/appendices/chapters/index.md): the derivations of results the chapters state without proof.
-- [Supplemental Notes](content/supplemental/index.md): notes that go deeper than the chapters or cover ground they skip; the PDF leaves them out.
+- [Supplemental Notes](content/supplemental/index.md): notes that go deeper than the chapters or cover ground they skip.
 
 ## License
 

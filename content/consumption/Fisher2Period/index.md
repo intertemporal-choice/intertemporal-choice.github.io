@@ -160,7 +160,7 @@ Substituting these equations into {eq}`eq:timeprice` yields the *Euler equation*
 \uFunc^{\prime}(\cNbr_{1}) = \Rfree \DiscFac \uFunc^{\prime}(\cNbr_{2}).
 ```
 
-The Euler equation is a central result in intertemporal optimization theory, and will be used again and again as the course progresses. It is therefore worth studying carefully to be sure you understand it thoroughly.
+The Euler equation is a central result in intertemporal optimization theory, and will be used again and again as the book progresses. It is therefore worth studying carefully to be sure you understand it thoroughly.
 
 To help obtain the intuition for why the Euler equation is necessary for optimality, consider the following thought experiment. Designate {math}`\cNbr^{*}_{1}` and {math}`\cNbr^{*}_{2}` as the optimal levels of consumption in this problem, the levels that solve the maximization problem under some set of circumstances. Thus, the highest attainable utility is
 
