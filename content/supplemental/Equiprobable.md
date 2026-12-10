@@ -1,5 +1,5 @@
 (sec:Equiprobable)=
-# An Equiprobable Approximation to the Bivariate Lognormal
+# An Equiprobable Bivariate Lognormal
 
 Economic agents face risks of many kinds, which may mutually
 covary. A stock broker, for example, is likely to earn a salary
