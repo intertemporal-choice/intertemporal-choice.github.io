@@ -41,10 +41,6 @@ worked per person have not declined much if at all {cite:p}`rameyFrancisLeisure`
 
 Within each period the household 'buys' leisure at price {math}`\Wage_{t}` and consumption at price 1, so the ratio of their marginal utilities equals the wage. With Cobb-Douglas utility, spending on leisure is a fixed multiple of consumption:
 
-:::{margin}
-**The intratemporal condition.** Derived in [Consumption and Labor Supply](#eq:CLS-focwucul), with [Cobb-Douglas utility](#eq:CLS-CobbDouglasFOC): trading one unit of leisure for {math}`\Wage_{t}` of consumption leaves utility unchanged.
-:::
-
 ```{math}
 :label: eq:wlc
 
@@ -52,6 +48,10 @@ Within each period the household 'buys' leisure at price {math}`\Wage_{t}` and c
         \Wage_{t}\leisure_{t}/\cNrm_{t} & =  \left(\frac{\leiShare}{1-\leiShare}\right)      .
 \end{aligned}\end{gathered}
 ```
+
+:::{margin}
+**The intratemporal condition.** Derived in [Consumption and Labor Supply](#eq:CLS-focwucul), with [Cobb-Douglas utility](#eq:CLS-CobbDouglasFOC): trading one unit of leisure for {math}`\Wage_{t}` of consumption leaves utility unchanged.
+:::
 
 Since {math}`\leisure` has been roughly constant over long periods, consumption has risen roughly in proportion to wages.
 
