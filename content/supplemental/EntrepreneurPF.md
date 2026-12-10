@@ -1,5 +1,5 @@
 (sec:EntrepreneurPF)=
-# An Entrepreneur's Problem Under Perfect Foresight
+# An Entrepreneur Under Perfect Foresight
 
 Consider a firm characterized by the following:
 

@@ -1,5 +1,5 @@
 (sec:Equiprobable-Returns)=
-# Equiprobable Approximation to Bivariate Lognormal Returns
+# Equiprobable Bivariate Lognormal Returns
 
 This section starts by defining a convenient notation to represent two rate-of-return shocks
 that are distributed according to a multivariate lognormal that allows

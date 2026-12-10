@@ -1,5 +1,5 @@
 (sec:CARAModelWithYRisk)=
-# Consumption with Constant Absolute Risk Aversion (CARA) Utility
+# Consumption with CARA Utility
 
 Consider the optimization problem of a consumer with a constant absolute risk aversion instantaneous utility function {math}`\uFunc(\CNrm)= -(1/\CARA) e^{-\CARA \CNrm}` implying {math}`\uFunc^{\prime}(\CNrm) = e^{-\CARA \CNrm}` facing an interest rate that is constant at {math}`\rfree=\Rfree-1`. The consumer's optimization problem is
 

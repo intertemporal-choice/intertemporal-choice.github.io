@@ -1,4 +1,4 @@
-"""The Ramsey/Cass-Koopmans (RCK) Model: the model of the chapter's notebook, for other notebooks to import:
+"""The RCK Model: the model of the chapter's notebook, for other notebooks to import:
 
     from intertemporal_choice import models
     model = models.ramsey_cass_koopmans

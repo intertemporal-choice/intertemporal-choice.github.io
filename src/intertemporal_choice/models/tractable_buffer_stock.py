@@ -1,4 +1,4 @@
-"""A Tractable Model of Buffer Stock Saving: the model of the chapter's notebook, for other notebooks to import:
+"""Tractable Buffer Stock Saving: the model of the chapter's notebook, for other notebooks to import:
 
     from intertemporal_choice import models
     model = models.tractable_buffer_stock
