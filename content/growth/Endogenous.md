@@ -92,7 +92,7 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 :::
 
 and as usual define per capita variables as the aggregate normalized
-by population, a plain letter for its bold level, e.g. {math}`\kNrm = \kLvl/\NLvl`. Then the aggregate per capita accumulation
+by population, a plain letter for its bold level, e.g., {math}`\kNrm = \kLvl/\NLvl`. Then the aggregate per capita accumulation
 equation can be rewritten
 
 ```{math}
