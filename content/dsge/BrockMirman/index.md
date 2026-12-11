@@ -10,7 +10,7 @@
 The social planner's goal is to solve the problem:
 
 ```{math}
-\max ~~ \Ex\left[ \sum_{n=0}^{\infty} \DiscFac^{n} \log \cNrm_{t+n}\right]
+\max ~~ \Ex_{t}\left[ \sum_{n=0}^{\infty} \DiscFac^{n} \log \cNrm_{t+n}\right]
 ```
 
 ```{math}
