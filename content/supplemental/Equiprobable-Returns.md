@@ -165,7 +165,7 @@ the return shocks as:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \Ex[\hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})] & = \int_{\underline{{\Risky}}_{1}}^{\bar{\Risky}_{1}}\int_{\underline{\Risky}_{2}}^{\bar{\Risky}_{2}} \hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2}) d\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})
+  \Ex[\hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})] & = \int_{\Min{\Risky}_{1}}^{\Max{\Risky}_{1}}\int_{\Min{\Risky}_{2}}^{\Max{\Risky}_{2}} \hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2}) d\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})
 \end{aligned}\end{gathered}
 ```
 
@@ -173,7 +173,7 @@ where {math}`\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})` is the cumulative di
 function for a multivariate lognormal with the covariance matrix defined by {eq}`eq:CovMat`.
 
 :::{margin}
-Under the lognormal assumption, {math}`\underline{\tilde{\Risky}}_{i}=0` and {math}`\bar{\Risky}_{i}=\infty` for both shocks {math}`i \in \{1,2\}`.
+Under the lognormal assumption, {math}`\Min{\tilde{\Risky}}_{i}=0` and {math}`\Max{\Risky}_{i}=\infty` for both shocks {math}`i \in \{1,2\}`.
 :::
 
 Standard numerical computation software can compute this double integral, but at such a slow speed as to be unusable for many purposes.

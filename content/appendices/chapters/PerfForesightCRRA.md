@@ -107,17 +107,17 @@ This sum is the sum in [the MPC recursion](#eq:MPCrecursiveSum), so {math}`\PDV_
 \end{aligned}
 ```
 
-Now define the utility-inverse of the value function, {math}`\vInv \equiv \left((1-\CRRA) \vFunc\right)^{1/(1-\CRRA)}` (for {math}`\CRRA \neq 1`). In ratios to permanent income, overall wealth is market resources in excess of their minimum possible value {math}`\underline{\mNrm}`, the point at which consumption is {math}`\cFunc(\underline{\mNrm})=0`; so consumption is {math}`c_{t}=\MPC_{t}(\mNrm_{t}-\underline{\mNrm}_{t})`, and
+Now define the utility-inverse of the value function, {math}`\vInv \equiv \left((1-\CRRA) \vFunc\right)^{1/(1-\CRRA)}` (for {math}`\CRRA \neq 1`). In ratios to permanent income, overall wealth is market resources in excess of their minimum possible value {math}`\mNrmMin`, the point at which consumption is {math}`\cFunc(\mNrmMin)=0`; so consumption is {math}`c_{t}=\MPC_{t}(\mNrm_{t}-\mNrmMin_{t})`, and
 
 ```{math}
 \begin{aligned}
-  \vInv_{t}(m) &= \MPC_{t}(\mNrm_{t}-\underline{m}_{t}) \MPC_{t}^{-1/(1-\CRRA)} = (m - \underline{m})\MPC^{((1-\CRRA)/(1-\CRRA)-1/(1-\CRRA))}
-  \\ & = (m - \underline{m})\MPC^{-\CRRA/(1-\CRRA)}
+  \vInv_{t}(m) &= \MPC_{t}(\mNrm_{t}-\mNrmMin_{t}) \MPC_{t}^{-1/(1-\CRRA)} = (m - \mNrmMin)\MPC^{((1-\CRRA)/(1-\CRRA)-1/(1-\CRRA))}
+  \\ & = (m - \mNrmMin)\MPC^{-\CRRA/(1-\CRRA)}
 \end{aligned}
 ```
 
 which is linear, and makes it very easy to compute
 
 ```{math}
-\vFunc_{t}(\mNrm) = \uFunc\left((m-\underline{m})\MPC_{t}^{-\CRRA/(1-\CRRA)}\right)
+\vFunc_{t}(\mNrm) = \uFunc\left((m-\mNrmMin)\MPC_{t}^{-\CRRA/(1-\CRRA)}\right)
 ```

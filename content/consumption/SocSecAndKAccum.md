@@ -76,7 +76,7 @@ K_{t+1} & = \aNrm_{1,t} \\
 
 where {math}`\mathcal{Q}=(1-\kapShare)\DiscFac/(1+\DiscFac)` as before in the [Diamond OLG model](#sec:OLGModel) section.
 
-Thus the capital accumulation curve is shifted down (the figure simplifies by assuming a constant downward shift, though strictly speaking {math}`\Rfree_{t+1}` depends on {math}`k_{t+1}`). The dynamics of the introduction of Social Security are captured in the figure, under the assumption that the economy was at its steady-state equilibrium level {math}`\bar{k}` before the Social Security system was introduced. The effect of introduction is an immediate increase in consumption, as the old generation spends everything it gets and the young generation doesn't need to do as much retirement saving as before. Over time the economy will converge to its new, lower level of capital {math}`\bar{\bar{k}}`.
+Thus the capital accumulation curve is shifted down (the figure simplifies by assuming a constant downward shift, though strictly speaking {math}`\Rfree_{t+1}` depends on {math}`k_{t+1}`). The dynamics of the introduction of Social Security are captured in the figure, under the assumption that the economy was at its steady-state equilibrium level {math}`\Steady{\kNrm}` before the Social Security system was introduced. The effect of introduction is an immediate increase in consumption, as the old generation spends everything it gets and the young generation doesn't need to do as much retirement saving as before. Over time the economy will converge to its new, lower level of capital {math}`\GoldRule{\kNrm}`.
 
 :::{figure} /content/figures/SocSecAndKAccum/SocSecAndKAccum.png
 :name: fig:SocSecAndKAccum

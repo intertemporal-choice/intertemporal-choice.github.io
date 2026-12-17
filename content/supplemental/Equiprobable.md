@@ -116,7 +116,7 @@ the risky return {math}`\tilde{\Risky}` and the labor income shock is:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \Ex[\hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})] & =  \int_{\underline{\ShkMeanOne}_{1}}^{\bar{\ShkMeanOne}_{1}}\int_{\underline{\Risky}}^{\bar{\Risky}} \hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky}) d\FFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})
+  \Ex[\hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})] & =  \int_{\Min{\ShkMeanOne}_{1}}^{\Max{\ShkMeanOne}_{1}}\int_{\Min{\Risky}}^{\Max{\Risky}} \hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky}) d\FFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})
 \end{aligned}\end{gathered}
 ```
 

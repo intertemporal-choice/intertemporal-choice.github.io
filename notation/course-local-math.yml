@@ -25,17 +25,10 @@ project:
     '\pat': '\text{þ}'  # registry: \text{\thorn} via \APRte; uses book 1 questions 4
     '\WHum': '\HNrm'  # registry: \boldsymbol{H} via \HLvl; uses book 0 questions 3
     '\vInv': '\scriptstyle \Lambda \displaystyle'  # registry: {\scriptstyle \VInv \displaystyle}; uses book 2 questions 0
-    '\cFuncAbove': '\bar{\mathrm{c}}'  # registry: \Max{\cFunc}; uses book 0 questions 0
-    '\cFuncBelow': '\uline{\mathrm{c}}'  # registry: \Min{\cFunc}; uses book 0 questions 0
     '\cncl': ''  # registry: {\cancel{#1}}; uses book 0 questions 0
     '\EpShkInv': '\Ex[\pShk^{-1}]'  # registry: \Ex[\permShk^{-1}] via \EPermShkInv [e-perm-shk-inv]; uses book 0 questions 0
     '\fDist': '\mathcal{f}'  # registry: {\mathrm{f}}; uses book 0 questions 0
     '\InvEpShkInv': '\underline{\psi}'  # registry: {\PowMean_{-1}[\permShk]} via \InvEPermShkInv [inv-e-perm-shk-inv]; uses book 0 questions 0
-    '\MaxMaxMPC': '\bar{\bar{\kappa}}'  # registry: \Max{\Max{\MPC}} via \MPCmaxmax; uses book 0 questions 0
-    '\MaxMinMPC': '\hat{\underline{\kappa}}'  # registry: \Max{\Min{\MPC}} via \MPCmaxmin; uses book 0 questions 0
-    '\MaxMPC': '\bar{\kappa}'  # registry: \Max{\MPC} via \MPCmax [mpc-max]; uses book 0 questions 0
-    '\MinMinMPC': '\underline{\kappa}'  # registry: \Min{\Min{\MPC}} via \MPCminmin; uses book 0 questions 0
-    '\MinMPC': '\uline{\kappa}'  # registry: \Min{\MPC} via \MPCmin [mpc-min]; uses book 0 questions 0
     '\pNotZero': '\cancel{\wp}'  # registry: (1-\pZero); uses book 0 questions 0
     '\TaxRate': 't'  # registry: \tau via \TaxRte; uses book 0 questions 0
     '\TMap': '\mathscr{T}'  # registry: \mathbb{T}; uses book 0 questions 0

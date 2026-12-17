@@ -158,7 +158,7 @@ def draw_consumption_function(ax, m_targ, c, c_perfect_foresight):
     ax.text(
         m_label,
         c_perfect_foresight(m_label),
-        r"Perf Foresight $\bar{\mathrm{c}}(m^{\mathrm{e}}_{t})$ →  ",
+        r"Perf Foresight $\overline{\mathrm{c}}(m^{\mathrm{e}}_{t})$ →  ",
         ha="right",
         va="bottom",
     )
