@@ -36,7 +36,7 @@ TARGET = {
     "rho": (2.0, 1.0, 2.4, 0.1, "relative risk aversion ϱ", ".1f"),
     "theta": (0.10, 0.095, 0.13, 0.005, "time preference rate ϑ", ".3f"),
     "g": (0.0, 0.0, 0.01, 0.001, "wage growth g", ".3f"),
-    "mho": (0.005, 0.0025, 0.0075, 0.0005, "risk of unemployment ℧", ".4f"),
+    "p_unemp": (0.005, 0.0025, 0.0075, 0.0005, "risk of unemployment ℧", ".4f"),
 }
 MARGIN = 1.15  # the frame runs this far beyond the largest target any combination reaches
 
@@ -257,7 +257,7 @@ def draw_growth_higher_r(ax, m_old, m_new, growth_old, growth_new, gamma, thorn_
     _growth_axes(ax)
 
 
-def draw_growth_higher_mho(ax, m_old, m_new, growth_old, growth_new, gamma_old, gamma_new, thorn):
+def draw_growth_higher_p_unemp(ax, m_old, m_new, growth_old, growth_new, gamma_old, gamma_new, thorn):
     """Consumption growth before and after a rise in unemployment risk, with both targets."""
     m_max = 1.8 * m_new
     m = np.linspace(0.5 * m_old, m_max, 400)
@@ -339,12 +339,12 @@ def draw_level(ax, periods, level, label):
 def log_utility_target(e):
     """The chapter's approximation to the target under log utility, eq:TBS-mTargetLogCase, in rates: wage growth for a
     consumer who stays employed, the interest rate and the time preference rate."""
-    g_hat, r, theta = e.G_hat - 1, e.R - 1, 1 / e.beta - 1
-    return 1 + 1 / ((g_hat - r) + theta * (1 + (g_hat + theta - r) / e.mho))
+    g_hfix, r, theta = e.G_hfix - 1, e.R - 1, 1 / e.beta - 1
+    return 1 + 1 / ((g_hfix - r) + theta * (1 + (g_hfix + theta - r) / e.p_unemp))
 
 
-def _consumer(consumer, rho, theta, g, mho):
-    return consumer(rho=rho, beta=1 / (1 + theta), G=1 + g, mho=mho)
+def _consumer(consumer, rho, theta, g, p_unemp):
+    return consumer(rho=rho, beta=1 / (1 + theta), G=1 + g, p_unemp=p_unemp)
 
 
 def phase_limits(consumer, solve, table=TARGET):
@@ -402,8 +402,8 @@ def sliders(consumer, solve, table=TARGET):
 
     limits = phase_limits(consumer, solve, table)
 
-    def explore(rho, theta, g, mho):
-        e = _consumer(consumer, rho, theta, g, mho)
+    def explore(rho, theta, g, p_unemp):
+        e = _consumer(consumer, rho, theta, g, p_unemp)
         s = solve(e)
         fig, ax = plt.subplots(figsize=(6.4, 5.0))
         draw_phase_sliders(ax, s, limits, log_utility_target(e))
@@ -428,10 +428,10 @@ def _check_against_hark() -> list[str]:
             self.assign_parameters(mUpperBnd=16 * self.mTarg)
 
     failures = []
-    for changes in ({}, {"R": 1.07}, {"mho": 0.015}, {"beta": 1 / 1.08}, {"mho": 0.0005, "rho": 1.0}):
+    for changes in ({}, {"R": 1.07}, {"p_unemp": 0.015}, {"beta": 1 / 1.08}, {"p_unemp": 0.0005, "rho": 1.0}):
         e = model.Consumer(**changes)
         s = model.solve(e)
-        h = Hark(UnempPrb=e.mho, DiscFac=e.beta, Rfree=e.R, PermGroFac=e.G, CRRA=e.rho, verbose=0)
+        h = Hark(UnempPrb=e.p_unemp, DiscFac=e.beta, Rfree=e.R, PermGroFac=e.G, CRRA=e.rho, verbose=0)
         h.solve()
         ours = [s.m_targ, s.c_targ, s.mpc_targ, s.mpc_targ_1, s.mpc_targ_2, s.mpc_0, e.kappa]
         theirs = [h.mTarg, h.cTarg, h.MPCtarg, h.MMPCtarg, h.MMMPCtarg, h.MPCmax, h.PFMPC]
@@ -470,7 +470,7 @@ def self_test() -> list[str]:
         failures.append("tractable: draw_growth does not mark the target on the m axis")
     plt.close(fig)
 
-    for draw in (draw_growth_higher_r, draw_growth_higher_mho):
+    for draw in (draw_growth_higher_r, draw_growth_higher_p_unemp):
         fig, ax = plt.subplots()
         draw(ax, 5.0, 6.5, growth, lambda m: growth(m) + 0.02, -0.005, 0.0, -0.033)
         if len(ax.get_xticks()) != 2:
