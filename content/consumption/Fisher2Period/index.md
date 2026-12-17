@@ -283,9 +283,9 @@ Note first that if all income is earned in the first period of life, an increase
 
 Second, the movement from point {math}`A` to point {math}`C` can be decomposed into two parts: an income effect {math}`AB` and a substitution effect {math}`BC`.
 
-Call the low and the high interest factors respectively {math}`\underline{\Rfree}` and {math}`\bar{\Rfree}`.
+Call the low and the high interest factors respectively {math}`\Min{\Rfree}` and {math}`\Max{\Rfree}`.
 
-The income effect is the answer to the question "Suppose we wanted to change lifetime value by the same amount as it is changed by going from {math}`\underline{\Rfree}` to {math}`\bar{\Rfree}`, but we wanted to achieve this change in value at the initial interest factor {math}`\underline{\Rfree}`. Supposing we gave the consumer enough extra initial resources to achieve the change in value, how would their consumption allocation change?"
+The income effect is the answer to the question "Suppose we wanted to change lifetime value by the same amount as it is changed by going from {math}`\Min{\Rfree}` to {math}`\Max{\Rfree}`, but we wanted to achieve this change in value at the initial interest factor {math}`\Min{\Rfree}`. Supposing we gave the consumer enough extra initial resources to achieve the change in value, how would their consumption allocation change?"
 
 In order to relate this back to the algebraic analysis above, it will be useful to rewrite lifetime value as a function simply of initial resources and the interest factor (taking {math}`\{\yNbr_{1},\yNbr_{2}\}` and other parts of the problem as given):
 
@@ -293,9 +293,9 @@ In order to relate this back to the algebraic analysis above, it will be useful 
 \VFunc^{*}(\bNbr_{1},\Rfree) = \uFunc(\cFunc_{1}^{*}(\bNbr_{1},\Rfree))+\DiscFac \uFunc(\cFunc_{2}^{*}(\bNbr_{1},\Rfree))
 ```
 
-Using this function, the income effect is obtained as the value of {math}`\Delta \bNbr_{1}` in the equation {math}`\VFunc^{*}(\bNbr_{1}+\Delta\bNbr_{1},\underline{\Rfree})=\VFunc^{*}(\bNbr_{1},\bar{\Rfree})`.
+Using this function, the income effect is obtained as the value of {math}`\Delta \bNbr_{1}` in the equation {math}`\VFunc^{*}(\bNbr_{1}+\Delta\bNbr_{1},\Min{\Rfree})=\VFunc^{*}(\bNbr_{1},\Max{\Rfree})`.
 
-The substitution effect is the answer to the question, "Staying on the new indifference curve, how much does the allocation of consumption change as a consequence of the difference in interest factors between {math}`\underline{\Rfree}` and {math}`\bar{\Rfree}`?" This is captured in the movement from {math}`B` to {math}`C`.
+The substitution effect is the answer to the question, "Staying on the new indifference curve, how much does the allocation of consumption change as a consequence of the difference in interest factors between {math}`\Min{\Rfree}` and {math}`\Max{\Rfree}`?" This is captured in the movement from {math}`B` to {math}`C`.
 
 Note that the income and the substitution effects on {math}`\cNbr_{1}` are opposite in sign. A higher interest factor gives consumers the incentive to substitute future for current consumption ({math}`\cNbr_{1}` is lower at point {math}`C` than at {math}`B`). But a higher interest factor also gives consumers the ability to consume more in both periods. Whether {math}`\cNbr_{1}` rises or falls in response to the increase in interest factors will depend on the relative magnitudes of the income and substitution effects.
 
@@ -305,7 +305,7 @@ In this case, the period 1 consumer must borrow against future income in order t
 
 The optimal choice again moves from point {math}`A` to point {math}`C`. However, we now decompose the movement into three parts. The first part is called the *human wealth effect*: the fall in human wealth, the present discounted value of future income {math}`\hNbr_{1} = \PDV_{1}(y)`, when the interest factor rises. It comes from the budget constraint alone, with no preference parameter in it, and its size is depicted on the horizontal axis of the figure. Its consequence for consumption is the move from point {math}`A` to point {math}`D`. That is what an equal fall in lifetime resources would do *in the absence of any change in interest factors*, because this model lets the consumer borrow against future income at the same interest factor at which they save.
 
-Notice that once we have computed the human wealth effect, if we treat point {math}`D` as the starting point of our analysis, the remaining analysis is identical to that for the upper figure: We can increase the interest factor from {math}`\underline{\Rfree}` to {math}`\bar{\Rfree}`, which causes the equilibrium point to change from point {math}`D` to point {math}`C`, a movement that can be decomposed into an income effect {math}`DB` (analogous to the income effect {math}`AB` in the original analysis) and a substitution effect {math}`BC`.
+Notice that once we have computed the human wealth effect, if we treat point {math}`D` as the starting point of our analysis, the remaining analysis is identical to that for the upper figure: We can increase the interest factor from {math}`\Min{\Rfree}` to {math}`\Max{\Rfree}`, which causes the equilibrium point to change from point {math}`D` to point {math}`C`, a movement that can be decomposed into an income effect {math}`DB` (analogous to the income effect {math}`AB` in the original analysis) and a substitution effect {math}`BC`.
 
 (box:TextbookDefinitions)=
 ::::{div}

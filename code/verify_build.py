@@ -611,8 +611,8 @@ def functions_without_arguments(value: str) -> list[str]:
         rest = re.sub(r"\\(?:bar|hat|tilde|check|underline|overline|Max|Min)\{", "", value)
         if re.fullmatch(r"\s*" + re.escape(token) + r"[\s}]*", rest) or re.fullmatch(r"[\s{}]*", re.sub(re.escape(token), "", rest, 1)):
             continue  # the math names the function itself
-        if re.search(r"(\\partial|\bd)\s*(\\(underline|bar|hat|tilde)\{)?$", before):
-            continue  # inside a derivative
+        if re.search(r"(\\partial|\bd)\s*(\\(underline|overline|bar|hat|tilde|Max|Min)\{)?$", before):
+            continue  # inside a derivative, of the function or of its decorated form (the registry's \Max and \Min too)
         if re.search(r"\\\{\s*$", before):
             continue  # what is chosen, \max_{\{\cFunc\}}
         found.append(token)

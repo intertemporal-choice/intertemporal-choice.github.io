@@ -41,18 +41,18 @@ Bellman's equation for this problem is therefore
 \vFunc_{t}(\mNrm_{t},\habit_{t}) = \max_{\{c_{t}\}} ~~\uFunc(c_{t},\habit_{t}) + \DiscFac \vFunc_{t+1}((\mNrm_{t}-c_{t})\Rfree+y_{t+1},c_{t}).
 ```
 
-To clarify the workings of the Envelope theorem in the case with two state variables, let's define a function {math}`\underline{\vFunc}_{t}` that represents value for any choice of {math}`c_{t}`, not just the optimal one:
+To clarify the workings of the Envelope theorem in the case with two state variables, let's define a function {math}`\Min{\vFunc}_{t}` that represents value for any choice of {math}`c_{t}`, not just the optimal one:
 
 ```{math}
-\underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},c_{t}) = \uFunc(c_{t},\habit_{t}) +\DiscFac \vFunc_{t+1}((\mNrm_{t}-c_{t})\Rfree+y_{t+1},c_{t})
+\Min{\vFunc}_{t}(\mNrm_{t},\habit_{t},c_{t}) = \uFunc(c_{t},\habit_{t}) +\DiscFac \vFunc_{t+1}((\mNrm_{t}-c_{t})\Rfree+y_{t+1},c_{t})
 ```
 
-Viewed as a function of {math}`\mNrm_{t}`, this {math}`\underline{\vFunc}_{t}` lies below {math}`\vFunc_{t}` everywhere except at the optimal {math}`c_{t}`, where the two touch. The Envelope theorem exploits that tangency.
+Viewed as a function of {math}`\mNrm_{t}`, this {math}`\Min{\vFunc}_{t}` lies below {math}`\vFunc_{t}` everywhere except at the optimal {math}`c_{t}`, where the two touch. The Envelope theorem exploits that tangency.
 
 Now define the function {math}`\cFunc_{t}(\mNrm_{t},\habit_{t})` as the choice of {math}`c_{t}` that solves the maximization {eq}`eq:bellmanmax`, so that we have
 
 ```{math}
-\vFunc_{t}(\mNrm_{t},\habit_{t}) = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})).
+\vFunc_{t}(\mNrm_{t},\habit_{t}) = \Min{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})).
 ```
 
 ## Optimality Conditions
@@ -80,18 +80,18 @@ The intuition is as follows. Note first that if utility is not affected by habit
 Note that the first order condition also implies that
 
 ```{math}
-\frac{d \underline{\vFunc}_{t}}{d c_{t}} = 0
+\frac{d \Min{\vFunc}_{t}}{d c_{t}} = 0
 ```
 
 when evaluated at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})`.
 
 ### Envelope Conditions
 
-Now consider the total derivative of {math}`\underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t}))` with respect to {math}`\mNrm_{t}`. (To reduce clutter, I will write {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d \mNrm_{t}` as {math}`d \cFunc_{t}/d \mNrm_{t}`). The chain rule tells us that
+Now consider the total derivative of {math}`\Min{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t}))` with respect to {math}`\mNrm_{t}`. (To reduce clutter, I will write {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d \mNrm_{t}` as {math}`d \cFunc_{t}/d \mNrm_{t}`). The chain rule tells us that
 
 ```{math}
 \begin{aligned}
-        \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}} & = \frac{d \cFunc_{t}}{d \mNrm_{t}}\uFunc^{c}_{t}+\overbrace{\frac{d \habit_{t}}{d \mNrm_{t}}}^{=0} \uFunc^{h}_{t}
+        \frac{d \Min{\vFunc}_{t}}{d \mNrm_{t}} & = \frac{d \cFunc_{t}}{d \mNrm_{t}}\uFunc^{c}_{t}+\overbrace{\frac{d \habit_{t}}{d \mNrm_{t}}}^{=0} \uFunc^{h}_{t}
          + \DiscFac \left((\frac{d \cFunc_{t}}{d \mNrm_{t}})(\vFunc^{h}_{t+1}-\Rfree \vFunc_{t+1}^{\mNrm}) + \Rfree \vFunc_{t+1}^{\mNrm} \right) \\
 & = \left(\frac{d \cFunc_{t}}{d \mNrm_{t}}\right)
 \underbrace{(\uFunc_{t}^{c}+\DiscFac\left(\vFunc_{t+1}^{h}-\Rfree \vFunc_{t+1}^{\mNrm}\right))}_{=0}+\DiscFac \Rfree \vFunc_{t+1}^{\mNrm}
@@ -102,27 +102,27 @@ where the underbraced term vanishes at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_
 
 ```{math}
 \begin{aligned}
-        \vFunc_{t}^{\mNrm} & = \frac{d \underline{\vFunc}_{t}}{d \mNrm_{t}}|_{c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})} \\
+        \vFunc_{t}^{\mNrm} & = \frac{d \Min{\vFunc}_{t}}{d \mNrm_{t}}|_{c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})} \\
          & = \DiscFac \Rfree \vFunc^{\mNrm}_{t+1}.
 \end{aligned}
 ```
 
-The Envelope theorem is the shortcut way to obtain this conclusion. The clearest way to use the theorem is by taking the partial derivatives of the {math}`\underline{\vFunc}_{t}` function with respect to each of its three arguments, using the Chain Rule to take into account the possible dependency of {math}`\habit_{t}` and {math}`c_{t}` on {math}`\mNrm_{t}`:
+The Envelope theorem is the shortcut way to obtain this conclusion. The clearest way to use the theorem is by taking the partial derivatives of the {math}`\Min{\vFunc}_{t}` function with respect to each of its three arguments, using the Chain Rule to take into account the possible dependency of {math}`\habit_{t}` and {math}`c_{t}` on {math}`\mNrm_{t}`:
 
 ```{math}
 :label: eq:vx
 
 \begin{aligned}
-        \vFunc_{t}(\mNrm_{t},\habit_{t}) & = \underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})) \\
-        \vFunc_{t}^{\mNrm} & = \frac{\partial \underline{\vFunc}_{t}}{\partial \mNrm_{t}}
-        + \frac{\partial \underline{\vFunc}_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
-        + \underbrace{\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}}_{=0}\frac{\partial \cFunc_{t}}{\partial \mNrm_{t}}+\frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial c_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
+        \vFunc_{t}(\mNrm_{t},\habit_{t}) & = \Min{\vFunc}_{t}(\mNrm_{t},\habit_{t},\cFunc_{t}(\mNrm_{t},\habit_{t})) \\
+        \vFunc_{t}^{\mNrm} & = \frac{\partial \Min{\vFunc}_{t}}{\partial \mNrm_{t}}
+        + \frac{\partial \Min{\vFunc}_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
+        + \underbrace{\frac{\partial \Min{\vFunc}_{t}}{\partial c_{t}}}_{=0}\frac{\partial \cFunc_{t}}{\partial \mNrm_{t}}+\frac{\partial \Min{\vFunc}_{t}}{\partial c_{t}}\frac{\partial c_{t}}{\partial \habit_{t}}\underbrace{\frac{\partial \habit_{t}}{\partial \mNrm_{t}}}_{=0}
 \end{aligned}
 ```
 
-where the Envelope theorem is what tells you that the {math}`\partial \underline{\vFunc}_{t}/\partial c_{t}` term is equal to zero because you are evaluating the function at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` (and {math}`\partial \habit_{t}/\partial \mNrm_{t}` is zero by the assumed structure of the problem in which {math}`\habit_{t}` is predetermined).
+where the Envelope theorem is what tells you that the {math}`\partial \Min{\vFunc}_{t}/\partial c_{t}` term is equal to zero because you are evaluating the function at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` (and {math}`\partial \habit_{t}/\partial \mNrm_{t}` is zero by the assumed structure of the problem in which {math}`\habit_{t}` is predetermined).
 
-Now writing out {math}`\partial \underline{\vFunc}_{t}/\partial \mNrm_{t}`, {eq}`eq:vx` becomes
+Now writing out {math}`\partial \Min{\vFunc}_{t}/\partial \mNrm_{t}`, {eq}`eq:vx` becomes
 
 ```{math}
 :label: eq:partialx
@@ -167,11 +167,11 @@ The intuition for this is as follows. The marginal value of wealth must be equal
 
 In a problem with two state variables, the Envelope theorem can be applied to each state (and indeed in general must be applied in order to solve the model).
 
-Again let's start the brute force way by working through the total derivative of {math}`\underline{\vFunc}_{t}`. For this problem, the total derivative (again denoting {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d {h}_{t}` as {math}`d \cFunc_{t}/d \habit_{t}`) is:
+Again let's start the brute force way by working through the total derivative of {math}`\Min{\vFunc}_{t}`. For this problem, the total derivative (again denoting {math}`d \cFunc_{t}(\mNrm_{t},\habit_{t})/d {h}_{t}` as {math}`d \cFunc_{t}/d \habit_{t}`) is:
 
 ```{math}
 \begin{aligned}
-        \frac{d \underline{\vFunc}_{t}}{d \habit_{t}} & = \frac{d \cFunc_{t}}{d \habit_{t}} \uFunc^{c}_{t}       + \uFunc^{h}_{t}
+        \frac{d \Min{\vFunc}_{t}}{d \habit_{t}} & = \frac{d \cFunc_{t}}{d \habit_{t}} \uFunc^{c}_{t}       + \uFunc^{h}_{t}
         + \DiscFac \left( \frac{d \habit_{t+1}}{d \habit_{t}}\vFunc_{t+1}^{h}
         + \frac{d \mNrm_{t+1}}{d \habit_{t}} \vFunc_{t+1}^{\mNrm}\right) \\
  & = \frac{d \cFunc_{t}}{d \habit_{t}} \uFunc^{c}_{t}        + \uFunc^{h}_{t}
@@ -189,7 +189,7 @@ where again the underbraced term vanishes at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\
 
 ```{math}
 \begin{aligned}
-        \vFunc_{t}^{h} & = \frac{d \underline{\vFunc}_{t}}{d \habit_{t}}|_{c_{t} = \cFunc_{t}(\mNrm_{t},\habit_{t})} \\
+        \vFunc_{t}^{h} & = \frac{d \Min{\vFunc}_{t}}{d \habit_{t}}|_{c_{t} = \cFunc_{t}(\mNrm_{t},\habit_{t})} \\
        & = \uFunc_{t}^{h}.
 \end{aligned}
 ```
@@ -197,22 +197,22 @@ where again the underbraced term vanishes at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\
 Turning now to more direct use of the envelope theorem, the Chain Rule tells us
 
 ```{math}
-\vFunc_{t}^{h} = \frac{\partial \underline{\vFunc}_{t}}{\partial \mNrm_{t}}
+\vFunc_{t}^{h} = \frac{\partial \Min{\vFunc}_{t}}{\partial \mNrm_{t}}
         \overbrace{\frac{\partial \mNrm_{t}}{\partial \habit_{t}}}^{=0}
-+ \frac{\partial \underline{\vFunc}_{t}}{\partial \habit_{t}}
-+ \frac{\partial \underline{\vFunc}_{t}}{\partial c_{t}}\frac{\partial \cFunc_{t}}{\partial \habit_{t}}
++ \frac{\partial \Min{\vFunc}_{t}}{\partial \habit_{t}}
++ \frac{\partial \Min{\vFunc}_{t}}{\partial c_{t}}\frac{\partial \cFunc_{t}}{\partial \habit_{t}}
 ```
 
-while the Envelope theorem once again says {math}`\partial \underline{\vFunc}_{t}/\partial c_{t} = 0` at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` so we obtain
+while the Envelope theorem once again says {math}`\partial \Min{\vFunc}_{t}/\partial c_{t} = 0` at {math}`c_{t}=\cFunc_{t}(\mNrm_{t},\habit_{t})` so we obtain
 
 ```{math}
 \begin{aligned}
-        \vFunc_{t}^{h} & = \frac{\partial \underline{\vFunc}_{t}}{\partial \habit_{t}} \\
+        \vFunc_{t}^{h} & = \frac{\partial \Min{\vFunc}_{t}}{\partial \habit_{t}} \\
          & = \uFunc_{t}^{h}
 \end{aligned}
 ```
 
-since {math}`\habit_{t}` appears directly only in the {math}`\uFunc(c_{t},\habit_{t})` part of {math}`\underline{\vFunc}_{t}(\mNrm_{t},\habit_{t},c_{t})`. And once again, the shortest way to the answer is to treat {math}`c_{t}` as though it were a constant in the value function, which yields
+since {math}`\habit_{t}` appears directly only in the {math}`\uFunc(c_{t},\habit_{t})` part of {math}`\Min{\vFunc}_{t}(\mNrm_{t},\habit_{t},c_{t})`. And once again, the shortest way to the answer is to treat {math}`c_{t}` as though it were a constant in the value function, which yields
 
 ```{math}
 \begin{aligned}

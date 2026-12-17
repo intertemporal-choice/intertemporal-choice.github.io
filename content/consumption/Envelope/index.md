@@ -44,10 +44,10 @@ where the derivative {math}`d {m}_{\tNow+1}/d {c}_{\tNow} = -\Rfree` follows fro
 \uFunc^{\prime}(\cFunc_{\tNow}({m}_{\tNow})) - \Rfree \DiscFac \vFunc_{\tNow+1}^{\prime}(({m}_{\tNow}-\cFunc_{\tNow}({m}_{\tNow}))\Rfree+{y}_{\tNow+1}) = 0.
 ```
 
-Now define a function {math}`\underline{\vFunc}_{\tNow}` (where the underscore indicates a weak lower bound on value, achieved only when {math}`c` is chosen optimally):
+Now define a function {math}`\Min{\vFunc}_{\tNow}` (where the underscore indicates a weak lower bound on value, achieved only when {math}`c` is chosen optimally):
 
 ```{math}
-\underline{\vFunc}_{\tNow}({m}_{\tNow},{c}_{\tNow}) = \uFunc({c}_{\tNow})+\DiscFac \vFunc_{\tNow+1}(({m}_{\tNow}-{c}_{\tNow})\Rfree+{y}_{\tNow+1})
+\Min{\vFunc}_{\tNow}({m}_{\tNow},{c}_{\tNow}) = \uFunc({c}_{\tNow})+\DiscFac \vFunc_{\tNow+1}(({m}_{\tNow}-{c}_{\tNow})\Rfree+{y}_{\tNow+1})
 ```
 
 with partial derivatives
@@ -55,19 +55,19 @@ with partial derivatives
 ```{math}
 :label: eq:nuc
 
-\underline{\vFunc}^{c}_{\tNow}({m}_{\tNow},{c}_{\tNow}) \equiv \left(\frac{\partial \underline{\vFunc}_{\tNow}}{\partial {c}_{\tNow}}\right) = \uFunc^{\prime}({c}_{\tNow}) - \Rfree\DiscFac \vFunc_{\tNow+1}^{m}(({m}_{\tNow}-{c}_{\tNow})\Rfree+{y}_{\tNow+1})
+\Min{\vFunc}^{c}_{\tNow}({m}_{\tNow},{c}_{\tNow}) \equiv \left(\frac{\partial \Min{\vFunc}_{\tNow}}{\partial {c}_{\tNow}}\right) = \uFunc^{\prime}({c}_{\tNow}) - \Rfree\DiscFac \vFunc_{\tNow+1}^{m}(({m}_{\tNow}-{c}_{\tNow})\Rfree+{y}_{\tNow+1})
 ```
 
 ```{math}
 :label: eq:nuprimevtp1
 
-\underline{\vFunc}^{{m}}_{\tNow}({m}_{\tNow},{c}_{\tNow}) \equiv \left(\frac{\partial \underline{\vFunc}_{\tNow}}{\partial {m}_{\tNow}}\right) = \Rfree \DiscFac \vFunc_{\tNow+1}^{{m}}({m}_{\tNow+1})
+\Min{\vFunc}^{{m}}_{\tNow}({m}_{\tNow},{c}_{\tNow}) \equiv \left(\frac{\partial \Min{\vFunc}_{\tNow}}{\partial {m}_{\tNow}}\right) = \Rfree \DiscFac \vFunc_{\tNow+1}^{{m}}({m}_{\tNow+1})
 ```
 
 and note that by definition
 
 ```{math}
-\vFunc_{\tNow}({m}_{\tNow}) = \underline{\vFunc}_{\tNow}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})).
+\vFunc_{\tNow}({m}_{\tNow}) = \Min{\vFunc}_{\tNow}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})).
 ```
 
 The Chain Rule of differentiation tells us that
@@ -75,14 +75,14 @@ The Chain Rule of differentiation tells us that
 ```{math}
 :label: eq:partdiff
 
-\vFunc^{\prime}_{\tNow}({m}_{\tNow})\equiv \vFunc_{\tNow}^{{m}}({m}_{\tNow}) \equiv \left(\frac{d \vFunc_{\tNow}}{d {m}_{\tNow}}\right) = \underline{\vFunc}_{\tNow}^{{m}}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})) + \left(\frac{\partial \cFunc_{\tNow}({m}_{\tNow})}{\partial {m}_{\tNow}}\right)\underline{\vFunc}_{\tNow}^{c}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})).
+\vFunc^{\prime}_{\tNow}({m}_{\tNow})\equiv \vFunc_{\tNow}^{{m}}({m}_{\tNow}) \equiv \left(\frac{d \vFunc_{\tNow}}{d {m}_{\tNow}}\right) = \Min{\vFunc}_{\tNow}^{{m}}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})) + \left(\frac{\partial \cFunc_{\tNow}({m}_{\tNow})}{\partial {m}_{\tNow}}\right)\Min{\vFunc}_{\tNow}^{c}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})).
 ```
 
 Here's the key insight: The assumption that consumers are optimizing means that we will always be evaluating the value function and its derivatives at a {math}`{c}_{\tNow}` that satisfies the first-order optimality condition {eq}`eq:cstarfoc` (this reasoning would need modification if a liquidity constraint were binding). Thus we have from {eq}`eq:nuc` that
 
 ```{math}
 \begin{aligned}
-\underline{\vFunc}_{\tNow}^{c}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})) & = \uFunc^{\prime}(\cFunc_{\tNow}({m}_{\tNow})) - \Rfree\DiscFac \vFunc^{\prime}_{\tNow+1}(({m}_{\tNow}-\cFunc_{\tNow}({m}_{\tNow}))\Rfree+{y}_{\tNow+1}) \\
+\Min{\vFunc}_{\tNow}^{c}({m}_{\tNow},\cFunc_{\tNow}({m}_{\tNow})) & = \uFunc^{\prime}(\cFunc_{\tNow}({m}_{\tNow})) - \Rfree\DiscFac \vFunc^{\prime}_{\tNow+1}(({m}_{\tNow}-\cFunc_{\tNow}({m}_{\tNow}))\Rfree+{y}_{\tNow+1}) \\
 & = 0.
 \end{aligned}
 ```
@@ -130,4 +130,4 @@ Illustration of the Envelope Theorem at Alternative Values of {math}`\mNrm`
 [[live version]](#Envelope-FigureNotebook)
 :::
 
-Each curve in the figure plots {math}`\underline{\vFunc}({m},{c})` against {math}`{c}` for a fixed value of {math}`{m}`, with the dot marking the {math}`{c}` that maximizes it; higher curves correspond to higher {math}`{m}`, and the locus of dots traces out {math}`\vFunc({m})`. The figure makes the Envelope theorem visible in the flatness of each curve at its peak. Consider the consequences of an increase in {math}`{m}`: because the curve is flat where the dot sits, the consumer who spends the extra resources reaches almost exactly the same height as the consumer who saves all of them, so the rise in attainable utility is about the same whether the increment is consumed or not. The term involving {math}`\partial \cFunc_{\tNow}/\partial {m}_{\tNow}` can therefore be dropped. The figure is drawn by this chapter's [figure notebook](Envelope.ipynb), where the parameters can be changed and the figure redrawn; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Envelope/Envelope.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Envelope/Envelope.ipynb) to run it without installing anything.
+Each curve in the figure plots {math}`\Min{\vFunc}({m},{c})` against {math}`{c}` for a fixed value of {math}`{m}`, with the dot marking the {math}`{c}` that maximizes it; higher curves correspond to higher {math}`{m}`, and the locus of dots traces out {math}`\vFunc({m})`. The figure makes the Envelope theorem visible in the flatness of each curve at its peak. Consider the consequences of an increase in {math}`{m}`: because the curve is flat where the dot sits, the consumer who spends the extra resources reaches almost exactly the same height as the consumer who saves all of them, so the rise in attainable utility is about the same whether the increment is consumed or not. The term involving {math}`\partial \cFunc_{\tNow}/\partial {m}_{\tNow}` can therefore be dropped. The figure is drawn by this chapter's [figure notebook](Envelope.ipynb), where the parameters can be changed and the figure redrawn; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/Envelope/Envelope.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/Envelope/Envelope.ipynb) to run it without installing anything.

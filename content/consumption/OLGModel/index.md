@@ -92,12 +92,12 @@ allowing us to rewrite {eq}`eq:ktp1` as
 \kNrm_{t+1} = \mathcal{Q} \kNrm_{t}^{\kapShare}.
 ```
 
-Then the steady-state will be the point where {math}`\kNrm_{t+1}=\kNrm_{t}=\bar{\kNrm}`
+Then the steady-state will be the point where {math}`\kNrm_{t+1}=\kNrm_{t}=\Steady{\kNrm}`
 
 ```{math}
 \begin{aligned}
-\bar{\kNrm} & = \mathcal{Q} \bar{\kNrm}^{\kapShare} \\
-\bar{\kNrm} & = \mathcal{Q}^{1/(1-\kapShare)}.
+\Steady{\kNrm} & = \mathcal{Q} \Steady{\kNrm}^{\kapShare} \\
+\Steady{\kNrm} & = \mathcal{Q}^{1/(1-\kapShare)}.
 \end{aligned}
 ```
 
@@ -117,9 +117,9 @@ Convergence of OLG Economy to Steady State
 Note: With a capital share of a third, a discount factor of 0.96 a year and population growth of 1 percent a year, a generation being 36 years. [[live version]](#OLGModel-FigureNotebook)
 :::
 
-The experiment traced out in the figure is as follows. We start the economy in period {math}`t=0` with capital per capita of {math}`\kNrm_{0}`, which, from {eq}`eq:ktp1`, implies a certain value {math}`\kNrm_{1}` for capital in period {math}`t+1=1`. Now think about period 1 becoming {math}`t` and period 2 becoming {math}`t+1`. To find the level of capital the model implies for period {math}`t+1=2`, we find the point on the 45 degree line that corresponds to {math}`\kNrm_{1}`, then go vertically up from there to the curve, which gives {math}`\kNrm_{t+1}=\kNrm_{2}`. When the same set of gyrations is repeated the result is that the level of capital converges to the steady-state level {math}`\bar{\kNrm}`.
+The experiment traced out in the figure is as follows. We start the economy in period {math}`t=0` with capital per capita of {math}`\kNrm_{0}`, which, from {eq}`eq:ktp1`, implies a certain value {math}`\kNrm_{1}` for capital in period {math}`t+1=1`. Now think about period 1 becoming {math}`t` and period 2 becoming {math}`t+1`. To find the level of capital the model implies for period {math}`t+1=2`, we find the point on the 45 degree line that corresponds to {math}`\kNrm_{1}`, then go vertically up from there to the curve, which gives {math}`\kNrm_{t+1}=\kNrm_{2}`. When the same set of gyrations is repeated the result is that the level of capital converges to the steady-state level {math}`\Steady{\kNrm}`.
 
-The steady state is stable: there the slope of the accumulation curve, the last line of {eq}`eq:ktp1`, is {math}`\kapShare`, less than one. In logs, {math}`\log \kNrm_{t+1} - \log \bar{\kNrm} = \kapShare(\log \kNrm_{t} - \log \bar{\kNrm})`, so each generation closes the fraction {math}`1-\kapShare` of the remaining gap: two thirds, with a capital share of a third, so that two generations take the economy most of the way to its steady state.
+The steady state is stable: there the slope of the accumulation curve, the last line of {eq}`eq:ktp1`, is {math}`\kapShare`, less than one. In logs, {math}`\log \kNrm_{t+1} - \log \Steady{\kNrm} = \kapShare(\log \kNrm_{t} - \log \Steady{\kNrm})`, so each generation closes the fraction {math}`1-\kapShare` of the remaining gap: two thirds, with a capital share of a third, so that two generations take the economy most of the way to its steady state.
 
 ## Social Optimum
 
@@ -160,7 +160,7 @@ The idea is that the social planner cares about every generation's lifetime happ
 It is possible to show (using methods not described in this section; see {cite:t}`blanchard&fischer:text` for details) that the socially optimal steady state is characterized by the equation
 
 ```{math}
-1+\fFunc^{\prime}(\bar{\kNrm}^{*}) = \PopGroFac \beth^{-1}
+1+\fFunc^{\prime}(\Steady{\kNrm}^{*}) = \PopGroFac \beth^{-1}
 ```
 
 In the case of our Cobb-Douglas production function, this becomes
@@ -169,15 +169,15 @@ In the case of our Cobb-Douglas production function, this becomes
 :label: eq:OLG-planner-steady-state
 
 \begin{aligned}
-(\bar{\kNrm}^{*})^{\kapShare-1}\kapShare & = \PopGroFac \beth^{-1} - 1 \\
-\bar{\kNrm}^{*} & = \left(\frac{\PopGroFac \beth^{-1} - 1}{\kapShare}\right)^{1/(\kapShare-1)}.
+(\Steady{\kNrm}^{*})^{\kapShare-1}\kapShare & = \PopGroFac \beth^{-1} - 1 \\
+\Steady{\kNrm}^{*} & = \left(\frac{\PopGroFac \beth^{-1} - 1}{\kapShare}\right)^{1/(\kapShare-1)}.
 \end{aligned}
 ```
 
 Comparing this to the outcome that will actually arise,
 
 ```{math}
-\bar{\kNrm} = \left(\frac{\PopGroFac(1+\DiscFac)}{(1-\kapShare) \DiscFac}\right)^{1/(\kapShare-1)},
+\Steady{\kNrm} = \left(\frac{\PopGroFac(1+\DiscFac)}{(1-\kapShare) \DiscFac}\right)^{1/(\kapShare-1)},
 ```
 
 our point is that there is no particular relationship between the socially optimal outcome and the actual equilibrium outcome that will arise if the social planner is not involved. The actual outcome could have too little capital or too much, and there is no reason to expect it to be the "right" amount.
@@ -202,13 +202,13 @@ Define an index of aggregate per capita consumption as
 \cNrm_{t} = \cNrm_{1,t} + \cNrm_{2,t}/\PopGroFac
 ```
 
-In steady state, {math}`\kNrm_{t+1}=\kNrm_{t}=\bar{\kNrm}`, so if {math}`\bar{\cNrm}` is the steady-state level of {math}`\cNrm_{t}` then the resource constraint implies
+In steady state, {math}`\kNrm_{t+1}=\kNrm_{t}=\Steady{\kNrm}`, so if {math}`\Steady{\cNrm}` is the steady-state level of {math}`\cNrm_{t}` then the resource constraint implies
 
 ```{math}
 \begin{aligned}
-\bar{\kNrm} + \fFunc(\bar{\kNrm}) & = \PopGroFac \bar{\kNrm} + \bar{\cNrm} \\
-\fFunc(\bar{\kNrm}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\bar{\kNrm}+\bar{\cNrm} \\
-\fFunc(\bar{\kNrm})-\popGroRte \bar{\kNrm} & = \bar{\cNrm}
+\Steady{\kNrm} + \fFunc(\Steady{\kNrm}) & = \PopGroFac \Steady{\kNrm} + \Steady{\cNrm} \\
+\fFunc(\Steady{\kNrm}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\Steady{\kNrm}+\Steady{\cNrm} \\
+\fFunc(\Steady{\kNrm})-\popGroRte \Steady{\kNrm} & = \Steady{\cNrm}
 \end{aligned}
 ```
 
@@ -216,30 +216,30 @@ In steady state, {math}`\kNrm_{t+1}=\kNrm_{t}=\bar{\kNrm}`, so if {math}`\bar{\c
 The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` is the population's growth factor and {math}`\lnat` is the natural log, so {math}`\PopnGroRte = \log \PopnGroFac`. In discrete time, where the population grows by the factor {math}`\PopnGroFac` a period, {math}`\PopnGroRte` stands for the net rate {math}`\PopnGroFac-1`, which it approximates when growth is slow.
 :::
 
-Now consider the effects of a change in {math}`\bar{\kNrm}` on {math}`\bar{\cNrm}`:
+Now consider the effects of a change in {math}`\Steady{\kNrm}` on {math}`\Steady{\cNrm}`:
 
 ```{math}
-\left(\frac{d \bar{\cNrm}}{d \bar{\kNrm}}\right) = \fFunc^{\prime}(\bar{\kNrm})-\popGroRte.
+\left(\frac{d \Steady{\cNrm}}{d \Steady{\kNrm}}\right) = \fFunc^{\prime}(\Steady{\kNrm})-\popGroRte.
 ```
 
-There exists a {math}`\bar{\kNrm}` which maximizes per-capita steady-state consumption:
+There exists a {math}`\Steady{\kNrm}` which maximizes per-capita steady-state consumption:
 
 ```{math}
-\max_{\bar{\kNrm}} ~ \fFunc(\bar{\kNrm}) - \popGroRte \bar{\kNrm}
+\max_{\Steady{\kNrm}} ~ \fFunc(\Steady{\kNrm}) - \popGroRte \Steady{\kNrm}
 ```
 
 whose solution is obtained from the FOC
 
 ```{math}
 \begin{aligned}
-\kapShare \bar{\kNrm}^{\kapShare-1} & = \popGroRte \\
-\bar{\kNrm}^{**} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
+\kapShare \Steady{\kNrm}^{\kapShare-1} & = \popGroRte \\
+\Steady{\kNrm}^{**} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
 \end{aligned}
 ```
 
-and note that this means that for {math}`\bar{\kNrm} > \bar{\kNrm}^{**}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\bar{\kNrm}^{**}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\bar{\cNrm}/d\bar{\kNrm} < 0` beyond {math}`\bar{\kNrm}^{**}`. Every generation can be made better off.
+and note that this means that for {math}`\Steady{\kNrm} > \Steady{\kNrm}^{**}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\Steady{\kNrm}^{**}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\Steady{\cNrm}/d\Steady{\kNrm} < 0` beyond {math}`\Steady{\kNrm}^{**}`. Every generation can be made better off.
 
-Since {math}`\rfree = \fFunc^{\prime}(\bar{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\bar{\kNrm}) = \kapShare\bar{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
+Since {math}`\rfree = \fFunc^{\prime}(\Steady{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\Steady{\kNrm}) = \kapShare\Steady{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
 
 :::{margin}
 In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income that falls with age](#sec:BFH-FallingIncome) is a second route to an interest rate below the growth rate.
@@ -248,18 +248,18 @@ In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income 
 ```{math}
 :label: eq:OLG-steady-state-interest-rate
 
-\bar{\rfree} = \frac{\kapShare\PopGroFac(1+\DiscFac)}{(1-\kapShare)\DiscFac}.
+\Steady{\rfree} = \frac{\kapShare\PopGroFac(1+\DiscFac)}{(1-\kapShare)\DiscFac}.
 ```
 
 With the calibration of {numref}`fig:OLGModelDynamics`, it is 4.5 percent a year, against population growth of 1 percent. Over a generation, by the rule of 72, that is an interest factor of about {math}`2^{4.5/2} \approx 4.8` (exactly 4.83), against a population growth factor of about 1.41: the economy is dynamically efficient by a wide margin, with capital only 4 percent of the golden rule's. Inefficiency takes very patient households, a low capital share and fast population growth together, and {cite:t}`amszDynamicEfficiency` find that actual economies are dynamically efficient. Dynamic inefficiency is the condition under which pay-as-you-go [Social Security](#sec:SocSecAndKAccum) can make every generation better off, and under which [bubbles](#sec:Bubbles) can last.
 
-Note further that there is actually a {math}`\bar{\kNrm}` so large that consumption would have to be zero:
+Note further that there is actually a {math}`\Steady{\kNrm}` so large that consumption would have to be zero:
 
 ```{math}
 \begin{aligned}
-\bar{\kNrm}^{\kapShare} & = \popGroRte \bar{\kNrm} \\
-\bar{\kNrm}^{\kapShare-1} & = \popGroRte \\
-\bar{\kNrm} & = \popGroRte^{1/(\kapShare-1)}.
+\Steady{\kNrm}^{\kapShare} & = \popGroRte \Steady{\kNrm} \\
+\Steady{\kNrm}^{\kapShare-1} & = \popGroRte \\
+\Steady{\kNrm} & = \popGroRte^{1/(\kapShare-1)}.
 \end{aligned}
 ```
 
@@ -271,7 +271,7 @@ The figure of gross and net output, {numref}`fig:fnkBoth`, illustrates both poin
 
 Gross and Net Per Capita Output as a Function of {math}`\kNrm`
 
-Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\bar{\kNrm}^{**}`. [[live version]](#OLGModel-FigureNotebook)
+Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\Steady{\kNrm}^{**}`. [[live version]](#OLGModel-FigureNotebook)
 :::
 
 Both figures are drawn by this chapter's [figure notebook](OLGModel.ipynb), which also redraws them with sliders for the capital share, patience and population growth, and adds the introduction of a pay-as-you-go [Social Security](#sec:SocSecAndKAccum) system; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=OLGModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/OLGModel/OLGModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/OLGModel/OLGModel.ipynb).

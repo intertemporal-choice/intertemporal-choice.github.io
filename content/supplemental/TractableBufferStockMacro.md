@@ -28,20 +28,20 @@ Each person is part of a single "generation" of households born at the same time
 
 We assume that total production by the (surviving) members of a generation grows by the factor {math}`\WGroFac` every period. If total production is to grow despite a shrinking number of surviving members of the generation, production *per active capita* must grow by {math}`\WGroFac/\erate`, as the chapter's [growth of individual labor productivity](#eq:TBS-meanPreserve) provides.
 
-Consider the economy in some period 0 in which the size of the newborn population and the wage rate have been normalized to {math}`\PopnLvl_{0,0} = \Wage_{0} = 1`, and index each generation by its age {math}`\age`, the number of periods since its birth. If the economy was created {math}`\bar{\age}` periods before period 0, so that its oldest generation has age {math}`\bar{\age}`, the ratio of the total population to the population of newborns will be
+Consider the economy in some period 0 in which the size of the newborn population and the wage rate have been normalized to {math}`\PopnLvl_{0,0} = \Wage_{0} = 1`, and index each generation by its age {math}`\age`, the number of periods since its birth. If the economy was created {math}`\Max{\age}` periods before period 0, so that its oldest generation has age {math}`\Max{\age}`, the ratio of the total population to the population of newborns will be
 
 ```{math}
-1 + (\erate/\PopnGroFac)+ (\erate/\PopnGroFac)^{2}+ ... +(\erate/\PopnGroFac)^{\bar{\age}} = \left(\frac{1-(\erate/\PopnGroFac)^{\bar{\age}+1}}{1-(\erate/\PopnGroFac)}\right)
+1 + (\erate/\PopnGroFac)+ (\erate/\PopnGroFac)^{2}+ ... +(\erate/\PopnGroFac)^{\Max{\age}} = \left(\frac{1-(\erate/\PopnGroFac)^{\Max{\age}+1}}{1-(\erate/\PopnGroFac)}\right)
 ```
 
-whose limit as {math}`\bar{\age} \rightarrow \infty` is a finite number so long as {math}`\erate/\PopnGroFac < 1`. We assume that the population grows, {math}`\PopnGroFac > 1`; since {math}`\erate < 1`, that ensures both this and, below, a finite total labor income.
+whose limit as {math}`\Max{\age} \rightarrow \infty` is a finite number so long as {math}`\erate/\PopnGroFac < 1`. We assume that the population grows, {math}`\PopnGroFac > 1`; since {math}`\erate < 1`, that ensures both this and, below, a finite total labor income.
 
 Relative to the labor income of period 0's newborn cohort ({math}`\PopnLvl_{0,0} \Wage_{0} = 1`), the total labor income in period 0 of the generation born in period {math}`-1` is {math}`\PopnGroFac^{-1}`; the sum of the incomes of all of the two-period-old individuals is {math}`\PopnGroFac^{-2}`, and so on; total labor income for all generations in the economy in period 0 is
 
 ```{math}
 :label: eq:TBS-LabIncTot
 
-1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\bar{\age}} = \left(\frac{1-(\PopnGroFac^{-1})^{\bar{\age}+1}}{1-\PopnGroFac^{-1}}\right) ,
+1 + \PopnGroFac^{-1}+ \PopnGroFac^{-2}+ ...+\PopnGroFac^{-\Max{\age}} = \left(\frac{1-(\PopnGroFac^{-1})^{\Max{\age}+1}}{1-\PopnGroFac^{-1}}\right) ,
 ```
 
 which is finite because {math}`\PopnGroFac>1`. The *proportion* of aggregate income accounted for by a generation born at any specific moment declines toward zero as time passes (old generations never die, they just fade away).
