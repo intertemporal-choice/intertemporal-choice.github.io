@@ -111,6 +111,7 @@ project:
     - file: content/appendices/chapters/index.md
       children:
         - file: content/appendices/chapters/PerfForesightCRRA.md
+        - file: content/appendices/chapters/UncertaintyRiskAversionAndPrudence.md
         - file: content/appendices/chapters/TractableBufferStock.md
         - file: content/appendices/chapters/BlanchardFiniteHorizon.md
     # Notes that supplement the main chapters. Listed for the website only; the

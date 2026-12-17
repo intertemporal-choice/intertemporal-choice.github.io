@@ -1,16 +1,18 @@
 (sec:UncertaintyRiskAversionAndPrudence)=
 # Uncertainty, Risk Aversion, and Prudence
 
-A consumer who faces a risk to future consumption suffers two distinct consequences, and it is easy to conflate them. The first is that the risk makes the consumer worse off; we would like to know how much the consumer would pay to be rid of it. The second is that the risk changes the consumer's behavior, inducing extra saving; we would like to know how much. The two questions have different answers, and each is governed by a different property of the utility function. The first part of this chapter defines the measure that answers each one. The rest follows the second question from a single decision about how much to save to the stock of wealth that such decisions build up, drawing on the theoretical parts of {cite:t}`CarrollKimballPSPW`.
+A consumer who faces a risk to future consumption suffers two distinct consequences, and it is easy to conflate them. The first is that the risk makes the consumer worse off; we would like to know how much the consumer would pay to be rid of it. The second is that the risk changes the consumer's behavior, inducing extra saving; we would like to know how much. The two questions have different answers, and each is governed by a different property of the utility function. The first part of this chapter defines the measure that answers each one. The rest follows the second question into the consumer's choice of how much to save, and its [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) follows it on to the stock of wealth that such choices build up, drawing on the theoretical parts of {cite:t}`CarrollKimballPSPW`.
 
 Two terms are worth separating at the outset. *Precautionary saving* is a flow: the cut in current spending that a consumer makes because the future is uncertain, given the resources the consumer has now. The stock of extra wealth that past precautionary saving has piled up is better called *precautionary wealth* than "precautionary savings," a phrase too easily confused with the flow. Throughout, labor income is taken as given, so the only way to save more is to spend less; a consumer could also respond to risk by working more, a margin we leave aside.
 
-The figures in this chapter are drawn by its [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb), which also computes the chapter's numerical example and takes the consumption function from the [HARK](https://docs.econ-ark.org/) toolkit; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) to run it without installing anything.
+The figures in this chapter and its appendix are drawn by its [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb), which also computes the chapter's numerical example and takes the appendix's consumption function from the [HARK](https://docs.econ-ark.org/) toolkit; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) to run it without installing anything.
 
+(sec:UR-Premia)=
 ## Risk Premia and Precautionary Premia
 
 Suppose the consumer would consume {math}`\bar{\cNrm}` in the absence of risk, and now faces an additive mean-zero shock {math}`\epsilon` that takes the value {math}`-\alpha` or {math}`+\alpha`, each with probability one half. The parameter {math}`\alpha>0` indexes the size of the risk.
 
+(sec:UR-RiskPremium)=
 ### The Pratt-Arrow Risk Premium
 
 The measure of how much the consumer dislikes the risk was introduced by {cite:t}`pratt:smallandlarge`. The risk premium {math}`\pi^{*}` is the amount by which certain consumption would have to be reduced to make the consumer exactly as badly off as the risk makes them:
@@ -40,6 +42,7 @@ The Pratt-Arrow risk premium {math}`\pi^{*}`
 Note: Drawn for the numerical illustration below. Expected utility is the midpoint of the chord, which lies below the utility function because {math}`\uFunc` is concave. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
+(sec:UR-PrecPremium)=
 ### The Kimball Precautionary Premium
 
 Willingness to pay, however, is not what determines saving. Saving is chosen by comparing marginal utilities, so the object that matters for behavior is the effect of the risk on expected *marginal* utility. The corresponding measure comes from {cite:t}`kimball:smallandlarge`, who defines the precautionary premium {math}`\mu^{*}` as the reduction in certain consumption that would raise marginal utility by as much as the risk does:
@@ -64,6 +67,7 @@ The Kimball precautionary premium {math}`\mu^{*}`
 Note: Drawn for the numerical illustration below. Expected marginal utility is the midpoint of the chord, which lies above {math}`\uP` because {math}`\uP` is convex. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
+(sec:UR-AbsolutePrudence)=
 ### Absolute Risk Aversion and Absolute Prudence
 
 The parallel between the two definitions carries over to the parallel between the two measures of curvature that govern them. Writing {math}`\sigma^{2}=\Ex[\epsilon^{2}]=\alpha^{2}` for the variance of the risk, a second-order expansion of each side of {eq}`eq:RiskPrem` around {math}`\bar{\cNrm}` gives
@@ -88,16 +92,18 @@ in which the second factor is what Kimball calls the coefficient of absolute pru
 Multiplying each coefficient by {math}`\bar{\cNrm}` yields the relative measures, relative risk aversion {math}`-\bar{\cNrm}\uPP/\uP` and relative prudence {math}`-\bar{\cNrm}\uPPP/\uPP`.
 :::
 
-For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. Two things follow. First, prudence is implied by risk aversion in this family, so any CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\mu^{*}>\pi^{*}`: the risk moves behavior by more than it moves welfare. That the two coefficients differ by exactly one unit of relative curvature is a special feature of CRRA; a [later section](#sec:UR-PrudenceExceedsRiskAversion) shows when prudence exceeds risk aversion more generally.
+For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. Two things follow. First, prudence is implied by risk aversion in this family, so any CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\mu^{*}>\pi^{*}`: the risk moves behavior by more than it moves welfare. That the two coefficients differ by exactly one unit of relative curvature is a special feature of CRRA; the appendix shows [when prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion) more generally.
 
 Logarithmic utility makes the gap concrete. Setting {math}`\CRRA=1` gives relative risk aversion of one but relative prudence of two, so the log consumer's precautionary saving is governed by a curvature twice as large as the curvature that governs their distaste for the risk. Quoting a coefficient of relative risk aversion therefore does not by itself pin down how much precautionary saving a risk will induce.
 
+(sec:UR-NumericalIllustration)=
 ### A Numerical Illustration
 
 Take relative risk aversion {math}`\CRRA=6`, baseline consumption {math}`\bar{\cNrm}=3`, and a risk of {math}`\alpha=0.75`, so consumption is either {math}`2.25` or {math}`3.75` with equal probability. Solving {eq}`eq:RiskPrem` and {eq}`eq:PrecPrem` exactly gives {math}`\pi^{*}\approx 0.454` and {math}`\mu^{*}\approx 0.494`, confirming {math}`\mu^{*}>\pi^{*}`. These are the premia marked in {numref}`fig:RiskPremium` and {numref}`fig:PrecautionaryPremium`.
 
 The approximations are less impressive. Equations {eq}`eq:RiskPremApprox` and {eq}`eq:PrecPremApprox` return {math}`0.5625` and {math}`0.65625`, overstating both premia by more than twenty percent. The discrepancy is what a local approximation should be expected to produce when the risk is a shock of {math}`\pm 25` percent of consumption. The approximations are reliable guides to how the premia depend on preferences and on the scale of the risk, and unreliable guides to their level when the risk is large. The chapter's [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb) computes these numbers and draws all four figures; its parameters can be changed and the figures redrawn.
 
+(sec:UR-ConsumersProblem)=
 ## Precautionary Saving in the Consumer's Problem
 
 The premia describe a consumer whose consumption is simply handed over. A real consumer chooses how much to spend and how much to carry into the future, and precautionary saving is the part of that choice that responds to risk. The analysis of this choice began with a two-period model by {cite:t}`LelandPrecaution`, which {cite:t}`SibleyPIH` and {cite:t}`MillerPIH` extended to many periods. Interest in it grew after {cite:t}`zeldesStochastic` solved a benchmark version numerically and {cite:t}`barskymankiwzeldes:aer` traced its implications for the effects of government debt. Preferences here are the same in every period, which leaves aside the questions of time consistency raised by {cite:t}`laibson:goldeneggs` and others.
@@ -156,83 +162,12 @@ Why does the risk raise the marginal value of assets? Differentiating {eq}`eq:UR
 
 an expectation of a marginal value, which is exactly the kind of object the precautionary premium was built from. If {math}`\vFunc_{t+1}^{\prime}` is convex, that is, if the value function is prudent, a mean-zero risk raises the expectation, and the whole curve shifts up and to the right. {cite:t}`kimball:smallandlarge` shows that the value function's absolute prudence, {math}`-\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, and its relative prudence, {math}`-\mNrm\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, measure how far a risk of a given size shifts the curve. When the value function has constant relative risk aversion, its relative prudence is relative risk aversion plus one, as for CRRA utility above.
 
-### Separating Risk Aversion from Intertemporal Substitution
+(sec:UncertaintyRiskAversionAndPrudence-AppendixResults)=
+## Results in the Appendix
 
-Under time-separable expected utility a single parameter does two jobs: {math}`\CRRA` measures relative risk aversion, and its inverse is the elasticity of intertemporal substitution, {math}`\varsigma = 1/\CRRA`. Preferences of the kind proposed by {cite:t}`KrepsPorteus:Prefs` give each its own parameter. {cite:t}`KimballWeil:Poss` work out how strong the precautionary motive is for such preferences: the counterpart of relative prudence becomes
+The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives four further results, which are stated here without their derivations.
 
-```{math}
-:label: eq:UR-PrudenceKW
-
-\mathcal{P} = (1 + \varsigma\varepsilon)\,\CRRA,
-```
-
-where {math}`\varepsilon` measures how fast absolute risk tolerance grows with wealth: it is the elasticity of absolute risk tolerance with respect to wealth, which equals minus the elasticity of absolute risk aversion. Time-separable CRRA utility is the case {math}`\varsigma = 1/\CRRA` and {math}`\varepsilon = 1`, which gives back {math}`\mathcal{P} = \CRRA+1`. More generally, since {math}`\varsigma` and {math}`\CRRA` are positive, any risk tolerance that rises with wealth ({math}`\varepsilon>0`) makes the precautionary motive stronger than risk aversion: {math}`\mathcal{P}>\CRRA`.
-
-(sec:UR-PrudenceExceedsRiskAversion)=
-### When Prudence Must Exceed Risk Aversion
-
-The inequality {math}`\mathcal{P}>\CRRA` is one instance of a far more general result, first suggested by {cite:t}`DrezeModigliani`. Suppose that a small forced cut in consumption, which leaves the consumer with more assets, would lead an optimizing investor to take on more risk; Drèze and Modigliani call this property "endogenously decreasing absolute risk aversion." Then, however unusual the objective function, the precautionary saving motive is stronger than risk aversion.
-
-The argument runs through complementarity. If the extra assets that come from consuming less make the consumer willing to accept risks that were previously a matter of indifference, then lower consumption and the bearing of such risks are complements. Complementarity is symmetric, so taking on one of those risks makes lower consumption more attractive: given a free choice, a consumer who is induced to accept such a risk responds by consuming less. Risk aversion determines how much the consumer has to be paid to accept the risk, but that payment does not cancel the extra saving the risk induces.
-
-Additive habit formation provides an example (in contrast to the multiplicative habits of {cite:t}`carroll:solvinghabits`). For a consumer with additive habits, consuming less today both raises assets and lowers the habit against which future consumption will be judged, so it unambiguously raises the consumer's willingness to bear risk. By the principle above, such a consumer is more prudent than risk averse.
-
-## From Precautionary Saving to Precautionary Wealth
-
-The analysis so far weighed the present against the future for a given level of resources {math}`\mNrm_{t}`. It cannot address what is perhaps the central question: by how much does precaution raise the resources that consumers hold? A framework that takes {math}`\mNrm` as given has nothing to say about that. Answering it requires a horizon long enough that {math}`\vFunc` and {math}`\vCntn` capture the value of all future periods, and assumptions under which optimal behavior is the same in every period, so that a single consumption function describes the relation between resources and spending.
-
-The assumption that makes this work is impatience, understood as a condition on preferences that keeps wealth, or the ratio of wealth to income, from growing without bound. The [perfect foresight CRRA](#sec:PerfForesightCRRA) section defines the absolute patience factor {math}`\APFac \equiv (\Rfree\DiscFac)^{1/\CRRA}`, the factor by which a perfect foresight consumer's consumption grows. When labor income grows by the factor {math}`\PermGroFac`, the condition required is a growth impatience condition (GIC), which in its simplest form requires {math}`\APFac` to be less than {math}`\PermGroFac`; {cite:t}`BufferStockTheory` gives the precise conditions. With no income growth, the GIC comes down to {math}`\APFac < 1`, which holds exactly when {math}`\Rfree\DiscFac < 1`.
-
-Given impatience, the exact nature of the income risk matters less. A particularly simple case adapts a model of {cite:t}`toche:urisk`, which [the chapter on a tractable model of buffer stock saving](#sec:TractableBufferStock) develops in full. A consumer is either a worker or a retiree. Retirees receive no labor income and consume out of their wealth. Workers are paid a steady wage, but each period carries the same probability {math}`\urate` that they will be forced to retire, and that is the only risk in the model. With CRRA utility a retiree faces no risk at all, and behaves very simply: they spend a constant fraction of {math}`\mNrm` every period, a fraction set by the degree of impatience and by the elasticity of intertemporal substitution {math}`1/\CRRA`. The worker's problem is more interesting. It is the subject of the chapter on a tractable model of buffer stock saving, and {numref}`fig:ConsFuncTarget` shows its solution, with everything measured relative to the worker's permanent labor income.
-
-:::{figure} figures/ConsFuncTarget.png
-:name: fig:ConsFuncTarget
-:align: center
-:class: note-under
-
-The Consumption Function and the Target
-
-Note: The consumption function {math}`\cFunc(\mNrm)` of a worker who faces a risk of forced retirement, the consumption function {math}`\cFuncAbove(\mNrm)` of the same worker without the risk, and the level of consumption that would leave a worker who stays employed with unchanged {math}`\mNrm`. The first and the last meet at the target {math}`\mTrgNrm`. Drawn for the benchmark parameters of the tractable buffer stock model: {math}`\urate=0.005`, {math}`\DiscFac=1/1.10`, {math}`\Rfree=1.03`, {math}`\PermGroFac=1` and {math}`\CRRA=2`. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
-:::
-
-Start with the straight black line. For any {math}`\mNrm`, it gives the spending at which a worker who keeps the job would start next period with the same {math}`\mNrm`: labor income plus the interest earned on assets. It slopes upward because more resources earn more interest.
-
-The upper line, {math}`\cFuncAbove(\mNrm)`, is the consumption function the worker would follow if the risk did not exist, with labor income adjusted so that removing the risk does not raise its expected growth. Impatience shows in the fact that this line lies everywhere above the black one: an impatient consumer who faced no risk would choose to spend more than could be sustained indefinitely. The lower curve is the consumption function {math}`\cFunc(\mNrm)` when the risk is present. Because the only difference between the two is the risk, the gap {math}`\cFuncAbove(\mNrm)-\cFunc(\mNrm)` is the precautionary saving of a worker with resources {math}`\mNrm`.
-
-Under standard assumptions about preferences and risk, the consumption function crosses the black line, and {cite:t}`BufferStockTheory` proves that it crosses it only once. The crossing defines a *target* level of resources, {math}`\mTrgNrm`: a worker who has {math}`\mTrgNrm` today, and stays employed, will have {math}`\mTrgNrm` again next period. The target is stable. Below it, consumption is less than labor income plus interest, so {math}`\mNrm` rises, and consumption climbs along {math}`\cFunc(\mNrm)` toward the target; above it, consumption exceeds labor income plus interest, and {math}`\mNrm` falls. The worker holds a *buffer stock* of wealth, and aims at the target.
-
-Three properties of {numref}`fig:ConsFuncTarget` summarize the effect of uncertainty:
-
-1. {math}`\cFunc(\mNrm) < \cFuncAbove(\mNrm)`: consumption is lower when the future is uncertain.
-2. {math}`\lim_{\mNrm\to\infty}\left(\cFuncAbove(\mNrm)-\cFunc(\mNrm)\right) = 0`: as resources grow without bound, the effect of the labor income risk vanishes. (The approach is slow, and the figure's range does not show it.)
-3. {math}`\cFunc(\mNrm)` is strictly concave, so {math}`\cFunc^{\prime}(\mNrm)`, the share of an unexpected extra dollar that is spent, is larger for poorer consumers than for richer ones.
-
-The concavity has an intuition close to that of liquidity constraints. When a consumer's liquidity constraint binds, a little extra cash is spent in full, an MPC of one; after a large windfall the constraint no longer binds, and the MPC falls below one. With a precautionary motive, each extra unit of wealth eases the restraint that the risk places on spending, and the relief is greater for a consumer with few resources, living close to the edge, than for one with plenty. Liquidity constraints, precautionary motives, or both together therefore make the consumption function concave ({cite:t}`carroll&kimball:concavity`; {cite:t}`LiqConstr`), and {cite:t}`huggett:higherW` shows that concavity of the consumption function in turn means higher wealth in equilibrium.
-
-### Consumption Growth at the Target
-
-A target has a consequence that is surprising at first sight: at the target, the expected growth rate of a worker's consumption equals the predictable growth rate of labor income, {math}`\gamma \equiv \log\PermGroFac`, whatever the interest rate and however impatient the worker is:
-
-```{math}
-:label: eq:UR-CGrowTarget
-
-\Ex_{t}[\Delta\log\cNrm^{e}_{t+1}] \approx \gamma,
-```
-
-where the superscript {math}`e` denotes a worker who stays employed. That consumption grows with income may seem natural, but it seems at odds with the usual way of studying consumption growth, through an approximation to the first order condition, or Euler equation:
-
-```{math}
-:label: eq:UR-CGrowEuler
-
-\Ex_{t}[\Delta\log\cNrm^{e}_{t+1}] \approx \CRRA^{-1}(\rfree-\discRte) + \phi,
-```
-
-in which {math}`\discRte` is the time preference rate and {math}`\phi` is the contribution of the precautionary motive to consumption growth. There is no contradiction, because {math}`\phi` is not a fixed number: it depends on where the consumer is relative to the target. Equating {eq}`eq:UR-CGrowTarget` and {eq}`eq:UR-CGrowEuler` gives its value at the target,
-
-```{math}
-:label: eq:UR-phi
-
-\phi \approx \gamma - \CRRA^{-1}(\rfree-\discRte).
-```
-
-At the target, the precautionary contribution takes whatever value is needed to make consumption grow with income. Prudence is thus the engine of buffer stock saving: it determines how strongly a consumer cuts spending in response to risk, and through the target it determines how much precautionary wealth the consumer ends up holding.
+- *[Prudence with risk aversion and intertemporal substitution separated](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP).* For preferences of the Kreps-Porteus kind, which give relative risk aversion {math}`\CRRA` and the elasticity of intertemporal substitution {math}`\varsigma` a parameter each, the counterpart of relative prudence is {math}`(1+\varsigma\eta)\CRRA`, where {math}`\eta` is the elasticity of absolute risk tolerance with respect to wealth. It exceeds {math}`\CRRA` whenever absolute risk tolerance rises with wealth.
+- *[When prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion).* If a small forced cut in consumption would lead an optimizing investor to take on more risk, the precautionary motive is stronger than risk aversion, whatever the objective function.
+- *[Precautionary wealth and the target](#sec:UncertaintyRiskAversionAndPrudence-Target).* An impatient worker who risks losing labor income for good consumes less than without the risk, by an amount that vanishes as resources grow. The consumption function is strictly concave, and it leads resources to a stable target.
+- *[Consumption growth at the target](#sec:UncertaintyRiskAversionAndPrudence-CGrowTarget).* At the target, a worker's expected consumption growth equals the predictable growth of labor income, whatever the interest rate and however impatient the worker; the precautionary motive's contribution to consumption growth takes whatever value makes this so.
