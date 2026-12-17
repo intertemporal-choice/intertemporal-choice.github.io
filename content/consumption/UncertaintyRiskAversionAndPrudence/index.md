@@ -15,17 +15,17 @@ Suppose the consumer would consume {math}`\bar{\cNrm}` in the absence of risk, a
 (sec:UR-RiskPremium)=
 ### The Pratt-Arrow Risk Premium
 
-The measure of how much the consumer dislikes the risk was introduced by {cite:t}`pratt:smallandlarge`. The risk premium {math}`\pi^{*}` is the amount by which certain consumption would have to be reduced to make the consumer exactly as badly off as the risk makes them:
+The measure of how much the consumer dislikes the risk was introduced by {cite:t}`pratt:smallandlarge`. The risk premium {math}`\RiskPrem` is the amount by which certain consumption would have to be reduced to make the consumer exactly as badly off as the risk makes them:
 
 ```{math}
 :label: eq:RiskPrem
 
-\uFunc(\bar{\cNrm}-\pi^{*}) = \Ex[\uFunc(\bar{\cNrm}+\epsilon)].
+\uFunc(\bar{\cNrm}-\RiskPrem) = \Ex[\uFunc(\bar{\cNrm}+\epsilon)].
 ```
 
-In words, {math}`\pi^{*}` measures willingness to pay, in units of certain consumption, to have the risk removed.
+In words, {math}`\RiskPrem` measures willingness to pay, in units of certain consumption, to have the risk removed.
 
-{numref}`fig:RiskPremium` constructs {math}`\pi^{*}` geometrically. The two possible outcomes {math}`\bar{\cNrm}-\alpha` and {math}`\bar{\cNrm}+\alpha` are marked on the horizontal axis, and the dotted straight line joining the corresponding points on the utility function is the chord between them. Because each outcome occurs with probability one half, expected utility {math}`\Ex[\uFunc(\bar{\cNrm}+\epsilon)]` is the height of the midpoint of that chord, which sits directly above {math}`\bar{\cNrm}`. The figure shows this height lying strictly below {math}`\uFunc(\bar{\cNrm})`, the height of the curve itself at {math}`\bar{\cNrm}`; this is Jensen's inequality, and it holds for any mean-zero risk whenever {math}`\uFunc` is concave, {math}`\uPP<0`. Tracing that height horizontally back to the utility function locates the certainty-equivalent consumption level {math}`\bar{\cNrm}-\pi^{*}`, and the horizontal distance from there to {math}`\bar{\cNrm}` is the risk premium. Concavity of {math}`\uFunc` is therefore exactly what makes {math}`\pi^{*}` positive: risk aversion is what makes the risk unwelcome.
+{numref}`fig:RiskPremium` constructs {math}`\RiskPrem` geometrically. The two possible outcomes {math}`\bar{\cNrm}-\alpha` and {math}`\bar{\cNrm}+\alpha` are marked on the horizontal axis, and the dotted straight line joining the corresponding points on the utility function is the chord between them. Because each outcome occurs with probability one half, expected utility {math}`\Ex[\uFunc(\bar{\cNrm}+\epsilon)]` is the height of the midpoint of that chord, which sits directly above {math}`\bar{\cNrm}`. The figure shows this height lying strictly below {math}`\uFunc(\bar{\cNrm})`, the height of the curve itself at {math}`\bar{\cNrm}`; this is Jensen's inequality, and it holds for any mean-zero risk whenever {math}`\uFunc` is concave, {math}`\uPP<0`. Tracing that height horizontally back to the utility function locates the certainty-equivalent consumption level {math}`\bar{\cNrm}-\RiskPrem`, and the horizontal distance from there to {math}`\bar{\cNrm}` is the risk premium. Concavity of {math}`\uFunc` is therefore exactly what makes {math}`\RiskPrem` positive: risk aversion is what makes the risk unwelcome.
 
 :::{margin}
 (UncertaintyRiskAversionAndPrudence-FigureNotebook)=
@@ -37,7 +37,7 @@ This chapter's figures are drawn by its [figure notebook](UncertaintyRiskAversio
 :align: center
 :class: note-under
 
-The Pratt-Arrow risk premium {math}`\pi^{*}`
+The Pratt-Arrow risk premium {math}`\RiskPrem`
 
 Note: Drawn for the numerical illustration below. Expected utility is the midpoint of the chord, which lies below the utility function because {math}`\uFunc` is concave. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
@@ -45,24 +45,24 @@ Note: Drawn for the numerical illustration below. Expected utility is the midpoi
 (sec:UR-PrecPremium)=
 ### The Kimball Precautionary Premium
 
-Willingness to pay, however, is not what determines saving. Saving is chosen by comparing marginal utilities, so the object that matters for behavior is the effect of the risk on expected *marginal* utility. The corresponding measure comes from {cite:t}`kimball:smallandlarge`, who defines the precautionary premium {math}`\mu^{*}` as the reduction in certain consumption that would raise marginal utility by as much as the risk does:
+Willingness to pay, however, is not what determines saving. Saving is chosen by comparing marginal utilities, so the object that matters for behavior is the effect of the risk on expected *marginal* utility. The corresponding measure comes from {cite:t}`kimball:smallandlarge`, who defines the precautionary premium {math}`\PrecPrem` as the reduction in certain consumption that would raise marginal utility by as much as the risk does:
 
 ```{math}
 :label: eq:PrecPrem
 
-\uP(\bar{\cNrm}-\mu^{*}) = \Ex[\uP(\bar{\cNrm}+\epsilon)].
+\uP(\bar{\cNrm}-\PrecPrem) = \Ex[\uP(\bar{\cNrm}+\epsilon)].
 ```
 
-The definition is {eq}`eq:RiskPrem` with {math}`\uP` written everywhere in place of {math}`\uFunc`. Its behavioral content is that a consumer facing the risk acts, at the margin, like a consumer with no risk whose consumption has been cut by {math}`\mu^{*}`; the extra saving that produces the cut is precautionary saving.
+The definition is {eq}`eq:RiskPrem` with {math}`\uP` written everywhere in place of {math}`\uFunc`. Its behavioral content is that a consumer facing the risk acts, at the margin, like a consumer with no risk whose consumption has been cut by {math}`\PrecPrem`; the extra saving that produces the cut is precautionary saving.
 
-{numref}`fig:PrecautionaryPremium` repeats the geometry of the previous figure one derivative up. The chord now joins {math}`\uP(\bar{\cNrm}-\alpha)` to {math}`\uP(\bar{\cNrm}+\alpha)`, and its midpoint gives {math}`\Ex[\uP(\bar{\cNrm}+\epsilon)]`. The direction of the inequality reverses: because {math}`\uP` is a *convex* function, the chord lies *above* the curve, so the risk *raises* expected marginal utility. Convexity of {math}`\uP` means {math}`\uPPP>0`, the property Kimball named prudence. Since {math}`\uP` is downward sloping, reading the elevated marginal utility back to the curve locates a consumption level *below* {math}`\bar{\cNrm}`, namely {math}`\bar{\cNrm}-\mu^{*}`, so {math}`\mu^{*}>0`. Prudence, not risk aversion, is what generates precautionary saving.
+{numref}`fig:PrecautionaryPremium` repeats the geometry of the previous figure one derivative up. The chord now joins {math}`\uP(\bar{\cNrm}-\alpha)` to {math}`\uP(\bar{\cNrm}+\alpha)`, and its midpoint gives {math}`\Ex[\uP(\bar{\cNrm}+\epsilon)]`. The direction of the inequality reverses: because {math}`\uP` is a *convex* function, the chord lies *above* the curve, so the risk *raises* expected marginal utility. Convexity of {math}`\uP` means {math}`\uPPP>0`, the property Kimball named prudence. Since {math}`\uP` is downward sloping, reading the elevated marginal utility back to the curve locates a consumption level *below* {math}`\bar{\cNrm}`, namely {math}`\bar{\cNrm}-\PrecPrem`, so {math}`\PrecPrem>0`. Prudence, not risk aversion, is what generates precautionary saving.
 
 :::{figure} figures/PrecautionaryPremium.png
 :name: fig:PrecautionaryPremium
 :align: center
 :class: note-under
 
-The Kimball precautionary premium {math}`\mu^{*}`
+The Kimball precautionary premium {math}`\PrecPrem`
 
 Note: Drawn for the numerical illustration below. Expected marginal utility is the midpoint of the chord, which lies above {math}`\uP` because {math}`\uP` is convex. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
@@ -75,7 +75,7 @@ The parallel between the two definitions carries over to the parallel between th
 ```{math}
 :label: eq:RiskPremApprox
 
-\pi^{*} \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPP(\bar{\cNrm})}{\uP(\bar{\cNrm})}\right),
+\RiskPrem \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPP(\bar{\cNrm})}{\uP(\bar{\cNrm})}\right),
 ```
 
 in which the second factor is the coefficient of absolute risk aversion. The identical calculation applied to {eq}`eq:PrecPrem`, with {math}`\uP` in place of {math}`\uFunc`, gives
@@ -83,7 +83,7 @@ in which the second factor is the coefficient of absolute risk aversion. The ide
 ```{math}
 :label: eq:PrecPremApprox
 
-\mu^{*} \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPPP(\bar{\cNrm})}{\uPP(\bar{\cNrm})}\right),
+\PrecPrem \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPPP(\bar{\cNrm})}{\uPP(\bar{\cNrm})}\right),
 ```
 
 in which the second factor is what Kimball calls the coefficient of absolute prudence. Absolute prudence therefore stands to the precautionary premium exactly as absolute risk aversion stands to the risk premium.
@@ -92,14 +92,14 @@ in which the second factor is what Kimball calls the coefficient of absolute pru
 Multiplying each coefficient by {math}`\bar{\cNrm}` yields the relative measures, relative risk aversion {math}`-\bar{\cNrm}\uPP/\uP` and relative prudence {math}`-\bar{\cNrm}\uPPP/\uPP`.
 :::
 
-For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. Two things follow. First, prudence is implied by risk aversion in this family, so any CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\mu^{*}>\pi^{*}`: the risk moves behavior by more than it moves welfare. That the two coefficients differ by exactly one unit of relative curvature is a special feature of CRRA; the appendix shows [when prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion) more generally.
+For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. Two things follow. First, prudence is implied by risk aversion in this family, so any CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\PrecPrem>\RiskPrem`: the risk moves behavior by more than it moves welfare. That the two coefficients differ by exactly one unit of relative curvature is a special feature of CRRA; the appendix shows [when prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion) more generally.
 
 Logarithmic utility makes the gap concrete. Setting {math}`\CRRA=1` gives relative risk aversion of one but relative prudence of two, so the log consumer's precautionary saving is governed by a curvature twice as large as the curvature that governs their distaste for the risk. Quoting a coefficient of relative risk aversion therefore does not by itself pin down how much precautionary saving a risk will induce.
 
 (sec:UR-NumericalIllustration)=
 ### A Numerical Illustration
 
-Take relative risk aversion {math}`\CRRA=6`, baseline consumption {math}`\bar{\cNrm}=3`, and a risk of {math}`\alpha=0.75`, so consumption is either {math}`2.25` or {math}`3.75` with equal probability. Solving {eq}`eq:RiskPrem` and {eq}`eq:PrecPrem` exactly gives {math}`\pi^{*}\approx 0.454` and {math}`\mu^{*}\approx 0.494`, confirming {math}`\mu^{*}>\pi^{*}`. These are the premia marked in {numref}`fig:RiskPremium` and {numref}`fig:PrecautionaryPremium`.
+Take relative risk aversion {math}`\CRRA=6`, baseline consumption {math}`\bar{\cNrm}=3`, and a risk of {math}`\alpha=0.75`, so consumption is either {math}`2.25` or {math}`3.75` with equal probability. Solving {eq}`eq:RiskPrem` and {eq}`eq:PrecPrem` exactly gives {math}`\RiskPrem\approx 0.454` and {math}`\PrecPrem\approx 0.494`, confirming {math}`\PrecPrem>\RiskPrem`. These are the premia marked in {numref}`fig:RiskPremium` and {numref}`fig:PrecautionaryPremium`.
 
 The approximations are less impressive. Equations {eq}`eq:RiskPremApprox` and {eq}`eq:PrecPremApprox` return {math}`0.5625` and {math}`0.65625`, overstating both premia by more than twenty percent. The discrepancy is what a local approximation should be expected to produce when the risk is a shock of {math}`\pm 25` percent of consumption. The approximations are reliable guides to how the premia depend on preferences and on the scale of the risk, and unreliable guides to their level when the risk is large. The chapter's [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb) computes these numbers and draws all four figures; its parameters can be changed and the figures redrawn.
 
