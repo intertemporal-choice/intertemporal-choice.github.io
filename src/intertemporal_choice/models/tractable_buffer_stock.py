@@ -16,19 +16,19 @@ from scipy.interpolate import CubicHermiteSpline
 
 @dataclass(frozen=True)
 class Consumer:
-    mho: float = 0.005      # probability that an employed consumer becomes unemployed, for good
+    p_unemp: float = 0.005  # probability that an employed consumer becomes unemployed, for good
     beta: float = 1 / 1.10  # discount factor: a time preference rate of 0.10
     R: float = 1.03         # interest factor
     G: float = 1.0          # growth factor of wages
     rho: float = 2.0        # relative risk aversion
 
     @property
-    def G_hat(self):  # wage growth for a consumer who stays employed
-        return self.G / (1 - self.mho)
+    def G_hfix(self):  # wage growth for a consumer who stays employed
+        return self.G / (1 - self.p_unemp)
 
     @property
     def R_norm(self):  # the interest factor relative to that growth
-        return self.R / self.G_hat
+        return self.R / self.G_hfix
 
     @property
     def thorn(self):  # the absolute patience factor
@@ -40,7 +40,7 @@ class Consumer:
 
     @property
     def beth(self):  # the discount factor of the problem in ratios to income
-        return self.R_norm * self.beta * self.G_hat ** (1 - self.rho)
+        return self.R_norm * self.beta * self.G_hfix ** (1 - self.rho)
 
     @property
     def h(self):  # human wealth relative to income
@@ -97,38 +97,38 @@ class Solution:
 def previous_point(e, m_next, c_next, mpc_next):
     """m, c and the MPC a period earlier, for a consumer who stays employed."""
     c_now = (
-        e.G_hat * (e.beta * e.R) ** (-1.0 / e.rho) * c_next
-        * (1 + e.mho * ((c_next / (e.kappa * (m_next - 1.0))) ** e.rho - 1.0)) ** (-1.0 / e.rho)
+        e.G_hfix * (e.beta * e.R) ** (-1.0 / e.rho) * c_next
+        * (1 + e.p_unemp * ((c_next / (e.kappa * (m_next - 1.0))) ** e.rho - 1.0)) ** (-1.0 / e.rho)
     )
     m_now = (m_next - 1.0) / e.R_norm + c_now
     c_unemployed_next = e.kappa * (m_now - c_now) * e.R_norm
     natural = e.beth * e.R_norm * (1.0 / u2(c_now, e.rho)) * (
-        (1.0 - e.mho) * u2(c_next, e.rho) * mpc_next + e.mho * u2(c_unemployed_next, e.rho) * e.kappa
+        (1.0 - e.p_unemp) * u2(c_next, e.rho) * mpc_next + e.p_unemp * u2(c_unemployed_next, e.rho) * e.kappa
     )
     return m_now, c_now, natural / (natural + 1)
 
 
 def solve(e, m_top=16.0):
     """The consumption function of an employed consumer, up to m_top times target m."""
-    if e.thorn / e.R >= 1 or e.thorn / e.G_hat >= 1:
+    if e.thorn / e.R >= 1 or e.thorn / e.G_hfix >= 1:
         raise ValueError("the consumer must be return impatient and growth impatient")
 
     # The target.
-    Pi = (1 + ((e.thorn / e.G_hat) ** (-e.rho) - 1.0) / e.mho) ** (1 / e.rho)
+    Pi = (1 + ((e.thorn / e.G_hfix) ** (-e.rho) - 1.0) / e.p_unemp) ** (1 / e.rho)
     zeta = e.R_norm * e.kappa * Pi
-    m_targ = 1.0 + (e.R / (e.G_hat + zeta * e.G_hat - e.R))
+    m_targ = 1.0 + (e.R / (e.G_hfix + zeta * e.G_hfix - e.R))
     c_targ = (1.0 - 1 / e.R_norm) * m_targ + 1 / e.R_norm
     c_unemployed = (m_targ - c_targ) * e.R_norm * e.kappa  # next period, for a consumer who loses the job
 
     # The MPC at the target: the root in (0, 1) of the quadratic.
-    natural_e = e.beth * e.R_norm * (1.0 - e.mho)
-    natural_u = e.beth * e.R_norm * e.mho * e.kappa * Pi ** (e.rho + 1.0)
+    natural_e = e.beth * e.R_norm * (1.0 - e.p_unemp)
+    natural_u = e.beth * e.R_norm * e.p_unemp * e.kappa * Pi ** (e.rho + 1.0)
     linear = 1.0 + natural_u - natural_e
     root = np.sqrt(linear**2.0 + 4.0 * natural_e * natural_u)
     k = 2.0 * natural_u / (linear + root) if linear >= 0.0 else (root - linear) / (2.0 * natural_e)
 
     # Its first and second derivatives, from equations linear in each.
-    p, q, b, R, rho, c, cu, kU = 1 - e.mho, e.mho, e.beth, e.R_norm, e.rho, c_targ, c_unemployed, e.kappa
+    p, q, b, R, rho, c, cu, kU = 1 - e.p_unemp, e.p_unemp, e.beth, e.R_norm, e.rho, c_targ, c_unemployed, e.kappa
     k1 = (b * R**2 * (1 - k) ** 2 * (p * k**2 * u3(c, rho) + q * kU**2 * u3(cu, rho)) - k**2 * u3(c, rho)) / (
         u2(c, rho) + b * R * (p * k * u2(c, rho) + q * kU * u2(cu, rho)) - b * R**2 * (1 - k) ** 2 * p * u2(c, rho)
     )
@@ -143,7 +143,7 @@ def solve(e, m_top=16.0):
     k2 = -rest / (u2(c, rho) + b * (p * k * R * u2(c, rho) - p * (1 - k) ** 3 * R**3 * u2(c, rho) + q * kU * R * u2(cu, rho)))
 
     # The MPC's limit as m goes to 0.
-    mpc_0 = e.kappa / (e.kappa + e.thorn / e.R * e.mho ** (1.0 / e.rho))
+    mpc_0 = e.kappa / (e.kappa + e.thorn / e.R * e.p_unemp ** (1.0 / e.rho))
 
     # The stable arm, from a step to either side of the target.
     d = 0.1 * m_targ

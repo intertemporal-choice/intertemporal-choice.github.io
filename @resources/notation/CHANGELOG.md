@@ -3,6 +3,49 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.7.0 — 2026-12-16
+
+MINOR: names in code for two of TractableBufferStock's objects; no existing macro prints differently.
+- **G̊ (`\WGroFachFix`) gets the plain name `G_hfix`.**
+- **℧ (`\urate`) gets a row** (new row unemployment-prob-permanent), scoped to TractableBufferStock, with the plain
+  name `p_unemp`. ℘ (`\pZero`) is unchanged: in BST, the probability
+  of an unemployment event that lasts one period.
+- **`plain` also covers a glyph that code cannot read as a name** (README, the schema's note).
+
+## v15.6.0 — 2026-12-10
+
+MINOR: three new rows for labor supply, for the book's Consumption and Labor Supply and RBC-Prescott chapters; no
+existing macro prints differently.
+- **The Frisch elasticity is `\FrischElas` = η** (new row frisch-elasticity), scoped to documents that write no
+  `\extElas`: η stays the externality elasticity wherever the two meet (letter-locality). Neither labor-supply page
+  writes `\extElas`. ConsAndLaborSupply's other η, ζ/(1−ζ), is rewritten there with ζ (`\leiShare`), so it needs no row.
+- **An occupation's wage growth relative to the average is `\WGroFacRel` = 𝛤** (new row wage-growth-relative, scoped
+  to ConsAndLaborSupply): G_i = G𝛤_i, beside roman G (`\WGroFac`). Italic by rule C; the chapter wrote upright Γ.
+- **The weight on the disutility of work is `\labDisWgt` = B** (new row labor-disutility-weight), in
+  u = log c − B l^{1+1/η}/(1+1/η). It prints as the generic `\BNrm` does.
+- The owner, in the cc_ConsAndLaborSupply session (as relayed by it), 2026-12-09 12:56:08 EST: "I think we need a
+  registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion"; 13:08:45 EST: "yes to
+  all registry choices". The relayed draft wrote wage growth as 𝖦; the rows write roman G, as `\WGroFac` prints.
+- Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit,
+  push and merge v15.6.0: "yes to 1, commit push and merge v15.6.0".
+
+## v15.5.1 — 2026-12-02
+
+PATCH: four retired aliases print again exactly as their old names did.
+- **`\TaxLev`, `\TaxRte`, `\tax` and `\riskyELev` lose their braces:** `\TaxLev` = `\TaxLvl` (row
+  lump-sum-tax-retired-name), and in econark-shortcuts.sty `\TaxRte` = `\tax` = `\taxRte`, `\riskyELev` = `\riskyELvl`.
+  Written `{\TaxLvl}` and `{\taxRte}` (v15.4.0, v15.5.0), they moved a subscript right in KaTeX, and so on the web
+  pages: a braced group gets no italic-correction tuck (T_t's t by 0.139 em, τ_t's by 0.113 em). TeX treats a braced
+  single symbol as the symbol, so PDFs did not change, and `\riskyELev` (bold r) moved in neither. Before their
+  retirement each was the bare symbol (T, τ, τ, bold r), which this restores.
+- **README:** a retired alias of a one-symbol macro is written without braces; one of a longer macro keeps them
+  (`\hNrmEnd`, `\vEndFunc`, `\cEndFunc`, `\CEndFunc`, braced since they were added).
+- Found by the book session (cc_intertemporal-choice.github.io, mail 20261202-165442-ccarroll-d26a): 27 of the
+  book's formulas put a subscript on `\TaxLev`; it wrote its 36 uses as `\TaxLvl` instead. Measured here in KaTeX
+  0.16.11 and pdflatex.
+- Adopted in the econ-ark-tools session: the owner, typed before 16:59:53 EST, answering whether to commit, push and merge
+  v15.5.1: "yes".
+
 ## v15.5.0 — 2026-12-02
 
 MINOR: new macros and rows for taxes and for Lucas (1988)'s broad capital; no existing macro prints differently.
