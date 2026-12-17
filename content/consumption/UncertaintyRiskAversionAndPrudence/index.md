@@ -70,12 +70,12 @@ Note: Drawn for the numerical illustration below. Expected marginal utility is t
 (sec:UR-AbsolutePrudence)=
 ### Absolute Risk Aversion and Absolute Prudence
 
-The parallel between the two definitions carries over to the parallel between the two measures of curvature that govern them. Writing {math}`\sigma^{2}=\Ex[\epsilon^{2}]=\alpha^{2}` for the variance of the risk, a second-order expansion of each side of {eq}`eq:RiskPrem` around {math}`\bar{\cNrm}` gives
+The parallel between the two definitions carries over to the parallel between the two measures of curvature that govern them. Writing {math}`\std^{2}=\Ex[\epsilon^{2}]=\alpha^{2}` for the variance of the risk, a second-order expansion of each side of {eq}`eq:RiskPrem` around {math}`\bar{\cNrm}` gives
 
 ```{math}
 :label: eq:RiskPremApprox
 
-\RiskPrem \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPP(\bar{\cNrm})}{\uP(\bar{\cNrm})}\right),
+\RiskPrem \approx \left(\frac{\std^{2}}{2}\right)\left(\frac{-\uPP(\bar{\cNrm})}{\uP(\bar{\cNrm})}\right),
 ```
 
 in which the second factor is the coefficient of absolute risk aversion. The identical calculation applied to {eq}`eq:PrecPrem`, with {math}`\uP` in place of {math}`\uFunc`, gives
@@ -83,7 +83,7 @@ in which the second factor is the coefficient of absolute risk aversion. The ide
 ```{math}
 :label: eq:PrecPremApprox
 
-\PrecPrem \approx \left(\frac{\sigma^{2}}{2}\right)\left(\frac{-\uPPP(\bar{\cNrm})}{\uPP(\bar{\cNrm})}\right),
+\PrecPrem \approx \left(\frac{\std^{2}}{2}\right)\left(\frac{-\uPPP(\bar{\cNrm})}{\uPP(\bar{\cNrm})}\right),
 ```
 
 in which the second factor is what Kimball calls the coefficient of absolute prudence. Absolute prudence therefore stands to the precautionary premium exactly as absolute risk aversion stands to the risk premium.
@@ -170,4 +170,4 @@ The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives four fu
 - *[Prudence with risk aversion and intertemporal substitution separated](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP).* For preferences of the Kreps-Porteus kind, which give relative risk aversion {math}`\CRRA` and the elasticity of intertemporal substitution {math}`\varsigma` a parameter each, the counterpart of relative prudence is {math}`(1+\varsigma\eta)\CRRA`, where {math}`\eta` is the elasticity of absolute risk tolerance with respect to wealth. It exceeds {math}`\CRRA` whenever absolute risk tolerance rises with wealth.
 - *[When prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion).* If a small forced cut in consumption would lead an optimizing investor to take on more risk, the precautionary motive is stronger than risk aversion, whatever the objective function.
 - *[Precautionary wealth and the target](#sec:UncertaintyRiskAversionAndPrudence-Target).* An impatient worker who risks losing labor income for good consumes less than without the risk, by an amount that vanishes as resources grow. The consumption function is strictly concave, and it leads resources to a stable target.
-- *[Consumption growth at the target](#sec:UncertaintyRiskAversionAndPrudence-CGrowTarget).* At the target, a worker's expected consumption growth equals the predictable growth of labor income, whatever the interest rate and however impatient the worker; the precautionary motive's contribution to consumption growth takes whatever value makes this so.
+- *[Consumption growth at the target](#sec:UncertaintyRiskAversionAndPrudence-CGrowTarget).* At the target, the consumption of a worker who stays employed grows exactly as fast as that worker's labor income, whatever the interest rate and however impatient the worker; the precautionary motive's contribution to consumption growth takes whatever value makes this so.

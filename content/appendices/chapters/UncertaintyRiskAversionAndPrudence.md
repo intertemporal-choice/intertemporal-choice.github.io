@@ -30,7 +30,7 @@ Additive habit formation provides an example (in contrast to the multiplicative 
 
 The chapter's [analysis of the consumer's problem](#sec:UR-ConsumersProblem) weighed the present against the future for a given level of resources {math}`\mNrm_{t}`. It cannot address what is perhaps the central question: by how much does precaution raise the resources that consumers hold? A framework that takes {math}`\mNrm` as given has nothing to say about that. Answering it requires a horizon long enough that {math}`\vFunc` and {math}`\vCntn` capture the value of all future periods, and assumptions under which optimal behavior is the same in every period, so that a single consumption function describes the relation between resources and spending.
 
-The assumption that makes this work is impatience, understood as a condition on preferences that keeps wealth, or the ratio of wealth to income, from growing without bound. The [perfect foresight CRRA](#sec:PerfForesightCRRA) section defines the absolute patience factor {math}`\APFac \equiv (\Rfree\DiscFac)^{1/\CRRA}`, the factor by which a perfect foresight consumer's consumption grows. When labor income grows by the factor {math}`\PermGroFac`, the condition required is a growth impatience condition (GIC), which in its simplest form requires {math}`\APFac` to be less than {math}`\PermGroFac`; {cite:t}`BufferStockTheory` gives the precise conditions. With no income growth, the GIC comes down to {math}`\APFac < 1`, which holds exactly when {math}`\Rfree\DiscFac < 1`.
+The assumption that makes this work is impatience, understood as a condition on preferences that keeps wealth, or the ratio of wealth to income, from growing without bound. The [perfect foresight CRRA](#sec:PerfForesightCRRA) chapter defines the absolute patience factor {math}`\APFac \equiv (\Rfree\DiscFac)^{1/\CRRA}`, the factor by which a perfect foresight consumer's consumption grows. When labor income grows by the factor {math}`\PermGroFac`, the condition required is a growth impatience condition (GIC), which in its simplest form requires {math}`\APFac` to be less than {math}`\PermGroFac`; {cite:t}`BufferStockTheory` gives the precise conditions. With no income growth, the GIC comes down to {math}`\APFac < 1`, which holds exactly when {math}`\Rfree\DiscFac < 1`.
 
 Given impatience, the exact nature of the income risk matters less. A particularly simple case adapts a model of {cite:t}`toche:urisk`, which [the chapter on a tractable model of buffer stock saving](#sec:TractableBufferStock) develops in full. A consumer is either a worker or a retiree. Retirees receive no labor income and consume out of their wealth. Workers are paid a steady wage, but each period carries the same probability {math}`\urate` that they will be forced to retire, and that is the only risk in the model. With CRRA utility a retiree faces no risk at all, and behaves very simply: they spend a constant fraction of {math}`\mNrm` every period, a fraction set by the degree of impatience and by the elasticity of intertemporal substitution {math}`1/\CRRA`. The worker's problem is more interesting. It is the subject of the chapter on a tractable model of buffer stock saving, and {numref}`fig:ConsFuncTarget` shows its solution, with everything measured relative to the worker's permanent labor income.
 
@@ -66,15 +66,15 @@ The concavity has an intuition close to that of liquidity constraints. When a co
 (sec:UncertaintyRiskAversionAndPrudence-CGrowTarget)=
 ### Consumption Growth at the Target
 
-A target has a consequence that is surprising at first sight: at the target, the expected growth rate of a worker's consumption equals the predictable growth rate of labor income, {math}`\gamma \equiv \log\PermGroFac`, whatever the interest rate and however impatient the worker is:
+A target has a consequence that is surprising at first sight: at the target, the consumption of a worker who stays employed grows exactly as fast as that worker's labor income, by the factor {math}`\PermGroFac/(1-\urate)`, whatever the interest rate and however impatient the worker is. Since {math}`\urate` is small, its growth rate is close to the predictable growth rate of labor income, {math}`\PermGroRte`:
 
 ```{math}
 :label: eq:UR-CGrowTarget
 
-\Ex_{t}[\Delta\log\cNrm^{e}_{t+1}] \approx \gamma,
+\Ex_{t}[\Delta\log\cNrm^{e}_{t+1}] = \log\PermGroFac-\log(1-\urate) \approx \PermGroRte,
 ```
 
-where the superscript {math}`e` denotes a worker who stays employed. That consumption grows with income may seem natural, but it seems at odds with the usual way of studying consumption growth, through an approximation to the first order condition, or Euler equation:
+where the superscript {math}`e` denotes a worker who stays employed. That consumption grows with income may seem natural, but it seems at odds with the usual way of studying consumption growth, through an approximation to the first-order condition, or Euler equation:
 
 ```{math}
 :label: eq:UR-CGrowEuler
@@ -87,7 +87,7 @@ in which {math}`\discRte` is the time preference rate and {math}`\phi` is the co
 ```{math}
 :label: eq:UR-phi
 
-\phi \approx \gamma - \CRRA^{-1}(\rfree-\discRte).
+\phi \approx \PermGroRte - \CRRA^{-1}(\rfree-\discRte).
 ```
 
 At the target, the precautionary contribution takes whatever value is needed to make consumption grow with income. Prudence is thus the engine of buffer stock saving: it determines how strongly a consumer cuts spending in response to risk, and through the target it determines how much precautionary wealth the consumer ends up holding.
