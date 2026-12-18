@@ -1,7 +1,7 @@
 (sec:UncertaintyRiskAversionAndPrudence)=
 # Uncertainty, Risk Aversion, and Prudence
 
-A consumer who faces a risk to future consumption suffers two distinct consequences. The first is that the risk makes the consumer worse off; we would like to know how much the consumer would pay to be rid of it. The second is that, if the risk cannot be avoided by buying insurance, it changes the consumer's behavior, inducing extra saving; we would like to know how much. The two questions have different answers, each governed by a different property of the utility function. The first part of this chapter defines the measure that answers each. The rest follows the second question into the consumer's choice of how much to save, and its [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) follows it on to the stock of wealth that such choices build up, drawing on the theoretical parts of {cite:t}`CarrollKimballPSPW`.
+A consumer who faces a risk to future consumption suffers two distinct consequences. The first is that the risk makes the consumer worse off; we would like to know how much the consumer would pay to be rid of it. The second is that, if the risk cannot be avoided by buying insurance, it changes the consumer's behavior, inducing extra saving; we would like to know how much. The two questions have different answers, each governed by a different property of the utility function. The first part of this chapter defines the measure that answers each. The rest follows the second question into the consumer's choice of how much to save.
 
 Two terms are worth separating at the outset. *Precautionary saving* is a flow: the cut in current spending that a consumer makes because the future is uncertain, given the resources the consumer has now. The stock of extra wealth that past precautionary saving has piled up is better called *precautionary wealth* than "precautionary savings," a phrase too easily confused with the flow. Throughout, labor income is taken as given, so the only way to save more is to spend less.
 
@@ -9,7 +9,7 @@ Two terms are worth separating at the outset. *Precautionary saving* is a flow: 
 When uncertainty rises, households also want to work more, resulting in a paradox of toil.
 :::
 
-The figures in this chapter and its appendix are drawn by its [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb), which also computes the chapter's numerical example and takes the appendix's consumption function from the [HARK](https://docs.econ-ark.org/) toolkit; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) to run it without installing anything.
+The figures in this chapter are drawn by its [figure notebook](UncertaintyRiskAversionAndPrudence.ipynb), which also computes the chapter's numerical example; open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb) to run it without installing anything.
 
 (sec:UR-Premia)=
 ## Risk Premia and Precautionary Premia
@@ -169,9 +169,7 @@ an expectation of a marginal value, which is exactly the kind of object the prec
 (sec:UncertaintyRiskAversionAndPrudence-AppendixResults)=
 ## Results in the Appendix
 
-The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives four further results, which are stated here without their derivations.
+The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives two further results, stated here without their derivations.
 
 - *[Prudence with risk aversion and intertemporal substitution separated](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP).* For preferences of the Kreps-Porteus kind, which give relative risk aversion {math}`\CRRA` and the elasticity of intertemporal substitution {math}`\varsigma` a parameter each, the counterpart of relative prudence is {math}`(1+\varsigma\eta)\CRRA`, where {math}`\eta` is the elasticity of absolute risk tolerance with respect to wealth. It exceeds {math}`\CRRA` whenever absolute risk tolerance rises with wealth.
 - *[When prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion).* If a small forced cut in consumption would lead an optimizing investor to take on more risk, the precautionary motive is stronger than risk aversion, whatever the objective function.
-- *[Precautionary wealth and the target](#sec:UncertaintyRiskAversionAndPrudence-Target).* An impatient worker who risks losing labor income for good consumes less than without the risk, by an amount that vanishes as resources grow. The consumption function is strictly concave, and it leads resources to a stable target.
-- *[Consumption growth at the target](#sec:UncertaintyRiskAversionAndPrudence-CGrowTarget).* At the target, the consumption of a worker who stays employed grows exactly as fast as that worker's labor income, whatever the interest rate and however impatient the worker; the precautionary motive's contribution to consumption growth takes whatever value makes this so.

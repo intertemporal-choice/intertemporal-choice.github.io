@@ -10,8 +10,6 @@ Each page in this part is the appendix to one chapter. It holds the derivations 
 - [Uncertainty, Risk Aversion, and Prudence](#sec:UncertaintyRiskAversionAndPrudence-Appendix)
   - [Separating risk aversion from intertemporal substitution](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP)
   - [When prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion)
-  - [From precautionary saving to precautionary wealth](#sec:UncertaintyRiskAversionAndPrudence-Target)
-  - [Consumption growth at the target](#sec:UncertaintyRiskAversionAndPrudence-CGrowTarget)
 - [A Tractable Model of Buffer Stock Saving](#sec:TractableBufferStock-Appendix)
   - [Approximate consumption growth](#sec:TBS-CGroApprox)
   - [A target exists if and only if the {math}`\GIChFix` holds](#sec:TBS-mTargExists)
