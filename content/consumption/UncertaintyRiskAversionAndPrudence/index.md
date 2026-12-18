@@ -1,7 +1,7 @@
 (sec:UncertaintyRiskAversionAndPrudence)=
 # Uncertainty, Risk Aversion, and Prudence
 
-A consumer who faces a risk to future consumption suffers two distinct consequences. The first is that the risk makes the consumer worse off; we would like to know how much the consumer would pay to be rid of it. The second is that, if the risk cannot be avoided by buying insurance, it changes the consumer's behavior, inducing extra saving; we would like to know how much. The two questions have different answers, each governed by a different property of the utility function. The first part of this chapter defines the measure that answers each. The rest follows the second question into the consumer's choice of how much to save.
+A consumer who faces a risk to future consumption suffers two distinct consequences. First, the risk makes the consumer worse off; how much would the consumer pay to be rid of it? Second, if the risk cannot be avoided by buying insurance, it changes the consumer's behavior, inducing extra saving; how much? The two questions have different answers, each governed by a different property of the utility function. The first part of this chapter defines the measure that answers each. The rest follows the second question into the consumer's choice of how much to save.
 
 Two terms are worth separating at the outset. *Precautionary saving* is a flow: the cut in current spending that a consumer makes because the future is uncertain, given the resources the consumer has now. The stock of extra wealth that past precautionary saving has piled up is better called *precautionary wealth* than "precautionary savings," a phrase too easily confused with the flow. Throughout, labor income is taken as given, so the only way to save more is to spend less.
 
