@@ -121,6 +121,16 @@ import slipping into the core. This script builds the wheel, installs it core on
 environment, fails if that brought in any package an add-on names (or numba), then imports
 every module and model and runs the package's self-test there. The workflow runs it.
 
+## `check_prose.py`
+
+Flags wordy phrases in the book's prose, each with a shorter form ("in order to" -> "to", "the
+first is that" -> "First,"), and never rewrites anything. It reads every page under `content/`
+and the Markdown cells of the notebooks, leaving out math, code, links, comments, block
+quotations and quoted text. The deploy workflow runs it as a warning: a flag is a candidate for
+a cut, which the writer or the chapter's revising pass decides. `--strict` makes it fail; a path
+limits it to a chapter. Chris's cuts that are likely to recur join its list, with his cut as
+the shorter form.
+
 ## `mirror_check.py`
 
 Reconciles `sources/` against Carroll's lecture-notes page at econ2.jhu.edu.

@@ -67,6 +67,7 @@ jobs:
           uv run python code/export_models.py --self-test
           uv run python code/notebook_math.py --self-test
           uv run python code/check_core.py --self-test
+          uv run python code/check_prose.py --self-test
           uv run python -m intertemporal_choice --self-test
       # The notebooks are committed with their outputs but without the metadata Jupyter
       # rewrites on every save; see code/notebooks.py.
@@ -89,6 +90,10 @@ jobs:
       # here: a correction goes into economics.bib. See code/derive_bib.py.
       - name: Bibliography matches its source
         run: uv run python code/derive_bib.py --check
+      # Wordy phrases, each with a shorter form: a warning, never a failure. Each flag is a candidate
+      # for a cut, decided by the writer or the chapter's revising pass; see code/check_prose.py.
+      - name: Wordy phrases (a warning)
+        run: uv run python code/check_prose.py
       # MyST caches executed notebooks in _build/execute, so a notebook whose code has not
       # changed is not re-run. The key covers the cell code and IC_EXEC_ENV, a hash of
       # uv.lock, src/ and data/ (see code/build_site.py); the cache key here carries the
