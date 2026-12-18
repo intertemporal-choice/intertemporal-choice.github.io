@@ -127,26 +127,26 @@ Choosing well today requires knowing what each level of resources tomorrow is wo
 ```{math}
 :label: eq:UR-vEnd
 
-\vFunc_{\cntn,t}(\aNrm) = \DiscFac\,\Ex_{t}[\vFunc_{t+1}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
+\vCntn(\aNrm) = \DiscFac\,\Ex_{t}[\vFunc_{t+1}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
 ```
 
-where the tilde marks income not yet known in period {math}`t`. The value function for period {math}`t` is the value of the best division of {math}`\mNrm_{t}` between consumption and assets,
+where {math}`\succ` marks the end of the period and the tilde marks income not yet known in period {math}`t`. The value function for period {math}`t` is the value of the best division of {math}`\mNrm_{t}` between consumption and assets,
 
 ```{math}
-\vFunc_{t}(\mNrm_{t}) = \max_{\cNrm}\left\{\uFunc(\cNrm)+\vFunc_{\cntn,t}(\mNrm_{t}-\cNrm)\right\},
+\vFunc_{t}(\mNrm_{t}) = \max_{\cNrm}\left\{\uFunc(\cNrm)+\vCntn(\mNrm_{t}-\cNrm)\right\},
 ```
 
-and under standard assumptions the best division equates the marginal utility of consumption to the marginal value of assets:
+and under standard assumptions the best division equates the marginal utility of consumption to the marginal value of end-of-period assets, {math}`\vCntn^{\prime}`:
 
 ```{math}
 :label: eq:UR-FOC
 
-\uP(\mNrm_{t}-\aNrm_{t}) = \vFunc_{\cntn,t}^{\prime}(\aNrm_{t}).
+\uP(\mNrm_{t}-\aNrm_{t}) = \vCntn^{\prime}(\aNrm_{t}).
 ```
 
 Otherwise, moving a little from consumption to assets, or back, would raise value.
 
-{numref}`fig:EquateMargUtils` draws the two sides of {eq}`eq:UR-FOC` against {math}`\aNrm` for a given {math}`\mNrm_{t}`. Marginal utility {math}`\uP(\mNrm_{t}-\aNrm)` rises with {math}`\aNrm`, because saving more leaves less to consume. The marginal value of assets falls with {math}`\aNrm`, and the figure shows it twice: the lower curve for a consumer who is sure to receive next period's mean income, {math}`\Ex_{t}[\tilde{\yNrm}_{t+1}]`, and the upper curve for a consumer whose income is risky. The risk moves the optimal assets from {math}`\aNrm^{*}` to {math}`\aNrm^{**}`: the consumer spends {math}`\aNrm^{**}-\aNrm^{*}` less, and that cut is the precautionary saving the risk induces. Repeating the construction for every {math}`\mNrm_{t}` traces out the consumption function {math}`\cFunc_{t}(\mNrm_{t})`.
+{numref}`fig:EquateMargUtils` draws the two sides of {eq}`eq:UR-FOC` against {math}`\aNrm` for a given {math}`\mNrm_{t}`. Marginal utility {math}`\uP(\mNrm_{t}-\aNrm)` rises with {math}`\aNrm`, because saving more leaves less to consume. The marginal value of assets, {math}`\vCntn^{\prime}(\aNrm)`, falls with {math}`\aNrm`, and the figure shows it twice: the lower curve for a consumer who is sure to receive next period's mean income, {math}`\Ex_{t}[\tilde{\yNrm}_{t+1}]`, and the upper curve for a consumer whose income is risky. The risk moves the optimal assets from {math}`\aNrm^{*}` to {math}`\aNrm^{**}`: the consumer spends {math}`\aNrm^{**}-\aNrm^{*}` less, and that cut is the precautionary saving the risk induces. Repeating the construction for every {math}`\mNrm_{t}` traces out the consumption function {math}`\cFunc_{t}(\mNrm_{t})`.
 
 :::{figure} figures/EquateMargUtils.png
 :name: fig:EquateMargUtils
@@ -155,13 +155,13 @@ Otherwise, moving a little from consumption to assets, or back, would raise valu
 
 Marginal utility of consumption and marginal value of end-of-period assets
 
-Note: With risky income, {math}`\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]`; with income certain at its mean, it is {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])`. Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
+Note: {math}`\vCntn^{\prime}(\aNrm)`, the marginal value of ending period {math}`t` with assets {math}`\aNrm`, is {math}`\DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})]` with risky income (solid) and {math}`\DiscFac\Rfree\,\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\Ex_{t}[\tilde{\yNrm}_{t+1}])` with income certain at its mean (dashed). Drawn for a consumer for whom period {math}`t+1` is the last, so that {math}`\vFunc_{t+1}=\uFunc`, with {math}`\CRRA=2`, {math}`\DiscFac=\Rfree=1`, {math}`\mNrm_{t}=3`, and next period's income {math}`1-0.75` or {math}`1+0.75`. [[live version]](#UncertaintyRiskAversionAndPrudence-FigureNotebook)
 :::
 
 Why does the risk raise the marginal value of assets? Differentiating {eq}`eq:UR-vEnd` gives
 
 ```{math}
-\vFunc_{\cntn,t}^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
+\vCntn^{\prime}(\aNrm) = \DiscFac\Rfree\,\Ex_{t}[\vFunc_{t+1}^{\prime}(\Rfree\aNrm+\tilde{\yNrm}_{t+1})],
 ```
 
 an expected marginal value, the kind of object the precautionary premium was built from. If {math}`\vFunc_{t+1}^{\prime}` is convex, that is, if the value function is prudent, a mean-zero risk raises the expectation, and the whole curve shifts up and to the right. {cite:t}`kimball:smallandlarge` shows that the value function's absolute prudence, {math}`-\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, and its relative prudence, {math}`-\mNrm\vFunc_{t+1}^{\prime\prime\prime}/\vFunc_{t+1}^{\prime\prime}`, measure how far a risk of a given size shifts the curve. When the value function has constant relative risk aversion, its relative prudence is relative risk aversion plus one, as for CRRA utility above.
