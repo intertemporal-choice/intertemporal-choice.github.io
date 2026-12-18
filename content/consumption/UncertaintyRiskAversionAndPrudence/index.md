@@ -96,9 +96,17 @@ whose second factor Kimball calls the coefficient of absolute prudence. Absolute
 Multiplied by {math}`\bar{\cNrm}`, the coefficients become relative risk aversion {math}`-\bar{\cNrm}\uPP/\uP` and relative prudence {math}`-\bar{\cNrm}\uPPP/\uPP`.
 :::
 
-For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. First, in this family risk aversion implies prudence: a CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\PrecPrem>\RiskPrem`: the risk moves behavior by more than it moves welfare. A difference of exactly one is special to CRRA; the appendix shows [when prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion) more generally.
+For the CRRA utility function used throughout this book, absolute risk aversion is {math}`\CRRA/\bar{\cNrm}` while absolute prudence is {math}`(\CRRA+1)/\bar{\cNrm}`. First, in this family risk aversion implies prudence: a CRRA consumer who dislikes risk also saves against it. Second, prudence strictly exceeds risk aversion, so {math}`\PrecPrem>\RiskPrem`: a sure loss of {math}`\RiskPrem` costs as much welfare as the risk but raises marginal utility, and with it the motive to save, by less. A difference of exactly one is special to CRRA.
 
 With log utility, {math}`\CRRA=1`, relative risk aversion is one but relative prudence is two: the curvature that governs precautionary saving is twice the one that governs distaste for risk. Relative risk aversion alone does not pin down how much precautionary saving a risk induces.
+
+For a risk-averse consumer, prudence exceeds risk aversion exactly when absolute risk aversion falls as consumption rises, since
+
+```{math}
+\frac{d}{d\cNrm}\left(\frac{-\uPP}{\uP}\right) = \frac{-\uPP}{\uP}\left(\frac{-\uPP}{\uP}-\frac{-\uPPP}{\uPP}\right).
+```
+
+CRRA utility has this property; under constant absolute risk aversion the two coefficients are equal, and under quadratic utility prudence is zero. For risks of any size, {cite:t}`pratt:smallandlarge`'s theorem, applied to {math}`-\uP` in place of {math}`\uFunc`, gives {math}`\PrecPrem\geq\RiskPrem` for every risk exactly when absolute prudence is at least absolute risk aversion at every level of consumption. The appendix shows [when prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion) more generally.
 
 (sec:UR-NumericalIllustration)=
 ### A Numerical Illustration
@@ -169,7 +177,7 @@ an expected marginal value, the kind of object the precautionary premium was bui
 (sec:UncertaintyRiskAversionAndPrudence-AppendixResults)=
 ## Results in the Appendix
 
-The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives two further results, stated here without their derivations.
+The [appendix](#sec:UncertaintyRiskAversionAndPrudence-Appendix) derives two further results.
 
-- *[Prudence with risk aversion and intertemporal substitution separated](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP).* For preferences of the Kreps-Porteus kind, which give relative risk aversion {math}`\CRRA` and the elasticity of intertemporal substitution {math}`\varsigma` a parameter each, the counterpart of relative prudence is {math}`(1+\varsigma\eta)\CRRA`, where {math}`\eta` is the elasticity of absolute risk tolerance with respect to wealth. It exceeds {math}`\CRRA` whenever absolute risk tolerance rises with wealth.
 - *[When prudence must exceed risk aversion](#sec:UR-PrudenceExceedsRiskAversion).* If a small forced cut in consumption would lead an optimizing investor to take on more risk, the precautionary motive is stronger than risk aversion, whatever the objective function.
+- *[Prudence with risk aversion and intertemporal substitution separated](#sec:UncertaintyRiskAversionAndPrudence-PrudenceKP).* The appendix briefly analyzes Kreps-Porteus preferences, of which Epstein-Zin-Weil preferences are the isoelastic form.
