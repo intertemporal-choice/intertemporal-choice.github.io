@@ -44,6 +44,7 @@ import nbformat
 import yaml
 
 import notebooks  # beside this file: the nbstripout options the repo's filter uses
+import figure_labels  # beside this file: figure labels take their symbols from the registry
 from intertemporal_choice.notation import CONTROL_WORD, arity, expand
 
 logging.basicConfig(level=logging.INFO, format="%(message)s", force=True)
@@ -250,7 +251,13 @@ def check(root: Path) -> int:
         log.error("%s is not what code/notebook_math.py writes: run it (edit the _SST notebook, not its student copy)", path)
     if not bad:
         log.info("%d source notebook(s): every student notebook and definitions cell is current", len(pairs(root)))
-    return 1 if bad else 0
+    # Figure labels take their symbols from the registry (Chris, 2026-12-21): code/figure_labels.py.
+    labels = figure_labels.problems(root)
+    for p in labels:
+        log.error("%s", p)
+    if not labels:
+        log.info("figure labels: each takes its symbols from the registry, or is allowed with its reason")
+    return 1 if bad or labels else 0
 
 
 def git_text(root: Path, spec: str) -> str | None:
@@ -388,6 +395,7 @@ def self_test() -> bool:
         if Path("content/p/T/T_SST.ipynb") not in stale(root, read_file(root)):
             failures.append("--check passed an SST whose definitions cell lacks a macro its Markdown uses")
     failures += hook_failures(one)
+    failures += figure_labels.self_test()
     for f in failures:
         log.error("notebook_math self-test: %s", f)
     if not failures:
