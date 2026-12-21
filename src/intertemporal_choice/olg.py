@@ -187,8 +187,8 @@ def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=
         top.annotate(notation.tex(r"$\fFunc(\kNrm)$"), (0.75 * right, (0.75 * right) ** alpha), xytext=(0, 8), textcoords="offset points")
         top.annotate(notation.tex(r"$\PopnGroRte \kNrm$"), (x, xi * x), xytext=(8, -14), textcoords="offset points")
     bottom.plot(k, f - xi * k, color="black", lw=1.8)
-    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=notation.tex(r"$\kNrm^{**}$, the golden rule"))
-    ticks, names = [kgold], [notation.tex(r"$\kNrm^{**}$")]
+    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=notation.tex(r"$\GoldRule{\kNrm}$, the golden rule"))
+    ticks, names = [kgold], [notation.tex(r"$\GoldRule{\kNrm}$")]
     if kbar is not None:
         bottom.axvline(kbar, color="C1", lw=0.8, linestyle="--", label=notation.tex(r"$\Steady{\kNrm}$, the economy's"))
         ticks, names = ticks + [kbar], names + [notation.tex(r"$\Steady{\kNrm}$")]
@@ -278,7 +278,7 @@ def sliders_output(k_bar, k_golden, k_planner, interest_factor, table=OUTPUT):
         draw_output(top, bottom, alpha, Xi - 1, kgold, kbar, limits=limits, kplanner=kstar)
         verdict = "dynamically inefficient" if kbar > kgold else "dynamically efficient"
         fig.suptitle(notation.tex(f"interest rate {rate:.1%} a year, population growth {growth_year:.1%}: {verdict}\n"
-                                  f"$\\Steady{{\\kNrm}}$ = {kbar:.3f}, $\\kNrm^{{*}}$ = {kstar:.3f}, $\\kNrm^{{**}}$ = {kgold:.3f}"),
+                                  f"$\\Steady{{\\kNrm}}$ = {kbar:.3f}, $\\kNrm^{{*}}$ = {kstar:.3f}, $\\GoldRule{{\\kNrm}}$ = {kgold:.3f}"),
                      fontsize=9)
         plt.show()
 

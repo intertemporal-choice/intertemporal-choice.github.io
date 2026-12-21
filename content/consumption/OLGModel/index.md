@@ -233,11 +233,11 @@ whose solution is obtained from the FOC
 ```{math}
 \begin{aligned}
 \kapShare \Steady{\kNrm}^{\kapShare-1} & = \popGroRte \\
-\Steady{\kNrm}^{**} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
+\GoldRule{\kNrm} & = (\popGroRte/\kapShare)^{1/(\kapShare-1)},
 \end{aligned}
 ```
 
-and note that this means that for {math}`\Steady{\kNrm} > \Steady{\kNrm}^{**}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\Steady{\kNrm}^{**}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\Steady{\cNrm}/d\Steady{\kNrm} < 0` beyond {math}`\Steady{\kNrm}^{**}`. Every generation can be made better off.
+and note that this means that for {math}`\Steady{\kNrm} > \GoldRule{\kNrm}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\GoldRule{\kNrm}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\Steady{\cNrm}/d\Steady{\kNrm} < 0` beyond {math}`\GoldRule{\kNrm}`. Every generation can be made better off.
 
 Since {math}`\rfree = \fFunc^{\prime}(\Steady{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\Steady{\kNrm}) = \kapShare\Steady{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
 
@@ -271,7 +271,7 @@ The figure of gross and net output, {numref}`fig:fnkBoth`, illustrates both poin
 
 Gross and Net Per Capita Output as a Function of {math}`\kNrm`
 
-Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\Steady{\kNrm}^{**}`. [[live version]](#OLGModel-FigureNotebook)
+Note: With the same calibration: net output, steady-state consumption per capita, is highest at the golden rule {math}`\GoldRule{\kNrm}`. [[live version]](#OLGModel-FigureNotebook)
 :::
 
 Both figures are drawn by this chapter's [figure notebook](OLGModel.ipynb), which also redraws them with sliders for the capital share, patience and population growth, and adds the introduction of a pay-as-you-go [Social Security](#sec:SocSecAndKAccum) system; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=OLGModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/consumption/OLGModel/OLGModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/consumption/OLGModel/OLGModel.ipynb).
