@@ -13,6 +13,10 @@ the share of revenue left after the corporate tax, or the after-ITC price of cap
 value. An unexpected change that takes effect at once has n = 0. The chapter's timing puts investment made at t into the capital of t+1 and has it paid for at
 t+1's price, so an ITC that takes effect at n applies first to the investment made at n-1.
 
+The chapter's other experiment is a temporary rise in the interest rate: unexpected at date 0, and
+known to last T periods, after which the rate is back at its old value for good. `solve` takes the
+rates by period, and the model's residuals then take a discount factor for each period.
+
 Capital is drawn relative to the steady state before the change, k/k̄, so that pictures with
 different parameters share axes. Every slider panel redraws on fixed axes, the largest any
 combination of its sliders' values needs (Chris, 2026-10-26), found by solving every combination of
@@ -45,16 +49,17 @@ PRODUCTIVITY = {
     "lead": (5, 0, 30, 1, "periods until it takes effect, n", ""),
     "omega": (2.0, 0.5, 6.0, 0.25, "adjustment cost ω", ".2f"),
 }
-CORPORATE_TAX = {
-    "size": (0.20, 0.10, 0.28, 0.01, "new corporate tax rate (old 0.30)", ".2f"),
-    "lead": (5, 0, 30, 1, "periods until it takes effect, n", ""),
-    "omega": (2.0, 0.5, 6.0, 0.25, "adjustment cost ω", ".2f"),
-}
 ITC = {
     "size": (0.10, 0.02, 0.20, 0.01, "new investment tax credit (old 0)", ".2f"),
     "lead": (5, 0, 30, 1, "periods until it takes effect, n", ""),
     "omega": (2.0, 0.5, 6.0, 0.25, "adjustment cost ω", ".2f"),
 }
+RATE_RISE = {
+    "size": (0.06, 0.045, 0.10, 0.005, "interest rate while high (old 0.04)", ".3f"),
+    "until": (2, 1, 20, 1, "periods it stays high, T", ""),
+    "omega": (2.0, 0.5, 6.0, 0.25, "adjustment cost ω", ".2f"),
+}
+WHOLE = ("lead", "until")  # sliders that count periods, and move in whole ones
 
 # While a picture is being drawn, "drawing" and a dot a second appear above it, after half a second,
 # as in the OLG chapter's panels.
@@ -100,15 +105,26 @@ def _paths(before, after, lead, length):
     return {name: np.where(t >= lead, after[name], before[name]) for name in before}
 
 
-def solve(model, before, after, lead, omega):
+def solve(model, before, after, lead, omega, rates=None):
     """The perfect-foresight path after a change announced at 0 and effective from `lead`, starting
     in the steady state before the change. Returns t, and by period capital relative to the old
-    steady state, lambda, q and iota, with BEFORE periods of the old steady state first (t < 0)."""
+    steady state, lambda, q and iota, with BEFORE periods of the old steady state first (t < 0).
+
+    `rates`, if given, are the interest rates of the periods from the announcement, the first at 0;
+    later periods have the model's own rate, `model.rate`. The model's residuals then take the
+    discount factor of each period, beta=1/(1+r_t), so a rate that rises and falls back can be
+    solved: the chapter's temporary rise in the interest rate. Without it nothing changes."""
     lead = int(round(lead))
     k0, lam0 = model.steady_state(before["tax_free"], before["P"], before["A"])
     k1, lam1 = model.steady_state(after["tax_free"], after["P"], after["A"])
     paths = _paths(before, after, lead, PERIODS + 1)
-    equations = lambda x: model.residuals(x, k0, paths["tax_free"], paths["P"], paths["A"], omega)
+    if rates is None:
+        equations = lambda x: model.residuals(x, k0, paths["tax_free"], paths["P"], paths["A"], omega)
+    else:
+        r = np.full(PERIODS + 1, float(model.rate))
+        r[:len(rates)] = rates
+        beta = 1 / (1 + r)
+        equations = lambda x: model.residuals(x, k0, paths["tax_free"], paths["P"], paths["A"], omega, beta=beta)
     guess = np.concatenate([np.linspace(lam0, lam1, PERIODS + 1), np.linspace(k0, k1, PERIODS + 1)[1:]])
     x = newton(equations, guess)
     lam, k = x[:PERIODS + 1], np.concatenate([[k0], x[PERIODS + 1:]])
@@ -267,6 +283,94 @@ def draw_experiment(axes, model, before, after, lead, omega, frames=None):
     return path
 
 
+def draw_rate_experiment(axes, model, high, values, until, omega, frames=None):
+    """A rise in the interest rate, unexpected at date 0, from `model`'s rate to `high`'s, which everyone
+    knows will last `until` periods, in the four panels of draw_experiment. The phase diagram has the
+    locus where lambda is constant at both rates (gray while the rate is high), the line where capital
+    is constant, which is the same at both, the saddle path the economy must be on when the rate falls
+    back, and the path, with the dates 0 and `until` marked. `frames`, from the sliders, fixes all four
+    panels; without it the phase diagram frames the path. Returns the path."""
+    phase, inv, vals, capital = axes
+    until = int(round(until))
+    path = solve(model, values, values, 0, omega, rates=[high.rate] * until)
+    path["lead"] = until
+    k0 = path["k0"]
+    lam_bar = model.steady_state(values["tax_free"], values["P"], values["A"])[1]
+    k = np.linspace(0.5, 1.8, 400) * k0
+    loci = [(high, "0.75", rf"$\Delta\lambda = 0$, $\mathsf{{r}} = {high.rate:g}$"),
+            (model, "black", rf"$\Delta\lambda = 0$, $\mathsf{{r}} = {model.rate:g}$")]
+    for m, color, label in loci:
+        phase.plot(k / k0, m.stationary(k, values["tax_free"], values["P"], values["A"], omega), color=color, lw=1.0, label=label)
+    phase.axhline(lam_bar, color="black", lw=0.9, linestyle="--", label=r"$\Delta k = 0$")
+    ks, ls = saddle_path(model, values, omega)
+    phase.plot(ks / k0, ls, color=NEW, lw=1.6, label=rf"saddle path, $\mathsf{{r}} = {model.rate:g}$")
+    horizon = frames[4] if frames is not None else _horizon(until)
+    shown = (path["t"] >= 0) & (path["t"] <= horizon)
+    phase.plot(path["k"][shown], path["lambda"][shown], ".", color=PATH, ms=4)
+    phase.plot([1], [lam_bar], "o", color="black", ms=4)
+    for date, (dx, dy) in ((0, (6, -8)), (until, (6, 2))):
+        at = BEFORE + date
+        phase.annotate(rf"$t = {date}$", (path["k"][at], path["lambda"][at]), xytext=(dx, dy), textcoords="offset points", fontsize=8)
+    phase.set_xlabel(r"$k/\bar{k}$", loc="right")
+    phase.set_ylabel(r"$\lambda$", loc="top", rotation=0)
+    order = [label for _, _, label in loci[::-1]] + [r"$\Delta k = 0$", rf"saddle path, $\mathsf{{r}} = {model.rate:g}$"]
+    handles = dict(zip(*reversed(phase.get_legend_handles_labels())))
+    phase.legend([handles[name] for name in order], order, loc="lower left", bbox_to_anchor=(0, 1.03, 1, 0),
+                 mode="expand", ncol=2, borderaxespad=0, fontsize=6.5, handlelength=2.2, labelspacing=0.3, columnspacing=1.0)
+    if frames is None:  # around the path, and the locus for the high rate where the path is
+        frames = [_rate_phase_frame(path, high, values, omega, k0, shown)]
+    phase.set_xlim(*frames[0][0])
+    phase.set_ylim(*frames[0][1])
+    window = path["t"] <= horizon
+    t = path["t"][window]
+    inv.axhline(0, color=OLD, lw=0.8)
+    inv.plot(t, path["iota"][window], ".-", color=PATH, lw=1.2, ms=4)
+    inv.set_ylabel(r"$\iota_{t}$", loc="top", rotation=0)
+    vals.plot(t, path["lambda"][window], ".-", color=PATH, lw=1.2, ms=4, label=r"$\lambda_{t}$")
+    vals.plot(t, path["q"][window], color="C1", lw=1.2, linestyle="--", label=r"$q_{t}$")
+    vals.legend(loc="best", fontsize=8)
+    capital.plot(t, path["k"][window], ".-", color=PATH, lw=1.2, ms=4)
+    capital.set_ylabel(r"$k_{t}/\bar{k}$", loc="top", rotation=0)
+    for ax in (inv, vals, capital):
+        ax.axvspan(0, until, color="0.92", lw=0)  # the periods with the high rate
+        ax.set_xlabel(r"$t$", loc="right")
+        ax.set_xlim(-BEFORE, horizon)
+    for ax, limits in zip((inv, vals, capital), frames[1:4]):
+        ax.set_ylim(*limits)
+    return path
+
+
+def _rate_phase_frame(path, high, values, omega, k0, shown):
+    """The (capital, lambda) frame of a temporary rise: the path, and the locus for the high rate
+    over the capital the frame shows."""
+    near = path["k"][shown]
+    left, right = _pad(min(float(np.min(near)), 1.0), max(float(np.max(near)), 1.0), 1.0)
+    k = np.linspace(left, right, 200) * k0
+    lows = [float(np.min(path["lambda"][shown])),
+            float(np.min(high.stationary(k, values["tax_free"], values["P"], values["A"], omega)))]
+    return (left, right), _pad(min(lows), float(np.max(path["lambda"][shown])), 0.3)
+
+
+def rate_frames(model, model_with, values, table=RATE_RISE):
+    """Frames that hold every combination of the ends of the rate panel's sliders, as
+    experiment_frames does for the others; `model_with(rate)` is the model at another rate."""
+    horizon = _horizon(table["until"][2])
+    ks, lams, lows, highs = [], [], [np.inf] * 3, [-np.inf] * 3
+    for corner in _corners(table):
+        high = model_with(corner["size"])
+        path = solve(model, values, values, 0, corner["omega"], rates=[high.rate] * int(round(corner["until"])))
+        window = path["t"] <= horizon
+        for i, series in enumerate((path["iota"][window], np.concatenate([path["lambda"][window], path["q"][window]]),
+                                    path["k"][window])):
+            lows[i], highs[i] = min(lows[i], float(np.min(series))), max(highs[i], float(np.max(series)))
+        (left, right), (low, top) = _rate_phase_frame(path, high, values, corner["omega"], path["k0"],
+                                                      (path["t"] >= 0) & window)
+        ks += [left, right]
+        lams += [low, top]
+    phase = ((min(ks), max(ks)), (min(lams), max(lams)))
+    return [phase] + [_pad(lo, hi) for lo, hi in zip(lows, highs)] + [horizon]
+
+
 def _horizon(lead):
     """The last period in the pictures: SHOWN, or 20 periods after a change announced further ahead."""
     return max(SHOWN, int(lead) + 20)
@@ -318,11 +422,11 @@ def _look(widgets, labels):
 
 
 def _controls(widgets, table):
-    """The panel's sliders; n, the number of periods, moves in whole periods."""
+    """The panel's sliders; a number of periods, n or T, moves in whole periods."""
     look = _look(widgets, [row[4] for row in table.values()])
     controls = {}
     for name, (value, low, high, step, label, fmt) in table.items():
-        if name == "lead":
+        if name in WHOLE:
             controls[name] = widgets.IntSlider(value=value, min=low, max=high, step=step, description=label, **look)
         else:
             controls[name] = widgets.FloatSlider(value=value, min=low, max=high, step=step, description=label,
@@ -387,6 +491,28 @@ def sliders_experiment(model, before, change, table, what):
     _panel(widgets, explore, _controls(widgets, table))
 
 
+def sliders_rate_rise(model, model_with, values, table=RATE_RISE):
+    """Sliders for how high the interest rate rises, how many periods it stays there, and the cost of
+    adjustment: the temporary rise's four panels, on frames that hold every combination. `model` is
+    the notebook's model at the old rate, and `model_with(rate)` the same model at another."""
+    import ipywidgets as widgets
+    import matplotlib.pyplot as plt
+
+    frames = rate_frames(model, model_with, values, table)
+
+    def explore(size, until, omega):
+        fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.0))
+        path = draw_rate_experiment(axes.ravel(), model, model_with(size), values, until, omega, frames)
+        T = path["lead"]
+        later = f" and {path['iota'][BEFORE + T - 1]:+.3f} at {T - 1}" if T > 1 else ""
+        fig.suptitle(f"The interest rate at {size:.3f} for {T} period{'s' if T > 1 else ''}, then back: the net "
+                     f"investment rate ι is {path['iota'][BEFORE]:+.3f} at 0{later}", fontsize=9)
+        fig.tight_layout()
+        plt.show()
+
+    _panel(widgets, explore, _controls(widgets, table))
+
+
 def self_test() -> list[str]:
     import matplotlib.pyplot as plt
 
@@ -402,19 +528,22 @@ def self_test() -> list[str]:
         def steady_state(tax_free, P, A):
             return (P * (1 - beta * (1 - delta)) / (tax_free * A * alpha)) ** (1 / (alpha - 1)), P
 
-        def residuals(x, k0, tax_free, P, A, omega):
+        def residuals(x, k0, tax_free, P, A, omega, beta=None):
             T = len(P) - 1
+            b = discount if beta is None else beta[:-1]
             lam, k = x[:T + 1], np.concatenate([[k0], x[T + 1:]])
             i = iota(lam[1:], P[1:], omega)
             accumulation = k[1:] - (1 + i) * k[:-1]
             envelope = lam[:-1] - (tax_free[:-1] * A[:-1] * alpha * k[:-1] ** (alpha - 1)
-                                   + omega * (i**2 / 2 + i * delta) * P[1:] * beta + beta * (1 - delta) * lam[1:])
+                                   + omega * (i**2 / 2 + i * delta) * P[1:] * b + b * (1 - delta) * lam[1:])
             return np.concatenate([accumulation, envelope, [lam[-1] - steady_state(tax_free[-1], P[-1], A[-1])[1]]])
 
         def stationary(k, tax_free, P, A, omega):
             return tax_free * A * alpha * k ** (alpha - 1) / (1 - beta * (1 - delta))
 
-        return SimpleNamespace(iota=iota, steady_state=steady_state, residuals=residuals, stationary=stationary)
+        discount = beta
+        return SimpleNamespace(iota=iota, steady_state=steady_state, residuals=residuals, stationary=stationary,
+                               rate=rate)
 
     model = model_with()
     before = {"tax_free": 0.7, "P": 1.0, "A": 1.0}
@@ -435,6 +564,28 @@ def self_test() -> list[str]:
         failures.append("qmodel: the saddle path does not slope down through the steady state")
     if not abs(model.stationary(np.array([kbar]), 0.7, 1.0, 1.0, 2.0)[0] - lam_bar) < 1e-10:
         failures.append("qmodel: the locus where lambda is constant misses the steady state")
+    # a rate path at the model's own rate changes nothing
+    same = solve(model, before, {**before, "P": 0.9}, 5, 2.0, rates=[0.04] * 10)
+    plain = solve(model, before, {**before, "P": 0.9}, 5, 2.0)
+    if not np.allclose(same["lambda"], plain["lambda"], atol=1e-10):
+        failures.append("qmodel: a path of rates equal to the model's own changes the solution")
+    # the chapter's temporary rise in the interest rate, from 4 to 6 percent for two periods
+    rise = solve(model, before, before, 0, 2.0, rates=[0.06, 0.06])
+    q, iota = rise["q"][BEFORE:], rise["iota"][BEFORE:]
+    if not (abs(q[0] - 0.971) < 5e-4 and q[0] < q[1] < q[2] and q[2] > 1 and iota[0] < 0 < iota[1]
+            and abs(np.min(rise["k"]) - 0.993) < 5e-4):
+        failures.append(f"qmodel: the temporary rate rise's path is off: q {np.round(q[:4], 4)}, iota {np.round(iota[:3], 4)}")
+    # a rise for one period lowers q at 0 but leaves investment alone: the rate between 0 and 1 discounts
+    # the cost of the investment made at 0, paid at 1, and its value at 1 alike
+    once = solve(model, before, before, 0, 2.0, rates=[0.06])
+    if not (once["q"][BEFORE] < 0.99 and np.max(np.abs(once["iota"])) < 1e-9):
+        failures.append(f"qmodel: a one-period rise moves investment: iota {np.round(once['iota'][BEFORE:BEFORE + 3], 6)}")
+    fig, axes = plt.subplots(2, 2)
+    try:
+        draw_rate_experiment(axes.ravel(), model, model_with(rate=0.06), before, 2, 2.0)
+    except Exception as e:  # noqa: BLE001
+        failures.append(f"qmodel: draw_rate_experiment failed: {e!r}")
+    plt.close(fig)
     fig, axes = plt.subplots(2, 2)
     try:
         draw_experiment(axes.ravel(), model, before, {**before, "P": 0.9}, 5, 2.0)
@@ -448,13 +599,13 @@ def self_test() -> list[str]:
     plt.close("all")
     import ipywidgets as widgets
 
-    if _controls(widgets, ITC)["lead"].step != 1:
-        failures.append("qmodel: the lead slider does not move in whole periods")
+    for table, name in ((ITC, "lead"), (RATE_RISE, "until")):
+        if not isinstance(_controls(widgets, table)[name], widgets.IntSlider):
+            failures.append(f"qmodel: the {name} slider does not move in whole periods")
     failures += slider_check.check("qmodel ITC", sliders_experiment, model, before,
                                    lambda b, size: {**b, "P": 1 - size}, ITC, "an ITC")
     failures += slider_check.check("qmodel productivity", sliders_experiment, model, before,
                                    lambda b, size: {**b, "A": size}, PRODUCTIVITY, "productivity")
-    failures += slider_check.check("qmodel corporate tax", sliders_experiment, model, before,
-                                   lambda b, size: {**b, "tax_free": 1 - size}, CORPORATE_TAX, "a tax cut")
+    failures += slider_check.check("qmodel rate rise", sliders_rate_rise, model, lambda r: model_with(rate=r), before)
     failures += slider_check.check("qmodel phase", sliders_phase, model_with, before)
     return failures
