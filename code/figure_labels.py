@@ -34,8 +34,6 @@ STYLED = r"\\(?:mathrm|mathsf|mathbf|mathcal|mathscr|mathfrak|mathbb|boldsymbol|
 ALLOWED = [
     ("src/intertemporal_choice/qmodel.py", "*",
      "the q chapter's labels take the registry's names in pull request B, after the registry's release of its rows"),
-    ("src/intertemporal_choice/olg.py", "n",
-     "population growth: the registry's \\PopnGroRte prints log Xi, the figure and Chris's earlier figures n"),
     ("src/intertemporal_choice/olg.py", "k",
      "the exact new steady state, a double-barred k: the registry's double bar is \\GoldRule, the golden rule",
      r"^\\bar\{\\bar\{k\}\}$"),
