@@ -42,10 +42,6 @@ ALLOWED = [
      "the multiplier's marginal propensity to consume: the registry's \\MPC prints kappa"),
     ("src/intertemporal_choice/accelerator.py", "v", "the accelerator: no registry row"),
     ("src/intertemporal_choice/lucas.py", "\\tau", "persistence: no registry row (\\taxRte is a tax)"),
-    ("content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb", "\\mathcal{C}",
-     "simulated consumption: the text's \\CLvl prints a bold C"),
-    ("content/consumption/StickyExpectationsC/StickyExpectationsC.ipynb", "\\mathcal{B}",
-     "simulated bank balances: the text's \\BLvl prints a bold B"),
     ("content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb", "\\alpha",
      "the size of the risk: stays raw by Chris's ruling of 2026-12-17 17:11:36"),
 ]
