@@ -17,7 +17,7 @@ import itertools
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 # The sliders: name -> (first value, lowest, highest, step, label). The first values draw the
 # chapter's lower panel. The ranges are narrow enough that, on axes holding every combination, that
@@ -92,7 +92,7 @@ def draw(ax, effects, b1, y1, y2, R_old, R_new, beta, rho, limits=None):
         ends = sorted(b1 + y1 + y2 / R for R in (R_old, R_new))
         ax.annotate("", xy=(ends[0], 0.03 * height), xytext=(ends[1], 0.03 * height),
                     arrowprops=dict(arrowstyle="<->", lw=0.9))
-        ax.text(sum(ends) / 2, 0.05 * height, "$\\Delta h$", ha="center", va="bottom")
+        ax.text(sum(ends) / 2, 0.05 * height, notation.tex(r"$\Delta \hNbr$"), ha="center", va="bottom")
     for name, P in points.items():
         if name == "D" and same:
             continue
@@ -102,12 +102,12 @@ def draw(ax, effects, b1, y1, y2, R_old, R_new, beta, rho, limits=None):
     if same:
         rows = [("income", "A", "B")] + rows[2:]
     text = "\n".join(f"{what} effect {a}{b}: {points[b][0] - points[a][0]:+.3f}" for what, a, b in rows)
-    ax.text(0.97, 0.97, f"$(y_1, y_2) = ({y1:g}, {y2:g})$\neffects on $c_1$:\n" + text,
+    ax.text(0.97, 0.97, notation.tex(f"$(\\yNbr_1, \\yNbr_2) = ({y1:g}, {y2:g})$\neffects on $\\cNbr_1$:\n") + text,
             transform=ax.transAxes, ha="right", va="top", fontsize=9)
     ax.set_xlim(0, width)
     ax.set_ylim(0, height)
-    ax.set_xlabel("$c_1$", loc="right")
-    ax.set_ylabel("$c_2$", loc="top", rotation=0)
+    ax.set_xlabel(notation.tex(r"$\cNbr_1$"), loc="right")
+    ax.set_ylabel(notation.tex(r"$\cNbr_2$"), loc="top", rotation=0)
     # on the sliders' fixed axes the diagram sits at the lower left, so the legend goes right
     ax.legend(loc="lower left" if limits is None else "center right", fontsize=9)
 

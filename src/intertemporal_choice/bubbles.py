@@ -17,7 +17,7 @@ import itertools
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 READOUT = dict(facecolor="white", edgecolor="none", alpha=0.85)  # a readout stays legible over a line
 YEARS = 36  # a generation, as in the OLG chapter
@@ -102,7 +102,7 @@ def draw_tirole(ax, k_next, k_bar, k_golden, alpha, beta, Xi, kmax=None):
     ax.plot(k, k, color="C0", lw=1.0, linestyle="--")
     ax.axvline(kbar, color="black", lw=0.8, linestyle="--")
     ax.axvline(kgold, color="0.45", lw=0.8, linestyle=":")
-    ticks, names = [kbar, kgold], [r"$\bar{k}$", r"$k^{**}$"]
+    ticks, names = [kbar, kgold], [notation.tex(r"$\Steady{\kNrm}$"), notation.tex(r"$\kNrm^{**}$")]
     if kgold < kbar:
         top = float(k_next(kgold, alpha, beta, Xi))
         ax.annotate("", xy=(kgold, kgold), xytext=(kgold, top), arrowprops=dict(arrowstyle="<->", lw=1.0, color="C3"))
@@ -111,11 +111,11 @@ def draw_tirole(ax, k_next, k_bar, k_golden, alpha, beta, Xi, kmax=None):
     ax.set_xlim(0, kmax)
     ax.set_ylim(0, kmax)
     if abs(kbar - kgold) < 0.04 * kmax:  # one tick would cover the other
-        ticks, names = [min(kbar, kgold)], [r"$\bar{k} \approx k^{**}$"]
+        ticks, names = [min(kbar, kgold)], [notation.tex(r"$\Steady{\kNrm} \approx \kNrm^{**}$")]
     ax.set_xticks(ticks, names)
     ax.set_yticks([])
-    ax.set_xlabel(r"$k_t$", loc="right")
-    ax.set_ylabel(r"$k_{t+1}$", loc="top", rotation=0)
+    ax.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
+    ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
 
 
 def _per_generation(beta_year, growth_year):

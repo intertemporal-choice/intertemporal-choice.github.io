@@ -22,7 +22,7 @@ import itertools
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 YEARS = 36  # a generation: 2 x 36 = 72, so by the rule of 72 two percent a year doubles over one
 BEFORE = {"alpha": 1 / 3, "beta_year": 0.96, "growth_year": 0.01}  # the chapter's calibration
@@ -154,16 +154,16 @@ def draw_dynamics(ax, k_next, k0, kbar, steps=8, kmax=None):
     ax.axvline(kbar, color="black", lw=0.8, linestyle="--")
     _staircase(ax, k_next, k0, steps, kmax)
     # beyond the steady state, below the curve: clear of the staircase, which ends at the steady state
-    ax.annotate(r"$k_{t+1}(k_t)$", (0.85 * kmax, float(k_next(0.85 * kmax))), xytext=(-20, -20),
+    ax.annotate(notation.tex(r"$\kNrm_{t+1}(\kNrm_t)$"), (0.85 * kmax, float(k_next(0.85 * kmax))), xytext=(-20, -20),
                 textcoords="offset points")
     ax.annotate("45° line", (0.95 * kmax, 0.95 * kmax), xytext=(-55, 4), textcoords="offset points")
-    ax.annotate(r"$k_1$", (k0, float(k_next(k0))), xytext=(-18, 2), textcoords="offset points")
+    ax.annotate(notation.tex(r"$\kNrm_1$"), (k0, float(k_next(k0))), xytext=(-18, 2), textcoords="offset points")
     ax.set_xlim(0, kmax)
     ax.set_ylim(0, kmax)
-    ax.set_xticks([k0, kbar], [r"$k_0$", r"$\bar{k}$"])
+    ax.set_xticks([k0, kbar], [notation.tex(r"$\kNrm_0$"), notation.tex(r"$\Steady{\kNrm}$")])
     ax.set_yticks([])
-    ax.set_xlabel(r"$k_t$", loc="right")
-    ax.set_ylabel(r"$k_{t+1}$", loc="top", rotation=0)
+    ax.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
+    ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
 
 
 def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=None):
@@ -180,28 +180,28 @@ def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=
     top.plot(k, f, color="black", lw=1.8)
     top.plot(k, xi * k, color="C0", lw=1.0, linestyle="--")
     if limits is None:
-        top.annotate(r"$\mathrm{f}(k)$", (0.6 * kzero, (0.6 * kzero) ** alpha), xytext=(0, 8), textcoords="offset points")
-        top.annotate(r"$n k$", (0.6 * kzero, xi * 0.6 * kzero), xytext=(8, -14), textcoords="offset points")
+        top.annotate(notation.tex(r"$\fFunc(\kNrm)$"), (0.6 * kzero, (0.6 * kzero) ** alpha), xytext=(0, 8), textcoords="offset points")
+        top.annotate(notation.tex(r"$n \kNrm$"), (0.6 * kzero, xi * 0.6 * kzero), xytext=(8, -14), textcoords="offset points")
     else:  # inside the fixed frame
         x = min(0.6 * right, 0.5 * limits[1] / xi)
-        top.annotate(r"$\mathrm{f}(k)$", (0.75 * right, (0.75 * right) ** alpha), xytext=(0, 8), textcoords="offset points")
-        top.annotate(r"$n k$", (x, xi * x), xytext=(8, -14), textcoords="offset points")
+        top.annotate(notation.tex(r"$\fFunc(\kNrm)$"), (0.75 * right, (0.75 * right) ** alpha), xytext=(0, 8), textcoords="offset points")
+        top.annotate(notation.tex(r"$n \kNrm$"), (x, xi * x), xytext=(8, -14), textcoords="offset points")
     bottom.plot(k, f - xi * k, color="black", lw=1.8)
-    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=r"$k^{**}$, the golden rule")
-    ticks, names = [kgold], [r"$k^{**}$"]
+    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=notation.tex(r"$\kNrm^{**}$, the golden rule"))
+    ticks, names = [kgold], [notation.tex(r"$\kNrm^{**}$")]
     if kbar is not None:
-        bottom.axvline(kbar, color="C1", lw=0.8, linestyle="--", label=r"$\bar{k}$, the economy's")
-        ticks, names = ticks + [kbar], names + [r"$\bar{k}$"]
+        bottom.axvline(kbar, color="C1", lw=0.8, linestyle="--", label=notation.tex(r"$\Steady{\kNrm}$, the economy's"))
+        ticks, names = ticks + [kbar], names + [notation.tex(r"$\Steady{\kNrm}$")]
     if kplanner is not None:
-        bottom.axvline(kplanner, color="C2", lw=0.8, linestyle="-.", label=r"$k^{*}$, the planner's")
-        ticks, names = ticks + [kplanner], names + [r"$k^{*}$"]
+        bottom.axvline(kplanner, color="C2", lw=0.8, linestyle="-.", label=notation.tex(r"$\kNrm^{*}$, the planner's"))
+        ticks, names = ticks + [kplanner], names + [notation.tex(r"$\kNrm^{*}$")]
     x = 0.75 * min(kzero, right)
-    bottom.annotate(r"$\mathrm{f}(k)-n k$", (x, x**alpha - xi * x), xytext=(6, 6), textcoords="offset points")
+    bottom.annotate(notation.tex(r"$\fFunc(\kNrm)-n \kNrm$"), (x, x**alpha - xi * x), xytext=(6, 6), textcoords="offset points")
     for ax, height in ((top, None if limits is None else limits[1]), (bottom, None if limits is None else limits[2])):
         ax.set_xlim(0, right)
         ax.set_ylim(0, height)
         ax.set_yticks([])
-        ax.set_xlabel(r"$k$", loc="right")
+        ax.set_xlabel(notation.tex(r"$\kNrm$"), loc="right")
     top.set_xticks([])
     if limits is None:  # the chapter's figure
         bottom.set_xticks(ticks, names)
@@ -230,8 +230,8 @@ def sliders_dynamics(k_next, k_bar, table=DYNAMICS):
         kbar = k_bar(alpha, beta, Xi)
         fig, ax = plt.subplots(figsize=(6.4, 5.0))
         draw_dynamics(ax, lambda k: k_next(k, alpha, beta, Xi), k0, kbar, kmax=kmax)
-        ax.text(0.03, 0.97, f"$\\bar{{k}}$ = {kbar:.4f}\neach generation closes {1 - alpha:.0%}\n"
-                f"of the log gap to $\\bar{{k}}$", transform=ax.transAxes, va="top", fontsize=9, bbox=READOUT)
+        ax.text(0.03, 0.97, notation.tex(f"$\\Steady{{\\kNrm}}$ = {kbar:.4f}\neach generation closes {1 - alpha:.0%}\n"
+                f"of the log gap to $\\Steady{{\\kNrm}}$"), transform=ax.transAxes, va="top", fontsize=9, bbox=READOUT)
         plt.show()
 
     start = "capital to start with, k₀"
@@ -277,8 +277,9 @@ def sliders_output(k_bar, k_golden, k_planner, interest_factor, table=OUTPUT):
         fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.4, 7.0))
         draw_output(top, bottom, alpha, Xi - 1, kgold, kbar, limits=limits, kplanner=kstar)
         verdict = "dynamically inefficient" if kbar > kgold else "dynamically efficient"
-        fig.suptitle(f"interest rate {rate:.1%} a year, population growth {growth_year:.1%}: {verdict}\n"
-                     f"$\\bar{{k}}$ = {kbar:.3f}, $k^{{*}}$ = {kstar:.3f}, $k^{{**}}$ = {kgold:.3f}", fontsize=9)
+        fig.suptitle(notation.tex(f"interest rate {rate:.1%} a year, population growth {growth_year:.1%}: {verdict}\n"
+                                  f"$\\Steady{{\\kNrm}}$ = {kbar:.3f}, $\\kNrm^{{*}}$ = {kstar:.3f}, $\\kNrm^{{**}}$ = {kgold:.3f}"),
+                     fontsize=9)
         plt.show()
 
     _panel(widgets, explore, _controls(widgets, table))
@@ -341,16 +342,16 @@ def sliders_transition(k_next, k_bar, wage, interest_factor, table=TRANSITION, g
         left.set_ylim(0, kmax)
         left.set_xticks([])
         if np.isclose(kbar, kbar0, rtol=1e-3):
-            marks = [(kbar0, r"$\bar{k}$, before and after", "left", "black")]
+            marks = [(kbar0, notation.tex(r"$\Steady{\kNrm}$, before and after"), "left", "black")]
         else:  # the left one's label to its left, the right one's to its right
-            (x0, l0, c0), (x1, l1, c1) = sorted(((kbar0, r"$\bar{k}$ before", "0.45"), (kbar, r"$\bar{k}$ after", "black")))
+            (x0, l0, c0), (x1, l1, c1) = sorted(((kbar0, notation.tex(r"$\Steady{\kNrm}$ before"), "0.45"), (kbar, notation.tex(r"$\Steady{\kNrm}$ after"), "black")))
             marks = [(x0, l0, "right", c0), (x1, l1, "left", c1)]
         for x, label, align, color in marks:
             left.annotate(label, (x, 0.97 * kmax), xytext=(4 if align == "left" else -4, 0),
                           textcoords="offset points", ha=align, va="top", color=color, fontsize=9)
         left.set_yticks([])
-        left.set_xlabel(r"$k_t$", loc="right")
-        left.set_ylabel(r"$k_{t+1}$", loc="top", rotation=0)
+        left.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
+        left.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
         left.legend(loc="lower right", fontsize=9)
         t = np.arange(-1, len(k) - 1)
         for (name, path), color in zip(paths.items(), ("black", "C0", "C1")):
@@ -399,7 +400,7 @@ def sliders_payg(k_next, k_bar, wage, k_next_payg, k_bar_payg, k_next_payg_exact
                 label="with it, R held at its old value (the chapter's figure)")
         ax.plot(k, k_next_payg_exact(k, alpha, beta, z), color="C1", lw=1.8, label="with it, exactly")
         ax.plot(k, k, color="C0", lw=1.0, linestyle="--")
-        ticks, names = [kbar], [r"$\bar{k}$"]
+        ticks, names = [kbar], [notation.tex(r"$\Steady{\kNrm}$")]
         if exact is not None:  # from the old steady state toward the new one, on the exact curve
             _staircase(ax, lambda x: k_next_payg_exact(x, alpha, beta, z), kbar, 8, kmax, base=kbar)
             ticks, names = [exact] + ticks, [r"$\bar{\bar{k}}$"] + names
@@ -412,8 +413,8 @@ def sliders_payg(k_next, k_bar, wage, k_next_payg, k_bar_payg, k_next_payg_exact
         ax.set_ylim(0, kmax)
         ax.set_xticks(ticks, names)
         ax.set_yticks([])
-        ax.set_xlabel(r"$k_t$", loc="right")
-        ax.set_ylabel(r"$k_{t+1}$", loc="top", rotation=0)
+        ax.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
+        ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
         ax.legend(loc="lower right", fontsize=8)
         ax.text(0.03, 0.97, text, transform=ax.transAxes, va="top", fontsize=9, bbox=READOUT)
         plt.show()

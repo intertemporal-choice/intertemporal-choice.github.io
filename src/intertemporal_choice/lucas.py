@@ -10,6 +10,8 @@ numbers with its own functions and passes them here. This module only draws.
 
 import numpy as np
 
+from intertemporal_choice import notation
+
 # The persistence figure's horizontal axis: tau = 1 - 10**(-k), so k = 0, 1, 2, 3 are tau = 0, 0.9,
 # 0.99 and 0.999, the climb the chapter describes.
 TAU_TICKS = {0: "0", 1: "0.9", 2: "0.99", 3: "0.999"}
@@ -31,11 +33,11 @@ def draw_persistence(ax, k, ratios, random_walk):
     ax.set_xticks(list(TAU_TICKS), list(TAU_TICKS.values()))
     ax.set_xlim(k[0], k[-1])
     ax.set_xlabel(r"persistence $\tau$", loc="right")
-    ax.set_ylabel(r"$\mathsf{P}/d$", loc="top", rotation=0)
+    ax.set_ylabel(notation.tex(r"$\Price/\dvdnd$"), loc="top", rotation=0)
     ax.legend(frameon=False)
 
 
-def draw_against_rho(ax, rho, lines, ylabel=r"$\mathsf{P}/d$", log=False):
+def draw_against_rho(ax, rho, lines, ylabel=notation.tex(r"$\Price/\dvdnd$"), log=False):
     """One line per economy or asset against relative risk aversion. `lines` maps a label to its
     values at `rho`."""
     for label, values in lines.items():
@@ -50,7 +52,7 @@ def draw_against_rho(ax, rho, lines, ylabel=r"$\mathsf{P}/d$", log=False):
         ax.set_yticks(ticks, [f"{v:g}" for v in ticks])  # 25, 50, 100, not 2.5 x 10^1
         ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_xlim(rho[0], rho[-1])
-    ax.set_xlabel(r"$\varrho$", loc="right")
+    ax.set_xlabel(notation.tex(r"$\CRRA$"), loc="right")
     ax.set_ylabel(ylabel, loc="top", rotation=0)
     ax.legend(frameon=False)
 
@@ -65,7 +67,7 @@ def draw_small_tree(ax, risk, lines, xlabel, from_zero=True):
     if from_zero:  # a few percent looks like a few percent
         ax.set_ylim(0, 1.1 * max(max(v) for v in lines.values()))
     ax.set_xlabel(xlabel, loc="right")
-    ax.set_ylabel(r"$\mathsf{P}/d$", loc="top", rotation=0)
+    ax.set_ylabel(notation.tex(r"$\Price/\dvdnd$"), loc="top", rotation=0)
     ax.legend(frameon=False)
 
 

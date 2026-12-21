@@ -13,7 +13,7 @@ The sliders redraw both panels on fixed axes, the largest any combination of the
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 # The sliders: name -> (first value, lowest, highest, step, label). The first values draw the
 # chapter's figures. The ranges keep the approximate share at most 2, at the highest premium, the
@@ -30,8 +30,8 @@ def draw_share(ax, rho, share):
     """The chapter's first figure: the risky share at each degree of relative risk aversion."""
     ax.plot(rho, share, color="C0")
     ax.set_xlim(rho[0], rho[-1])
-    ax.set_xlabel(r"$\varrho$", loc="right")
-    ax.set_ylabel(r"$\varsigma$", loc="top", rotation=0)
+    ax.set_xlabel(notation.tex(r"$\CRRA$"), loc="right")
+    ax.set_ylabel(notation.tex(r"$\riskyshare$"), loc="top", rotation=0)
 
 
 def draw_error(ax, rho, error):
@@ -39,7 +39,7 @@ def draw_error(ax, rho, error):
     ax.plot(rho, error, color="C0")
     ax.axhline(0, color="black", linewidth=0.6)
     ax.set_xlim(rho[0], rho[-1])
-    ax.set_xlabel(r"$\varrho$", loc="right")
+    ax.set_xlabel(notation.tex(r"$\CRRA$"), loc="right")
     ax.set_ylabel("exact minus approximate share", loc="top")
 
 
@@ -75,12 +75,12 @@ def sliders(share_approx, share_exact, rho=RHO):
         left.axhline(1, color="0.6", linewidth=0.6)
         left.set_ylim(0, top)
         left.set_xlim(rho[0], rho[-1])
-        left.set_xlabel(r"$\varrho$", loc="right")
-        left.set_ylabel(r"$\varsigma$", loc="top", rotation=0)
+        left.set_xlabel(notation.tex(r"$\CRRA$"), loc="right")
+        left.set_ylabel(notation.tex(r"$\riskyshare$"), loc="top", rotation=0)
         left.legend(loc="upper right", fontsize=9)
-        left.text(0.97, 0.70, f"Sharpe ratio $\\varphi/\\sigma$ = {phi / sigma:.2f}\n"
-                  f"at $\\varrho$ = 2: {share_approx(2.0, phi, sigma):.3f} approximate, "
-                  f"{share_exact(2.0, phi, sigma):.3f} exact",
+        left.text(0.97, 0.70, notation.tex(f"Sharpe ratio $\\EpremLog/\\std$ = {phi / sigma:.2f}\n"
+                                           f"at $\\CRRA$ = 2: {share_approx(2.0, phi, sigma):.3f} approximate, "
+                                           f"{share_exact(2.0, phi, sigma):.3f} exact"),
                   transform=left.transAxes, ha="right", va="top", fontsize=9)
         draw_error(right, rho, exact - approx)
         right.set_ylim(low, high)
