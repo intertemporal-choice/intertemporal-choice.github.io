@@ -1,7 +1,7 @@
 (sec:qModel)=
 # The Abel-Hayashi Marginal q Model
 
-This section presents a discrete-time version of the Abel-Hayashi marginal {math}`\q` model of investment ({cite:p}`abel:q`; {cite:p}`hayashi:q`).
+This section presents a discrete-time version of the Abel-Hayashi marginal {math}`\q` model of investment {cite:p}`abel:q,hayashi:q`.
 
 The chapter's [notebook](qModel.ipynb) solves the model exactly, without the approximations used below, draws the chapter's figures, and redraws them with sliders; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=qModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/investment/qModel/qModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/investment/qModel/qModel.ipynb).
 
