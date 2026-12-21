@@ -532,43 +532,30 @@ Investment follows {math}`\q_{t+1} = \vk_{t+1}/\kPriceAfterITC_{t+1}`, since {ma
 
 So the path of {math}`\iota` is: At {math}`t`, a discrete drop below zero; between {math}`t` and {math}`t+n-2`, a falling path, as the firm postpones investment; at {math}`t+n-1`, an upward jump; and after that, a path that asymptotes downward toward the steady state level of investment, at a capital stock larger than before. This postponement is the central result of {cite:t}`abelTempTax`, and it is why an anticipated or temporary tax incentive changes the timing of investment so strongly {cite:p}`auerbachHinesITC,hsITC`.
 
-A future cut in the corporate tax rate is different. It raises the after-tax return to capital without changing its price, so it works like a future increase in productivity: {math}`\vk`, {math}`\q` and {math}`\iota` all jump up at {math}`t`, and {math}`\iota` rises until {math}`t+n-1`, {math}`\vk` and {math}`\q` until {math}`t+n`.
-
-The steady-state effects on {math}`\vk` are of course determined by the same considerations as apply to the unanticipated tax cut, so they depend on whether the tax change is a drop in {math}`\taxRte` or an increase in {math}`\itc`.
-
 (AnnouncedChanges)=
 ### Announced Changes, Solved Exactly
 
-The arguments above say which way things move. The chapter's notebook solves the model exactly, so it can also say by how much, and in which period. Here are its results for three changes announced, unexpectedly, at date 0 and taking effect at date 5. In the first, productivity rises by 10 percent. In the second, the corporate tax rate falls from 30 to 20 percent. In the third, an investment tax credit of 10 percent lowers the price of capital paid for from date 5 on, which is the price of the investment made from date 4 on. The calibration is the notebook's: a capital share of 0.3, an interest rate of 4 percent, depreciation of 10 percent and an adjustment cost {math}`\omega = 2`, a period being a year, and a price of capital {math}`\kPrice = 1.2`.
+The arguments above say which way things move. The chapter's notebook solves the model exactly, so it can also say by how much, and in which period. Here are its results for two changes announced, unexpectedly, at date 0 and taking effect at date 5. In the first, productivity rises by 10 percent. In the second, an investment tax credit of 10 percent lowers the price of capital paid for from date 5 on, which is the price of the investment made from date 4 on. The calibration is the notebook's: a capital share of 0.3, an interest rate of 4 percent, depreciation of 10 percent and an adjustment cost {math}`\omega = 2`, a period being a year, and a price of capital {math}`\kPrice = 1.2`.
 
-The table gives the net investment rate, in percent, period by period. {numref}`fig:FutureProductivityIncrease`, {numref}`fig:FutureCorporateTaxReduction` and {numref}`fig:FutureITCIncrease` show the paths of all the variables.
+The table gives the net investment rate, in percent, period by period. {numref}`fig:FutureProductivityIncrease` and {numref}`fig:FutureITCIncrease` show the paths of all the variables.
 
-| announced at 0, in effect from 5 | productivity up 10 percent | corporate tax from 30 to 20 percent | investment tax credit of 10 percent |
-| --- | --- | --- | --- |
-| {math}`\iota_{0}` | 0.99 | 1.41 | −0.72 |
-| {math}`\iota_{1}` | 1.07 | 1.52 | −0.79 |
-| {math}`\iota_{2}` | 1.20 | 1.71 | −0.90 |
-| {math}`\iota_{3}` | 1.40 | 1.98 | −1.06 |
-| {math}`\iota_{4}` | 1.66 | 2.34 | 3.52 |
-| {math}`\iota_{5}` | 1.35 | 1.90 | 2.84 |
-| {math}`\iota_{6}` | 1.10 | 1.54 | 2.30 |
+| announced at 0, in effect from 5 | productivity up 10 percent | investment tax credit of 10 percent |
+| --- | --- | --- |
+| {math}`\iota_{0}` | 0.99 | −0.72 |
+| {math}`\iota_{1}` | 1.07 | −0.79 |
+| {math}`\iota_{2}` | 1.20 | −0.90 |
+| {math}`\iota_{3}` | 1.40 | −1.06 |
+| {math}`\iota_{4}` | 1.66 | 3.52 |
+| {math}`\iota_{5}` | 1.35 | 2.84 |
+| {math}`\iota_{6}` | 1.10 | 2.30 |
 
-**A rise in productivity, or a cut in the corporate tax.** Both raise the after-tax return to capital from date 5 on without changing what capital costs, so the value of installed capital rises as soon as the change is announced. {math}`\vk` jumps up at date 0, by 1.9 percent with the rise in productivity and by 2.7 percent with the tax cut. Since the price of capital has not changed, {math}`\q` jumps with it. Investment rises above replacement at once, and keeps rising until date 4. The investment made at date 4 becomes capital at date 5, the first to earn the higher return, so it is the largest. The firm still starts at date 0, because convex costs of adjustment make several moderate steps cheaper than one large one. {math}`\vk` and {math}`\q` keep rising as the higher returns draw nearer, peak at date 5, and then fall back toward the price of capital as the new capital accumulates and its marginal product declines. Capital converges to a steady state 14.6 percent above the old one with the rise in productivity, and 21.0 percent above it with the tax cut.
+**A rise in productivity.** It raises the after-tax return to capital from date 5 on without changing what capital costs, so the value of installed capital rises as soon as the change is announced. {math}`\vk` jumps up at date 0, by 1.9 percent. Since the price of capital has not changed, {math}`\q` jumps with it. Investment rises above replacement at once, and keeps rising until date 4. The investment made at date 4 becomes capital at date 5, the first to earn the higher return, so it is the largest. The firm still starts at date 0, because convex costs of adjustment make several moderate steps cheaper than one large one. {math}`\vk` and {math}`\q` keep rising as the higher returns draw nearer, peak at date 5, and then fall back toward the price of capital as the new capital accumulates and its marginal product declines. Capital converges to a steady state 14.6 percent above the old one.
 
 :::{figure} figures/FutureProductivityIncrease.png
 :name: fig:FutureProductivityIncrease
 :class: note-under
 
 Increase in productivity of 10 percent, announced at 0 to take effect at 5
-
-Note: Drawn as in {numref}`fig:ProductivityIncrease`. [[live version]](#qModel-FigureNotebook)
-:::
-
-:::{figure} figures/FutureCorporateTaxReduction.png
-:name: fig:FutureCorporateTaxReduction
-:class: note-under
-
-Corporate tax reduction from 30 to 20 percent, announced at 0 to take effect at 5
 
 Note: Drawn as in {numref}`fig:ProductivityIncrease`. [[live version]](#qModel-FigureNotebook)
 :::
@@ -590,6 +577,30 @@ The same logic is why lawmakers often make an investment incentive apply from a 
 
 **How far ahead a rise in productivity is announced.** The more notice, the smaller the jump at the announcement: {math}`\q` jumps to 1.019 when the rise is five periods away, 1.006 when it is ten away, and 1.0005 when it is twenty away. The last few periods before the rise depend on the notice too, but less and less as it lengthens. With five periods' notice, they start from the old steady state. With twenty, the firm has been adding capital for fifteen periods already: five periods before the rise, its capital is 2.2 percent above the old steady state and {math}`\q` is 1.009, and it reaches the new saddle path with capital 7.3 percent above the old steady state, against 6.5 percent with five periods' notice. With twenty periods' notice or more, the last stretch is the same whatever the notice. The reason is in the old equations of motion, which govern until the rise: a path that starts just above the old steady state stays near it for a long time and then leaves it along the one path that leads away from the steady state, as the saddle path is the one that leads into it. The longer the notice, the closer to the old steady state the economy starts, and the more exactly it follows that path to the new saddle path. The notebook's sliders move the notice out to 30 periods.
 
+(Temporary-Rate-Rise)=
+### A Temporary Rise in the Interest Rate
+
+So far the interest rate has been constant. Now let it vary: {math}`\rfree_{t}` is the rate between {math}`t` and {math}`t+1`, and {math}`\DiscFac_{t} = 1/(1+\rfree_{t})` discounts from {math}`t+1` to {math}`t`. The firm has long been in its steady state, with the rate at {math}`\rfree_{\text{L}}`. At date 0 the central bank unexpectedly raises the rate to {math}`\rfree_{\text{H}}`, and announces, believably, that from date {math}`T` on it will be back at {math}`\rfree_{\text{L}}` for good.
+
+The interest rate does not enter the first order condition {eq}`eq:qMod-iFOC`: a unit of investment made at {math}`t` is paid for at {math}`t+1` and adds a unit of capital then, worth {math}`\vk_{t+1}`, so {math}`\DiscFac_{t}` multiplies both sides and cancels. The line where capital is constant stays at {math}`\q = 1`. The rate does enter {eq}`eq:dq`: near the steady state, where {math}`\jFunc^{k}_{t} \approx 0`, the locus where {math}`\q` is constant is {math}`\q = \taxFree\fFunc^{k}(k)/((\rfree+\deprRte)\kPriceAfterITC)`, which a higher rate lowers. Were the rise permanent, capital would have to earn the higher user cost {math}`\rfree_{\text{H}}+\deprRte`, so the firm would want less of it: {math}`\q` would fall at date 0 onto the new saddle path, and the firm would run its capital down to a new, lower steady state.
+
+A temporary rise adds the logic of a [future change](#Future-Shock-To-Productivity). From {math}`T` on, the old equations of motion govern, and under them the only path to the old steady state is the old saddle path, so the economy must be on it at {math}`T`. And {math}`\q` cannot jump at {math}`T`, because the date is known in advance: a jump that everyone expects in the share price would be a sure gain or loss to its holders. So {math}`\q` jumps once, at date 0, to the one value from which the equations of motion with {math}`\rfree_{\text{H}}` carry the economy onto the old saddle path exactly at {math}`T`. While {math}`\q < 1` the firm invests less than depreciation, and capital falls. But where capital is below its steady state the old saddle path is above {math}`\q = 1`, so {math}`\q` must rise above one by {math}`T`, and the firm starts to rebuild its capital before the rate comes down.
+
+{numref}`fig:TemporaryRateRise` shows a rise from 4 to 6 percent that lasts two periods, {math}`T = 2`. At date 0, {math}`\q` falls to 0.971 and the net investment rate to −0.67 percent, so that capital at date 1 is 0.7 percent below its steady state. Investment at date 1 is already above replacement, by 0.12 percent. It is paid for at date 2 and becomes capital then, so the high rate between dates 1 and 2 discounts its cost and its value alike; what decides it is that capital will be scarce at date 2. {math}`\q` reaches 1.002 at {math}`T`, without a jump, and then declines to one along the old saddle path.
+
+:::{figure} figures/TemporaryRateRise.png
+:name: fig:TemporaryRateRise
+:class: note-under
+
+Interest rate rise from 4 to 6 percent for two periods, unexpected
+
+Note: Drawn as in {numref}`fig:ProductivityIncrease`, except that the phase diagram has the locus where {math}`\vk` is constant at each rate, gray at the high one, and the saddle path at 4 percent, on which the economy must be at {math}`T = 2`; by period, the periods with the high rate are shaded. [[live version]](#qModel-FigureNotebook)
+:::
+
+The longer the rise, the larger the response. With {math}`T = 5`, {math}`\q` falls to 0.948 at date 0 and capital to 96.3 percent of its steady state; as {math}`T` grows, the path approaches that of a permanent rise, in which {math}`\q` falls to 0.929 and capital ends 15.1 percent lower. A rise that lasts one period lowers {math}`\q` but leaves investment unchanged, since the only investment it could touch, made at date 0, is paid for and earns its return after the rate has fallen. Costs of adjustment make investment look through a short rise. With {math}`\omega = 2`, the net investment rate falls at date 0 by 0.67 percentage points, less than a quarter of its fall under a permanent rise, 2.92; with {math}`\omega = 8`, by 0.19, a seventh of 1.36. What moves investment is the expected path of the interest rate, not its current level: a central bank that wants to slow investment by raising rates must persuade firms that the rates will stay high.
+
+The share price {math}`\vk` falls at date 0 and then rises predictably, yet no one can profit from seeing the rise coming. By the arbitrage equation {eq}`eq:Edl`, a shareholder earns the interest rate in every period, {math}`\rfree_{\text{H}}` and then {math}`\rfree_{\text{L}}`; while the rate is high, the rising price supplies the extra return. Only the fall at date 0, when the news arrives, could not have been predicted.
+
 (qEvidence)=
 ## What the Data Say About {math}`\q`
 
@@ -602,4 +613,4 @@ Quadratic costs of adjustment make net investment move smoothly, in proportion t
 
 ## With Sliders
 
-The chapter's [notebook](qModel.ipynb) redraws the phase diagram as the cost of adjustment, the interest rate and the depreciation rate change, and each experiment with sliders for its size, the number of periods between its announcement and its effect, and the cost of adjustment; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=qModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/investment/qModel/qModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/investment/qModel/qModel.ipynb).
+The chapter's [notebook](qModel.ipynb) redraws the phase diagram as the cost of adjustment, the interest rate and the depreciation rate change; the rise in productivity and the investment tax credit, with sliders for the size of each, the number of periods between its announcement and its effect, and the cost of adjustment; and the temporary rise in the interest rate, with sliders for how high and how long, and the cost of adjustment; run it in your browser with nothing to install, in [JupyterLite](https://intertemporal-choice.github.io/lite/notebooks/index.html?path=qModel.ipynb), or open it in [Colab](https://colab.research.google.com/github/intertemporal-choice/intertemporal-choice.github.io/blob/main/content/investment/qModel/qModel.ipynb) or [Binder](https://mybinder.org/v2/gh/intertemporal-choice/intertemporal-choice.github.io/main?labpath=content/investment/qModel/qModel.ipynb).
