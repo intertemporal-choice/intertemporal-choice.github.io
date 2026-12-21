@@ -87,9 +87,24 @@ def expand(tex: str, macros: dict[str, str] = MACROS, _depth: int = 0) -> str:
     return "".join(out)
 
 
+# What matplotlib's mathtext cannot parse, rewritten to what it prints the same way (2026-12-21): a \\text inside a
+# \\text (the registry's \\APRte is \\text{\\thorn}, and \\thorn is itself \\text{þ}), which mathtext refuses and which
+# draws as the inner \\text does; and the italic capital Greek letters \\varXi and the like, which LaTeX and KaTeX
+# know and mathtext does not, drawn as \\mathit{\\Xi}.
+NESTED_TEXT = re.compile(r"\\text\{\\text\{([^{}]*)\}\}")
+VAR_GREEK = re.compile(r"\\var(Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?![A-Za-z])")
+
+
+def for_matplotlib(tex: str) -> str:
+    """tex, with what mathtext cannot parse rewritten to what prints the same."""
+    while NESTED_TEXT.search(tex):
+        tex = NESTED_TEXT.sub(r"\\text{\1}", tex)
+    return VAR_GREEK.sub(r"\\mathit{\\\1}", tex)
+
+
 def tex(text: str) -> str:
     """A label written with the book's macros, as matplotlib can print it: tex(r"$\\kNrm$") is "$k$"."""
-    return expand(text)
+    return for_matplotlib(expand(text))
 
 
 def self_test() -> list[str]:
@@ -120,6 +135,10 @@ def self_test() -> list[str]:
         failures.append("notation: a macro defined by itself was not refused")
     except ValueError:
         pass
+    for given, want in [(r"\text{\text{þ}}", r"\text{þ}"), (r"\ell\varXi k", r"\ell\mathit{\Xi} k"),
+                        (r"\varXiFoo", r"\varXiFoo")]:
+        if for_matplotlib(given) != want:
+            failures.append(f"notation: for_matplotlib({given!r}) gave {for_matplotlib(given)!r}, not {want!r}")
     if "\\CRRA" not in MACROS or tex(r"$\kNrm$") != "$k$":
         failures.append("notation: the book's definitions are missing, or \\kNrm does not print k")
     return failures
