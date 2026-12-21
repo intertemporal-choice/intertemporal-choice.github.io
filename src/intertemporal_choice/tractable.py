@@ -19,12 +19,12 @@ import itertools
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 M_TARG = r"\hat{m}"
-M_LABEL = r"$m^{\mathrm{e}}_{t}$"
-C_LABEL = r"$c^{\mathrm{e}}_{t}$"
-THORN_LABEL = r"$\varrho^{-1}(\mathsf{r}-\vartheta) \approx \mathrm{þ}$"
+M_LABEL = notation.tex(r"$\mNrm^{\EmpLbl}_{t}$")
+C_LABEL = notation.tex(r"$\cNrm^{\EmpLbl}_{t}$")
+THORN_LABEL = notation.tex(r"$\CRRA^{-1}(\rfree-\discRte) \approx \mathrm{þ}$")
 UNLINED = dict(facecolor="white", edgecolor="none", pad=1)  # hides the line behind a label
 
 # The sliders: name -> (first value, lowest, highest, step, label, readout format). The first values are the chapter's
@@ -69,11 +69,11 @@ def draw_phase_diagram(ax, m_targ, c_targ, c, c_locus, m_locus):
     ax.plot(m, c(m), color="black", linewidth=1.2, linestyle="--")
 
     m_label = 1.25 * m_targ
-    ax.text(m_label, c_locus(m_label), r"$\Delta c^{\mathrm{e}}_{t+1} = 0$ →  ", ha="right", va="center")
+    ax.text(m_label, c_locus(m_label), notation.tex(r"$\Delta \cNrm^{\EmpLbl}_{t+1} = 0$ →  "), ha="right", va="center")
     m_label = m_targ / 3
-    ax.text(m_label, m_locus(m_label), r"$\Delta m^{\mathrm{e}}_{t+1} = 0$ ↘", ha="right", va="bottom")
+    ax.text(m_label, m_locus(m_label), notation.tex(r"$\Delta \mNrm^{\EmpLbl}_{t+1} = 0$ ↘"), ha="right", va="bottom")
     m_label = m_targ / 2
-    ax.text(m_label, c(m_label), r"$c^{\mathrm{e}}(m)$ = Stable Arm →  ", ha="right", va="center")
+    ax.text(m_label, c(m_label), notation.tex(r"$\cNrm^{\EmpLbl}(\mNrm)$ = Stable Arm →  "), ha="right", va="center")
     ax.text(m_targ, c_targ, "SS ↘ ", ha="right", va="bottom")
 
     arrow = _arrow(1.2)
@@ -117,9 +117,9 @@ def draw_phase_sliders(ax, s, limits, approx):
     ax.set_xlabel(M_LABEL, loc="right")
     ax.set_ylabel(C_LABEL, loc="top", rotation=0)
     key = [
-        (Line2D([], [], color="C1", linewidth=1.4), r"$\Delta c^{\mathrm{e}}_{t+1} = 0$"),
-        (Line2D([], [], color="C0", linewidth=1.4), r"$\Delta m^{\mathrm{e}}_{t+1} = 0$"),
-        (Line2D([], [], color="black", linewidth=1.4, linestyle="--"), r"stable arm $c^{\mathrm{e}}(m)$"),
+        (Line2D([], [], color="C1", linewidth=1.4), notation.tex(r"$\Delta \cNrm^{\EmpLbl}_{t+1} = 0$")),
+        (Line2D([], [], color="C0", linewidth=1.4), notation.tex(r"$\Delta \mNrm^{\EmpLbl}_{t+1} = 0$")),
+        (Line2D([], [], color="black", linewidth=1.4, linestyle="--"), notation.tex(r"stable arm $\cNrm^{\EmpLbl}(\mNrm)$")),
         (Line2D([], [], marker="o", color="black", linestyle="none", markersize=5), f"target ${M_TARG}$ = {s.m_targ:.2f}"),
         (Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor="black", linestyle="none", markersize=6),
          f"log-utility approximation = {approx:.2f}, derived for ϱ = 1"),
@@ -152,13 +152,13 @@ def draw_consumption_function(ax, m_targ, c, c_perfect_foresight):
     top = c(m_max)
     ax.text(0.8 * top, 0.8 * top, "  ← 45 Degree Line", ha="left", va="center")
     m_label = m_targ / 3
-    label = r"  ← Consumption Function $\mathrm{c}(m^{\mathrm{e}}_{t})$"
+    label = notation.tex(r"  ← Consumption Function $\cFunc(\mNrm^{\EmpLbl}_{t})$")
     ax.text(m_label, c(m_label), label, ha="left", va="center")
     m_label = 0.85 * m_max
     ax.text(
         m_label,
         c_perfect_foresight(m_label),
-        r"Perf Foresight $\overline{\mathrm{c}}(m^{\mathrm{e}}_{t})$ →  ",
+        notation.tex(r"Perf Foresight $\cFuncAbove(\mNrm^{\EmpLbl}_{t})$ →  "),
         ha="right",
         va="bottom",
     )
@@ -186,7 +186,7 @@ def draw_growth(ax, m_targ, growth, gamma, thorn):
     ax.text(
         m_label + 0.25,
         growth(m_label),
-        r"← $\Delta\,\log\,\boldsymbol{c}^{\mathrm{e}}_{t+1} \approx \mathrm{þ} + \mho(1+\mathfrak{p}\nabla_{t+1})\nabla_{t+1}$",
+        notation.tex(r"← $\Delta\,\log\,\cLvl^{\EmpLbl}_{t+1} \approx \mathrm{þ} + \urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}$"),
         ha="left",
         va="center",
         bbox=UNLINED,
@@ -201,7 +201,7 @@ def draw_growth(ax, m_targ, growth, gamma, thorn):
     ax.text(
         m_label - 0.25,
         (growth(m_label) + thorn) / 2,
-        r"Precautionary Increment: $\mho(1+\mathfrak{p}\nabla_{t+1})\nabla_{t+1}$",
+        notation.tex(r"Precautionary Increment: $\urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}$"),
         ha="right",
         va="center",
         bbox=UNLINED,
@@ -210,7 +210,7 @@ def draw_growth(ax, m_targ, growth, gamma, thorn):
     ax.set_xlim(0, 2.5 * m_targ)
     ax.set_ylim(y_min, y_max)
     ax.set_xticks([m_targ], [rf"${M_TARG}$"])
-    ax.set_yticks([gamma, thorn], [r"$\mathring{\mathrm{g}}$", THORN_LABEL])
+    ax.set_yticks([gamma, thorn], [notation.tex(r"$\WGroRtehFix$"), THORN_LABEL])
     _growth_axes(ax)
 
 
@@ -233,12 +233,12 @@ def draw_growth_higher_r(ax, m_old, m_new, growth_old, growth_new, gamma, thorn_
     ax.annotate("", xy=(m_arrow, growth_new(m_arrow)), xytext=(m_arrow, growth_old(m_arrow)), arrowprops=arrow)
 
     m_label = 5 * m_old / 6
-    ax.text(m_label, growth_old(m_label), r"$\Delta\,\log\,\boldsymbol{c}^{\mathrm{e}}_{t+1}$ →  ", ha="right", va="bottom")
+    ax.text(m_label, growth_old(m_label), notation.tex(r"$\Delta\,\log\,\cLvl^{\EmpLbl}_{t+1}$ →  "), ha="right", va="bottom")
     m_label = 13 * m_old / 8
     ax.text(
         m_label,
         growth_new(m_label),
-        r"  ← $\Delta\,\log\,\grave{\boldsymbol{c}}^{\mathrm{e}}_{t+1}$",
+        notation.tex(r"  ← $\Delta\,\log\,\grave{\cLvl}^{\EmpLbl}_{t+1}$"),
         ha="left",
         va="bottom",
     )
@@ -249,8 +249,8 @@ def draw_growth_higher_r(ax, m_old, m_new, growth_old, growth_new, gamma, thorn_
     ax.set_yticks(
         [gamma, thorn_new, thorn_old],
         [
-            r"$\mathring{\mathrm{g}}$",
-            r"$\varrho^{-1}(\grave{\mathsf{r}}-\vartheta) \approx \grave{\mathrm{þ}}$",
+            notation.tex(r"$\WGroRtehFix$"),
+            notation.tex(r"$\CRRA^{-1}(\grave{\rfree}-\discRte) \approx \grave{\mathrm{þ}}$"),
             THORN_LABEL,
         ],
     )
@@ -280,7 +280,7 @@ def draw_growth_higher_p_unemp(ax, m_old, m_new, growth_old, growth_new, gamma_o
     ax.text(
         m_label,
         growth_new(m_label),
-        r"$\Delta\,\log\,\grave{\boldsymbol{c}}^{\mathrm{e}}_{t+1}$ →  ",
+        notation.tex(r"$\Delta\,\log\,\grave{\cLvl}^{\EmpLbl}_{t+1}$ →  "),
         ha="right",
         va="top",
     )
@@ -290,7 +290,7 @@ def draw_growth_higher_p_unemp(ax, m_old, m_new, growth_old, growth_new, gamma_o
     ax.set_xticks([m_old, m_new], [rf"${M_TARG}$", rf"$\grave{{{M_TARG}}}$"])
     ax.set_yticks(
         [gamma_new, gamma_old, thorn],
-        [r"New $\mathring{\mathrm{g}}$", r"Old $\mathring{\mathrm{g}}$", THORN_LABEL],
+        [notation.tex(r"New $\WGroRtehFix$"), notation.tex(r"Old $\WGroRtehFix$"), THORN_LABEL],
     )
     _growth_axes(ax)
 
@@ -306,8 +306,8 @@ def draw_new_target(ax, old, new, c_old, c_new, m_locus, m_path, c_path):
 
     ax.text(m_old, 1.02 * c_old_targ, "Orig Target ↘", ha="right", va="bottom")
     ax.text(m_new, 0.98 * c_new_targ, " ↖ New Target", ha="left", va="top")
-    ax.text(0.45 * m_old, 0.67 * c_old_targ, r"Orig $\mathrm{c}(m^{\mathrm{e}}_{t})$ →  ", ha="right", va="center")
-    ax.text(0.9 * m_old, c_new(0.9 * m_old), r"  ← New $\mathrm{c}(m^{\mathrm{e}}_{t})$", ha="left", va="top")
+    ax.text(0.45 * m_old, 0.67 * c_old_targ, notation.tex(r"Orig $\cFunc(\mNrm^{\EmpLbl}_{t})$ →  "), ha="right", va="center")
+    ax.text(0.9 * m_old, c_new(0.9 * m_old), notation.tex(r"  ← New $\cFunc(\mNrm^{\EmpLbl}_{t})$"), ha="left", va="top")
 
     ax.spines["left"].set_position(("data", 0))
     ax.set_xlim(-1, m_new + 2)
