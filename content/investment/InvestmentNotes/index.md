@@ -23,25 +23,25 @@ The chapter's [notebook](InvestmentNotes.ipynb) draws its figures from the natio
 
 ## The Samuelson Multiplier-Accelerator Model
 
-The acceleration principle of {cite:t}`clarkAccelerator` says that investment depends on the *change* in demand: a firm that needs {math}`v` units of capital to produce a unit of output must invest {math}`v` units when its sales rise by one. {cite:t}`samuelsonI` combined it with the Keynesian consumption function. Output is the sum of government spending, consumption and investment; consumption depends on last period's income; and investment is induced by the change in consumption:
+The acceleration principle of {cite:t}`clarkAccelerator` says that investment depends on the *change* in demand: a firm that needs {math}`\accel` units of capital to produce a unit of output must invest {math}`\accel` units when its sales rise by one. {cite:t}`samuelsonI` combined it with the Keynesian consumption function. Output is the sum of government spending, consumption and investment; consumption depends on last period's income; and investment is induced by the change in consumption:
 
 ```{math}
 \begin{aligned}
 \YNrm_{t} &= G_{t} + C_{t} + I_{t} \\
 C_{t} &= \MPC \YNrm_{t-1} \\
-I_{t} &= v (C_{t}-C_{t-1})
+I_{t} &= \accel (C_{t}-C_{t-1})
 \end{aligned}
 ```
 
-where {math}`\MPC` is the marginal propensity to consume and {math}`v` is the accelerator. With government spending constant at {math}`G`, substituting gives a second-order difference equation for output,
+where {math}`\MPC` is the marginal propensity to consume and {math}`\accel` is the accelerator. With government spending constant at {math}`G`, substituting gives a second-order difference equation for output,
 
 ```{math}
 :label: eq:samuelsonI
 
-\YNrm_{t} = G + \MPC(1+v)\YNrm_{t-1} - \MPC v \YNrm_{t-2},
+\YNrm_{t} = G + \MPC(1+\accel)\YNrm_{t-1} - \MPC \accel \YNrm_{t-2},
 ```
 
-whose steady state is the Keynesian multiplier's {math}`G/(1-\MPC)`. The model was famous for its dynamics, which depend only on {math}`\MPC` and {math}`v`. Output cycles when the roots of {math}`x^{2}-\MPC(1+v)x+\MPC v=0` are complex, which happens when {math}`\MPC(1+v)^{2} < 4v`, and it converges when {math}`\MPC v < 1`. So output can converge smoothly, converge in damped cycles, cycle with growing amplitude, or explode ({numref}`fig:MultiplierAccelerator`). In the cyclical case, the amplitude of the cycles changes each period by the factor {math}`\sqrt{\MPC v}`, the modulus of the roots.
+whose steady state is the Keynesian multiplier's {math}`G/(1-\MPC)`. The model was famous for its dynamics, which depend only on {math}`\MPC` and {math}`\accel`. Output cycles when the roots of {math}`x^{2}-\MPC(1+\accel)x+\MPC \accel=0` are complex, which happens when {math}`\MPC(1+\accel)^{2} < 4\accel`, and it converges when {math}`\MPC \accel < 1`. So output can converge smoothly, converge in damped cycles, cycle with growing amplitude, or explode ({numref}`fig:MultiplierAccelerator`). In the cyclical case, the amplitude of the cycles changes each period by the factor {math}`\sqrt{\MPC \accel}`, the modulus of the roots.
 
 :::{margin}
 (InvestmentNotes-FigureNotebook)=
