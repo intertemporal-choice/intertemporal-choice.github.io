@@ -9,7 +9,7 @@ Consider a firm characterized by the following:
 | {math}`\fFunc(\kap)` | The firm's total output depends only on {math}`k` |
 | {math}`\inv_{t}` | Investment in period {math}`t` |
 | {math}`\jFunc(i,k)` | Adjustment costs associated with investment {math}`\inv` given capital {math}`k` |
-| {math}`\invSpendNet_{t} = \inv_{t}+\jFunc_{t}` | Expenditures (purchases plus adjustment costs) on investment |
+| {math}`\invSpendNet_{t} = \inv_{t}+\jNrm_{t}` | Expenditures (purchases plus adjustment costs) on investment |
 | {math}`\DiscFac=1/\Rfree` | Discount factor for future profits (inverse of interest factor) |
 
 Taxes are left out here to keep the algebra transparent; the [{math}`\qMrg` model](#sec:qModel) section works through the same problem with corporate taxes and an investment tax credit.
@@ -18,7 +18,7 @@ Suppose that the firm's goal is to pick the sequence {math}`\inv_{t}` that solve
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jFunc_{t+n}\right)
+  \eFunc(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jNrm_{t+n}\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -42,8 +42,8 @@ The firm's Bellman equation can be written:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc_{t}(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jFunc_{t+n}\right)
-  \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \left[\max_{\{i\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\inv_{t+1+n}-\jFunc_{t+1+n}\right)\right]
+  \eFunc_{t}(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jNrm_{t+n}\right)
+  \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \left[\max_{\{i\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\inv_{t+1+n}-\jNrm_{t+1+n}\right)\right]
 \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \eFunc_{t+1}\left((\kap_{t}+\inv_{t})\DeprFac\right)
 \end{aligned}\end{gathered}
 ```
@@ -91,7 +91,7 @@ which is the Euler equation for investment.
 
 ## Steady State
 
-Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\jFunc_{t}=\jFunc_{t+1}=\jFunc^{\inv}_{t}=\jFunc^{\inv}_{t+1}=\jFunc^{\kap}_{t}=\jFunc^{\kap}_{t+1}=0`.
+Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\jNrm_{t}=\jNrm_{t+1}=\jFunc^{\inv}_{t}=\jFunc^{\inv}_{t+1}=\jFunc^{\kap}_{t}=\jFunc^{\kap}_{t+1}=0`.
 
 If {math}`\jFunc^{\inv}_{t} = \jFunc^{\inv}_{t+1} = \jFunc^{\kap}_{t+1}` then {eq}`eq:Entrep-iEuler` reduces to
 
@@ -177,7 +177,7 @@ We call the maximizer running this firm the "entrepreneur." The entrepreneur's l
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  m_{t+1} & =  f_{t+1}+\left(m_{t}-\inv_{t}-\jFunc_{t}-\cNrm_{t}\right)\Rfree.
+  m_{t+1} & =  f_{t+1}+\left(m_{t}-\inv_{t}-\jNrm_{t}-\cNrm_{t}\right)\Rfree.
 \end{aligned}\end{gathered}
 ```
 
@@ -246,7 +246,7 @@ Now note that the value function can be rewritten as
 :label: eq:vOfmtp1
 
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kap_{t},m_{t}) & =  \max_{\{\inv_{t},m_{t+1}\}}~~\uFunc((f_{t+1}-m_{t+1})/\Rfree+m_{t}-\inv_{t}-\jFunc_{t}) +\DiscFac \vFunc_{t+1}(\kap_{t+1},m_{t+1})
+  \vFunc_{t}(\kap_{t},m_{t}) & =  \max_{\{\inv_{t},m_{t+1}\}}~~\uFunc((f_{t+1}-m_{t+1})/\Rfree+m_{t}-\inv_{t}-\jNrm_{t}) +\DiscFac \vFunc_{t+1}(\kap_{t+1},m_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -268,7 +268,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)/\Rfree-\frac{\partial \inv_{t}}{\partial \inv_{t}}-\frac{\partial \jFunc_{t}}{\partial \inv_{t}}\right)+\DiscFac\left(\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)\vFunc^{\kap}_{t+1}(\kap_{t+1},m_{t+1})
+  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)/\Rfree-\frac{\partial \inv_{t}}{\partial \inv_{t}}-\frac{\partial \jNrm_{t}}{\partial \inv_{t}}\right)+\DiscFac\left(\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)\vFunc^{\kap}_{t+1}(\kap_{t+1},m_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -298,7 +298,7 @@ This can be seen by directly taking the derivative of the RHS of {eq}`eq:vOfmtp1
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)/\Rfree-\frac{\partial \jFunc_{t}}{\partial \kap_{t}}\right)+ \DiscFac \left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right) \vNum_{t+1}^{\kap}
+  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)/\Rfree-\frac{\partial \jNrm_{t}}{\partial \kap_{t}}\right)+ \DiscFac \left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right) \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 

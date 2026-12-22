@@ -301,7 +301,7 @@ Marginal {math}`\qMrg` is the value of one more unit of capital relative to its 
 \qMrg_{t} = \frac{\vk_{t}}{\kapPriceNet_{t}} = \frac{\eFunc_{t}(\kNrm_{t})}{\kapPriceNet_{t} \kNrm_{t}} = \QAvg_{t}.
 ```
 
-Marginal {math}`\qMrg` then equals average {math}`\QAvg`, which can be measured from the stock market. The adjustment cost function used below, {math}`\jFunc = (\kNrm/2)\AdjCostPar(\iNrm/\kNrm-\deprRte)^{2}`, is homogeneous of degree one, so the condition comes down to revenue. With the production function of the figures, {math}`\fFunc(\kNrm) = \kNrm^{\kapShare}` with {math}`\kapShare < 1`, it fails: decreasing returns give the firm rents, which add to its market value without adding to the value of a marginal unit of capital, so average {math}`\QAvg` exceeds marginal {math}`\qMrg`.
+Marginal {math}`\qMrg` then equals average {math}`\QAvg`, which can be measured from the stock market. The adjustment cost function used below, {math}`\jFunc(\iNrm,\kNrm) = (\kNrm/2)\AdjCostPar(\iNrm/\kNrm-\deprRte)^{2}`, is homogeneous of degree one, so the condition comes down to revenue. With the production function of the figures, {math}`\fFunc(\kNrm) = \kNrm^{\kapShare}` with {math}`\kapShare < 1`, it fails: decreasing returns give the firm rents, which add to its market value without adding to the value of a marginal unit of capital, so average {math}`\QAvg` exceeds marginal {math}`\qMrg`.
 
 (Phase-Diagrams)=
 ## Phase Diagrams
