@@ -2,7 +2,7 @@
 # A q-Ramsey Model
 
 Consider a Ramsey economy in which the capital stock
-cannot be freely adjusted; instead, as in the {math}`\q` model of investment,
+cannot be freely adjusted; instead, as in the {math}`\qMrg` model of investment,
 capital is subject to quadratic costs of adjustment.
 
 :::{margin}
@@ -27,11 +27,11 @@ where for analytical simplicity we neglect capital depreciation (though the illu
 :label: eq:jDef
 
 \begin{gathered}\begin{aligned}
-  \jFunc(\inv,\kap) & =  (\kap/2)(\inv/\kap)^{2}\adjPar
+  \jFunc(\inv,\kap) & =  (\kap/2)(\inv/\kap)^{2}\AdjCostPar
 \end{aligned}\end{gathered}
 ```
 
-for some constant {math}`\adjPar`, so that the cost of adjustment incurred in period {math}`t`
+for some constant {math}`\AdjCostPar`, so that the cost of adjustment incurred in period {math}`t`
 is given by
 
 ```{math}
@@ -108,7 +108,7 @@ Substituting period {math}`t+1`'s version of {eq}`eq:genEnv` into {eq}`eq:genFOC
 A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\jFunc^{i}_{t}` is the derivative of the adjustment cost {math}`\jFunc` with respect to investment at date {math}`t`'s values, and {math}`\jFunc^{\kap}_{t+1}` its derivative with respect to capital at date {math}`t+1`'s.
 :::
 This economy reduces to a standard Ramsey model when the cost of
-adjustment parameter is set to {math}`\adjPar=0`, because all the {math}`\adj`
+adjustment parameter is set to {math}`\AdjCostPar=0`, because all the {math}`\jFunc`
 terms disappear so that the interest factor becomes the usual
 {math}`\Rfree_{t+1}=\digamma^{\prime}(\kap_{t+1}) = 1 +
 \fFunc^{\prime}(\kap_{t+1})`. The presence of adjustment costs does
@@ -116,7 +116,7 @@ not change the steady state of the model (because in steady state,
 adjustment costs are zero), but reduces the speed of convergence
 toward that steady state. This can be seen by considering the policy
 functions plotted in {numref}`fig:PolFuncAdjCost0VsBase`, where the
-solid lines reflect the solution to a model with {math}`\adjPar=0` (the
+solid lines reflect the solution to a model with {math}`\AdjCostPar=0` (the
 standard Ramsey model) while the dashed lines reflect a model with a
 high cost of adjustment (the '{math}`q`-Ramsey' model).
 
@@ -169,16 +169,16 @@ Higher {math}`\CRRA` (Dashed Loci) Has a Similar Effect to Adjustment Costs
 
 By comparing the policy functions, we have thus seen that either an
 intensified consumption smoothing motive (higher {math}`\CRRA`) and or a stronger investment
-smoothing motive (higher {math}`\adjPar`) have similar implications: they
+smoothing motive (higher {math}`\AdjCostPar`) have similar implications: they
 restrain sharp adjustments to consumption and investment, thus slowing
 down the speed of convergence to the steady state.
 
 We now consider the responses of the model to several shocks, starting
 from steady state. {numref}`fig:kDropCostAdj0VsBase` shows the
 economy's dynamics following the destruction of part of the capital
-stock. In the standard Ramsey {math}`\adjPar=0` model (black), this leads to
+stock. In the standard Ramsey {math}`\AdjCostPar=0` model (black), this leads to
 an increase in the marginal productivity of capital which boosts
-investment. In the {math}`\adjPar>0` model with adjustment costs (red), the
+investment. In the {math}`\AdjCostPar>0` model with adjustment costs (red), the
 level of investment actually falls. This is because costs of
 adjustment are assumed to be  relative to the size of the capital
 stock, and with a shrunken capital stock the original level of
@@ -200,7 +200,7 @@ red consumption dot is above the first black one, post-shock).
 
 Impulse response functions to 50% destruction of the capital stock
 
-{math}`\adjPar=0` (standard Ramsey) in black; {math}`\adjPar > 0` ({math}`q`-Ramsey) in red
+{math}`\AdjCostPar=0` (standard Ramsey) in black; {math}`\AdjCostPar > 0` ({math}`q`-Ramsey) in red
 :::
 
 {numref}`fig:PatRiseCostAdj0VsBase` shows the dynamics triggered by an

@@ -161,7 +161,7 @@ verification deliver much the same comparative statics.
 ## Implications
 
 Four things follow, and each of them marks a real departure from the
-[{math}`\q` model](#sec:qModel).
+[{math}`\qMrg` model](#sec:qModel).
 
 Agency costs raise the cost of external finance and reduce investment, since
 [the condition for undertaking a project with agency costs](#eq:DICM-agency) demands a strictly better project than the frictionless condition
@@ -169,7 +169,7 @@ Agency costs raise the cost of external finance and reduce investment, since
 {math}`1+\rfree < \mu < 1+\rfree+\mathcal{A}`) simply go unfunded.
 
 Output and interest rates acquire indirect effects on investment alongside the direct
-ones the {math}`\q` model already delivers. Higher output raises current profitability
+ones the {math}`\qMrg` model already delivers. Higher output raises current profitability
 and with it the internal funds {math}`W` the entrepreneur can put into the project.
 Interest rates move the face value {math}`D` and therefore the expected verification
 costs. This is the "financial accelerator" of {cite:t}`bernankeGertlerAgency` and
@@ -178,7 +178,7 @@ external finance and lowers investment, which deepens the recession. In
 {cite:t}`kiyotakiMooreCredit` the same amplification works through the value of the
 collateral that limits how much firms can borrow.
 
-Variables with no place in the {math}`\q` model begin to matter, cash flow most of all.
+Variables with no place in the {math}`\qMrg` model begin to matter, cash flow most of all.
 Firms with more of their own resources fund projects more cheaply, and a large empirical
 literature mostly finds that investment moves with cash flow. Unfortunately, the finding is
 harder to interpret than it looks, because cash flow moves with profitability, which

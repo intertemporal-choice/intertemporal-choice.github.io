@@ -17,7 +17,7 @@ The chapter's [notebook](InvestmentNotes.ipynb) draws its figures from the natio
 - The acceleration principle of {cite:t}`clarkAccelerator`, and the Keynesian "Multiplier/Accelerator" model of investment of {cite:t}`samuelsonI`, Hansen and Harrod
 - The neoclassical model with no costs of adjustment: {cite:t}`jorgensonCapitalTheory` and {cite:t}`hall&jorgenson:i`
 - The {math}`q` of {cite:t}`brainardTobinPitfalls` and {cite:t}`tobinsQ`
-- Convex costs of adjustment {cite:p}`eisnerStrotz,lucasAdjustmentCosts,gouldAdjustmentCosts,treadwayInvestment`, and the {cite:t}`abel:q`-{cite:t}`hayashi:q` "marginal {math}`\q`" model
+- Convex costs of adjustment {cite:p}`eisnerStrotz,lucasAdjustmentCosts,gouldAdjustmentCosts,treadwayInvestment`, and the {cite:t}`abel:q`-{cite:t}`hayashi:q` "marginal {math}`\qMrg`" model
 - Irreversibility and nonconvex costs of adjustment {cite:p}`abel&eberly:unified,dixit&pindyck:option,caballero&engel:dynamics,cooperHaltiwangerAdjCosts`
 - Capital market imperfections {cite:p}`fhp,bernankeGertlerAgency,kiyotakiMooreCredit`
 
@@ -77,7 +77,7 @@ The [Hall-Jorgenson](#sec:HallJorgenson) section presents a stripped-down versio
 
 An important objection to this framework, however, was that it assumes that firms have the ability to instantly and costlessly move their capital stocks to the level that would be justified by the prevailing economic environment. If something happens to make the firm wish to be larger, it can, say, quadruple its capital stock overnight, paying no cost of adjustment for such a radical change.
 
-## {math}`\q` Models
+## {math}`\qMrg` Models
 
 A seminal paper by {cite:t}`tobinsQ`, building on {cite:t}`brainardTobinPitfalls`, provided the intuition for how to move forward. Tobin defined a variable
 
@@ -102,13 +102,13 @@ Tobin's {math}`Q` is now one of the basic tools of financial market analysis; it
 
 Tobin's paper inspired a large amount of empirical and theoretical work, culminating in two classic papers, by {cite:t}`abel:q` and {cite:t}`hayashi:q`, which put the theory on a rigorous mathematical basis. The canonical model that emerged from this literature is summarized in the [marginal q model](#sec:qModel) section.
 
-One unsatisfactory feature of the {math}`\q` model is that the motivations of the firm's owners are not clearly delineated: shareholders are assumed to be risk-neutral return maximizers, so the model has no real implications for the firm's dividend policy or holdings of cash. The [entrepreneur's problem](#sec:EntrepreneurPF) section takes up the alternative of a firm wholly owned by a utility-maximizing entrepreneur whose consumption is the firm's dividend payout.
+One unsatisfactory feature of the {math}`\qMrg` model is that the motivations of the firm's owners are not clearly delineated: shareholders are assumed to be risk-neutral return maximizers, so the model has no real implications for the firm's dividend policy or holdings of cash. The [entrepreneur's problem](#sec:EntrepreneurPF) section takes up the alternative of a firm wholly owned by a utility-maximizing entrepreneur whose consumption is the firm's dividend payout.
 
 ## Imperfect Capital Markets
 
-One of the foundations of the {math}`\q` model as developed by Abel and Hayashi is its reliance on an assumption that capital markets are perfect, in the sense that in these models investment is pursued right up to the point where the marginal value of an additional unit of investment has been driven down to the exact value of the riskless interest rate (after accounting appropriately for tax features, depreciation, etc), which reflects the optimal quantity of investment. The return required is the riskless one because the firm's owners are assumed to be risk neutral; with risk-averse owners it would be a risk-adjusted return, but the logic would be the same.
+One of the foundations of the {math}`\qMrg` model as developed by Abel and Hayashi is its reliance on an assumption that capital markets are perfect, in the sense that in these models investment is pursued right up to the point where the marginal value of an additional unit of investment has been driven down to the exact value of the riskless interest rate (after accounting appropriately for tax features, depreciation, etc), which reflects the optimal quantity of investment. The return required is the riskless one because the firm's owners are assumed to be risk neutral; with risk-averse owners it would be a risk-adjusted return, but the logic would be the same.
 
-The key reason that the assumption of perfect capital markets is so useful is that it implies that it is not necessary to keep track of the firm's cash management or financial activities. This is the theorem of {cite:t}`mmTheorem`: when capital markets are perfect, the value of a firm, and so its investment, does not depend on how the investment is financed (see [investment and cash flow](#sec:iAndCashFlow) for the argument in the {math}`\q` model).
+The key reason that the assumption of perfect capital markets is so useful is that it implies that it is not necessary to keep track of the firm's cash management or financial activities. This is the theorem of {cite:t}`mmTheorem`: when capital markets are perfect, the value of a firm, and so its investment, does not depend on how the investment is financed (see [investment and cash flow](#sec:iAndCashFlow) for the argument in the {math}`\qMrg` model).
 
 Useful though it may be, the assumption of perfect capital markets is clearly very far from reality. A vast literature has explored what happens when a wide variety of imperfections are introduced. The chapter [Investment and Capital Market Imperfections](#sec:DynanImperfCapMkts) summarizes one particular model of capital market imperfections that produces implications that are similar to those that emerge from many other models.
 

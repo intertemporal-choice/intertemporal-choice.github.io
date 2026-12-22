@@ -9,16 +9,16 @@ Consider a firm characterized by the following:
 | {math}`\fFunc(\kap)` | The firm's total output depends only on {math}`k` |
 | {math}`\inv_{t}` | Investment in period {math}`t` |
 | {math}`\jFunc(i,k)` | Adjustment costs associated with investment {math}`\inv` given capital {math}`k` |
-| {math}`\xpend_{t} = \inv_{t}+\adj_{t}` | Expenditures (purchases plus adjustment costs) on investment |
+| {math}`\invSpendNet_{t} = \inv_{t}+\jFunc_{t}` | Expenditures (purchases plus adjustment costs) on investment |
 | {math}`\DiscFac=1/\Rfree` | Discount factor for future profits (inverse of interest factor) |
 
-Taxes are left out here to keep the algebra transparent; the [{math}`\q` model](#sec:qModel) section works through the same problem with corporate taxes and an investment tax credit.
+Taxes are left out here to keep the algebra transparent; the [{math}`\qMrg` model](#sec:qModel) section works through the same problem with corporate taxes and an investment tax credit.
 
 Suppose that the firm's goal is to pick the sequence {math}`\inv_{t}` that solves:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFirm(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
+  \eFunc(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jFunc_{t+n}\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -32,7 +32,7 @@ subject to the transition equation for capital,
 \end{aligned}\end{gathered}
 ```
 
-where {math}`\DeprFac = (1-\deprRte)` is the amount of capital left after one period of depreciation at rate {math}`\deprRte`. {math}`\vFirm_{t}` is the value of the profit-maximizing firm: If capital markets are efficient this is the equity value that the firm would command if somebody wanted to buy it.
+where {math}`\DeprFac = (1-\deprRte)` is the amount of capital left after one period of depreciation at rate {math}`\deprRte`. {math}`\eFunc_{t}` is the value of the profit-maximizing firm: If capital markets are efficient this is the equity value that the firm would command if somebody wanted to buy it.
 
 :::{margin}
 There are some small differences between the formulation of the model here and in the [marginal q model](#sec:qModel) section. Here, investment costs are paid at the time of investment and the depreciation factor applies to {math}`(\kap_{t}+\inv_{t})` rather than just {math}`\kap_{t}`. These changes simplify the computational solution without changing any key results.
@@ -42,13 +42,13 @@ The firm's Bellman equation can be written:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFirm_{t}(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\adj_{t+n}\right)
-  \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \left[\max_{\{i\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\inv_{t+1+n}-\adj_{t+1+n}\right)\right]
-\\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \vFirm_{t+1}\left((\kap_{t}+\inv_{t})\DeprFac\right)
+  \eFunc_{t}(\kap_{t}) & =  \max_{\{\inv\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\inv_{t+n}-\jFunc_{t+n}\right)
+  \\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \left[\max_{\{i\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\inv_{t+1+n}-\jFunc_{t+1+n}\right)\right]
+\\ & =  \max_{\{\inv_{t}\}}~ f_{t}-\inv_{t}-\jFunc(\inv_{t},\kap_{t})+\DiscFac \eFunc_{t+1}\left((\kap_{t}+\inv_{t})\DeprFac\right)
 \end{aligned}\end{gathered}
 ```
 
-Define {math}`\adj_{t}^{\inv}` as the derivative of adjustment costs with respect to the level of investment.
+Define {math}`\jFunc_{t}^{\inv}` as the derivative of adjustment costs with respect to the level of investment.
 
 The first order condition for optimal investment implies:
 
@@ -56,8 +56,8 @@ The first order condition for optimal investment implies:
 :label: eq:Entrep-iFOC
 
 \begin{gathered}\begin{aligned}
-  0 & =  -1 -\jFunc^{\inv}_{t} + \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
-\\ 1+\jFunc^{\inv}_{t} & =  \DeprFac\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})
+  0 & =  -1 -\jFunc^{\inv}_{t} + \DeprFac\DiscFac \eFunc_{t+1}^{\kap}(\kap_{t+1})
+\\ 1+\jFunc^{\inv}_{t} & =  \DeprFac\DiscFac \eFunc_{t+1}^{\kap}(\kap_{t+1})
 \end{aligned}\end{gathered}
 ```
 :::{margin}
@@ -72,8 +72,8 @@ The Envelope theorem says
 :label: eq:iEnvelope
 
 \begin{gathered}\begin{aligned}
-  \vFirm_{t}^{\kap}(\kap_{t}) & =  \fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\DiscFac \vFirm_{t+1}^{\kap}(\kap_{t+1})\overbrace{\left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)}^{\DeprFac}
-\\  & =  \fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\underbrace{\DiscFac \DeprFac \vFirm_{t+1}^{\kap}(\kap_{t+1})}_{=(1+\adj_{t}^{\inv})}
+  \eFunc_{t}^{\kap}(\kap_{t}) & =  \fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\DiscFac \eFunc_{t+1}^{\kap}(\kap_{t+1})\overbrace{\left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)}^{\DeprFac}
+\\  & =  \fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\underbrace{\DiscFac \DeprFac \eFunc_{t+1}^{\kap}(\kap_{t+1})}_{=(1+\jFunc_{t}^{\inv})}
 \end{aligned}\end{gathered}
 ```
 
@@ -83,7 +83,7 @@ where the underbraced term follows from {eq}`eq:Entrep-iFOC`. So the correspondi
 :label: eq:Entrep-iEuler
 
 \begin{gathered}\begin{aligned}
- (1+\adj_{t}^{\inv})  & = \left( \fFunc^{\kap}(\kap_{t+1})+(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap})\right)\DeprFac\DiscFac
+ (1+\jFunc_{t}^{\inv})  & = \left( \fFunc^{\kap}(\kap_{t+1})+(1+\jFunc_{t+1}^{\inv}-\jFunc_{t+1}^{\kap})\right)\DeprFac\DiscFac
 \end{aligned}\end{gathered}
 ```
 
@@ -91,7 +91,7 @@ which is the Euler equation for investment.
 
 ## Steady State
 
-Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\adj_{t}=\adj_{t+1}=\jFunc^{\inv}_{t}=\jFunc^{\inv}_{t+1}=\jFunc^{\kap}_{t}=\jFunc^{\kap}_{t+1}=0`.
+Now suppose that a steady state exists in which the capital stock is at its optimal level and is not adjusting, so costs of adjustment are zero: {math}`\jFunc_{t}=\jFunc_{t+1}=\jFunc^{\inv}_{t}=\jFunc^{\inv}_{t+1}=\jFunc^{\kap}_{t}=\jFunc^{\kap}_{t+1}=0`.
 
 If {math}`\jFunc^{\inv}_{t} = \jFunc^{\inv}_{t+1} = \jFunc^{\kap}_{t+1}` then {eq}`eq:Entrep-iEuler` reduces to
 
@@ -108,20 +108,20 @@ so that the capital stock is equal to the value that causes its marginal product
 
 ## Phase Diagram Analysis
 
-Another way to analyze this problem is in terms of the marginal value of capital, {math}`\vk_{t} \equiv \vFirm_{t}^{\kap}(\kap_{t})`.
+Another way to analyze this problem is in terms of the marginal value of capital, {math}`\vk_{t} \equiv \eFunc_{t}^{\kap}(\kap_{t})`.
 
 Rewrite {eq}`eq:iEnvelope` as
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vk_{t} & =  \fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\DiscFac \DeprFac (\vk_{t}+\vk_{t+1}-\vk_{t})
-\\ & =  \fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\DiscFac \DeprFac (\vk_{t}+\Delta \vk_{t+1})
-\\ (1-\DiscFac\DeprFac) \vk_{t} & =  \fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\Delta \vk_{t+1}
-\\ \vk_{t} & =  \frac{\fFunc^{\kap}(\kap_{t}) - \adj_{t}^{\kap}+\Delta \vk_{t+1}}{(1-\DiscFac\DeprFac)}
+  \vk_{t} & =  \fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\DiscFac \DeprFac (\vk_{t}+\vk_{t+1}-\vk_{t})
+\\ & =  \fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\DiscFac \DeprFac (\vk_{t}+\Delta \vk_{t+1})
+\\ (1-\DiscFac\DeprFac) \vk_{t} & =  \fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\Delta \vk_{t+1}
+\\ \vk_{t} & =  \frac{\fFunc^{\kap}(\kap_{t}) - \jFunc_{t}^{\kap}+\Delta \vk_{t+1}}{(1-\DiscFac\DeprFac)}
 \end{aligned}\end{gathered}
 ```
 
-and the phase diagram is constructed using the {math}`\Delta \vk_{t+1} = 0` locus. In the vicinity of the steady state, we can assume {math}`\adj_{t}^{\kap} \approx 0` in which case the {math}`\Delta \vk_{t+1}=0` locus becomes
+and the phase diagram is constructed using the {math}`\Delta \vk_{t+1} = 0` locus. In the vicinity of the steady state, we can assume {math}`\jFunc_{t}^{\kap} \approx 0` in which case the {math}`\Delta \vk_{t+1}=0` locus becomes
 
 ```{math}
 :label: eq:lamNearSS
@@ -171,13 +171,13 @@ which can be substituted into {eq}`eq:lamNearSS` to obtain the steady-state valu
 
 ## The Entrepreneur's Problem
 
-We now wish to modify the problem in two ways. First, we have been assuming that the firm has only physical capital, and no financial assets. Second, we have been assuming that the manager running the firm only cares about the PDV of profits; suppose instead we want to assume that the firm is a small business run by an entrepreneur who must live off the dividends of the firm, and thus they are maximizing the discounted sum of utility from dividends {math}`\uFunc(\cNrm_t)` rather than just the level of discounted profits. (Note that we designate dividends by {math}`\cNrm_{t}`; dividends were not explicitly chosen in the {math}`\q`-model version of the problem, because the Modigliani-Miller theorem says that the firm's value is unaffected by its dividend policy).
+We now wish to modify the problem in two ways. First, we have been assuming that the firm has only physical capital, and no financial assets. Second, we have been assuming that the manager running the firm only cares about the PDV of profits; suppose instead we want to assume that the firm is a small business run by an entrepreneur who must live off the dividends of the firm, and thus they are maximizing the discounted sum of utility from dividends {math}`\uFunc(\cNrm_t)` rather than just the level of discounted profits. (Note that we designate dividends by {math}`\cNrm_{t}`; dividends were not explicitly chosen in the {math}`\qMrg`-model version of the problem, because the Modigliani-Miller theorem says that the firm's value is unaffected by its dividend policy).
 
 We call the maximizer running this firm the "entrepreneur." The entrepreneur's level of monetary assets {math}`m_{t}` evolves according to
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  m_{t+1} & =  f_{t+1}+\left(m_{t}-\inv_{t}-\adj_{t}-\cNrm_{t}\right)\Rfree.
+  m_{t+1} & =  f_{t+1}+\left(m_{t}-\inv_{t}-\jFunc_{t}-\cNrm_{t}\right)\Rfree.
 \end{aligned}\end{gathered}
 ```
 
@@ -246,7 +246,7 @@ Now note that the value function can be rewritten as
 :label: eq:vOfmtp1
 
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kap_{t},m_{t}) & =  \max_{\{\inv_{t},m_{t+1}\}}~~\uFunc((f_{t+1}-m_{t+1})/\Rfree+m_{t}-\inv_{t}-\adj_{t}) +\DiscFac \vFunc_{t+1}(\kap_{t+1},m_{t+1})
+  \vFunc_{t}(\kap_{t},m_{t}) & =  \max_{\{\inv_{t},m_{t+1}\}}~~\uFunc((f_{t+1}-m_{t+1})/\Rfree+m_{t}-\inv_{t}-\jFunc_{t}) +\DiscFac \vFunc_{t+1}(\kap_{t+1},m_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -260,7 +260,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 :label: eq:iFOCGen
 
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
+  \uP(\cNrm_{t})((1+\jFunc_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 
@@ -268,7 +268,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)/\Rfree-\frac{\partial \inv_{t}}{\partial \inv_{t}}-\frac{\partial \adj_{t}}{\partial \inv_{t}}\right)+\DiscFac\left(\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)\vFunc^{\kap}_{t+1}(\kap_{t+1},m_{t+1})
+  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)/\Rfree-\frac{\partial \inv_{t}}{\partial \inv_{t}}-\frac{\partial \jFunc_{t}}{\partial \inv_{t}}\right)+\DiscFac\left(\frac{\partial \kap_{t+1}}{\partial \inv_{t}}\right)\vFunc^{\kap}_{t+1}(\kap_{t+1},m_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -276,7 +276,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\inv_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-1-\adj_{t}^{\inv})+\DiscFac\DeprFac \vNum_{t+1}^{\kap}&=0
+  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-1-\jFunc_{t}^{\inv})+\DiscFac\DeprFac \vNum_{t+1}^{\kap}&=0
 \end{aligned}\end{gathered}
 ```
 
@@ -290,7 +290,7 @@ Now we can use the envelope theorem with respect to {math}`\kap_{t}` to show tha
 :label: eq:kEnvelopeGen
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kap} & =  \uP(\cNrm_t)(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\DiscFac \DeprFac \vNum_{t+1}^{\kap}
+  \vNum_{t}^{\kap} & =  \uP(\cNrm_t)(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\jFunc_{t}^{\kap})+\DiscFac \DeprFac \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 
@@ -298,7 +298,7 @@ This can be seen by directly taking the derivative of the RHS of {eq}`eq:vOfmtp1
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)/\Rfree-\frac{\partial \adj_{t}}{\partial \kap_{t}}\right)+ \DiscFac \left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right) \vNum_{t+1}^{\kap}
+  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kap_{t+1}}\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right)/\Rfree-\frac{\partial \jFunc_{t}}{\partial \kap_{t}}\right)+ \DiscFac \left(\frac{\partial \kap_{t+1}}{\partial \kap_{t}}\right) \vNum_{t+1}^{\kap}
 \end{aligned}\end{gathered}
 ```
 
@@ -312,7 +312,7 @@ Now we can combine {eq}`eq:iFOCGen` and {eq}`eq:kEnvelopeGen` to derive the Eule
 :label: eq:iEulerGen
 
 \begin{gathered}\begin{aligned}
-   (1+\adj_{t}^{\inv}) & = \DeprFac\DiscFac \left[ \fFunc^{\kap}(\kap_{t+1})+(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap})\right]
+   (1+\jFunc_{t}^{\inv}) & = \DeprFac\DiscFac \left[ \fFunc^{\kap}(\kap_{t+1})+(1+\jFunc_{t+1}^{\inv}-\jFunc_{t+1}^{\kap})\right]
 .
 \end{aligned}\end{gathered}
 ```
@@ -323,9 +323,9 @@ Now we can combine {eq}`eq:iFOCGen` and {eq}`eq:kEnvelopeGen` to derive the Eule
 :label: eq:vkEqup
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kap} & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kap}}^{= \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)}
-\\ & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\adj_{t}^{\kap})+\uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)
-\\ & =  \uP(\cNrm_{t})\left(1+\adj_{t}^{\inv}-\adj_{t}^{\kap}\right)
+  \vNum_{t}^{\kap} & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\jFunc_{t}^{\kap})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kap}}^{= \uP(\cNrm_{t})((1+\jFunc_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)}
+\\ & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kap}\DeprFac/\Rfree-\jFunc_{t}^{\kap})+\uP(\cNrm_{t})((1+\jFunc_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac /\Rfree)
+\\ & =  \uP(\cNrm_{t})\left(1+\jFunc_{t}^{\inv}-\jFunc_{t}^{\kap}\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -333,9 +333,9 @@ which means that we can rewrite {eq}`eq:iFOCGen` substituting the rolled-forward
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\adj_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
-\\  & =  \DeprFac\DiscFac \uP(\cNrm_{t+1})\left(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap}\right)
-\\   (1+\adj_{t}^{\inv}) & = \DeprFac\DiscFac \left[ \fFunc^{\kap}(\kap_{t+1})+(1+\adj_{t+1}^{\inv}-\adj_{t+1}^{\kap})\right]
+  \uP(\cNrm_{t})((1+\jFunc_{t}^{\inv})-\fFunc_{t+1}^{\kap}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kap}
+\\  & =  \DeprFac\DiscFac \uP(\cNrm_{t+1})\left(1+\jFunc_{t+1}^{\inv}-\jFunc_{t+1}^{\kap}\right)
+\\   (1+\jFunc_{t}^{\inv}) & = \DeprFac\DiscFac \left[ \fFunc^{\kap}(\kap_{t+1})+(1+\jFunc_{t+1}^{\inv}-\jFunc_{t+1}^{\kap})\right]
 \end{aligned}\end{gathered}
 ```
 
@@ -401,10 +401,10 @@ The cost-of-adjustment function differs slightly from the [marginal q model](#se
 where {math}`\Psi` is the firm's productivity and {math}`\labor` is the labor supplied by the entrepreneur (assumed equal to 1).
 
 :::{margin}
-The code also includes the parameters {math}`\kPriceAfterITC` and {math}`\taxFree` (respectively the investment cost after the Investment Tax Credit and the untaxed portion of earnings) in order to study the impact of tax policies. Both parameters are however assumed equal to 1 and thus the equations in the code are equivalent to the simpler ones described in this section.
+The code also includes the parameters {math}`\kapPriceNet` and {math}`\taxFree` (respectively the investment cost after the Investment Tax Credit and the untaxed portion of earnings) in order to study the impact of tax policies. Both parameters are however assumed equal to 1 and thus the equations in the code are equivalent to the simpler ones described in this section.
 :::
 
-The policy functions are obtained using the method of *reverse shooting*, which is based on recovering for a given {math}`k_{t+1}` and {math}`\vFirm_{t+1}(k_{t+1})` the values of {math}`k_t`, {math}`i_t` and {math}`\vFirm_{t}(k_{t})` consistent with the first order conditions and transition equations.
+The policy functions are obtained using the method of *reverse shooting*, which is based on recovering for a given {math}`k_{t+1}` and {math}`\eFunc_{t+1}(k_{t+1})` the values of {math}`k_t`, {math}`i_t` and {math}`\eFunc_{t}(k_{t})` consistent with the first order conditions and transition equations.
 
 The reverse-shooting equation for capital comes from a combination of the dynamic budget constraint and the Euler equation. For convenience defining
 
@@ -446,7 +446,7 @@ With the values of {math}`i_{t}` and {math}`j_{t}` obtained from these reverse-s
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFirm_{t}(k_{t})&=f_{t}-i_{t}-j_{t}+\vFirm_{t+1}(k_{t+1})/\Rfree,
+  \eFunc_{t}(k_{t})&=f_{t}-i_{t}-j_{t}+\eFunc_{t+1}(k_{t+1})/\Rfree,
 \end{aligned}\end{gathered}
 ```
 
@@ -468,7 +468,7 @@ while the steady-state value of {math}`\vk` comes from substituting {math}`\chec
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \check{\vFirm} & =  \sum_{n=0}^{\infty} (\fFunc(\check{\kap})-\check{i})\DiscFac^{n}
+  \check{\eFunc} & =  \sum_{n=0}^{\infty} (\fFunc(\check{\kap})-\check{i})\DiscFac^{n}
 \\ & =  (\Rfree/\rfree)(\fFunc(\check{\kap}) - \check{i}).
 \end{aligned}\end{gathered}
 ```
@@ -507,8 +507,8 @@ Finally since the problem is solved under perfect foresight the entrepreneur's c
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(m_t+\vFirm_{t}(k_{t})-f_t)
+    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(m_t+\eFunc_{t}(k_{t})-f_t)
 \end{aligned}\end{gathered}
 ```
 
-because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`m_{t}` and net nonmonetary financial resources {math}`\vFirm_{t}(k_{t})-f_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
+because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`m_{t}` and net nonmonetary financial resources {math}`\eFunc_{t}(k_{t})-f_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
