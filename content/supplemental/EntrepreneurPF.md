@@ -173,11 +173,11 @@ which can be substituted into {eq}`eq:lamNearSS` to obtain the steady-state valu
 
 We now wish to modify the problem in two ways. First, we have been assuming that the firm has only physical capital, and no financial assets. Second, we have been assuming that the manager running the firm only cares about the PDV of profits; suppose instead we want to assume that the firm is a small business run by an entrepreneur who must live off the dividends of the firm, and thus they are maximizing the discounted sum of utility from dividends {math}`\uFunc(\cNrm_t)` rather than just the level of discounted profits. (Note that we designate dividends by {math}`\cNrm_{t}`; dividends were not explicitly chosen in the {math}`\qMrg`-model version of the problem, because the Modigliani-Miller theorem says that the firm's value is unaffected by its dividend policy).
 
-We call the maximizer running this firm the "entrepreneur." The entrepreneur's level of monetary assets {math}`m_{t}` evolves according to
+We call the maximizer running this firm the "entrepreneur." The entrepreneur's level of monetary assets {math}`\mNrm_{t}` evolves according to
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  m_{t+1} & =  f_{t+1}+\left(m_{t}-\iNrm_{t}-\jNrm_{t}-\cNrm_{t}\right)\Rfree.
+  \mNrm_{t+1} & =  f_{t+1}+\left(\mNrm_{t}-\iNrm_{t}-\jNrm_{t}-\cNrm_{t}\right)\Rfree.
 \end{aligned}\end{gathered}
 ```
 
@@ -187,7 +187,7 @@ The entrepreneur's Bellman equation can now be written
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kNrm_{t},m_{t}) & =  \max_{\{\iNrm_{t},\cNrm_{t}\}}~~\uFunc(\cNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},m_{t+1})
+  \vFunc_{t}(\kNrm_{t},\mNrm_{t}) & =  \max_{\{\iNrm_{t},\cNrm_{t}\}}~~\uFunc(\cNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -195,13 +195,13 @@ The entrepreneur's Bellman equation can now be written
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kNrm_{t},m_{t}) & =  \max_{\{\iNrm,\cNrm\}_{t}^{\infty}} \sum_{n=0}^{\infty} \DiscFac^{n} \uFunc(\cNrm_{t+n})
+  \vFunc_{t}(\kNrm_{t},\mNrm_{t}) & =  \max_{\{\iNrm,\cNrm\}_{t}^{\infty}} \sum_{n=0}^{\infty} \DiscFac^{n} \uFunc(\cNrm_{t+n})
 \\ & =  \max_{\{\iNrm,\cNrm\}_{t}^{\infty}} \left(\uFunc(\cNrm_{t})+\DiscFac\sum_{n=0}^{\infty} \DiscFac^{n} \uFunc(\cNrm_{t+1+n})\right)
-\\ & =  \max_{\{\iNrm_{t},\cNrm_{t}\}}~~\uFunc(\cNrm_{t})+\DiscFac \vFunc_{t+1}(\kNrm_{t+1},m_{t+1}).
+\\ & =  \max_{\{\iNrm_{t},\cNrm_{t}\}}~~\uFunc(\cNrm_{t})+\DiscFac \vFunc_{t+1}(\kNrm_{t+1},\mNrm_{t+1}).
 \end{aligned}\end{gathered}
 ```
 
-Assume that {math}`\fFunc` and {math}`\jFunc` do not depend directly on {math}`m_{t}`. That is, their partial derivatives with respect to {math}`m_{t}` are zero.
+Assume that {math}`\fFunc` and {math}`\jFunc` do not depend directly on {math}`\mNrm_{t}`. That is, their partial derivatives with respect to {math}`\mNrm_{t}` are zero.
 
 ## Euler Equation for Dividends
 
@@ -213,15 +213,15 @@ FOC wrt {math}`\cNrm_{t}`:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\uP(\cNrm_{t}) & =  \Rfree\DiscFac \vNum^{m}_{t+1}
+\uP(\cNrm_{t}) & =  \Rfree\DiscFac \vNum^{\mNrm}_{t+1}
 \end{aligned}\end{gathered}
 ```
 
-Envelope wrt {math}`m_{t}`:
+Envelope wrt {math}`\mNrm_{t}`:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{m} & =  \Rfree\DiscFac \vNum_{t+1}^{m}
+  \vNum_{t}^{\mNrm} & =  \Rfree\DiscFac \vNum_{t+1}^{\mNrm}
 \end{aligned}\end{gathered}
 ```
 
@@ -229,7 +229,7 @@ and combining the FOC with the Envelope theorem we get the usual
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vNum^{m}_{t} & =  \Rfree \DiscFac \vNum^{m}_{t+1}
+  \vNum^{\mNrm}_{t} & =  \Rfree \DiscFac \vNum^{\mNrm}_{t+1}
 \\ & =  \uP(\cNrm_{t})
 \\ & =  \Rfree\DiscFac \uP(\cNrm_{t+1})
 \\ & =  \uP(\cNrm_{t+1})
@@ -246,11 +246,11 @@ Now note that the value function can be rewritten as
 :label: eq:vOfmtp1
 
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kNrm_{t},m_{t}) & =  \max_{\{\iNrm_{t},m_{t+1}\}}~~\uFunc((f_{t+1}-m_{t+1})/\Rfree+m_{t}-\iNrm_{t}-\jNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},m_{t+1})
+  \vFunc_{t}(\kNrm_{t},\mNrm_{t}) & =  \max_{\{\iNrm_{t},\mNrm_{t+1}\}}~~\uFunc((f_{t+1}-\mNrm_{t+1})/\Rfree+\mNrm_{t}-\iNrm_{t}-\jNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
 \end{aligned}\end{gathered}
 ```
 
-This holds because maximizing with respect to {math}`m_{t+1}` (subject to the accumulation equation) is equivalent to maximizing with respect to the components of {math}`m_{t+1}`.
+This holds because maximizing with respect to {math}`\mNrm_{t+1}` (subject to the accumulation equation) is equivalent to maximizing with respect to the components of {math}`\mNrm_{t+1}`.
 
 ## Investment FOC for Entrepreneur
 
@@ -268,11 +268,11 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\iNrm_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)/\Rfree-\frac{\partial \iNrm_{t}}{\partial \iNrm_{t}}-\frac{\partial \jNrm_{t}}{\partial \iNrm_{t}}\right)+\DiscFac\left(\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)\vFunc^{\kNrm}_{t+1}(\kNrm_{t+1},m_{t+1})
+  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)/\Rfree-\frac{\partial \iNrm_{t}}{\partial \iNrm_{t}}-\frac{\partial \jNrm_{t}}{\partial \iNrm_{t}}\right)+\DiscFac\left(\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)\vFunc^{\kNrm}_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
 \end{aligned}\end{gathered}
 ```
 
-(remember that {math}`m_{t+1}` is a control variable and thus its derivative with respect to investment is zero) so the FOC translates to
+(remember that {math}`\mNrm_{t+1}` is a control variable and thus its derivative with respect to investment is zero) so the FOC translates to
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -302,7 +302,7 @@ This can be seen by directly taking the derivative of the RHS of {eq}`eq:vOfmtp1
 \end{aligned}\end{gathered}
 ```
 
-and noting that the Envelope theorem tells us the derivatives with respect to the controls {math}`m_{t+1}` and {math}`\iNrm_{t}` are zero while {math}`\partial \kNrm_{t+1}/\partial \kNrm_{t} = \DeprFac`.
+and noting that the Envelope theorem tells us the derivatives with respect to the controls {math}`\mNrm_{t+1}` and {math}`\iNrm_{t}` are zero while {math}`\partial \kNrm_{t+1}/\partial \kNrm_{t} = \DeprFac`.
 
 ## Euler Equation for Investment (Entrepreneur)
 
@@ -347,7 +347,7 @@ Since behavior (for either a firm manager or a consumer) is determined by Euler 
 
 ## Impulse Responses: Monetary Shock
 
-Now consider a firm of this kind that happens to have arrived in period {math}`t` with positive monetary assets {math}`m_{t}>0` and with capital equal to the steady-state target value {math}`\kNrm_{t}=\Steady{\kNrm}`.
+Now consider a firm of this kind that happens to have arrived in period {math}`t` with positive monetary assets {math}`\mNrm_{t}>0` and with capital equal to the steady-state target value {math}`\kNrm_{t}=\Steady{\kNrm}`.
 
 Suppose that a thief steals all the firm's monetary assets.
 
@@ -357,7 +357,7 @@ The consequences for the firm are depicted in {numref}`fig:mlossIRF`.
 :name: fig:mlossIRF
 :width: 80%
 
-Impulse response to a negative shock to {math}`m_t` (monetary assets stolen).
+Impulse response to a negative shock to {math}`\mNrm_t` (monetary assets stolen).
 :::
 
 Dividends follow a random walk. Thus, there is a one-time downward adjustment to the level of dividends to reflect the stolen money. Thereafter dividends are constant, as are monetary assets (which are constant at zero forever).
@@ -507,8 +507,8 @@ Finally since the problem is solved under perfect foresight the entrepreneur's c
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(m_t+\eFunc_{t}(\kNrm_{t})-f_t)
+    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(\mNrm_t+\eFunc_{t}(\kNrm_{t})-f_t)
 \end{aligned}\end{gathered}
 ```
 
-because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`m_{t}` and net nonmonetary financial resources {math}`\eFunc_{t}(\kNrm_{t})-f_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
+because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`\mNrm_{t}` and net nonmonetary financial resources {math}`\eFunc_{t}(\kNrm_{t})-f_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
