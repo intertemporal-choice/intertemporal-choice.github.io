@@ -187,7 +187,7 @@ def draw_payg(ax, k_before, k_after, kbar, knew, steps=8, kmax=None):
     ax.annotate("45° line", (0.95 * kmax, 0.95 * kmax), xytext=(-55, 4), textcoords="offset points")
     ax.set_xlim(0, kmax)
     ax.set_ylim(0, kmax)
-    ax.set_xticks([knew, kbar], [notation.tex(r"$\GoldRule{\kNrm}$"), notation.tex(r"$\Steady{\kNrm}$")])
+    ax.set_xticks([knew, kbar], [notation.tex(r"$\Steady{\kNrm}_{\geq}$"), notation.tex(r"$\Steady{\kNrm}$")])
     ax.set_yticks([])
     ax.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
     ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
@@ -430,7 +430,7 @@ def sliders_payg(k_next, k_bar, wage, k_next_payg, k_bar_payg, k_next_payg_exact
         ticks, names = [kbar], [notation.tex(r"$\Steady{\kNrm}$")]
         if exact is not None:  # from the old steady state toward the new one, on the exact curve
             _staircase(ax, lambda x: k_next_payg_exact(x, alpha, beta, z), kbar, 8, kmax, base=kbar)
-            ticks, names = [exact] + ticks, [r"$\bar{\bar{k}}$"] + names
+            ticks, names = [exact] + ticks, [notation.tex(r"$\Steady{\kNrm}_{\geq}$")] + names
             fallen = f"capital falls {1 - exact / kbar:.0%}"
             held = ("no steady state" if shortcut is None else f"{1 - shortcut / kbar:.0%}")
             text = f"{fallen}; with R held at its old value, {held}"
