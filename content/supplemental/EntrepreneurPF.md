@@ -18,7 +18,7 @@ Suppose that the firm's goal is to pick the sequence {math}`\iNrm_{t}` that solv
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc(\kNrm_{t}) & =  \max_{\{\iNrm\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\iNrm_{t+n}-\jNrm_{t+n}\right)
+  \eFunc(\kNrm_{t}) & =  \max_{\{\iNrm\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(\fNrm_{t+n}-\iNrm_{t+n}-\jNrm_{t+n}\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -42,9 +42,9 @@ The firm's Bellman equation can be written:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc_{t}(\kNrm_{t}) & =  \max_{\{\iNrm\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+n}-\iNrm_{t+n}-\jNrm_{t+n}\right)
-  \\ & =  \max_{\{\iNrm_{t}\}}~ f_{t}-\iNrm_{t}-\jFunc(\iNrm_{t},\kNrm_{t})+\DiscFac \left[\max_{\{\iNrm\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(f_{t+1+n}-\iNrm_{t+1+n}-\jNrm_{t+1+n}\right)\right]
-\\ & =  \max_{\{\iNrm_{t}\}}~ f_{t}-\iNrm_{t}-\jFunc(\iNrm_{t},\kNrm_{t})+\DiscFac \eFunc_{t+1}\left((\kNrm_{t}+\iNrm_{t})\DeprFac\right)
+  \eFunc_{t}(\kNrm_{t}) & =  \max_{\{\iNrm\}_{t}^{\infty}}~\sum_{n=0}^{\infty} \DiscFac^{n} \left(\fNrm_{t+n}-\iNrm_{t+n}-\jNrm_{t+n}\right)
+  \\ & =  \max_{\{\iNrm_{t}\}}~ \fNrm_{t}-\iNrm_{t}-\jFunc(\iNrm_{t},\kNrm_{t})+\DiscFac \left[\max_{\{\iNrm\}_{t+1}^{\infty}}\sum_{n=0}^{\infty} \DiscFac^{n} \left(\fNrm_{t+1+n}-\iNrm_{t+1+n}-\jNrm_{t+1+n}\right)\right]
+\\ & =  \max_{\{\iNrm_{t}\}}~ \fNrm_{t}-\iNrm_{t}-\jFunc(\iNrm_{t},\kNrm_{t})+\DiscFac \eFunc_{t+1}\left((\kNrm_{t}+\iNrm_{t})\DeprFac\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -177,7 +177,7 @@ We call the maximizer running this firm the "entrepreneur." The entrepreneur's l
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \mNrm_{t+1} & =  f_{t+1}+\left(\mNrm_{t}-\iNrm_{t}-\jNrm_{t}-\cNrm_{t}\right)\Rfree.
+  \mNrm_{t+1} & =  \fNrm_{t+1}+\left(\mNrm_{t}-\iNrm_{t}-\jNrm_{t}-\cNrm_{t}\right)\Rfree.
 \end{aligned}\end{gathered}
 ```
 
@@ -246,7 +246,7 @@ Now note that the value function can be rewritten as
 :label: eq:vOfmtp1
 
 \begin{gathered}\begin{aligned}
-  \vFunc_{t}(\kNrm_{t},\mNrm_{t}) & =  \max_{\{\iNrm_{t},\mNrm_{t+1}\}}~~\uFunc((f_{t+1}-\mNrm_{t+1})/\Rfree+\mNrm_{t}-\iNrm_{t}-\jNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
+  \vFunc_{t}(\kNrm_{t},\mNrm_{t}) & =  \max_{\{\iNrm_{t},\mNrm_{t+1}\}}~~\uFunc((\fNrm_{t+1}-\mNrm_{t+1})/\Rfree+\mNrm_{t}-\iNrm_{t}-\jNrm_{t}) +\DiscFac \vFunc_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -268,7 +268,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\iNrm_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)/\Rfree-\frac{\partial \iNrm_{t}}{\partial \iNrm_{t}}-\frac{\partial \jNrm_{t}}{\partial \iNrm_{t}}\right)+\DiscFac\left(\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)\vFunc^{\kNrm}_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
+  \uP(\cNrm_{t})\left(\left(\frac{\partial \fNrm_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)/\Rfree-\frac{\partial \iNrm_{t}}{\partial \iNrm_{t}}-\frac{\partial \jNrm_{t}}{\partial \iNrm_{t}}\right)+\DiscFac\left(\frac{\partial \kNrm_{t+1}}{\partial \iNrm_{t}}\right)\vFunc^{\kNrm}_{t+1}(\kNrm_{t+1},\mNrm_{t+1})
 \end{aligned}\end{gathered}
 ```
 
@@ -298,7 +298,7 @@ This can be seen by directly taking the derivative of the RHS of {eq}`eq:vOfmtp1
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})\left(\left(\frac{\partial f_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right)/\Rfree-\frac{\partial \jNrm_{t}}{\partial \kNrm_{t}}\right)+ \DiscFac \left(\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right) \vNum_{t+1}^{\kNrm}
+  \uP(\cNrm_{t})\left(\left(\frac{\partial \fNrm_{t+1}}{\partial \kNrm_{t+1}}\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right)/\Rfree-\frac{\partial \jNrm_{t}}{\partial \kNrm_{t}}\right)+ \DiscFac \left(\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right) \vNum_{t+1}^{\kNrm}
 \end{aligned}\end{gathered}
 ```
 
@@ -410,7 +410,7 @@ The reverse-shooting equation for capital comes from a combination of the dynami
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  z_t& \equiv \kNrm_{t+1}/\DeprFac
+  \kapPreDepr_t& \equiv \kNrm_{t+1}/\DeprFac
 \end{aligned}\end{gathered}
 ```
 
@@ -420,7 +420,7 @@ so that
 :label: eq:izk
 
 \begin{gathered}\begin{aligned}
-  \iNrm_{t} = z_{t}-\kNrm_{t},
+  \iNrm_{t} = \kapPreDepr_{t}-\kNrm_{t},
 \end{aligned}\end{gathered}
 ```
 
@@ -429,7 +429,7 @@ we can rewrite the investment Euler equation as
 ```{math}
 \begin{gathered}\begin{aligned}
  (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)\\
- \left(1+\AdjCostPar\left(\frac{\overbrace{\iNrm_t}^{z_{t}-\kNrm_{t}}}{\kNrm_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)
+ \left(1+\AdjCostPar\left(\frac{\overbrace{\iNrm_t}^{\kapPreDepr_{t}-\kNrm_{t}}}{\kNrm_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -437,8 +437,8 @@ so that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\frac{z_t}{\kNrm_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac\\
-\kNrm_t&=\frac{z_t}{\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac+1}.
+\frac{\kapPreDepr_t}{\kNrm_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac\\
+\kNrm_t&=\frac{\kapPreDepr_t}{\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -446,11 +446,11 @@ With the values of {math}`\iNrm_{t}` and {math}`\jNrm_{t}` obtained from these r
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc_{t}(\kNrm_{t})&=f_{t}-\iNrm_{t}-\jNrm_{t}+\eFunc_{t+1}(\kNrm_{t+1})/\Rfree,
+  \eFunc_{t}(\kNrm_{t})&=\fNrm_{t}-\iNrm_{t}-\jNrm_{t}+\eFunc_{t+1}(\kNrm_{t+1})/\Rfree,
 \end{aligned}\end{gathered}
 ```
 
-where note that {math}`f_{t}` and {math}`\iNrm_{t}-\jNrm_{t}` are direct functions of {math}`\kNrm_{t}` and {math}`\iNrm_{t}` which we have already computed.
+where note that {math}`\fNrm_{t}` and {math}`\iNrm_{t}-\jNrm_{t}` are direct functions of {math}`\kNrm_{t}` and {math}`\iNrm_{t}` which we have already computed.
 
 The steady-state level of capital can be obtained from {eq}`eq:kSSimplicit`:
 
@@ -507,8 +507,8 @@ Finally since the problem is solved under perfect foresight the entrepreneur's c
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(\mNrm_t+\eFunc_{t}(\kNrm_{t})-f_t)
+    \cNrm_t=\left(\frac{\Rfree-(\Rfree\DiscFac)^{1/\CRRA}}{\Rfree}\right)(\mNrm_t+\eFunc_{t}(\kNrm_{t})-\fNrm_t)
 \end{aligned}\end{gathered}
 ```
 
-because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`\mNrm_{t}` and net nonmonetary financial resources {math}`\eFunc_{t}(\kNrm_{t})-f_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
+because this corresponds to the solution to a perfect foresight consumption problem in which the consumer has monetary resources {math}`\mNrm_{t}` and net nonmonetary financial resources {math}`\eFunc_{t}(\kNrm_{t})-\fNrm_t` (see the [perfect foresight CRRA](#sec:PerfForesightCRRA) section).
