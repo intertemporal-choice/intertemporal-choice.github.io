@@ -3,6 +3,46 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.11.0 — 2026-12-22
+
+MINOR: rows for dividends and the expectation of their power; nothing prints differently.
+- **Dividends are `\dvdnd` = d** (new row dividend), the course's macro, scoped to the book's asset-pricing chapters that
+  write them, LucasAssetPrice and Bubbles, with their notebooks and the questions on them. `\dvdndPrst` (v15.10.0) is
+  named after it. Italic d is in no other row; `\Debt`'s D, which rule A would read as d's aggregate, is written in
+  neither chapter. texmf-local's `{d}` prints the same as d.
+- `\dvdndPrst`'s conflicts note now says `\dvdnd` has a row.
+- **The expectation of a future dividend's power 1 − ϱ is `\edvdnd` = d̀** (new row dividend-power-expectation), the
+  course's macro, `\grave{\dvdnd}`, scoped to LucasAssetPrice: d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}], a constant when dividends are
+  IID. The registry's only grave accent. It goes with `\dvdnd`; the owner was not asked about it by name.
+- The owner, in the cc_course-choice session, typed 2026-12-22 12:09:25 EST: "give \dvdnd a row in the registry."
+  (checked here with claude-relay-check), answering that session's recommendation to give it a row scoped to the
+  asset-pricing chapters.
+
+## v15.10.0 — 2026-12-21
+
+MINOR: names for five letters the book's chapters write raw; no existing macro prints differently.
+- **Four new names, each scoped to the chapter that writes the object,** and each printing what the chapter prints
+  now:
+  - the bubble in an asset's price, `\Bubble` = B (Bubbles, with its notebook): P_t = P\*_t + B_t,
+    𝔼_t[B_{t+1}] = R B_t;
+  - the accelerator, `\accel` = v (InvestmentNotes): I_t = v(C_t − C_{t−1}), Clark's and Samuelson's;
+  - the persistence of dividends, `\dvdndPrst` = τ (LucasAssetPrice): the AR(1) coefficient of log dividends;
+  - capital before depreciation, `\kapPreDepr` = z (the supplemental EntrepreneurPF): z_t ≡ k_{t+1}/ℸ = k_t + i_t.
+- **A row for a macro econark-shortcuts.sty already defines,** which prints the same: output, `\fNrm` = f, the value
+  of the production function f(k), scoped to the investment chapters beside `\jNrm`. The function `\fFunc` (upright
+  f) gets no row: the book writes it for the production function in twelve chapters, but for a density in
+  Aggregation and for a transform of utility in Habits and ConsAndLaborSupply.
+- **Letters these rows share with unscoped rows,** which keep the letter wherever the two meet (letter-locality):
+  B (`\labDisWgt`), v (`\vNrmE`, `\vTrgNrm`), τ (`\taxRte`) and z (`\leisure`). None of the four chapters writes
+  the other object (the book's registry-rules branch at 5795109 and qmodel-names branch at b65192d).
+- **`\deprAllow`'s scope now names `\kapPreDepr`** for EntrepreneurPF's z; what it covers is unchanged.
+- **EntrepreneurPF's m (the firm's money) gets no row:** it is market resources, `\mNrm`, with the same law of
+  motion, m_{t+1} = f_{t+1} + (m_t − i_t − j_t − c_t)R.
+- The owner, in the cc_course-choice session, typed 2026-12-21 21:28:13 EST: "incorporate the names" (checked here
+  with claude-relay-check), answering that session's table of the six objects and their proposed names; for z it
+  had offered `\kapPreDepr` or writing k/ℸ out, and read his answer as the name. It rests on his words of 17:13:22
+  EST: "you should make proposals for what the names in the registry should be".
+
 ## v15.9.0 — 2026-12-21
 
 MINOR: the q chapter's objects, for the book's investment chapters; no existing macro prints differently.
