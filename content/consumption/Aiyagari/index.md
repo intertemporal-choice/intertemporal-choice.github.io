@@ -240,7 +240,7 @@ Identical, infinitely lived households all have time to accumulate a large buffe
 
 ## Why the Answer Came Out as It Did
 
-Aiyagari's conclusion was widely read as evidence that heterogeneity can be set aside for questions about aggregates. But it follows from his assumptions: households with stationary, moderately persistent income and infinite horizons all hold several years' income in wealth, a buffer large enough that a bad year barely moves their spending, so they behave much like a representative household. Models that match the evidence on income dynamics and wealth ({cite:t}`cstwMPC`; {cite:t}`kmvHANK`) find that the distribution of wealth matters a great deal for aggregate spending.
+Aiyagari's conclusion was widely read as evidence that heterogeneity can be set aside for questions about aggregates. But it follows from his assumptions: households with stationary, moderately persistent income and infinite horizons all hold several years' income in wealth, a buffer large enough that a bad year barely moves their spending, so they behave much like a representative household. Models that match the evidence on income dynamics and wealth {cite:p}`cstwMPC,kmvHANK` find that the distribution of wealth matters a great deal for aggregate spending.
 
 ## Beyond the Steady State
 
