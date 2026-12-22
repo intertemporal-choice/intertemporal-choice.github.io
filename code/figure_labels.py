@@ -35,7 +35,6 @@ ALLOWED = [
     ("src/intertemporal_choice/olg.py", "k",
      "the exact new steady state, a double-barred k: the registry's double bar is \\GoldRule, the golden rule",
      r"^\\bar\{\\bar\{k\}\}$"),
-    ("src/intertemporal_choice/bubbles.py", "B", "the bubble: no registry row"),
     ("src/intertemporal_choice/accelerator.py", "v", "the accelerator: no registry row"),
     ("src/intertemporal_choice/lucas.py", "\\tau", "persistence: no registry row (\\taxRte is a tax)"),
     ("content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb", "\\alpha",
