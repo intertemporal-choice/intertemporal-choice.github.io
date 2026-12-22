@@ -99,8 +99,8 @@ If {math}`\jFunc^{\inv}_{t} = \jFunc^{\inv}_{t+1} = \jFunc^{\kap}_{t+1}` then {e
 :label: eq:kSSimplicit
 
 \begin{gathered}\begin{aligned}
- 1 & = \overbrace{\DiscFac}^{=\Rfree^{-1}} \DeprFac\left[\fFunc^{\kap}(\check{k})+1\right]
-\\ \Rfree & =  \DeprFac (1+\fFunc^{\kap}(\check{k}))
+ 1 & = \overbrace{\DiscFac}^{=\Rfree^{-1}} \DeprFac\left[\fFunc^{\kap}(\Steady{k})+1\right]
+\\ \Rfree & =  \DeprFac (1+\fFunc^{\kap}(\Steady{k}))
 \end{aligned}\end{gathered}
 ```
 
@@ -142,22 +142,22 @@ The phase diagram is depicted in {numref}`fig:Entrep-lPhaseDiag`.
 Phase diagram showing the {math}`\Delta \vk=0` and {math}`\Delta \kap=0` loci.
 :::
 
-The steady state of the model will be the point at which {math}`\kap_{t+1}=\kap_{t}=\check{\kap}`, implying from {eq}`eq:kAccum` a steady-state investment rate of
+The steady state of the model will be the point at which {math}`\kap_{t+1}=\kap_{t}=\Steady{\kap}`, implying from {eq}`eq:kAccum` a steady-state investment rate of
 
 ```{math}
 :label: eq:iSS
 
 \begin{gathered}\begin{aligned}
-  \check{\kap} & =  (\check{\kap}+\check{i})\DeprFac
-\\ \check{i} & =  (1-\DeprFac)\check{\kap}/\DeprFac = (\deprRte/\DeprFac) \check{\kap}
+  \Steady{\kap} & =  (\Steady{\kap}+\Steady{i})\DeprFac
+\\ \Steady{i} & =  (1-\DeprFac)\Steady{\kap}/\DeprFac = (\deprRte/\DeprFac) \Steady{\kap}
 \end{aligned}\end{gathered}
 ```
 
-and solving {eq}`eq:kSSimplicit` for {math}`\fFunc^{\kap}(\check{k})`
+and solving {eq}`eq:kSSimplicit` for {math}`\fFunc^{\kap}(\Steady{k})`
 
 ```{math}
 \begin{gathered}\begin{aligned}
- \left(\frac{(1 - \DiscFac\DeprFac)}{\DiscFac \DeprFac}\right) & =   \fFunc^{\kap}(\check{k})
+ \left(\frac{(1 - \DiscFac\DeprFac)}{\DiscFac \DeprFac}\right) & =   \fFunc^{\kap}(\Steady{k})
 \end{aligned}\end{gathered}
 ```
 
@@ -165,7 +165,7 @@ which can be substituted into {eq}`eq:lamNearSS` to obtain the steady-state valu
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\check{\vk} & =   \left(\frac{\Rfree}{\DeprFac}\right) .
+\Steady{\vk} & =   \left(\frac{\Rfree}{\DeprFac}\right) .
 \end{aligned}\end{gathered}
 ```
 
@@ -347,7 +347,7 @@ Since behavior (for either a firm manager or a consumer) is determined by Euler 
 
 ## Impulse Responses: Monetary Shock
 
-Now consider a firm of this kind that happens to have arrived in period {math}`t` with positive monetary assets {math}`m_{t}>0` and with capital equal to the steady-state target value {math}`\kap_{t}=\check{k}`.
+Now consider a firm of this kind that happens to have arrived in period {math}`t` with positive monetary assets {math}`m_{t}>0` and with capital equal to the steady-state target value {math}`\kap_{t}=\Steady{k}`.
 
 Suppose that a thief steals all the firm's monetary assets.
 
@@ -393,12 +393,12 @@ The cost-of-adjustment function differs slightly from the [marginal q model](#se
 :label: eq:fjFuncs
 
 \begin{gathered}\begin{aligned}
-\fFunc(k,\labor)&= \Psi k^\kapShare \labor^{1-\kapShare} \\
-\jFunc(i,\kap)&=\frac{\omega k}{2}\left(\frac{i}{k}-\frac{\deprRte}{\DeprFac}\right)^2
+\fFunc(k,\labor)&= \PtyAgg k^\kapShare \labor^{1-\kapShare} \\
+\jFunc(i,\kap)&=\frac{\AdjCostPar k}{2}\left(\frac{i}{k}-\frac{\deprRte}{\DeprFac}\right)^2
 \end{aligned}\end{gathered}
 ```
 
-where {math}`\Psi` is the firm's productivity and {math}`\labor` is the labor supplied by the entrepreneur (assumed equal to 1).
+where {math}`\PtyAgg` is the firm's productivity and {math}`\labor` is the labor supplied by the entrepreneur (assumed equal to 1).
 
 :::{margin}
 The code also includes the parameters {math}`\kapPriceNet` and {math}`\taxFree` (respectively the investment cost after the Investment Tax Credit and the untaxed portion of earnings) in order to study the impact of tax policies. Both parameters are however assumed equal to 1 and thus the equations in the code are equivalent to the simpler ones described in this section.
@@ -429,7 +429,7 @@ we can rewrite the investment Euler equation as
 ```{math}
 \begin{gathered}\begin{aligned}
  (1+\jFunc_{t}^{i}) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)\\
- \left(1+\omega\left(\frac{\overbrace{i_t}^{z_{t}-k_{t}}}{k_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)
+ \left(1+\AdjCostPar\left(\frac{\overbrace{i_t}^{z_{t}-k_{t}}}{k_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -437,8 +437,8 @@ so that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\frac{z_t}{k_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac\\
-k_t&=\frac{z_t}{\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\omega-1/\omega+\deprRte/\DeprFac+1}.
+\frac{z_t}{k_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac\\
+k_t&=\frac{z_t}{\DeprFac\DiscFac\left( \fFunc^{k}(k_{t+1})+(1+\jFunc_{t+1}^{i}-\jFunc_{t+1}^{k})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -458,18 +458,18 @@ The steady-state level of capital can be obtained from {eq}`eq:kSSimplicit`:
 :label: eq:Entrep-kSS
 
 \begin{gathered}\begin{aligned}
- \Rfree/\DeprFac -1 & =   \fFunc^{k}(\check{k})
-\\ \frac{1}{\alpha} \left(\Rfree/\DeprFac -1\right) & =   \check{k}^{\kapShare-1}
-\\ \left(\frac{1}{\alpha} \left(\Rfree/\DeprFac -1\right)\right)^{1/(\kapShare-1)} & =   \check{k}
+ \Rfree/\DeprFac -1 & =   \fFunc^{k}(\Steady{k})
+\\ \frac{1}{\kapShare} \left(\Rfree/\DeprFac -1\right) & =   \Steady{k}^{\kapShare-1}
+\\ \left(\frac{1}{\kapShare} \left(\Rfree/\DeprFac -1\right)\right)^{1/(\kapShare-1)} & =   \Steady{k}
 \end{aligned}\end{gathered}
 ```
 
-while the steady-state value of {math}`\vk` comes from substituting {math}`\check{\kap}` into {eq}`eq:lamNearSS`. Steady-state value is straightforward to compute, given that in the steady state the capital stock and amount of investment are constant:
+while the steady-state value of {math}`\vk` comes from substituting {math}`\Steady{\kap}` into {eq}`eq:lamNearSS`. Steady-state value is straightforward to compute, given that in the steady state the capital stock and amount of investment are constant:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \check{\eFunc} & =  \sum_{n=0}^{\infty} (\fFunc(\check{\kap})-\check{i})\DiscFac^{n}
-\\ & =  (\Rfree/\rfree)(\fFunc(\check{\kap}) - \check{i}).
+  \eFunc(\Steady{\kap}) & =  \sum_{n=0}^{\infty} (\fFunc(\Steady{\kap})-\Steady{i})\DiscFac^{n}
+\\ & =  (\Rfree/\rfree)(\fFunc(\Steady{\kap}) - \Steady{i}).
 \end{aligned}\end{gathered}
 ```
 
@@ -477,11 +477,11 @@ The reverse shooting routine starts its backwards iterations from a {math}`k_{\h
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    i_{\hat{t}}&=\check{i}+\check{i}^k\epsilon
+    i_{\hat{t}}&=\Steady{i}+\Steady{i}^k\epsilon
 \end{aligned}\end{gathered}
 ```
 
-where the {math}`\check{~}` identifies variables at the steady state and {math}`\epsilon` is the deviation from the steady state. {math}`\check{i}^k` is computed by differentiating the Euler equation with respect to {math}`\kap`:
+where the {math}`\Steady{~}` identifies variables at the steady state and {math}`\epsilon` is the deviation from the steady state. {math}`\Steady{i}^k` is computed by differentiating the Euler equation with respect to {math}`\kap`:
 
 ```{math}
 \begin{gathered}\begin{aligned}
@@ -490,18 +490,18 @@ where the {math}`\check{~}` identifies variables at the steady state and {math}`
 \end{aligned}\end{gathered}
 ```
 
-which at the steady-state where {math}`i^{k}_{\hat{t}}=i^{k}_{t}=\check{i}^{k}` becomes:
+which at the steady-state where {math}`i^{k}_{\hat{t}}=i^{k}_{t}=\Steady{i}^{k}` becomes:
 
 ```{math}
 :label: eq:iEulerSS
 
 \begin{gathered}\begin{aligned}
-    (j^{ii}_t \check{i}^k+j^{ik}_t)=\DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)+(\jFunc^{ik}_{\hat{t}}\DeprFac(1+\check{i}^k)+\jFunc^{ii}_{\hat{t}}\check{i}^k-\jFunc^{kk}_{\hat{t}}\DeprFac(1+\check{i}^k)
-    -\jFunc^{ki}_{\hat{t}}\check{i}^k)\right)
+    (j^{ii}_t \Steady{i}^k+j^{ik}_t)=\DeprFac\DiscFac\left(f^{kk}_{\hat{t}}\DeprFac(1+\Steady{i}^k)+(\jFunc^{ik}_{\hat{t}}\DeprFac(1+\Steady{i}^k)+\jFunc^{ii}_{\hat{t}}\Steady{i}^k-\jFunc^{kk}_{\hat{t}}\DeprFac(1+\Steady{i}^k)
+    -\jFunc^{ki}_{\hat{t}}\Steady{i}^k)\right)
 \end{aligned}\end{gathered}
 ```
 
-and given any particular set of parameter values {math}`\check{i}^k` can be found using standard numerical rootfinding methods.
+and given any particular set of parameter values {math}`\Steady{i}^k` can be found using standard numerical rootfinding methods.
 
 Finally since the problem is solved under perfect foresight the entrepreneur's consumption function is simply:
 

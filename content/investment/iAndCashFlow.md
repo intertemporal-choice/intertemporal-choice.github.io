@@ -47,7 +47,7 @@ The [marginal q model](#sec:qModel) section shows that the {math}`\qMrg` model c
 :label: eq:iotaPerf
 
 \begin{aligned}
-   \iota & \approx (\qMrg-1)/\omega.
+   \netInvRte & \approx (\qMrg-1)/\AdjCostPar.
 \end{aligned}
 ```
 
@@ -57,7 +57,7 @@ The simplest class of imperfect capital markets models is one in which the firm 
 :label: eq:iotaImp
 
 \begin{aligned}
-   \iota & \approx \psi_{0} + \psi_{1} \qMrg + \psi_{2} (\pi/k).
+   \netInvRte & \approx \psi_{0} + \psi_{1} \qMrg + \psi_{2} (\pi/k).
 \end{aligned}
 ```
 
