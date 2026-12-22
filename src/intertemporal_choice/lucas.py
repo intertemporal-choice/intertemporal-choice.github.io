@@ -32,7 +32,7 @@ def draw_persistence(ax, k, ratios, random_walk):
     ax.axhline(random_walk, color="black", linestyle="--", linewidth=0.8, label="random walk")
     ax.set_xticks(list(TAU_TICKS), list(TAU_TICKS.values()))
     ax.set_xlim(k[0], k[-1])
-    ax.set_xlabel(r"persistence $\tau$", loc="right")
+    ax.set_xlabel(notation.tex(r"persistence $\dvdndPrst$"), loc="right")
     ax.set_ylabel(notation.tex(r"$\Price/\dvdnd$"), loc="top", rotation=0)
     ax.legend(frameon=False)
 
