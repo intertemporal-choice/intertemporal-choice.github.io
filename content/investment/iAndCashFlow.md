@@ -9,23 +9,23 @@ But models with imperfect capital markets are always very clear on who receives 
 
 ## Modigliani-Miller
 
-To see this, consider the benchmark discrete-time framework in the [marginal q model](#sec:qModel) section without taxes or depreciation, and (as in that section) assume that the firm issues or repurchases shares to maintain a number of shares {math}`s_{t}` outstanding equal to the size of the physical capital stock (so {math}`s_{t}=k_{t}` in every period). Suppose we assume that the firm has a "dividend policy": In every period, it pays to each shareholder a dividend equal to the flow of revenues net of investment expenditures, per share.
+To see this, consider the benchmark discrete-time framework in the [marginal q model](#sec:qModel) section without taxes or depreciation, and (as in that section) assume that the firm issues or repurchases shares to maintain a number of shares {math}`s_{t}` outstanding equal to the size of the physical capital stock (so {math}`s_{t}=\kNrm_{t}` in every period). Suppose we assume that the firm has a "dividend policy": In every period, it pays to each shareholder a dividend equal to the flow of revenues net of investment expenditures, per share.
 
 In this case, the value of all the firm's shares {math}`s_{t}` (the equity value of the firm) will be
 
 ```{math}
 \begin{aligned}
-  \hat{\eFunc}_{t}(s_{t}) & = \max_{\{i\}_{t}^{\infty}}~\Ex_{t}\left[\sum_{n=0}^{\infty} \DiscFac^{n} \left(\pi_{t+n}-\invSpendNet_{t+n}\right)\right].
+  \hat{\eFunc}_{t}(s_{t}) & = \max_{\{\iNrm\}_{t}^{\infty}}~\Ex_{t}\left[\sum_{n=0}^{\infty} \DiscFac^{n} \left(\revNet_{t+n}-\invSpendNet_{t+n}\right)\right].
 \end{aligned}
 ```
 
-(Notice that because the firm always has {math}`s_{t} = k_{t},` the value of the firm's shares defined here {math}`\hat{\eFunc}_{t}(s_{t})` is identical to the value of the firm's capital {math}`{\eFunc}_{t}(k_{t})` defined in the [marginal q model](#sec:qModel) section.)
+(Notice that because the firm always has {math}`s_{t} = \kNrm_{t},` the value of the firm's shares defined here {math}`\hat{\eFunc}_{t}(s_{t})` is identical to the value of the firm's capital {math}`{\eFunc}_{t}(\kNrm_{t})` defined in the [marginal q model](#sec:qModel) section.)
 
 Now suppose the firm decides to deviate, just a little bit, from this dividend policy. It issues an extra share in period {math}`t`, which (assuming capital markets are efficient) raises an amount of money equal to the share price {math}`\lambda_{t}`; it invests the proceeds in the riskless asset, earning return {math}`\Rfree`, then pays out the resulting cash to shareholders in the next period. However, we assume that the firm continues to maximize its value. This modifies the infinite sum to:
 
 ```{math}
 \begin{aligned}
-  \max_{\{i\}_{t}^{\infty}}~\Ex_{t}\left[\sum_{n=0}^{\infty} \DiscFac^{n} \left(\pi_{t+n}-\invSpendNet_{t+n}\right)\right]+ \lambda_{t} - \Rfree\DiscFac \lambda_{t},
+  \max_{\{\iNrm\}_{t}^{\infty}}~\Ex_{t}\left[\sum_{n=0}^{\infty} \DiscFac^{n} \left(\revNet_{t+n}-\invSpendNet_{t+n}\right)\right]+ \lambda_{t} - \Rfree\DiscFac \lambda_{t},
 \end{aligned}
 ```
 
@@ -51,13 +51,13 @@ The [marginal q model](#sec:qModel) section shows that the {math}`\qMrg` model c
 \end{aligned}
 ```
 
-The simplest class of imperfect capital markets models is one in which the firm is constrained to pay dividends to shareholders equal to whatever is its flow of cash after subtracting off expenses. In addition, the rate of return that the firm must pay for external funds exceeds the return it can earn on internal funds. Without going into details, the rough implication of this is that an empirical model of the firm's investment choices should augment {eq}`eq:iotaPerf` with a measure of the funds the firm has in its hands at the time the investment decision is made, its cash flow {math}`\pi` per unit of capital:
+The simplest class of imperfect capital markets models is one in which the firm is constrained to pay dividends to shareholders equal to whatever is its flow of cash after subtracting off expenses. In addition, the rate of return that the firm must pay for external funds exceeds the return it can earn on internal funds. Without going into details, the rough implication of this is that an empirical model of the firm's investment choices should augment {eq}`eq:iotaPerf` with a measure of the funds the firm has in its hands at the time the investment decision is made, its cash flow {math}`\revNet` per unit of capital:
 
 ```{math}
 :label: eq:iotaImp
 
 \begin{aligned}
-   \netInvRte & \approx \psi_{0} + \psi_{1} \qMrg + \psi_{2} (\pi/k).
+   \netInvRte & \approx \psi_{0} + \psi_{1} \qMrg + \psi_{2} (\revNet/\kNrm).
 \end{aligned}
 ```
 
