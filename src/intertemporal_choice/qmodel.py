@@ -30,7 +30,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 READOUT = dict(facecolor="white", edgecolor="none", alpha=0.85)  # a readout stays legible over a line
 SHOWN = 30  # periods after the announcement in the pictures by period, and at least 20 after the change
@@ -172,12 +172,12 @@ def _motion(ax, model, values, omega, unit, kbar, frame):
 
 
 EQUATIONS = {  # the chapter's two equations of motion, written over the phase diagram they define
-    "q": (r"$\Delta k_{t+1} = k_{t}\,(q_{t+1}-1)/\omega$",
-          r"$\mathbb{E}_{t}[\Delta q_{t+1}] \approx (\mathsf{r}+\delta)\,q_{t}"
-          r" - [(1-\tau)\,\mathrm{f}^{k}(k_{t})/\mathscr{P} - j^{k}_{t}\beta]$"),
-    "lambda": (r"$\Delta k_{t+1} = k_{t}\,(\lambda_{t+1}/\mathscr{P}-1)/\omega$",
-               r"$\mathbb{E}_{t}[\Delta \lambda_{t+1}] \approx (\mathsf{r}+\delta)\,\lambda_{t}"
-               r" - [(1-\tau)\,\mathrm{f}^{k}(k_{t}) - j^{k}_{t}\mathscr{P}\beta]$"),
+    "q": (notation.tex(r"$\Delta \kNrm_{t+1} = \kNrm_{t}\,(\qMrg_{t+1}-1)/\AdjCostPar$"),
+          notation.tex(r"$\Ex_{t}[\Delta \qMrg_{t+1}] \approx (\rfree+\deprRte)\,\qMrg_{t}"
+                       r" - [\taxFree\;\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet - \jFunc^{\kNrm}_{t}\DiscFac]$")),
+    "lambda": (notation.tex(r"$\Delta \kNrm_{t+1} = \kNrm_{t}\,(\vk_{t+1}/\kapPriceNet-1)/\AdjCostPar$"),
+               notation.tex(r"$\Ex_{t}[\Delta \vk_{t+1}] \approx (\rfree+\deprRte)\,\vk_{t}"
+                            r" - [\taxFree\;\fFunc^{\kNrm}(\kNrm_{t}) - \jFunc^{\kNrm}_{t}\kapPriceNet\DiscFac]$")),
 }
 
 
@@ -197,7 +197,7 @@ def draw_phase(ax, model, values, omega, scale="lambda", frame=None):
     k = np.linspace(k_lo, k_hi, 400) * kbar
     with np.errstate(invalid="ignore"):
         locus = model.stationary(k, values["tax_free"], values["P"], values["A"], omega) / unit
-    name = "q" if scale == "q" else r"\lambda"
+    name = r"\qMrg" if scale == "q" else r"\vk"
     ax.plot(k / kbar, locus, color="black", lw=1.6)
     ax.axhline(lam_bar / unit, color="black", lw=1.0, linestyle="--")
     ax.plot(ks / kbar, ls / unit, color=NEW, lw=1.8)
@@ -205,8 +205,8 @@ def draw_phase(ax, model, values, omega, scale="lambda", frame=None):
     _motion(ax, model, values, omega, unit, kbar, frame)
     x = k_lo + 0.22 * (k_hi - k_lo)  # upper left, where the locus is above the saddle path
     y = float(model.stationary(np.array([x * kbar]), values["tax_free"], values["P"], values["A"], omega)[0]) / unit
-    ax.annotate(rf"$\Delta {name} = 0$", (x, min(y, y_hi)), xytext=(8, 0), textcoords="offset points", fontsize=9)
-    ax.annotate(r"$\Delta k = 0$", (k_hi, lam_bar / unit), xytext=(-40, 4), textcoords="offset points", fontsize=9)
+    ax.annotate(notation.tex(rf"$\Delta {name} = 0$"), (x, min(y, y_hi)), xytext=(8, 0), textcoords="offset points", fontsize=9)
+    ax.annotate(notation.tex(r"$\Delta \kNrm = 0$"), (k_hi, lam_bar / unit), xytext=(-40, 4), textcoords="offset points", fontsize=9)
     x = k_lo + 0.8 * (k_hi - k_lo)  # lower right, where the saddle path is above the locus
     ax.annotate("saddle path", (x, float(np.interp(x * kbar, ks, ls)) / unit), xytext=(0, 8),
                 textcoords="offset points", fontsize=9, color=NEW)
@@ -214,8 +214,8 @@ def draw_phase(ax, model, values, omega, scale="lambda", frame=None):
             ha="right", va="bottom", fontsize=9.5, linespacing=1.6)
     ax.set_xlim(k_lo, k_hi)
     ax.set_ylim(y_lo, y_hi)
-    ax.set_xlabel(r"$k/\bar{k}$", loc="right")
-    ax.set_ylabel(rf"${name}$", loc="top", rotation=0)
+    ax.set_xlabel(notation.tex(r"$\kNrm/\Steady{\kNrm}$"), loc="right")
+    ax.set_ylabel(notation.tex(rf"${name}$"), loc="top", rotation=0)
 
 
 def draw_experiment(axes, model, before, after, lead, omega, frames=None):
@@ -234,8 +234,8 @@ def draw_experiment(axes, model, before, after, lead, omega, frames=None):
         lam_bar = model.steady_state(v["tax_free"], v["P"], v["A"])[1]
         color = "0.75" if old else "black"
         phase.plot(k / k0, model.stationary(k, v["tax_free"], v["P"], v["A"], omega), color=color, lw=1.0,
-                   label="the same two lines, before" if old else r"$\Delta\lambda = 0$")
-        phase.axhline(lam_bar, color=color, lw=0.9, linestyle="--", label=None if old else r"$\Delta k = 0$")
+                   label="the same two lines, before" if old else notation.tex(r"$\Delta\vk = 0$"))
+        phase.axhline(lam_bar, color=color, lw=0.9, linestyle="--", label=None if old else notation.tex(r"$\Delta \kNrm = 0$"))
         ks, ls = saddle_path(model, v, omega)
         phase.plot(ks / k0, ls, color=OLD if old else NEW, lw=1.6, linestyle="--" if old else "-",
                    label="saddle path, before" if old else "saddle path")
@@ -243,10 +243,10 @@ def draw_experiment(axes, model, before, after, lead, omega, frames=None):
     phase.plot(path["k"][shown], path["lambda"][shown], ".", color=PATH, ms=4)
     phase.plot([1], [path["lambda"][0]], "o", color="black", ms=4)
     phase.annotate("before", (1, path["lambda"][0]), xytext=(4, 4), textcoords="offset points", fontsize=8)
-    phase.set_xlabel(r"$k/\bar{k}$", loc="right")
-    phase.set_ylabel(r"$\lambda$", loc="top", rotation=0)
+    phase.set_xlabel(notation.tex(r"$\kNrm/\Steady{\kNrm}$"), loc="right")
+    phase.set_ylabel(notation.tex(r"$\vk$"), loc="top", rotation=0)
     handles = dict(zip(*reversed(phase.get_legend_handles_labels())))  # label -> line, in a reading order:
-    order = [r"$\Delta\lambda = 0$", r"$\Delta k = 0$", "saddle path", "saddle path, before",
+    order = [notation.tex(r"$\Delta\vk = 0$"), notation.tex(r"$\Delta \kNrm = 0$"), "saddle path", "saddle path, before",
              "the same two lines, before"]  # a student asked which line was which in class, 2026-11-09
     phase.legend([handles[name] for name in order], order, loc="lower left", bbox_to_anchor=(0, 1.03, 1, 0),
                  mode="expand", ncol=2, borderaxespad=0, fontsize=6.5, handlelength=2.2, labelspacing=0.3,
@@ -255,12 +255,12 @@ def draw_experiment(axes, model, before, after, lead, omega, frames=None):
     t = path["t"][window]
     inv.axhline(0, color=OLD, lw=0.8)
     inv.plot(t, path["iota"][window], ".-", color=PATH, lw=1.2, ms=4)
-    inv.set_ylabel(r"$\iota_{t}$", loc="top", rotation=0)
-    values.plot(t, path["lambda"][window], ".-", color=PATH, lw=1.2, ms=4, label=r"$\lambda_{t}$")
-    values.plot(t, path["q"][window], color="C1", lw=1.2, linestyle="--", label=r"$q_{t}$")
+    inv.set_ylabel(notation.tex(r"$\netInvRte_{t}$"), loc="top", rotation=0)
+    values.plot(t, path["lambda"][window], ".-", color=PATH, lw=1.2, ms=4, label=notation.tex(r"$\vk_{t}$"))
+    values.plot(t, path["q"][window], color="C1", lw=1.2, linestyle="--", label=notation.tex(r"$\qMrg_{t}$"))
     values.legend(loc="best", fontsize=8)
     capital.plot(t, path["k"][window], ".-", color=PATH, lw=1.2, ms=4)
-    capital.set_ylabel(r"$k_{t}/\bar{k}$", loc="top", rotation=0)
+    capital.set_ylabel(notation.tex(r"$\kNrm_{t}/\Steady{\kNrm}$"), loc="top", rotation=0)
     for ax in (inv, values, capital):
         ax.axvline(0, color=OLD, lw=0.6, linestyle=":")
         if path["lead"] > 0:
@@ -297,13 +297,13 @@ def draw_rate_experiment(axes, model, high, values, until, omega, frames=None):
     k0 = path["k0"]
     lam_bar = model.steady_state(values["tax_free"], values["P"], values["A"])[1]
     k = np.linspace(0.5, 1.8, 400) * k0
-    loci = [(high, "0.75", rf"$\Delta\lambda = 0$, $\mathsf{{r}} = {high.rate:g}$"),
-            (model, "black", rf"$\Delta\lambda = 0$, $\mathsf{{r}} = {model.rate:g}$")]
+    loci = [(high, "0.75", notation.tex(rf"$\Delta\vk = 0$, $\rfree = {high.rate:g}$")),
+            (model, "black", notation.tex(rf"$\Delta\vk = 0$, $\rfree = {model.rate:g}$"))]
     for m, color, label in loci:
         phase.plot(k / k0, m.stationary(k, values["tax_free"], values["P"], values["A"], omega), color=color, lw=1.0, label=label)
-    phase.axhline(lam_bar, color="black", lw=0.9, linestyle="--", label=r"$\Delta k = 0$")
+    phase.axhline(lam_bar, color="black", lw=0.9, linestyle="--", label=notation.tex(r"$\Delta \kNrm = 0$"))
     ks, ls = saddle_path(model, values, omega)
-    phase.plot(ks / k0, ls, color=NEW, lw=1.6, label=rf"saddle path, $\mathsf{{r}} = {model.rate:g}$")
+    phase.plot(ks / k0, ls, color=NEW, lw=1.6, label=notation.tex(rf"saddle path, $\rfree = {model.rate:g}$"))
     horizon = frames[4] if frames is not None else _horizon(until)
     shown = (path["t"] >= 0) & (path["t"] <= horizon)
     phase.plot(path["k"][shown], path["lambda"][shown], ".", color=PATH, ms=4)
@@ -311,9 +311,9 @@ def draw_rate_experiment(axes, model, high, values, until, omega, frames=None):
     for date, (dx, dy) in ((0, (6, -8)), (until, (6, 2))):
         at = BEFORE + date
         phase.annotate(rf"$t = {date}$", (path["k"][at], path["lambda"][at]), xytext=(dx, dy), textcoords="offset points", fontsize=8)
-    phase.set_xlabel(r"$k/\bar{k}$", loc="right")
-    phase.set_ylabel(r"$\lambda$", loc="top", rotation=0)
-    order = [label for _, _, label in loci[::-1]] + [r"$\Delta k = 0$", rf"saddle path, $\mathsf{{r}} = {model.rate:g}$"]
+    phase.set_xlabel(notation.tex(r"$\kNrm/\Steady{\kNrm}$"), loc="right")
+    phase.set_ylabel(notation.tex(r"$\vk$"), loc="top", rotation=0)
+    order = [label for _, _, label in loci[::-1]] + [notation.tex(r"$\Delta \kNrm = 0$"), notation.tex(rf"saddle path, $\rfree = {model.rate:g}$")]
     handles = dict(zip(*reversed(phase.get_legend_handles_labels())))
     phase.legend([handles[name] for name in order], order, loc="lower left", bbox_to_anchor=(0, 1.03, 1, 0),
                  mode="expand", ncol=2, borderaxespad=0, fontsize=6.5, handlelength=2.2, labelspacing=0.3, columnspacing=1.0)
@@ -325,12 +325,12 @@ def draw_rate_experiment(axes, model, high, values, until, omega, frames=None):
     t = path["t"][window]
     inv.axhline(0, color=OLD, lw=0.8)
     inv.plot(t, path["iota"][window], ".-", color=PATH, lw=1.2, ms=4)
-    inv.set_ylabel(r"$\iota_{t}$", loc="top", rotation=0)
-    vals.plot(t, path["lambda"][window], ".-", color=PATH, lw=1.2, ms=4, label=r"$\lambda_{t}$")
-    vals.plot(t, path["q"][window], color="C1", lw=1.2, linestyle="--", label=r"$q_{t}$")
+    inv.set_ylabel(notation.tex(r"$\netInvRte_{t}$"), loc="top", rotation=0)
+    vals.plot(t, path["lambda"][window], ".-", color=PATH, lw=1.2, ms=4, label=notation.tex(r"$\vk_{t}$"))
+    vals.plot(t, path["q"][window], color="C1", lw=1.2, linestyle="--", label=notation.tex(r"$\qMrg_{t}$"))
     vals.legend(loc="best", fontsize=8)
     capital.plot(t, path["k"][window], ".-", color=PATH, lw=1.2, ms=4)
-    capital.set_ylabel(r"$k_{t}/\bar{k}$", loc="top", rotation=0)
+    capital.set_ylabel(notation.tex(r"$\kNrm_{t}/\Steady{\kNrm}$"), loc="top", rotation=0)
     for ax in (inv, vals, capital):
         ax.axvspan(0, until, color="0.92", lw=0)  # the periods with the high rate
         ax.set_xlabel(r"$t$", loc="right")
