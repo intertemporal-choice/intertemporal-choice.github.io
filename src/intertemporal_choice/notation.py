@@ -92,6 +92,9 @@ def expand(tex: str, macros: dict[str, str] = MACROS, _depth: int = 0) -> str:
 # draws as the inner \\text does; and the italic capital Greek letters \\varXi and the like, which LaTeX and KaTeX
 # know and mathtext does not, drawn as \\mathit{\\Xi}.
 NESTED_TEXT = re.compile(r"\\text\{\\text\{([^{}]*)\}\}")
+# A struck letter, \cancel{\tau} (the registry's \taxFree, 1 - tau): mathtext has no \cancel, and its \not strikes the
+# space before the letter; a slash backed up over the letter strikes it.
+CANCEL = re.compile(r"\\cancel\{(\\?[A-Za-z]+)\}")
 VAR_GREEK = re.compile(r"\\var(Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?![A-Za-z])")
 
 
@@ -99,7 +102,8 @@ def for_matplotlib(tex: str) -> str:
     """tex, with what mathtext cannot parse rewritten to what prints the same."""
     while NESTED_TEXT.search(tex):
         tex = NESTED_TEXT.sub(r"\\text{\1}", tex)
-    return VAR_GREEK.sub(r"\\mathit{\\\1}", tex)
+    tex = VAR_GREEK.sub(r"\\mathit{\\\1}", tex)
+    return CANCEL.sub(r"{\1\\!\\!\\!/}", tex)
 
 
 def tex(text: str) -> str:
@@ -136,7 +140,7 @@ def self_test() -> list[str]:
     except ValueError:
         pass
     for given, want in [(r"\text{\text{þ}}", r"\text{þ}"), (r"\ell\varXi k", r"\ell\mathit{\Xi} k"),
-                        (r"\varXiFoo", r"\varXiFoo")]:
+                        (r"\varXiFoo", r"\varXiFoo"), (r"\cancel{\tau}", r"{\tau\!\!\!/}")]:
         if for_matplotlib(given) != want:
             failures.append(f"notation: for_matplotlib({given!r}) gave {for_matplotlib(given)!r}, not {want!r}")
     if "\\CRRA" not in MACROS or tex(r"$\kNrm$") != "$k$":
