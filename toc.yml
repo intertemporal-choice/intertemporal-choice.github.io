@@ -20,7 +20,9 @@ project:
           children:
             - file: content/consumption/OLGModel/OLGModel.ipynb
         - file: content/consumption/GenAcctsAndGov.md
-        - file: content/consumption/SocSecAndKAccum.md
+        - file: content/consumption/SocSecAndKAccum/index.md
+          children:
+            - file: content/consumption/SocSecAndKAccum/SocSecAndKAccum.ipynb
         - file: content/consumption/Envelope/index.md
           children:
             - file: content/consumption/Envelope/Envelope.ipynb

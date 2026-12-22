@@ -51,6 +51,3 @@ pending  /content/figures/qRamsey/PolFuncRRALoVsHi.png                          
 pending  /content/figures/qRamsey/kDropCostAdj0VsBase.png                        port to a notebook beside the chapter
 
 
-# SocSecAndKAccum
-pending  /content/figures/SocSecAndKAccum/SocSecAndKAccum.png                    port to a notebook beside the chapter
-

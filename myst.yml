@@ -161,7 +161,7 @@ project:
           level: 1
         - file: content/consumption/GenAcctsAndGov.md
           level: 1
-        - file: content/consumption/SocSecAndKAccum.md
+        - file: content/consumption/SocSecAndKAccum/index.md
           level: 1
         - file: content/consumption/Envelope/index.md
           level: 1
