@@ -288,7 +288,7 @@ and notice that this implies
 
 - At a value of {math}`\qMrg_{t+1}=1`, investment takes place at a rate exactly equal to the depreciation rate ({math}`\netInvFunc(1)=0`)
 - The investment ratio {math}`\netInvRte_{t}` is monotonically increasing in {math}`\qMrg_{t+1}` ({math}`\netInvFunc^{\prime}(\qMrg_{t+1})>0`)
-- The strength with which {math}`\netInvRte_{t}` is related to {math}`\qMrg_{t+1}` depends on the magnitude of adjustment costs ({math}`d |\netInvFunc_{t}| / d \AdjCostPar < 0`)
+- The strength with which {math}`\netInvRte_{t}` is related to {math}`\qMrg_{t+1}` depends on the magnitude of adjustment costs ({math}`d |\netInvFunc(\qMrg_{t+1})| / d \AdjCostPar < 0`)
 
 (MarginalAndAverageQ)=
 ### Marginal and Average {math}`\qMrg`
