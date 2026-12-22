@@ -485,7 +485,7 @@ where the {math}`\Steady{~}` identifies variables at the steady state and {math}
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    (j^{\iNrm\iNrm}_t \iNrm^{\kNrm}_t+j^{\iNrm\kNrm}_t) = \DeprFac\DiscFac\left(f^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+\jFunc^{\iNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}}
+    (\jFunc^{\iNrm\iNrm}_t \iNrm^{\kNrm}_t+\jFunc^{\iNrm\kNrm}_t) = \DeprFac\DiscFac\left(\fFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+\jFunc^{\iNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}}
 -\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)-\jFunc^{\kNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}})\right)
 \end{aligned}\end{gathered}
 ```
@@ -496,7 +496,7 @@ which at the steady-state where {math}`\iNrm^{\kNrm}_{\hat{t}}=\iNrm^{\kNrm}_{t}
 :label: eq:iEulerSS
 
 \begin{gathered}\begin{aligned}
-    (j^{\iNrm\iNrm}_t \Steady{\iNrm}^{\kNrm}+j^{\iNrm\kNrm}_t)=\DeprFac\DiscFac\left(f^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+\jFunc^{\iNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm}-\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})
+    (\jFunc^{\iNrm\iNrm}_t \Steady{\iNrm}^{\kNrm}+\jFunc^{\iNrm\kNrm}_t)=\DeprFac\DiscFac\left(\fFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+\jFunc^{\iNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm}-\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})
     -\jFunc^{\kNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm})\right)
 \end{aligned}\end{gathered}
 ```
