@@ -28,20 +28,20 @@ The acceleration principle of {cite:t}`clarkAccelerator` says that investment de
 ```{math}
 \begin{aligned}
 \YNrm_{t} &= G_{t} + C_{t} + I_{t} \\
-C_{t} &= c \YNrm_{t-1} \\
+C_{t} &= \MPC \YNrm_{t-1} \\
 I_{t} &= v (C_{t}-C_{t-1})
 \end{aligned}
 ```
 
-where {math}`c` is the marginal propensity to consume and {math}`v` is the accelerator. With government spending constant at {math}`G`, substituting gives a second-order difference equation for output,
+where {math}`\MPC` is the marginal propensity to consume and {math}`v` is the accelerator. With government spending constant at {math}`G`, substituting gives a second-order difference equation for output,
 
 ```{math}
 :label: eq:samuelsonI
 
-\YNrm_{t} = G + c(1+v)\YNrm_{t-1} - c v \YNrm_{t-2},
+\YNrm_{t} = G + \MPC(1+v)\YNrm_{t-1} - \MPC v \YNrm_{t-2},
 ```
 
-whose steady state is the Keynesian multiplier's {math}`G/(1-c)`. The model was famous for its dynamics, which depend only on {math}`c` and {math}`v`. Output cycles when the roots of {math}`x^{2}-c(1+v)x+cv=0` are complex, which happens when {math}`c(1+v)^{2} < 4v`, and it converges when {math}`cv < 1`. So output can converge smoothly, converge in damped cycles, cycle with growing amplitude, or explode ({numref}`fig:MultiplierAccelerator`). In the cyclical case, the amplitude of the cycles changes each period by the factor {math}`\sqrt{cv}`, the modulus of the roots.
+whose steady state is the Keynesian multiplier's {math}`G/(1-\MPC)`. The model was famous for its dynamics, which depend only on {math}`\MPC` and {math}`v`. Output cycles when the roots of {math}`x^{2}-\MPC(1+v)x+\MPC v=0` are complex, which happens when {math}`\MPC(1+v)^{2} < 4v`, and it converges when {math}`\MPC v < 1`. So output can converge smoothly, converge in damped cycles, cycle with growing amplitude, or explode ({numref}`fig:MultiplierAccelerator`). In the cyclical case, the amplitude of the cycles changes each period by the factor {math}`\sqrt{\MPC v}`, the modulus of the roots.
 
 :::{margin}
 (InvestmentNotes-FigureNotebook)=

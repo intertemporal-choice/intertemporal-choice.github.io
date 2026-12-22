@@ -181,14 +181,14 @@ def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=
     top.plot(k, xi * k, color="C0", lw=1.0, linestyle="--")
     if limits is None:
         top.annotate(notation.tex(r"$\fFunc(\kNrm)$"), (0.6 * kzero, (0.6 * kzero) ** alpha), xytext=(0, 8), textcoords="offset points")
-        top.annotate(notation.tex(r"$n \kNrm$"), (0.6 * kzero, xi * 0.6 * kzero), xytext=(8, -14), textcoords="offset points")
+        top.annotate(notation.tex(r"$\PopnGroRte \kNrm$"), (0.6 * kzero, xi * 0.6 * kzero), xytext=(8, -14), textcoords="offset points")
     else:  # inside the fixed frame
         x = min(0.6 * right, 0.5 * limits[1] / xi)
         top.annotate(notation.tex(r"$\fFunc(\kNrm)$"), (0.75 * right, (0.75 * right) ** alpha), xytext=(0, 8), textcoords="offset points")
-        top.annotate(notation.tex(r"$n \kNrm$"), (x, xi * x), xytext=(8, -14), textcoords="offset points")
+        top.annotate(notation.tex(r"$\PopnGroRte \kNrm$"), (x, xi * x), xytext=(8, -14), textcoords="offset points")
     bottom.plot(k, f - xi * k, color="black", lw=1.8)
-    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=notation.tex(r"$\kNrm^{**}$, the golden rule"))
-    ticks, names = [kgold], [notation.tex(r"$\kNrm^{**}$")]
+    bottom.axvline(kgold, color="0.45", lw=0.8, linestyle=":", label=notation.tex(r"$\GoldRule{\kNrm}$, the golden rule"))
+    ticks, names = [kgold], [notation.tex(r"$\GoldRule{\kNrm}$")]
     if kbar is not None:
         bottom.axvline(kbar, color="C1", lw=0.8, linestyle="--", label=notation.tex(r"$\Steady{\kNrm}$, the economy's"))
         ticks, names = ticks + [kbar], names + [notation.tex(r"$\Steady{\kNrm}$")]
@@ -196,7 +196,7 @@ def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=
         bottom.axvline(kplanner, color="C2", lw=0.8, linestyle="-.", label=notation.tex(r"$\kNrm^{*}$, the planner's"))
         ticks, names = ticks + [kplanner], names + [notation.tex(r"$\kNrm^{*}$")]
     x = 0.75 * min(kzero, right)
-    bottom.annotate(notation.tex(r"$\fFunc(\kNrm)-n \kNrm$"), (x, x**alpha - xi * x), xytext=(6, 6), textcoords="offset points")
+    bottom.annotate(notation.tex(r"$\fFunc(\kNrm)-\PopnGroRte \kNrm$"), (x, x**alpha - xi * x), xytext=(6, 6), textcoords="offset points")
     for ax, height in ((top, None if limits is None else limits[1]), (bottom, None if limits is None else limits[2])):
         ax.set_xlim(0, right)
         ax.set_ylim(0, height)
@@ -278,7 +278,7 @@ def sliders_output(k_bar, k_golden, k_planner, interest_factor, table=OUTPUT):
         draw_output(top, bottom, alpha, Xi - 1, kgold, kbar, limits=limits, kplanner=kstar)
         verdict = "dynamically inefficient" if kbar > kgold else "dynamically efficient"
         fig.suptitle(notation.tex(f"interest rate {rate:.1%} a year, population growth {growth_year:.1%}: {verdict}\n"
-                                  f"$\\Steady{{\\kNrm}}$ = {kbar:.3f}, $\\kNrm^{{*}}$ = {kstar:.3f}, $\\kNrm^{{**}}$ = {kgold:.3f}"),
+                                  f"$\\Steady{{\\kNrm}}$ = {kbar:.3f}, $\\kNrm^{{*}}$ = {kstar:.3f}, $\\GoldRule{{\\kNrm}}$ = {kgold:.3f}"),
                      fontsize=9)
         plt.show()
 

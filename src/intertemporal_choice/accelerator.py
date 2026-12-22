@@ -14,7 +14,7 @@ paths which explode leave.
 
 import numpy as np
 
-from intertemporal_choice import slider_check
+from intertemporal_choice import notation, slider_check
 
 READOUT = dict(facecolor="white", edgecolor="none", alpha=0.85)  # a readout stays legible over a line
 V_MAX = 4.0  # the accelerator v on the regime map
@@ -53,8 +53,8 @@ def draw_regimes(ax, cycles, stable, point=None, examples=()):
     ax.set_xlim(0, V_MAX)
     ax.set_ylim(0, 1)
     ax.set_xlabel("accelerator $v$", loc="right")
-    ax.set_ylabel("$c$", loc="top", rotation=0)
-    ax.text(0.97, 0.03, "solid: $c(1+v)^2 = 4v$\ndashed: $cv = 1$", transform=ax.transAxes, ha="right", fontsize=8, bbox=READOUT)
+    ax.set_ylabel(notation.tex(r"$\MPC$"), loc="top", rotation=0)
+    ax.text(0.97, 0.03, notation.tex("solid: $\\MPC(1+v)^2 = 4v$\ndashed: $\\MPC v = 1$"), transform=ax.transAxes, ha="right", fontsize=8, bbox=READOUT)
 
 
 def draw_path(ax, t, relative, label=None, frame=FRAME):
@@ -114,7 +114,7 @@ def sliders_samuelson(path, cycles, stable, table=SAMUELSON):
             t, relative = path(c, v)
             draw_path(right, t, relative)
             kind = ("cycles" if cycles(c, v) else "no cycles") + (", converges" if stable(c, v) else ", explodes")
-            right.text(0.97, 0.97, f"c = {c:.2f}, v = {v:.2f}: {kind}\ncv = {c * v:.2f}", transform=right.transAxes,
+            right.text(0.97, 0.97, notation.tex(f"$\\MPC$ = {c:.2f}, v = {v:.2f}: {kind}\n$\\MPC v$ = {c * v:.2f}"), transform=right.transAxes,
                        ha="right", va="top", fontsize=9, bbox=READOUT)
             fig.tight_layout()
             plt.show()

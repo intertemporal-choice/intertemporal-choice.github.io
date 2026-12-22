@@ -24,7 +24,7 @@ from intertemporal_choice import notation, slider_check
 M_TARG = r"\hat{m}"
 M_LABEL = notation.tex(r"$\mNrm^{\EmpLbl}_{t}$")
 C_LABEL = notation.tex(r"$\cNrm^{\EmpLbl}_{t}$")
-THORN_LABEL = notation.tex(r"$\CRRA^{-1}(\rfree-\discRte) \approx \mathrm{þ}$")
+THORN_LABEL = notation.tex(r"$\CRRA^{-1}(\rfree-\discRte) \approx \APRte$")
 UNLINED = dict(facecolor="white", edgecolor="none", pad=1)  # hides the line behind a label
 
 # The sliders: name -> (first value, lowest, highest, step, label, readout format). The first values are the chapter's
@@ -186,7 +186,7 @@ def draw_growth(ax, m_targ, growth, gamma, thorn):
     ax.text(
         m_label + 0.25,
         growth(m_label),
-        notation.tex(r"← $\Delta\,\log\,\cLvl^{\EmpLbl}_{t+1} \approx \mathrm{þ} + \urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}$"),
+        notation.tex(r"← $\Delta\,\log\,\cLvl^{\EmpLbl}_{t+1} \approx \APRte + \urate(1+\prudEx\cGap_{t+1})\cGap_{t+1}$"),
         ha="left",
         va="center",
         bbox=UNLINED,
@@ -250,7 +250,7 @@ def draw_growth_higher_r(ax, m_old, m_new, growth_old, growth_new, gamma, thorn_
         [gamma, thorn_new, thorn_old],
         [
             notation.tex(r"$\WGroRtehFix$"),
-            notation.tex(r"$\CRRA^{-1}(\grave{\rfree}-\discRte) \approx \grave{\mathrm{þ}}$"),
+            notation.tex(r"$\CRRA^{-1}(\grave{\rfree}-\discRte) \approx \grave{\APRte}$"),
             THORN_LABEL,
         ],
     )
