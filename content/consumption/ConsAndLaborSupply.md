@@ -62,14 +62,14 @@ Similarly, across countries with vastly different per capita incomes, or people 
 
 {cite:t}`keynesGrandchildren` predicted that the standard of life would be "between four and eight times as high" a hundred years later, and he was about right. He also expected work to shrink with it, to "three-hour shifts or a fifteen-hour week." It has not. Hours of work do respond to the wage in the long run: across many countries and more than a century, {cite:t}`boppartKrusellLabor` put their decline at a little below half a percent per year. But compared to the wage, they barely move.
 
-These facts motivate the choice of utility function: to a first approximation, we want one for which a wage that is higher for life leaves hours of work unchanged. {cite:t}`kpr:prodn` show which utility functions have that property; with any other choice, hours of work trend up or down as long as wages keep growing. The simplest choice with no trend has an "outer" utility function {math}`\fFunc(\bullet)` of a Cobb-Douglas aggregate of consumption and leisure,
+These facts motivate the choice of utility function: to a first approximation, we want one for which a wage that is higher for life leaves hours of work unchanged. {cite:t}`kpr:prodn` show which utility functions have that property; with any other choice, hours of work trend up or down as long as wages keep growing. The simplest choice with no trend has an "outer" utility function {math}`\uFuncOuter(\bullet)` of a Cobb-Douglas aggregate of consumption and leisure,
 
 :::{margin}
 Hours can stay constant while wages grow steadily only if utility is the logarithm of consumption plus a function of leisure, or a power of consumption times a function of leisure. The Cobb-Douglas form is such a product when its outer function is CRRA, and such a sum when it is logarithmic.
 :::
 
 ```{math}
-\uFunc(\cNrm_{t},\leisure_{t}) = \fFunc\left(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}\right).
+\uFunc(\cNrm_{t},\leisure_{t}) = \uFuncOuter\left(\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}\right).
 ```
 
 The two functions do different jobs. The Cobb-Douglas inner function governs how the consumer divides spending between consumption and leisure within a period. The outer function governs how willing the consumer is to move spending between periods, and plays no part within a period: in the ratio of marginal utilities in {eq}`eq:CLS-focwucul` its derivative cancels, leaving
@@ -84,7 +84,7 @@ The two functions do different jobs. The Cobb-Douglas inner function governs how
 ```
 
 :::{margin}
-The marginal utilities are {math}`\uFunc^{\cNrm} = \fFunc^{\prime}(\bullet)(1-\leiShare)\cNrm_{t}^{-\leiShare}\leisure_{t}^{\leiShare}` and {math}`\uFunc^{\leisure} = \fFunc^{\prime}(\bullet)\leiShare\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare-1}`, where {math}`\fFunc^{\prime}(\bullet)` is the derivative of the outer function at {math}`\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}`. It multiplies both, so it cancels in their ratio.
+The marginal utilities are {math}`\uFunc^{\cNrm} = \uFuncOuter^{\prime}(\bullet)(1-\leiShare)\cNrm_{t}^{-\leiShare}\leisure_{t}^{\leiShare}` and {math}`\uFunc^{\leisure} = \uFuncOuter^{\prime}(\bullet)\leiShare\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare-1}`, where {math}`\uFuncOuter^{\prime}(\bullet)` is the derivative of the outer function at {math}`\cNrm_{t}^{1-\leiShare}\leisure_{t}^{\leiShare}`. It multiplies both, so it cancels in their ratio.
 :::
 
 Spending on leisure is a fixed multiple of spending on consumption. Since the two add up to {math}`\xNrm_{t}`,
@@ -166,7 +166,7 @@ This is [the intertemporal budget constraint of the Fisher problem](#eq:2PLC-ibc
 Actual labor income, {math}`\yNrm_{t} = \Wage_{t}-\Wage_{t}\leisure_{t}`, is what is left after buying leisure. As in the simplest case of the Fisher problem, the consumer starts life with no bank balances.
 :::
 
-The consumer will divide each period's spending as in {eq}`eq:CLS-shares`, so the only remaining choice is how much to spend in each period: the choice in the Fisher problem. If the "outer" utility function is of the [CRRA form](#eq:crrautil) {math}`\fFunc(\chi) = \chi^{1-\CRRA}/(1-\CRRA)`, then by {eq}`eq:CLS-utilityInX` utility in period {math}`t` is a constant multiplied by {math}`\Wage_{t}^{-\leiShare(1-\CRRA)}\xNrm_{t}^{1-\CRRA}/(1-\CRRA)`, and the problem is
+The consumer will divide each period's spending as in {eq}`eq:CLS-shares`, so the only remaining choice is how much to spend in each period: the choice in the Fisher problem. If the "outer" utility function is of the [CRRA form](#eq:crrautil) {math}`\uFuncOuter(\chi) = \chi^{1-\CRRA}/(1-\CRRA)`, then by {eq}`eq:CLS-utilityInX` utility in period {math}`t` is a constant multiplied by {math}`\Wage_{t}^{-\leiShare(1-\CRRA)}\xNrm_{t}^{1-\CRRA}/(1-\CRRA)`, and the problem is
 
 ```{math}
 \max_{\xNrm_{1}} \left\{\Wage_{1}^{-\leiShare(1-\CRRA)}\frac{\xNrm_{1}^{1-\CRRA}}{1-\CRRA} + \DiscFac \Wage_{2}^{-\leiShare(1-\CRRA)}\frac{\xNrm_{2}^{1-\CRRA}}{1-\CRRA}\right\}
@@ -195,7 +195,7 @@ The reason: the wage is the price of leisure, so a rising wage makes the aggrega
 
 This is [the Euler equation of the Fisher problem](#eq:c1euler), at the real interest factor {math}`\Rfree\,(\Wage_{1}/\Wage_{2})^{\leiShare}`. A higher wage in the second period acts like a lower interest rate. The consumer buys less of the aggregate in the second period, when it costs more; but each unit bought then takes more spending. Which effect wins depends on {math}`\CRRA`, whose inverse is [the intertemporal elasticity of substitution in the Fisher problem](#eq:2PLC-substitutionElasticity). With {math}`\CRRA > 1`, spending is higher in the period when the wage is higher, and consumption with it. Consumption depends on the wage whenever consumption and leisure are not independent in utility. {cite:t}`heckmanLifeCycle` pointed out that the dependence could explain why [consumption and income rise and fall together over the life cycle](#sec:CLS-LifetimeHours).
 
-From now on, assume the "outer" utility function is logarithmic, {math}`\fFunc(\chi) = \log \chi`, the {math}`\CRRA \rightarrow 1` limit of {eq}`eq:CLS-CRRAEuler`. The two effects then cancel: the wage term drops out, and the growth of consumption and of spending depends only on the interest factor and the time preference factor,
+From now on, assume the "outer" utility function is logarithmic, {math}`\uFuncOuter(\chi) = \log \chi`, the {math}`\CRRA \rightarrow 1` limit of {eq}`eq:CLS-CRRAEuler`. The two effects then cancel: the wage term drops out, and the growth of consumption and of spending depends only on the interest factor and the time preference factor,
 
 :::{margin}
 See the [math fact](#fact:crralim) showing that {math}`\chi^{1-\CRRA}/(1-\CRRA)` approaches {math}`\log \chi` as {math}`\CRRA` approaches 1.
