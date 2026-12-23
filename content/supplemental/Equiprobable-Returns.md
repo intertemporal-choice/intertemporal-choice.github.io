@@ -165,11 +165,11 @@ the return shocks as:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \Ex[\hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})] & = \int_{\Min{\Risky}_{1}}^{\Max{\Risky}_{1}}\int_{\Min{\Risky}_{2}}^{\Max{\Risky}_{2}} \hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2}) d\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})
+  \Ex[\hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})] & = \int_{\Min{\Risky}_{1}}^{\Max{\Risky}_{1}}\int_{\Min{\Risky}_{2}}^{\Max{\Risky}_{2}} \hFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2}) d\cdf(\tilde{\Risky}_{1},\tilde{\Risky}_{2})
 \end{aligned}\end{gathered}
 ```
 
-where {math}`\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})` is the cumulative distribution
+where {math}`\cdf(\tilde{\Risky}_{1},\tilde{\Risky}_{2})` is the cumulative distribution
 function for a multivariate lognormal with the covariance matrix defined by {eq}`eq:CovMat`.
 
 :::{margin}
@@ -180,7 +180,7 @@ Standard numerical computation software can compute this double integral, but at
 
 Computation of the expectation can be massively speeded up by
 advance construction of a numerical approximation to
-{math}`\FFunc(\tilde{\Risky}_{1},\tilde{\Risky}_{2})`.
+{math}`\cdf(\tilde{\Risky}_{1},\tilde{\Risky}_{2})`.
 
 Such approximations often take the approach of replacing the distribution function
 with a discretized approximation to it; appropriate weights {math}`w[i,j]` are attached to

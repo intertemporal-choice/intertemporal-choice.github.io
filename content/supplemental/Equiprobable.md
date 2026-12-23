@@ -116,17 +116,17 @@ the risky return {math}`\tilde{\Risky}` and the labor income shock is:
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \Ex[\hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})] & =  \int_{\Min{\ShkMeanOne}_{1}}^{\Max{\ShkMeanOne}_{1}}\int_{\Min{\Risky}}^{\Max{\Risky}} \hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky}) d\FFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})
+  \Ex[\hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})] & =  \int_{\Min{\ShkMeanOne}_{1}}^{\Max{\ShkMeanOne}_{1}}\int_{\Min{\Risky}}^{\Max{\Risky}} \hFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky}) d\cdf(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})
 \end{aligned}\end{gathered}
 ```
 
-where {math}`\FFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})` is the joint cumulative distribution
+where {math}`\cdf(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})` is the joint cumulative distribution
 function. Standard numerical computation software can compute this
 double integral, but at such a slow speed as to be almost unusable.
 
 Computation of the expectation can be massively speeded up by
 advance construction of a numerical approximation to
-{math}`\FFunc(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})`.
+{math}`\cdf(\tilde{\ShkMeanOne}_{1},\tilde{\Risky})`.
 
 Such approximations generally take the approach of replacing the distribution function
 with a discretized approximation to it; appropriate weights {math}`w_{i,j}` are attached to
