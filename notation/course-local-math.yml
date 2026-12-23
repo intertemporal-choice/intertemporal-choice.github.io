@@ -17,6 +17,9 @@
 # \invSpendNet), and the book writes those names (Chris, 2026-12-21 17:53:53 EST).
 # 2026-12-22, cc:intertemporal-choice: \dvdnd and \edvdnd removed: registry v15.11.0 defines them exactly as they
 # were here (Chris, 2026-12-22 12:09:25 EST: "give \dvdnd a row in the registry.").
+# 2026-12-22, cc:intertemporal-choice: the aliases \prodFunc and \ProdFunc removed: registry v15.12.0 defines them,
+# printing the same (Chris, 2026-12-22 12:53:01 EST: "Use \pdf and \cdf rather than \pdfFunc and \cdfFunc;
+# implement the other names").
 version: 1
 project:
   math:
@@ -102,7 +105,7 @@ project:
     '\Save': 'S'  # uses book 0 questions 1
     # --- local-retire (0): objects the registry lacks: to retire (plain LaTeX or a registry macro instead)
     # --- local-unclassified (0): objects the registry lacks: not yet classified
-    # --- aliases (106): course names for registry objects, same rendering: pure renames to retire
+    # --- aliases (104): course names for registry objects, same rendering: pure renames to retire
     '\srate': '\savRte'  # alias of the registry's macro (saving-rate ruling, 2026-11-03 08:08:44)
     '\ARat': '\ANrm'  # alias of the registry's macro
     '\aRat': '\aNrm'  # alias of the registry's macro
@@ -151,8 +154,6 @@ project:
     '\popGro': '\popGroRte'  # alias of the registry's macro
     '\popRte': '\popGroRte'  # alias of the registry's macro
     '\pRat': '\pNrm'  # alias of the registry's macro
-    '\ProdFunc': '\FFunc'  # alias of the registry's macro
-    '\prodFunc': '\fFunc'  # alias of the registry's macro
     '\PShk': '\PermShkAgg'  # alias of the registry's macro
     '\pShk': '\permShkInd'  # alias of the registry's macro
     '\pshk': '\permShkInd'  # alias of the registry's macro
