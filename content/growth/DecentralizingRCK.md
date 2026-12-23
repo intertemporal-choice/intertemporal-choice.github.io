@@ -84,15 +84,15 @@ With constant returns to scale, a firm's size is indeterminate and the number of
 :::
 
 ```{math}
-\max_{\kLvl_{t},\,\NLvl_{t}}\ \FFunc(\kLvl_{t},\NLvl_{t}) - \Wage_{t}\NLvl_{t} - \kapRent_{t}\kLvl_{t},
+\max_{\kLvl_{t},\,\NLvl_{t}}\ \ProdFunc(\kLvl_{t},\NLvl_{t}) - \Wage_{t}\NLvl_{t} - \kapRent_{t}\kLvl_{t},
 ```
 
-the Hall-Jorgenson firm's problem with labor added. With {math}`\kNrm = \kLvl/\NLvl` and {math}`\fFunc(\kNrm) = \FFunc(\kLvl,\NLvl)/\NLvl = \kNrm^{\kapShare}`, its first-order conditions, [the Hall-Jorgenson firm's](#eq:khj) with a wage added, set each price to a marginal product,
+the Hall-Jorgenson firm's problem with labor added. With {math}`\kNrm = \kLvl/\NLvl` and {math}`\prodFunc(\kNrm) = \ProdFunc(\kLvl,\NLvl)/\NLvl = \kNrm^{\kapShare}`, its first-order conditions, [the Hall-Jorgenson firm's](#eq:khj) with a wage added, set each price to a marginal product,
 
 ```{math}
 :label: eq:DecRCK-prices
 
-\kapRent_{t} = \fFunc^{\prime}(\kNrm_{t}), \qquad \Wage_{t} = \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}),
+\kapRent_{t} = \prodFunc^{\prime}(\kNrm_{t}), \qquad \Wage_{t} = \prodFunc(\kNrm_{t}) - \kNrm_{t}\prodFunc^{\prime}(\kNrm_{t}),
 ```
 
 as in the [Diamond OLG model](#eq:rEqfp), where capital does not depreciate. These payments exhaust output, as in the [RCK model](#eq:RCK-outputExhausted), by [Euler's theorem](#fact:eulerstheorem) for [homogeneous functions](https://en.wikipedia.org/wiki/Homogeneous_function#Euler's_theorem), so profits are zero whatever the firm's size.
@@ -104,7 +104,7 @@ Households own the capital and rent it to firms. A unit of capital earns {math}`
 ```{math}
 :label: eq:DecRCK-r
 
-\rfree_{t} = \kapRent_{t} - \deprRte = \fFunc^{\prime}(\kNrm_{t}) - \deprRte,
+\rfree_{t} = \kapRent_{t} - \deprRte = \prodFunc^{\prime}(\kNrm_{t}) - \deprRte,
 ```
 
 the [Hall-Jorgenson](#eq:ctarb) no-arbitrage condition with the price of capital fixed at one, since output turns into capital one for one; with the wage, it gives the [Aiyagari model's prices](#eq:Aiyagari-Prices).
@@ -139,9 +139,9 @@ Only one set of expectations is self-fulfilling here: from a given {math}`\kNrm_
 
 \begin{gathered}\begin{aligned}
   \dot{\kNrm}_{t} & =  \rfree_{t}\kNrm_{t} + \Wage_{t} - \CNrm_{t}
-\\ & = (\fFunc^{\prime}(\kNrm_{t})-\deprRte)\kNrm_{t} + \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}) - \CNrm_{t}
-\\ & = \fFunc(\kNrm_{t}) - \deprRte\kNrm_{t} - \CNrm_{t}
-\\ \dot{\CNrm}_{t}/\CNrm_{t} & = \CRRA^{-1}(\fFunc^{\prime}(\kNrm_{t})-\deprRte-\discRte),
+\\ & = (\prodFunc^{\prime}(\kNrm_{t})-\deprRte)\kNrm_{t} + \prodFunc(\kNrm_{t}) - \kNrm_{t}\prodFunc^{\prime}(\kNrm_{t}) - \CNrm_{t}
+\\ & = \prodFunc(\kNrm_{t}) - \deprRte\kNrm_{t} - \CNrm_{t}
+\\ \dot{\CNrm}_{t}/\CNrm_{t} & = \CRRA^{-1}(\prodFunc^{\prime}(\kNrm_{t})-\deprRte-\discRte),
 \end{aligned}\end{gathered}
 ```
 

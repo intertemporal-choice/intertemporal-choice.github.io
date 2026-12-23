@@ -21,11 +21,11 @@ exhausts all output, as in the [RCK model](#eq:RCK-outputExhausted):
 :label: eq:Endogenous-outputExhausted
 
 \begin{gathered}\begin{aligned}
-  \yLvl & =  \FFunc_{\kLvl} \kLvl + \FFunc_{\NLvl} \NLvl.
+  \yLvl & =  \ProdFunc_{\kLvl} \kLvl + \ProdFunc_{\NLvl} \NLvl.
 \end{aligned}\end{gathered}
 ```
 :::{margin}
-{math}`\FFunc_{\kLvl}` and {math}`\FFunc_{\NLvl}` are the derivatives of {math}`\FFunc` with respect to {math}`\kLvl` and {math}`\NLvl`, evaluated at {math}`(\kLvl,\NLvl)`: the marginal products.
+{math}`\ProdFunc_{\kLvl}` and {math}`\ProdFunc_{\NLvl}` are the derivatives of {math}`\ProdFunc` with respect to {math}`\kLvl` and {math}`\NLvl`, evaluated at {math}`(\kLvl,\NLvl)`: the marginal products.
 :::
 
 So the perfectly competitive firm has no money left over with which

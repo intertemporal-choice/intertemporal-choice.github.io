@@ -4,7 +4,7 @@
 {cite:t}`hall&jorgenson:i` consider the problem of a firm that produces output using capital {math}`\kap` as its only input,
 
 ```{math}
-\yNrm = \fFunc(\kap)
+\yNrm = \prodFunc(\kap)
 ```
 
 and which obtains its capital {math}`\kap` from a market in which a unit of capital can be rented for a unit of time at rate {math}`\kapRent_{t}`.
@@ -21,7 +21,7 @@ yielding first order conditions
 :label: eq:khj
 
 \begin{gathered}\begin{aligned}
-\fFunc^{\prime}(\kap_{t}) & =  \kapRent_{t}
+\prodFunc^{\prime}(\kap_{t}) & =  \kapRent_{t}
 \\        \kapShare \kap_{t}^{\kapShare-1} & =  \kapRent_{t}  \\
          (\yNrm_{t}/\kap_{t}) \kapShare & =  \kapRent_{t}  \\
         \kap_{t} & =  (\yNrm_{t}/\kapRent_{t})\kapShare .
@@ -115,21 +115,21 @@ Much of what is known about how strongly investment responds to the cost of capi
 The arbitrage argument can also be made as the solution of the firm's optimization problem, which brings out the parallel with the consumer's problem {cite:p}`jorgensonCapitalTheory`. In discrete time, a firm with no taxes that buys capital at the price {math}`\kapPrice_{t}` and discounts by the riskless interest factor {math}`\Rfree = 1+\rfree` solves
 
 ```{math}
-\max_{\{\inv_{t}\}} \sum_{t=0}^{\infty} \Rfree^{-t}\left[\fFunc(\kap_{t}) - \kapPrice_{t}\inv_{t}\right] \quad \text{s.t.} \quad \kap_{t+1} = (1-\deprRte)\kap_{t}+\inv_{t}.
+\max_{\{\inv_{t}\}} \sum_{t=0}^{\infty} \Rfree^{-t}\left[\prodFunc(\kap_{t}) - \kapPrice_{t}\inv_{t}\right] \quad \text{s.t.} \quad \kap_{t+1} = (1-\deprRte)\kap_{t}+\inv_{t}.
 ```
 
-Buying one more unit of capital at {math}`t` costs {math}`\kapPrice_{t}`; it raises output next period by {math}`\fFunc^{\prime}(\kap_{t+1})`, and what is left of it after depreciation can then be sold for {math}`(1-\deprRte)\kapPrice_{t+1}`. At the optimum the firm is indifferent to that purchase:
+Buying one more unit of capital at {math}`t` costs {math}`\kapPrice_{t}`; it raises output next period by {math}`\prodFunc^{\prime}(\kap_{t+1})`, and what is left of it after depreciation can then be sold for {math}`(1-\deprRte)\kapPrice_{t+1}`. At the optimum the firm is indifferent to that purchase:
 
 ```{math}
 :label: eq:hjEuler
 
-\Rfree = \frac{\fFunc^{\prime}(\kap_{t+1})+(1-\deprRte)\kapPrice_{t+1}}{\kapPrice_{t}}.
+\Rfree = \frac{\prodFunc^{\prime}(\kap_{t+1})+(1-\deprRte)\kapPrice_{t+1}}{\kapPrice_{t}}.
 ```
 
 This is the consumer's Euler equation in the firm's clothes. The consumer equates the interest factor to the marginal rate of substitution, {math}`\Rfree = \uFunc^{\prime}(c_{t})/(\DiscFac\uFunc^{\prime}(c_{t+1}))`, and the firm equates it to the return on a unit of capital. Rearranging,
 
 ```{math}
-\fFunc^{\prime}(\kap_{t+1}) = \Rfree\kapPrice_{t} - (1-\deprRte)\kapPrice_{t+1} = (\rfree+\deprRte)\kapPrice_{t} - (1-\deprRte)\Delta\kapPrice_{t+1} \approx (\rfree+\deprRte)\kapPrice_{t} - \Delta\kapPrice_{t+1},
+\prodFunc^{\prime}(\kap_{t+1}) = \Rfree\kapPrice_{t} - (1-\deprRte)\kapPrice_{t+1} = (\rfree+\deprRte)\kapPrice_{t} - (1-\deprRte)\Delta\kapPrice_{t+1} \approx (\rfree+\deprRte)\kapPrice_{t} - \Delta\kapPrice_{t+1},
 ```
 
 the discrete-time counterpart of the user cost {math}`\kapRent_{t} = (\rfree+\deprRte)\kapPrice_{t}-\dot{\kapPrice}_{t}` in {eq}`eq:ctarb`.

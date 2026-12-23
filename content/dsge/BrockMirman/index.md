@@ -56,7 +56,7 @@ to the usual consumption Euler equation (and you should think about why this is 
 right definition of the interest factor in this model).
 
 :::{margin}
-**A risky return.** The [C-CAPM's Euler equation](#eq:CCAPM-ceuler), with capital's return: under full depreciation, the [marginal product](#eq:DecRCK-prices) {math}`\fFunc^{\prime}(\kNrm)`.
+**A risky return.** The [C-CAPM's Euler equation](#eq:CCAPM-ceuler), with capital's return: under full depreciation, the [marginal product](#eq:DecRCK-prices) {math}`\prodFunc^{\prime}(\kNrm)`.
 :::
 
 Now we show that this FOC is satisfied by the consumption function {math}`\cNrm_{t} = \MPC \yNrm_{t}`, where {math}`\MPC = 1-\kapShare \DiscFac`. To see this, note

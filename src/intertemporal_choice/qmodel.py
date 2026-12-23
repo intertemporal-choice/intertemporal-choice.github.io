@@ -174,10 +174,10 @@ def _motion(ax, model, values, omega, unit, kbar, frame):
 EQUATIONS = {  # the chapter's two equations of motion, written over the phase diagram they define
     "q": (notation.tex(r"$\Delta \kNrm_{t+1} = \kNrm_{t}\,(\qMrg_{t+1}-1)/\AdjCostPar$"),
           notation.tex(r"$\Ex_{t}[\Delta \qMrg_{t+1}] \approx (\rfree+\deprRte)\,\qMrg_{t}"
-                       r" - [\taxFree\;\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet - \jFunc^{\kNrm}_{t}\DiscFac]$")),
+                       r" - [\taxFree\;\prodFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet - \jFunc^{\kNrm}_{t}\DiscFac]$")),
     "lambda": (notation.tex(r"$\Delta \kNrm_{t+1} = \kNrm_{t}\,(\vk_{t+1}/\kapPriceNet-1)/\AdjCostPar$"),
                notation.tex(r"$\Ex_{t}[\Delta \vk_{t+1}] \approx (\rfree+\deprRte)\,\vk_{t}"
-                            r" - [\taxFree\;\fFunc^{\kNrm}(\kNrm_{t}) - \jFunc^{\kNrm}_{t}\kapPriceNet\DiscFac]$")),
+                            r" - [\taxFree\;\prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc^{\kNrm}_{t}\kapPriceNet\DiscFac]$")),
 }
 
 

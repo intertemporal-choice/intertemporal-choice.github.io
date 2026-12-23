@@ -19,10 +19,10 @@ Adjustment costs are priced the same way. We repeatedly make approximations moti
 | Symbol | | Definition |
 | --- | --- | --- |
 | {math}`\kNrm_{t}` | - | Firm's capital stock at the beginning of period {math}`t` |
-| {math}`\fFunc(\kNrm)` | - | Gross output excluding investment and adjustment costs |
+| {math}`\prodFunc(\kNrm)` | - | Gross output excluding investment and adjustment costs |
 | {math}`\taxRte` | - | Tax rate on corporate earnings |
 | {math}`\taxFree` | - | {math}`1-\taxRte` = Portion of earnings remaining after corporate tax |
-| {math}`\revNet_{t} = \fFunc(\kNrm_{t})\taxFree` | - | After tax revenues |
+| {math}`\revNet_{t} = \prodFunc(\kNrm_{t})\taxFree` | - | After tax revenues |
 | {math}`\iNrm_{t}` | - | Investment in period {math}`t` (affects capital stock in period {math}`t+1`) |
 | {math}`\jNrm_{t} = \jFunc(\iNrm_{t},\kNrm_{t})` | - | AdJustment costs incurred in period {math}`t`; smooth and convex |
 | {math}`\DiscFac=\Rfree^{-1}` | - | Discount factor for future profits (inverse of interest factor) |
@@ -108,13 +108,13 @@ We implicitly assume in the following derivations that the structure of the {mat
 
 Thus: The PDV of the marginal cost (after tax, including adjustment costs) of an additional unit of investment should match the discounted expected marginal value of the resulting extra capital. (Recall that investment performed today {math}`\iNrm_{t}` is paid for tomorrow at price {math}`\kapPriceNet_{t+1}` so today's cost is {math}`\kapPriceNet_{t+1}\DiscFac`.)
 
-Recalling that {math}`\revNet_{t} = \taxFree\fFunc(\kNrm_{t})`, the [Envelope theorem](#sec:Envelope) applied to {eq}`eq:nuequiv` gives
+Recalling that {math}`\revNet_{t} = \taxFree\prodFunc(\kNrm_{t})`, the [Envelope theorem](#sec:Envelope) applied to {eq}`eq:nuequiv` gives
 
 ```{math}
 :label: eq:qMod-envelope
 
 \begin{aligned}
-\eFunc_{t}^{\kNrm}(\kNrm_{t}) & = \taxFree\fFunc^{\kNrm}(\kNrm_{t}) + ((1 + \jFunc_{t}^{\iNrm})\DeprFac-\jFunc_{t}^{\kNrm})\kapPriceNet_{t+1}\DiscFac
+\eFunc_{t}^{\kNrm}(\kNrm_{t}) & = \taxFree\prodFunc^{\kNrm}(\kNrm_{t}) + ((1 + \jFunc_{t}^{\iNrm})\DeprFac-\jFunc_{t}^{\kNrm})\kapPriceNet_{t+1}\DiscFac
 \end{aligned}
 ```
 
@@ -124,7 +124,7 @@ and equivalently for period {math}`t+1` so that {eq}`eq:qMod-iFOC` can be rewrit
 :label: eq:qMod-iEuler
 
 \begin{aligned}
-(1+\jFunc_{t}^{\iNrm})\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\fFunc^{\kNrm}(\kNrm_{t+1}) +( \DeprFac + \jFunc_{t+1}^{\iNrm}-\deprRte \jFunc_{t+1}^{\iNrm} -\jFunc_{t+1}^{\kNrm})\kapPriceNet_{t+2}\DiscFac].
+(1+\jFunc_{t}^{\iNrm})\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\prodFunc^{\kNrm}(\kNrm_{t+1}) +( \DeprFac + \jFunc_{t+1}^{\iNrm}-\deprRte \jFunc_{t+1}^{\iNrm} -\jFunc_{t+1}^{\kNrm})\kapPriceNet_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -178,7 +178,7 @@ so the Euler equation for investment {eq}`eq:qMod-iEuler` can be written
 :label: eq:iEuler2
 
 \begin{aligned}
-(1+\jFunc_{t}^{\iNrm})\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\fFunc^{\kNrm}(\kNrm_{t+1}) +( \DeprFac + \jFunc_{t+1}^{\iNrm}+(\AdjCostPar/2)\netInvRte^{2}_{t+1})\kapPriceNet_{t+2}\DiscFac].
+(1+\jFunc_{t}^{\iNrm})\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\prodFunc^{\kNrm}(\kNrm_{t+1}) +( \DeprFac + \jFunc_{t+1}^{\iNrm}+(\AdjCostPar/2)\netInvRte^{2}_{t+1})\kapPriceNet_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -186,7 +186,7 @@ To begin interpreting this equation, consider first the case where the costs of 
 
 ```{math}
 \begin{aligned}
-\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\fFunc^{\kNrm}(\kNrm_{t+1}) + \DeprFac \kapPriceNet_{t+2}\DiscFac].
+\kapPriceNet_{t+1} & = \Ex_{t}[\taxFree\prodFunc^{\kNrm}(\kNrm_{t+1}) + \DeprFac \kapPriceNet_{t+2}\DiscFac].
 \end{aligned}
 ```
 
@@ -196,8 +196,8 @@ Simplifying further, suppose that capital prices are constant at {math}`\kapPric
 :label: eq:qMod-KSS
 
 \begin{aligned}
-\kapPriceNet & = \Ex_{t}[\taxFree\fFunc^{\kNrm}(\kNrm_{t+1})] + \kapPriceNet\DiscFac \DeprFac \\
-(\rfree+\deprRte)\kapPriceNet & \approx \Ex_{t}[\taxFree\fFunc^{\kNrm}(\kNrm_{t+1})].
+\kapPriceNet & = \Ex_{t}[\taxFree\prodFunc^{\kNrm}(\kNrm_{t+1})] + \kapPriceNet\DiscFac \DeprFac \\
+(\rfree+\deprRte)\kapPriceNet & \approx \Ex_{t}[\taxFree\prodFunc^{\kNrm}(\kNrm_{t+1})].
 \end{aligned}
 ```
 
@@ -205,7 +205,7 @@ This says that the cost of buying one unit of capital, {math}`\kapPriceNet`, is 
 
 ```{math}
 \begin{aligned}
-(1-\itcRte)(\rfree+\deprRte)/\taxFree & = \fFunc^{\kNrm}(\kNrm).
+(1-\itcRte)(\rfree+\deprRte)/\taxFree & = \prodFunc^{\kNrm}(\kNrm).
 \end{aligned}
 ```
 
@@ -215,10 +215,10 @@ Now define {math}`\vk_{t} \equiv \eFunc_{t}^{\kNrm}` as the marginal value to th
 :label: eq:lambdadyn
 
 \begin{aligned}
-\vk_{t} & = \taxFree\fFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+\DiscFac \DeprFac \Ex_{t}[\vk_{t+1}] \\
-& \approx \taxFree\fFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
-& = \taxFree\fFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
-(\rfree+\deprRte) \vk_{t} & \approx \taxFree\fFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
+\vk_{t} & = \taxFree\prodFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+\DiscFac \DeprFac \Ex_{t}[\vk_{t+1}] \\
+& \approx \taxFree\prodFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+(1-\deprRte-\rfree) \Ex_{t}[\vk_{t}+\vk_{t+1}-\vk_{t}] \\
+& = \taxFree\prodFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac+(1-\deprRte-\rfree) (\vk_{t}+\Ex_{t}[\Delta \vk_{t+1}] ) \\
+(\rfree+\deprRte) \vk_{t} & \approx \taxFree\prodFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac + \Ex_{t}[\Delta \vk_{t+1}]
 \end{aligned}
 ```
 
@@ -228,7 +228,7 @@ where the last approximation uses [SmallSmallZero](#fact:smallsmallzero) in the 
 :label: eq:Edl
 
 \begin{aligned}
-\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\taxFree\fFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac-\deprRte \vk_{t} \right].
+\Ex_{t}[\Delta \vk_{t+1}] & \approx \rfree \vk_{t} - \left[\taxFree\prodFunc^{\kNrm}(\kNrm_{t})- \jFunc_{t}^{\kNrm}\kapPriceNet_{t+1}\DiscFac-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -244,7 +244,7 @@ Now consider the case where {math}`\Ex_{t} [\Delta \vk_{t+1}] < 0`, because
 
 ```{math}
 \begin{aligned}
-\rfree \vk_{t} & < \left[\taxFree\fFunc^{\kNrm}(\kNrm_{t})-\kapPriceNet_{t+1}\DiscFac \jFunc_{t}^{\kNrm}-\deprRte \vk_{t} \right].
+\rfree \vk_{t} & < \left[\taxFree\prodFunc^{\kNrm}(\kNrm_{t})-\kapPriceNet_{t+1}\DiscFac \jFunc_{t}^{\kNrm}-\deprRte \vk_{t} \right].
 \end{aligned}
 ```
 
@@ -301,7 +301,7 @@ Marginal {math}`\qMrg` is the value of one more unit of capital relative to its 
 \qMrg_{t} = \frac{\vk_{t}}{\kapPriceNet_{t}} = \frac{\eFunc_{t}(\kNrm_{t})}{\kapPriceNet_{t} \kNrm_{t}} = \QAvg_{t}.
 ```
 
-Marginal {math}`\qMrg` then equals average {math}`\QAvg`, which can be measured from the stock market. The adjustment cost function used below, {math}`\jFunc(\iNrm,\kNrm) = (\kNrm/2)\AdjCostPar(\iNrm/\kNrm-\deprRte)^{2}`, is homogeneous of degree one, so the condition comes down to revenue. With the production function of the figures, {math}`\fFunc(\kNrm) = \kNrm^{\kapShare}` with {math}`\kapShare < 1`, it fails: decreasing returns give the firm rents, which add to its market value without adding to the value of a marginal unit of capital, so average {math}`\QAvg` exceeds marginal {math}`\qMrg`.
+Marginal {math}`\qMrg` then equals average {math}`\QAvg`, which can be measured from the stock market. The adjustment cost function used below, {math}`\jFunc(\iNrm,\kNrm) = (\kNrm/2)\AdjCostPar(\iNrm/\kNrm-\deprRte)^{2}`, is homogeneous of degree one, so the condition comes down to revenue. With the production function of the figures, {math}`\prodFunc(\kNrm) = \kNrm^{\kapShare}` with {math}`\kapShare < 1`, it fails: decreasing returns give the firm rents, which add to its market value without adding to the value of a marginal unit of capital, so average {math}`\QAvg` exceeds marginal {math}`\qMrg`.
 
 (Phase-Diagrams)=
 ## Phase Diagrams
@@ -338,9 +338,9 @@ Recalling that {math}`\kapPriceNet_{t+1}=\Delta \kapPriceNet_{t+1} + \kapPriceNe
 :label: eq:qdel
 
 \begin{aligned}
-(\rfree+\deprRte) \qMrg_{t} & = \taxFree\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - \jFunc_{t}^{\kNrm}(\Delta \kapPriceNet_{t+1}+\kapPriceNet_{t})\DiscFac/\kapPriceNet_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kapPriceNet_{t}}\right)-\left(\frac{ \vk_{t}}{\kapPriceNet_{t}}\right)\right] \\
-& \approx \taxFree\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - (1+\nabla \kapPriceNet_{t+1})\jFunc_{t}^{\kNrm}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kapPriceNet_{t+1}}(1+\nabla \kapPriceNet_{t+1})\right)-\qMrg_{t}\right] \\
-& = \taxFree\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - (1+\nabla \kapPriceNet_{t+1})\jFunc_{t}^{\kNrm}\DiscFac + \Ex_{t} \left[(1+\nabla \kapPriceNet_{t+1})\qMrg_{t+1}-\qMrg_{t}\right].
+(\rfree+\deprRte) \qMrg_{t} & = \taxFree\prodFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - \jFunc_{t}^{\kNrm}(\Delta \kapPriceNet_{t+1}+\kapPriceNet_{t})\DiscFac/\kapPriceNet_{t} + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kapPriceNet_{t}}\right)-\left(\frac{ \vk_{t}}{\kapPriceNet_{t}}\right)\right] \\
+& \approx \taxFree\prodFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - (1+\nabla \kapPriceNet_{t+1})\jFunc_{t}^{\kNrm}\DiscFac + \Ex_{t} \left[\left(\frac{ \vk_{t+1}}{\kapPriceNet_{t+1}}(1+\nabla \kapPriceNet_{t+1})\right)-\qMrg_{t}\right] \\
+& = \taxFree\prodFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t} - (1+\nabla \kapPriceNet_{t+1})\jFunc_{t}^{\kNrm}\DiscFac + \Ex_{t} \left[(1+\nabla \kapPriceNet_{t+1})\qMrg_{t+1}-\qMrg_{t}\right].
 \end{aligned}
 ```
 
@@ -350,7 +350,7 @@ Now assuming that {math}`\Delta \qMrg_{t+1}`, {math}`\nabla \kapPriceNet_{t+1}`,
 :label: eq:dq
 
 \begin{aligned}
-\Ex_{t} \left[ \Delta \qMrg_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kapPriceNet_{t+1}) \qMrg_{t} - [\taxFree\fFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t}-\jFunc^{\kNrm}_{t}\DiscFac].
+\Ex_{t} \left[ \Delta \qMrg_{t+1}\right] & \approx (\rfree+\deprRte-\nabla \kapPriceNet_{t+1}) \qMrg_{t} - [\taxFree\prodFunc^{\kNrm}(\kNrm_{t})/\kapPriceNet_{t}-\jFunc^{\kNrm}_{t}\DiscFac].
 \end{aligned}
 ```
 
@@ -360,7 +360,7 @@ Simplifying further, if the ITC is unchanging, and the pretax price of capital i
 :label: eq:qdyn
 
 \begin{aligned}
-\Ex_{t}[\Delta \qMrg_{t+1}] & \approx \rfree \qMrg_{t} - \fFunc^{\kNrm}(\kNrm_{t})/\taxCombFac_{t} + \jFunc_{t}^{\kNrm}\DiscFac
+\Ex_{t}[\Delta \qMrg_{t+1}] & \approx \rfree \qMrg_{t} - \prodFunc^{\kNrm}(\kNrm_{t})/\taxCombFac_{t} + \jFunc_{t}^{\kNrm}\DiscFac
 \end{aligned}
 ```
 
@@ -372,13 +372,13 @@ where
 \end{aligned}
 ```
 
-combines the effects of the corporate tax and the investment tax credit into a single tax term. Its inverse, {math}`\taxCombFac_{t}^{-1} = \taxFree_{t}/(1-\itcRte_{t})`, appears in subsequent analysis where it is convenient to express the tax-adjusted marginal product of capital as {math}`\taxCombFac^{-1} \fFunc^{\kNrm}`.
+combines the effects of the corporate tax and the investment tax credit into a single tax term. Its inverse, {math}`\taxCombFac_{t}^{-1} = \taxFree_{t}/(1-\itcRte_{t})`, appears in subsequent analysis where it is convenient to express the tax-adjusted marginal product of capital as {math}`\taxCombFac^{-1} \prodFunc^{\kNrm}`.
 
 The marginal product of capital appears below in three versions, and the text names the one it means:
 
-- The *marginal product of capital* is the extra output from one more unit of capital, before any tax: {math}`\fFunc^{\kNrm}`, or {math}`\PtyAgg\fFunc^{\kNrm}` when productivity {math}`\PtyAgg` multiplies the production function, as in the [productivity shock](#PtyShk) below.
-- The *after-tax* marginal product is what the firm keeps of it after the corporate tax, {math}`\taxFree\fFunc^{\kNrm}`.
-- The *tax-adjusted* marginal product, {math}`\taxCombFac^{-1}\fFunc^{\kNrm} = \taxFree\fFunc^{\kNrm}/(1-\itcRte)`, divides the after-tax marginal product by the after-ITC cost of investment. It is the one that the steady state ties to the interest rate: with {math}`\qMrg = 1` and {math}`\jFunc^{\kNrm} = 0`, {eq}`eq:qdyn` says {math}`\taxCombFac^{-1}\fFunc^{\kNrm} = \rfree`.
+- The *marginal product of capital* is the extra output from one more unit of capital, before any tax: {math}`\prodFunc^{\kNrm}`, or {math}`\PtyAgg\prodFunc^{\kNrm}` when productivity {math}`\PtyAgg` multiplies the production function, as in the [productivity shock](#PtyShk) below.
+- The *after-tax* marginal product is what the firm keeps of it after the corporate tax, {math}`\taxFree\prodFunc^{\kNrm}`.
+- The *tax-adjusted* marginal product, {math}`\taxCombFac^{-1}\prodFunc^{\kNrm} = \taxFree\prodFunc^{\kNrm}/(1-\itcRte)`, divides the after-tax marginal product by the after-ITC cost of investment. It is the one that the steady state ties to the interest rate: with {math}`\qMrg = 1` and {math}`\jFunc^{\kNrm} = 0`, {eq}`eq:qdyn` says {math}`\taxCombFac^{-1}\prodFunc^{\kNrm} = \rfree`.
 
 ### Results
 
@@ -388,7 +388,7 @@ For most purposes, {math}`\qMrg` diagram is simpler, because our facts about the
 
 The slope of the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]` locus is easiest to think about near the steady state value of {math}`\kNrm` where we can approximate {math}`\jFunc^{\kNrm}_{t} \approx 0`.
 
-Pick a point on the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus. Now consider a value of {math}`\qMrg` that is slightly larger. From {eq}`eq:qdyn`, at the initial value of {math}`\kNrm` we would have {math}`\Ex_{t} [\Delta \qMrg_{t+1}] > 0`. Thus, the value of {math}`\kNrm` corresponding to {math}`\Ex_{t} [\Delta \qMrg_{t+1}] = 0` must be one that balances the higher {math}`\qMrg` by a higher value of {math}`\fFunc^{\kNrm}`, which is to say a lower value of {math}`\kNrm`. This means that higher {math}`\qMrg` will be associated with lower {math}`\kNrm` so that the locus is downward-sloping.
+Pick a point on the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus. Now consider a value of {math}`\qMrg` that is slightly larger. From {eq}`eq:qdyn`, at the initial value of {math}`\kNrm` we would have {math}`\Ex_{t} [\Delta \qMrg_{t+1}] > 0`. Thus, the value of {math}`\kNrm` corresponding to {math}`\Ex_{t} [\Delta \qMrg_{t+1}] = 0` must be one that balances the higher {math}`\qMrg` by a higher value of {math}`\prodFunc^{\kNrm}`, which is to say a lower value of {math}`\kNrm`. This means that higher {math}`\qMrg` will be associated with lower {math}`\kNrm` so that the locus is downward-sloping.
 
 For appropriate choices of parameter values the problem satisfies the usual conditions for stability and will therefore have a [saddle path](https://en.wikipedia.org/wiki/Saddle_point) solution, as depicted in the diagram.
 
@@ -429,13 +429,13 @@ The key to understanding the model's dynamics (as, really, with all infinite hor
 (PtyShk)=
 ### A Positive Shock to Productivity
 
-Suppose that the firm's productivity suddenly, permanently, and unexpectedly rises. Productivity {math}`\PtyAgg` multiplies the production function: the firm's output from capital {math}`\kNrm` is {math}`\PtyAgg\fFunc(\kNrm)`, and its marginal product of capital is {math}`\PtyAgg\fFunc^{\kNrm}(\kNrm)`. Leading up to period {math}`t` the firm was in steady state with {math}`\PtyAgg = 1`; in periods {math}`t+1` and beyond, {math}`\PtyAgg>1`. The production function {math}`\fFunc` itself does not change. What changes is {math}`\PtyAgg`, and with it the marginal product {math}`\PtyAgg\fFunc^{\kNrm}` at every level of capital.
+Suppose that the firm's productivity suddenly, permanently, and unexpectedly rises. Productivity {math}`\PtyAgg` multiplies the production function: the firm's output from capital {math}`\kNrm` is {math}`\PtyAgg\prodFunc(\kNrm)`, and its marginal product of capital is {math}`\PtyAgg\prodFunc^{\kNrm}(\kNrm)`. Leading up to period {math}`t` the firm was in steady state with {math}`\PtyAgg = 1`; in periods {math}`t+1` and beyond, {math}`\PtyAgg>1`. The production function {math}`\prodFunc` itself does not change. What changes is {math}`\PtyAgg`, and with it the marginal product {math}`\PtyAgg\prodFunc^{\kNrm}` at every level of capital.
 
-Note first that none of the tax terms has changed, and in the long run there is nothing to prevent the firm from adjusting its capital stock to the point consistent with the new level of productivity and then leaving it fixed there so that {math}`\jFunc^{\kNrm}=\jFunc^{\iNrm}=0`. With productivity {math}`\PtyAgg`, the marginal product in {eq}`eq:qdyn` is {math}`\PtyAgg\fFunc^{\kNrm}`, so at the old steady state {math}`\Steady{\kNrm}_{<}` we had {math}`\rfree \Steady{\qMrg} = \taxCombFac^{-1} \fFunc^{\kNrm}(\Steady{\kNrm}_{<})`, and at the new steady state {math}`\Steady{\kNrm}_{\geq}` we will have {math}`\rfree \Steady{\qMrg} = \PtyAgg \taxCombFac^{-1} \fFunc^{\kNrm}(\Steady{\kNrm}_{\geq})`. The steady state value of {math}`\qMrg` never changes, {math}`\Steady{\qMrg}_{\geq} = \Steady{\qMrg}_{<} = 1`, so {math}`\PtyAgg\fFunc^{\kNrm}(\Steady{\kNrm}_{\geq}) = \fFunc^{\kNrm}(\Steady{\kNrm}_{<})`, which implies {math}`\Steady{\kNrm}_{\geq} > \Steady{\kNrm}_{<}`. That is, with higher productivity the equilibrium capital stock is larger, but the equilibrium marginal product of capital, {math}`\PtyAgg\fFunc^{\kNrm}`, is the same, and so are its after-tax and tax-adjusted versions, since no tax has changed. What is lower is {math}`\fFunc^{\kNrm}`, what the marginal unit of capital would produce at the old productivity.
+Note first that none of the tax terms has changed, and in the long run there is nothing to prevent the firm from adjusting its capital stock to the point consistent with the new level of productivity and then leaving it fixed there so that {math}`\jFunc^{\kNrm}=\jFunc^{\iNrm}=0`. With productivity {math}`\PtyAgg`, the marginal product in {eq}`eq:qdyn` is {math}`\PtyAgg\prodFunc^{\kNrm}`, so at the old steady state {math}`\Steady{\kNrm}_{<}` we had {math}`\rfree \Steady{\qMrg} = \taxCombFac^{-1} \prodFunc^{\kNrm}(\Steady{\kNrm}_{<})`, and at the new steady state {math}`\Steady{\kNrm}_{\geq}` we will have {math}`\rfree \Steady{\qMrg} = \PtyAgg \taxCombFac^{-1} \prodFunc^{\kNrm}(\Steady{\kNrm}_{\geq})`. The steady state value of {math}`\qMrg` never changes, {math}`\Steady{\qMrg}_{\geq} = \Steady{\qMrg}_{<} = 1`, so {math}`\PtyAgg\prodFunc^{\kNrm}(\Steady{\kNrm}_{\geq}) = \prodFunc^{\kNrm}(\Steady{\kNrm}_{<})`, which implies {math}`\Steady{\kNrm}_{\geq} > \Steady{\kNrm}_{<}`. That is, with higher productivity the equilibrium capital stock is larger, but the equilibrium marginal product of capital, {math}`\PtyAgg\prodFunc^{\kNrm}`, is the same, and so are its after-tax and tax-adjusted versions, since no tax has changed. What is lower is {math}`\prodFunc^{\kNrm}`, what the marginal unit of capital would produce at the old productivity.
 
 Obviously in order to get from an initial capital stock of {math}`\Steady{\kNrm}_{<}` to a larger equilibrium capital stock of {math}`\Steady{\kNrm}_{\geq}` the firm will need to engage in investment in excess of the depreciation rate, incurring costs of adjustment. In the absence of a change in the environment, *expected* costs of adjustment will always be declining toward zero, because the firm's capital stock will always be moving toward its equilibrium value in which those costs are zero.
 
-So we can tell the story as follows. Suppose that leading up to period {math}`t` the firm was in its steady-state. When the productivity shock occurs, the marginal product of capital, {math}`\PtyAgg\fFunc^{\kNrm}`, jumps up: not because the production function {math}`\fFunc` has changed, but because productivity {math}`\PtyAgg`, which multiplies it, has jumped. {math}`\jFunc_{t}^{\kNrm}` had been zero (because the firm was at steady state), but now the firm wishes it had more capital because extra capital would reduce future adjustment costs (the firm knows that its old steady-state capital stock is now too small, so it will have to be engaging in {math}`\netInvRte > 0` for a while), so {math}`\jFunc_{t}^{\kNrm}` becomes negative (that is, the firm knows that having more capital will reduce the adjustment costs associated with the higher investment that it will be undertaking). The combination {math}`\taxCombFac^{-1} \PtyAgg\fFunc^{\kNrm}_{t} - \jFunc^{\kNrm}_{t} \DiscFac` therefore becomes a larger positive number, so at the initial level of {math}`\qMrg` the RHS of {eq}`eq:qdyn` would imply {math}`\Ex_{t}[\Delta \qMrg_{t+1}]` less than zero, so the new {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus must be higher (because the equilibrating value of {math}`\qMrg` is higher for any {math}`\kNrm`). The saddle path is therefore also higher. So {math}`\qMrg`, and therefore {math}`\netInvRte`, jump up instantly when the new higher level of productivity is revealed, corresponding also to an immediate increase in the firm's share price (the marginal valuation of an additional unit of capital), since {math}`\taxCombFac` has not changed.
+So we can tell the story as follows. Suppose that leading up to period {math}`t` the firm was in its steady-state. When the productivity shock occurs, the marginal product of capital, {math}`\PtyAgg\prodFunc^{\kNrm}`, jumps up: not because the production function {math}`\prodFunc` has changed, but because productivity {math}`\PtyAgg`, which multiplies it, has jumped. {math}`\jFunc_{t}^{\kNrm}` had been zero (because the firm was at steady state), but now the firm wishes it had more capital because extra capital would reduce future adjustment costs (the firm knows that its old steady-state capital stock is now too small, so it will have to be engaging in {math}`\netInvRte > 0` for a while), so {math}`\jFunc_{t}^{\kNrm}` becomes negative (that is, the firm knows that having more capital will reduce the adjustment costs associated with the higher investment that it will be undertaking). The combination {math}`\taxCombFac^{-1} \PtyAgg\prodFunc^{\kNrm}_{t} - \jFunc^{\kNrm}_{t} \DiscFac` therefore becomes a larger positive number, so at the initial level of {math}`\qMrg` the RHS of {eq}`eq:qdyn` would imply {math}`\Ex_{t}[\Delta \qMrg_{t+1}]` less than zero, so the new {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus must be higher (because the equilibrating value of {math}`\qMrg` is higher for any {math}`\kNrm`). The saddle path is therefore also higher. So {math}`\qMrg`, and therefore {math}`\netInvRte`, jump up instantly when the new higher level of productivity is revealed, corresponding also to an immediate increase in the firm's share price (the marginal valuation of an additional unit of capital), since {math}`\taxCombFac` has not changed.
 
 The jump in the share price does not last. {math}`\vk` falls back, period after period, all the way to its old value, {math}`\kapPriceNet`. The firm ends up larger, not more valuable per unit of capital, because it keeps adding capital until one more unit is worth exactly what it costs. That the share price of a firm whose productivity has permanently risen should fall is less strange than it sounds: {math}`\vk-\kapPriceNet` is, roughly, the discounted value of the extra profits that a unit of capital will earn while the firm is still smaller than its new steady state, and with each period of investment fewer of those extra profits remain ahead.
 
@@ -457,22 +457,22 @@ Again starting from the steady state equilibrium, suppose {math}`\taxCombFac` un
 
 ```{math}
 \begin{aligned}
-\rfree \overbrace{\Steady{\qMrg}}^{=1} & = \fFunc^{\kNrm}/\taxCombFac \\
-\fFunc^{\kNrm} & = \rfree \taxCombFac.
+\rfree \overbrace{\Steady{\qMrg}}^{=1} & = \prodFunc^{\kNrm}/\taxCombFac \\
+\prodFunc^{\kNrm} & = \rfree \taxCombFac.
 \end{aligned}
 ```
 
-Dynamically, the story is as follows. Equation {eq}`eq:qdyn` implies that following the tax change the {math}`\Ex_{t}[\Delta \qMrg_{t+1}] = 0` locus must be higher because at any given {math}`\qMrg` the {math}`- \fFunc^{\kNrm}/\taxCombFac` term is a larger negative number, while at the initial {math}`\kNrm` the {math}`\jFunc^{\kNrm}_{t}` term is also now negative; so the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus shifts up.
+Dynamically, the story is as follows. Equation {eq}`eq:qdyn` implies that following the tax change the {math}`\Ex_{t}[\Delta \qMrg_{t+1}] = 0` locus must be higher because at any given {math}`\qMrg` the {math}`- \prodFunc^{\kNrm}/\taxCombFac` term is a larger negative number, while at the initial {math}`\kNrm` the {math}`\jFunc^{\kNrm}_{t}` term is also now negative; so the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]=0` locus shifts up.
 
-In contrast to the case with a productivity shock, the equilibrium marginal product of capital, {math}`\fFunc^{\kNrm}`, will be lower than before. What the steady state holds fixed is the *tax-adjusted* marginal product, {math}`\fFunc^{\kNrm}/\taxCombFac = \rfree`; with a lower {math}`\taxCombFac`, that requires a lower marginal product, which the firm reaches with a higher level of capital.
+In contrast to the case with a productivity shock, the equilibrium marginal product of capital, {math}`\prodFunc^{\kNrm}`, will be lower than before. What the steady state holds fixed is the *tax-adjusted* marginal product, {math}`\prodFunc^{\kNrm}/\taxCombFac = \rfree`; with a lower {math}`\taxCombFac`, that requires a lower marginal product, which the firm reaches with a higher level of capital.
 
 Notice that the qualitative story is the same whether the change in {math}`\taxCombFac` is due to a permanent reduction in the corporate tax rate (increase in {math}`\taxFree`) or a permanent increase in the investment tax credit (reduction in {math}`1-\itcRte`). In either case, {math}`\qMrg` and investment jump upward at time {math}`t` and then gradually decline back downward (though the equilibrium level of investment is higher than before the change).
 
-There is, however, one interesting distinction between a decrease in {math}`\taxCombFac` due to a reduction in corporate taxes and a decrease caused by an increase in {math}`\itcRte`. Since {math}`\vk=\kapPriceNet\qMrg=(1-\itcRte)\kapPrice\qMrg`, an increase in {math}`\itcRte` reduces {math}`1-\itcRte` and therefore reduces the equilibrium value of {math}`\vk`, while a change in {math}`\taxFree` has no effect on equilibrium {math}`\vk`. This reflects a subtle distinction. {math}`\vk` is the after-tax marginal value of extra capital, and the equilibrium in this model will occur at the point where that marginal value is equal to the marginal cost. Changing {math}`\itcRte` changes that marginal cost, so it changes the equilibrium after-tax marginal value. Changing {math}`\taxFree` does not change the marginal cost of capital, so the equilibrium *after-tax* marginal value of capital is unchanged. The marginal *product* of capital is lower after a tax cut (equilibrium {math}`\fFunc^{\kNrm}` is smaller), but that is exactly counterbalanced by the larger value of {math}`\taxFree` so that the *after-tax* marginal product, {math}`\taxFree\fFunc^{\kNrm}`, is unchanged in the long run by the change in {math}`\taxFree`.
+There is, however, one interesting distinction between a decrease in {math}`\taxCombFac` due to a reduction in corporate taxes and a decrease caused by an increase in {math}`\itcRte`. Since {math}`\vk=\kapPriceNet\qMrg=(1-\itcRte)\kapPrice\qMrg`, an increase in {math}`\itcRte` reduces {math}`1-\itcRte` and therefore reduces the equilibrium value of {math}`\vk`, while a change in {math}`\taxFree` has no effect on equilibrium {math}`\vk`. This reflects a subtle distinction. {math}`\vk` is the after-tax marginal value of extra capital, and the equilibrium in this model will occur at the point where that marginal value is equal to the marginal cost. Changing {math}`\itcRte` changes that marginal cost, so it changes the equilibrium after-tax marginal value. Changing {math}`\taxFree` does not change the marginal cost of capital, so the equilibrium *after-tax* marginal value of capital is unchanged. The marginal *product* of capital is lower after a tax cut (equilibrium {math}`\prodFunc^{\kNrm}` is smaller), but that is exactly counterbalanced by the larger value of {math}`\taxFree` so that the *after-tax* marginal product, {math}`\taxFree\prodFunc^{\kNrm}`, is unchanged in the long run by the change in {math}`\taxFree`.
 
 The phase diagrams with the saddle paths before and after the corporate tax reduction and the ITC increase, together with the impulse response functions, are plotted respectively in {numref}`fig:CorporateTaxReduction` and {numref}`fig:ITCIncrease`. Note that the {math}`\vk` saddle path actually jumps *downward* after the ITC increase. This is not an error; rather, recall that {math}`\vk` reflects marginal value of a unit of capital inside the firm, and recall that the *price* of purchasing that capital has gone down. Remembering that we are assuming that capital can move in and out of the firm, this has the surprising consequence that, for the original owners of the firm, the ITC is *bad* news because it means that the capital they own has a lower value (its value is ultimately tied to the price of capital, which has gone down). For a potential new shareholder, the investment tax credit means that you can obtain ownership of a share of the firm's capital by buying the capital at the ITC-discounted price, paying the adjustment costs, then giving the capital to the firm. Thus, the ITC has the effect of increasing the absolute value of a dollar of money relative to the value of a unit of capital inside the firm. So in this special case, you should think of the ITC as something that provides a discount to purchasing shares or capital {math}`\vk`. While the new saddle path for {math}`\vk` is lower than the old one, that does not reflect the adjustment for the fact that the new capital is being purchased at a cheaper price. The dynamics of {math}`\qMrg`, in this case, are more intuitive than those of {math}`\vk`: {math}`\qMrg` unambiguously increases, reflecting the fact that the value of capital to the firm exceeds its new (cheaper) cost.
 
-In sum: In terms of effects on capital, the outcome from a corporate tax cut and an ITC tax cut are similar, but the analytics of {math}`\vk` are different, because the former raises the after-tax return that capital earns, {math}`\taxFree\fFunc^{\kNrm}`, while the latter lowers the after-tax price of acquiring it, {math}`\kapPriceNet`.
+In sum: In terms of effects on capital, the outcome from a corporate tax cut and an ITC tax cut are similar, but the analytics of {math}`\vk` are different, because the former raises the after-tax return that capital earns, {math}`\taxFree\prodFunc^{\kNrm}`, while the latter lowers the after-tax price of acquiring it, {math}`\kapPriceNet`.
 
 :::{figure} figures/CorporateTaxReduction.png
 :name: fig:CorporateTaxReduction
@@ -495,7 +495,7 @@ Note: Drawn as in {numref}`fig:ProductivityIncrease`. [[live version]](#qModel-F
 (Future-Shock-To-Productivity)=
 ### A Future Shock to Productivity
 
-Now consider a circumstance where the firm knows that at some date in the future, {math}`t+n`, productivity will rise from 1 to {math}`\PtyAgg>1`, so that from then on the firm's output from capital {math}`\kNrm` is {math}`\PtyAgg\fFunc(\kNrm)`; as before, the production function {math}`\fFunc` itself does not change.
+Now consider a circumstance where the firm knows that at some date in the future, {math}`t+n`, productivity will rise from 1 to {math}`\PtyAgg>1`, so that from then on the firm's output from capital {math}`\kNrm` is {math}`\PtyAgg\prodFunc(\kNrm)`; as before, the production function {math}`\prodFunc` itself does not change.
 
 The long run steady state is of course the same as in the example where the increase in productivity is immediately effective.
 
@@ -524,7 +524,7 @@ The [exact solution](#AnnouncedChanges) shows how large these movements are, and
 
 Consider now the consequences if a surprise increase in the investment tax credit is passed at date {math}`t` that will become effective at date {math}`t+n>t`.
 
-Inspection of {eq}`eq:qdyn` might suggest that the effects of a future tax cut would be identical to the effects of a future increase in productivity, since the two enter multiplicatively via {math}`\taxCombFac^{-1} \PtyAgg\fFunc^{\kNrm}`. They are not, because an investment tax credit changes the price of capital, not just its after-tax return. Capital bought once the credit is in effect will be cheaper, so the firm has a reason to wait.
+Inspection of {eq}`eq:qdyn` might suggest that the effects of a future tax cut would be identical to the effects of a future increase in productivity, since the two enter multiplicatively via {math}`\taxCombFac^{-1} \PtyAgg\prodFunc^{\kNrm}`. They are not, because an investment tax credit changes the price of capital, not just its after-tax return. Capital bought once the credit is in effect will be cheaper, so the firm has a reason to wait.
 
 The dynamics of {math}`\vk` show this. As in the case of a [future increase in productivity](#Future-Shock-To-Productivity), {math}`\vk` must jump at {math}`t` to the level from which, evolving according to the old equations of motion, it arrives at {math}`t+n` on the saddle path of the new ones. But the new saddle path for {math}`\vk` is *lower* than the old one: as with an immediate increase in the ITC ({numref}`fig:ITCIncrease`), the marginal value of capital is tied to its price, which the credit will reduce, and in the new steady state {math}`\vk = \kapPriceNet` is lower by the amount of the credit. So {math}`\vk` jumps *down* at {math}`t`, where a productivity increase makes it jump up, and it keeps falling toward its new, lower steady state.
 
@@ -582,7 +582,7 @@ The same logic is why lawmakers often make an investment incentive apply from a 
 
 So far the interest rate has been constant. Now let it vary: {math}`\rfree_{t}` is the rate between {math}`t` and {math}`t+1`, and {math}`\DiscFac_{t} = 1/(1+\rfree_{t})` discounts from {math}`t+1` to {math}`t`. The firm has long been in its steady state, with the rate at {math}`\rfree_{\text{L}}`. At date 0 the central bank unexpectedly raises the rate to {math}`\rfree_{\text{H}}`, and announces, believably, that from date {math}`T` on it will be back at {math}`\rfree_{\text{L}}` for good.
 
-The interest rate does not enter the first order condition {eq}`eq:qMod-iFOC`: a unit of investment made at {math}`t` is paid for at {math}`t+1` and adds a unit of capital then, worth {math}`\vk_{t+1}`, so {math}`\DiscFac_{t}` multiplies both sides and cancels. The line where capital is constant stays at {math}`\qMrg = 1`. The rate does enter {eq}`eq:dq`: near the steady state, where {math}`\jFunc^{\kNrm}_{t} \approx 0`, the locus where {math}`\qMrg` is constant is {math}`\qMrg = \taxFree\fFunc^{\kNrm}(\kNrm)/((\rfree+\deprRte)\kapPriceNet)`, which a higher rate lowers. Were the rise permanent, capital would have to earn the higher user cost {math}`\rfree_{\text{H}}+\deprRte`, so the firm would want less of it: {math}`\qMrg` would fall at date 0 onto the new saddle path, and the firm would run its capital down to a new, lower steady state.
+The interest rate does not enter the first order condition {eq}`eq:qMod-iFOC`: a unit of investment made at {math}`t` is paid for at {math}`t+1` and adds a unit of capital then, worth {math}`\vk_{t+1}`, so {math}`\DiscFac_{t}` multiplies both sides and cancels. The line where capital is constant stays at {math}`\qMrg = 1`. The rate does enter {eq}`eq:dq`: near the steady state, where {math}`\jFunc^{\kNrm}_{t} \approx 0`, the locus where {math}`\qMrg` is constant is {math}`\qMrg = \taxFree\prodFunc^{\kNrm}(\kNrm)/((\rfree+\deprRte)\kapPriceNet)`, which a higher rate lowers. Were the rise permanent, capital would have to earn the higher user cost {math}`\rfree_{\text{H}}+\deprRte`, so the firm would want less of it: {math}`\qMrg` would fall at date 0 onto the new saddle path, and the firm would run its capital down to a new, lower steady state.
 
 A temporary rise adds the logic of a [future change](#Future-Shock-To-Productivity). From {math}`T` on, the old equations of motion govern, and under them the only path to the old steady state is the old saddle path, so the economy must be on it at {math}`T`. And {math}`\qMrg` cannot jump at {math}`T`, because the date is known in advance: a jump that everyone expects in the share price would be a sure gain or loss to its holders. So {math}`\qMrg` jumps once, at date 0, to the one value from which the equations of motion with {math}`\rfree_{\text{H}}` carry the economy onto the old saddle path exactly at {math}`T`. While {math}`\qMrg < 1` the firm invests less than depreciation, and capital falls. But where capital is below its steady state the old saddle path is above {math}`\qMrg = 1`, so {math}`\qMrg` must rise above one by {math}`T`, and the firm starts to rebuild its capital before the rate comes down.
 

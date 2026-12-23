@@ -35,7 +35,7 @@ utility whose coefficient of relative risk aversion is {math}`\CRRA`, the invers
 \dot{\cLvl}/\cLvl = \CRRA^{-1}(\PtyAgg - \discRte) .
 ```
 
-So consumption grows at the same rate, {math}`\balGroEndog = \CRRA^{-1}(\PtyAgg - \discRte)`, at every date. The marginal product of capital is always {math}`\PtyAgg`, because {math}`\fFunc^{\prime}(\kLvl) = \PtyAgg`, so the interest rate is {math}`\rfree = \PtyAgg`, and the equation is the [RCK model's](#sec:RamseyCassKoopmans) [Keynes-Ramsey rule](#eq:cdotOc) with no population or productivity growth, consumption growth of {math}`\CRRA^{-1}(\rfree - \discRte)`.
+So consumption grows at the same rate, {math}`\balGroEndog = \CRRA^{-1}(\PtyAgg - \discRte)`, at every date. The marginal product of capital is always {math}`\PtyAgg`, because {math}`\prodFunc^{\prime}(\kLvl) = \PtyAgg`, so the interest rate is {math}`\rfree = \PtyAgg`, and the equation is the [RCK model's](#sec:RamseyCassKoopmans) [Keynes-Ramsey rule](#eq:cdotOc) with no population or productivity growth, consumption growth of {math}`\CRRA^{-1}(\rfree - \discRte)`.
 
 :::{margin}
 Growth is positive only if {math}`\PtyAgg > \discRte`: with {math}`\PtyAgg < \discRte` the economy shrinks forever.
@@ -77,7 +77,7 @@ This is the continuous-time counterpart of the perfect foresight consumer's [mar
 ```
 
 :::{margin}
-Rebelo's own point is about policy. In the market economy, a tax at the rate {math}`\taxRte` on capital income lowers the after-tax return to {math}`(1-\taxRte)\PtyAgg`, and growth for good, to {math}`\balGroEndog = \CRRA^{-1}((1-\taxRte)\PtyAgg - \discRte)`. In the [RCK model with government](#sec:RCKGov-CapitalTax), the same tax changes the steady state instead. There the after-tax return must equal the time preference rate, as its [steady-state condition](#eq:RCKGov-kTaxSteady) says: {math}`(1-\taxRte)(\fFunc^{\prime}(\Steady{\kNrm}_{\taxRte})-\deprRte) = \discRte`, so {math}`\fFunc^{\prime}(\Steady{\kNrm}_{\taxRte}) = \deprRte + \discRte/(1-\taxRte)`. A higher marginal product means a lower capital stock, and growth returns to the rate of productivity growth, zero in that chapter.
+Rebelo's own point is about policy. In the market economy, a tax at the rate {math}`\taxRte` on capital income lowers the after-tax return to {math}`(1-\taxRte)\PtyAgg`, and growth for good, to {math}`\balGroEndog = \CRRA^{-1}((1-\taxRte)\PtyAgg - \discRte)`. In the [RCK model with government](#sec:RCKGov-CapitalTax), the same tax changes the steady state instead. There the after-tax return must equal the time preference rate, as its [steady-state condition](#eq:RCKGov-kTaxSteady) says: {math}`(1-\taxRte)(\prodFunc^{\prime}(\Steady{\kNrm}_{\taxRte})-\deprRte) = \discRte`, so {math}`\prodFunc^{\prime}(\Steady{\kNrm}_{\taxRte}) = \deprRte + \discRte/(1-\taxRte)`. A higher marginal product means a lower capital stock, and growth returns to the rate of productivity growth, zero in that chapter.
 :::
 
 Patience and the return set both the saving rate and growth, which are tied by {math}`\balGroEndog = \savRte\PtyAgg`. A Rebelo economy is the [constant-returns case](#tab:Endogenous-SteadyStateGrowth) in the [Endogenous chapter's](#sec:Endogenous) table, {math}`\balGroEndog = \savRte\PtyAgg - \deprRte - \PopnGroRte`, here with {math}`\deprRte = \PopnGroRte = 0`; that chapter assumed a constant saving rate, while here the planner chooses the saving rate, and it is constant.
