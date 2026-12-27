@@ -53,6 +53,7 @@ NOTEBOOKS = [
     "content/consumption/Fisher2Period/Fisher2Period.ipynb",
     "content/asset_pricing/Portfolio-CRRA/Portfolio-CRRA.ipynb",
     "content/consumption/OLGModel/OLGModel.ipynb",
+    "content/consumption/SocSecAndKAccum/SocSecAndKAccum.ipynb",
     "content/asset_pricing/Bubbles/Bubbles.ipynb",
     "content/asset_pricing/LucasAssetPrice/LucasAssetPrice.ipynb",
     "content/growth/RamseyCassKoopmans/RamseyCassKoopmans.ipynb",

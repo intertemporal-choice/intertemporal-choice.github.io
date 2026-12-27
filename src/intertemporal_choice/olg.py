@@ -166,6 +166,33 @@ def draw_dynamics(ax, k_next, k0, kbar, steps=8, kmax=None):
     ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
 
 
+def draw_payg(ax, k_before, k_after, kbar, knew, steps=8, kmax=None):
+    """The Social Security chapter's figure: the accumulation curve before a pay-as-you-go system
+    and with it, the interest factor held at its old value as the chapter draws it, and the path from
+    the old steady state `kbar` down to the new one, `knew`. Drawn by that chapter's notebook,
+    content/consumption/SocSecAndKAccum/SocSecAndKAccum.ipynb, which passes the two curves."""
+    kmax = 1.35 * kbar if kmax is None else kmax
+    k = np.linspace(0, kmax, 400)
+    after = np.asarray(k_after(k), float)
+    ax.plot(k, k_before(k), color="black", lw=1.8)
+    ax.plot(k, np.where(after >= 0, after, np.nan), color="black", lw=1.8)
+    ax.plot(k, k, color="C0", lw=1.0, linestyle="--")
+    for x in (knew, kbar):
+        ax.axvline(x, color="black", lw=0.8, linestyle="--")
+    _staircase(ax, k_after, kbar, steps, kmax, base=kbar)  # down from the old steady state, then left
+    ax.annotate("before", (0.85 * kmax, float(k_before(0.85 * kmax))), xytext=(-10, 8), textcoords="offset points")
+    # right of the old steady state and just under its curve, clear of the dashed line and the arrows
+    ax.annotate("with Social\nSecurity", (0.78 * kmax, float(k_after(0.78 * kmax))), xytext=(4, -10),
+                textcoords="offset points", ha="left", va="top")
+    ax.annotate("45° line", (0.95 * kmax, 0.95 * kmax), xytext=(-55, 4), textcoords="offset points")
+    ax.set_xlim(0, kmax)
+    ax.set_ylim(0, kmax)
+    ax.set_xticks([knew, kbar], [notation.tex(r"$\Steady{\kNrm}_{\geq}$"), notation.tex(r"$\Steady{\kNrm}$")])
+    ax.set_yticks([])
+    ax.set_xlabel(notation.tex(r"$\kNrm_t$"), loc="right")
+    ax.set_ylabel(notation.tex(r"$\kNrm_{t+1}$"), loc="top", rotation=0)
+
+
 def draw_output(top, bottom, alpha, xi, kgold, kbar=None, limits=None, kplanner=None):
     """The chapter's second figure: gross output f(k) and xi k (top), and their difference,
     steady-state consumption per worker, which is highest at the golden rule (bottom). `limits`,
@@ -403,7 +430,7 @@ def sliders_payg(k_next, k_bar, wage, k_next_payg, k_bar_payg, k_next_payg_exact
         ticks, names = [kbar], [notation.tex(r"$\Steady{\kNrm}$")]
         if exact is not None:  # from the old steady state toward the new one, on the exact curve
             _staircase(ax, lambda x: k_next_payg_exact(x, alpha, beta, z), kbar, 8, kmax, base=kbar)
-            ticks, names = [exact] + ticks, [r"$\bar{\bar{k}}$"] + names
+            ticks, names = [exact] + ticks, [notation.tex(r"$\Steady{\kNrm}_{\geq}$")] + names
             fallen = f"capital falls {1 - exact / kbar:.0%}"
             held = ("no steady state" if shortcut is None else f"{1 - shortcut / kbar:.0%}")
             text = f"{fallen}; with R held at its old value, {held}"
@@ -464,6 +491,17 @@ def self_test() -> list[str]:
         draw_output(top, bottom, alpha, Xi - 1, k_golden(alpha, Xi - 1), kbar)
     except Exception as e:  # noqa: BLE001
         failures.append(f"olg: draw_output failed: {e!r}")
+    plt.close(fig)
+    # the Social Security chapter's figure: two curves and the 45-degree line, and a path down to the new steady state
+    kbar1 = k_bar(alpha, beta, 1.0)
+    z = 0.1 * wage(kbar1, alpha)
+    fig, ax = plt.subplots()
+    try:
+        draw_payg(ax, lambda k: k_next(k, alpha, beta, 1.0), lambda k: payg(k, alpha, beta, z), kbar1, 0.7 * kbar1)
+        if len(ax.lines) < 5 or not ax.texts:
+            failures.append(f"olg: draw_payg drew {len(ax.lines)} lines and {len(ax.texts)} arrows or labels")
+    except Exception as e:  # noqa: BLE001
+        failures.append(f"olg: draw_payg failed: {e!r}")
     plt.close(fig)
 
     # the fixed axes hold a random sample of each panel's combinations

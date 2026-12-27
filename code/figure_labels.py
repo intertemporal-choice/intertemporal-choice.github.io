@@ -32,9 +32,6 @@ STYLED = r"\\(?:mathrm|mathsf|mathbf|mathcal|mathscr|mathfrak|mathbb|boldsymbol|
 # (file, symbol, why[, where]): a symbol a label may still type, and why. File is relative to the repo; "*" as the
 # symbol allows every raw symbol in the file; where, if given, is a pattern the label's math must match.
 ALLOWED = [
-    ("src/intertemporal_choice/olg.py", "k",
-     "the exact new steady state, a double-barred k: the registry's double bar is \\GoldRule, the golden rule",
-     r"^\\bar\{\\bar\{k\}\}$"),
     ("content/consumption/UncertaintyRiskAversionAndPrudence/UncertaintyRiskAversionAndPrudence.ipynb", "\\alpha",
      "the size of the risk: stays raw by Chris's ruling of 2026-12-17 17:11:36"),
 ]
