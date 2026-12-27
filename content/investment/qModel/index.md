@@ -288,7 +288,7 @@ and notice that this implies
 
 - At a value of {math}`\qMrg_{t+1}=1`, investment takes place at a rate exactly equal to the depreciation rate ({math}`\netInvFunc(1)=0`)
 - The investment ratio {math}`\netInvRte_{t}` is monotonically increasing in {math}`\qMrg_{t+1}` ({math}`\netInvFunc^{\prime}(\qMrg_{t+1})>0`)
-- The strength with which {math}`\netInvRte_{t}` is related to {math}`\qMrg_{t+1}` depends on the magnitude of adjustment costs ({math}`d |\netInvFunc_{t}| / d \AdjCostPar < 0`)
+- The strength with which {math}`\netInvRte_{t}` is related to {math}`\qMrg_{t+1}` depends on the magnitude of adjustment costs ({math}`d |\netInvFunc(\qMrg_{t+1})| / d \AdjCostPar < 0`)
 
 (MarginalAndAverageQ)=
 ### Marginal and Average {math}`\qMrg`
@@ -384,7 +384,7 @@ The marginal product of capital appears below in three versions, and the text na
 
 {numref}`fig:qMod-lPhaseDiag` and {numref}`fig:qMod-qPhaseDiag` present two phase diagrams, one for {math}`\kNrm` and {math}`\vk` and one for {math}`\kNrm` and {math}`\qMrg`.
 
-For most purposes, {math}`\qMrg` diagram is simpler, because our facts about the {math}`\netInvRte` function imply that the {math}`\Delta \kNrm_{t+1} = 0` locus is always a horizontal line at {math}`\qMrg = 1`. This is because {math}`\qMrg=1` always corresponds to the circumstance in which the value of a unit of capital inside the firm, {math}`\vk`, matches the after-tax cost of a unit of capital, {math}`\kapPriceNet`; {math}`\qMrg=1` is the only value of {math}`\qMrg` at which the firm does not wish to change size ({math}`\Delta \kNrm_{t+1}=0`).
+For most purposes, {math}`\qMrg` diagram is simpler, because our facts about the {math}`\netInvFunc` function imply that the {math}`\Delta \kNrm_{t+1} = 0` locus is always a horizontal line at {math}`\qMrg = 1`. This is because {math}`\qMrg=1` always corresponds to the circumstance in which the value of a unit of capital inside the firm, {math}`\vk`, matches the after-tax cost of a unit of capital, {math}`\kapPriceNet`; {math}`\qMrg=1` is the only value of {math}`\qMrg` at which the firm does not wish to change size ({math}`\Delta \kNrm_{t+1}=0`).
 
 The slope of the {math}`\Ex_{t}[\Delta \qMrg_{t+1}]` locus is easiest to think about near the steady state value of {math}`\kNrm` where we can approximate {math}`\jFunc^{\kNrm}_{t} \approx 0`.
 
