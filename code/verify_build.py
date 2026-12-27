@@ -584,7 +584,7 @@ def margins_in_lists(slug: str, mdast) -> list[str]:
 
 FUNCTION_EXEMPTIONS = Path("code/function_argument_exemptions.txt")
 FUNCTION_MACRO = re.compile(r"\\(?:[a-zA-Z]Func|cEndFunc|CEndFunc|uFuncInv|muFuncInv|cFuncAbove|cFuncBelow|cCntn|vCntn|"
-                            r"CCntn|VCntn|VFuncCts|valfn|Value|prodFunc|ProdFunc|utilFunc)(?![A-Za-z])")
+                            r"CCntn|VCntn|VFuncCts|valfn|Value|prodFunc|ProdFunc|uFuncOuter|pdf|cdf|utilFunc)(?![A-Za-z])")
 SCRIPT = re.compile(r"\s*(?:\\prime|'|\}|[_^](?:\{(?:[^{}]|\{[^{}]*\})*\}|\\[A-Za-z]+|[A-Za-z0-9]))")
 ARGUMENT = re.compile(r"\s*(?:\(|\\left\s*\(|\\[bB]ig[lg]?\s*\()")
 

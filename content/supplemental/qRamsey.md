@@ -111,7 +111,7 @@ This economy reduces to a standard Ramsey model when the cost of
 adjustment parameter is set to {math}`\AdjCostPar=0`, because all the {math}`\jFunc`
 terms disappear so that the interest factor becomes the usual
 {math}`\Rfree_{t+1}=\digamma^{\prime}(\kap_{t+1}) = 1 +
-\fFunc^{\prime}(\kap_{t+1})`. The presence of adjustment costs does
+\prodFunc^{\prime}(\kap_{t+1})`. The presence of adjustment costs does
 not change the steady state of the model (because in steady state,
 adjustment costs are zero), but reduces the speed of convergence
 toward that steady state. This can be seen by considering the policy

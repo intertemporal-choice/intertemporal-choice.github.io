@@ -517,14 +517,14 @@ Now $y_{t}=\tau\,p_{t-1}+(\psi_{t}+\xi_{t})$ and $y_{t-1}=p_{t-1}+\xi_{t-1}$, so
 ::::{div}
 :::{tip} Fact: EulersTheorem
 
-If $\YLvl=\FFunc(\KLvl,\LLvl)$ is a constant returns to scale production function, then
+If $\YLvl=\ProdFunc(\KLvl,\LLvl)$ is a constant returns to scale production function, then
 
 $$
 \begin{gathered}\begin{aligned}
-        \YLvl & =  \FFunc_{\KLvl} \KLvl + \FFunc_{\LLvl} \LLvl,
+        \YLvl & =  \ProdFunc_{\KLvl} \KLvl + \ProdFunc_{\LLvl} \LLvl,
 \end{aligned}\end{gathered}
 $$
 
-where $\FFunc_{\KLvl}$ and $\FFunc_{\LLvl}$ are the derivatives of $\FFunc$ with respect to $\KLvl$ and $\LLvl$, evaluated at $(\KLvl,\LLvl)$; and if this production function characterizes output in a perfectly competitive economy then $\FFunc_{\KLvl}$ is the rental rate of capital (in a one-good economy, the interest rate plus the depreciation rate) and $\FFunc_{\LLvl}$ is the wage: paying each factor its marginal product exhausts output, so profits are zero.
+where $\ProdFunc_{\KLvl}$ and $\ProdFunc_{\LLvl}$ are the derivatives of $\ProdFunc$ with respect to $\KLvl$ and $\LLvl$, evaluated at $(\KLvl,\LLvl)$; and if this production function characterizes output in a perfectly competitive economy then $\ProdFunc_{\KLvl}$ is the rental rate of capital (in a one-good economy, the interest rate plus the depreciation rate) and $\ProdFunc_{\LLvl}$ is the wage: paying each factor its marginal product exhausts output, so profits are zero.
 :::
 ::::

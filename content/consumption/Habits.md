@@ -12,7 +12,7 @@ Consider a consumer whose goal at date {math}`t` is to solve the problem (this s
 where {math}`\habit_{t+n}` is the habit stock, and all other variables are as usually defined. Note that here "habit formation" refers to something different from the colloquial usage of the term: it is not about developing behavioral routines or rules of thumb for saving. Rather, it refers to preferences in which past consumption affects current utility. Utility is decreasing in the habit stock ({math}`\uFunc^{h}<0`): higher past consumption raises the reference point against which current consumption is compared, making any given level of current consumption less satisfying. This utility function is not "time separable" in the original sense, but once habits are included as a state variable it becomes time-separable. The DBC is
 
 :::{margin}
-A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\uFunc^{c}_{t}` is {math}`\partial\uFunc/\partial c` at {math}`(c_{t},\habit_{t})`, and {math}`\fFunc^{\prime}_{t}` is {math}`\fFunc^{\prime}` at date {math}`t`'s argument.
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\uFunc^{c}_{t}` is {math}`\partial\uFunc/\partial c` at {math}`(c_{t},\habit_{t})`, and {math}`\uFuncOuter^{\prime}_{t}` is {math}`\uFuncOuter^{\prime}` at date {math}`t`'s argument.
 :::
 
 ```{math}
@@ -240,15 +240,15 @@ Note that if {math}`\uFunc_{t+1}^{h}=\uFunc_{t+2}^{h}=0` so that habits have no 
 Now assume that the utility function takes the specific form
 
 ```{math}
-\uFunc(c,h) = \fFunc(c-\alpha h)
+\uFunc(c,h) = \uFuncOuter(c-\alpha h)
 ```
 
 which implies derivatives of
 
 ```{math}
 \begin{aligned}
-        \uFunc^{c} & = \fFunc^{\prime} \\
-        \uFunc^{h} & = -\alpha \fFunc^{\prime}.
+        \uFunc^{c} & = \uFuncOuter^{\prime} \\
+        \uFunc^{h} & = -\alpha \uFuncOuter^{\prime}.
 \end{aligned}
 ```
 
@@ -257,24 +257,24 @@ Substituting these into equation {eq}`eq:focfull2` we obtain,
 ```{math}
 :label: eq:vpeq
 
-\fFunc_{t}^{\prime}-\alpha \DiscFac \fFunc_{t+1}^{\prime} = \Rfree\DiscFac[\fFunc_{t+1}^{\prime} -\alpha \DiscFac \fFunc_{t+2}^{\prime}]
+\uFuncOuter_{t}^{\prime}-\alpha \DiscFac \uFuncOuter_{t+1}^{\prime} = \Rfree\DiscFac[\uFuncOuter_{t+1}^{\prime} -\alpha \DiscFac \uFuncOuter_{t+2}^{\prime}]
 ```
 
-Now assume that there is a solution in which marginal utility of consumption grows at a constant rate over time, {math}`\fFunc_{t}^{\prime}=k \fFunc_{t+1}^{\prime}` and substitute into {eq}`eq:vpeq`
+Now assume that there is a solution in which marginal utility of consumption grows at a constant rate over time, {math}`\uFuncOuter_{t}^{\prime}=k \uFuncOuter_{t+1}^{\prime}` and substitute into {eq}`eq:vpeq`
 
 ```{math}
 :label: eq:vpec
 
 \begin{aligned}
-        \fFunc_{t+1}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\fFunc_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
-      k \fFunc_{t+2}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\fFunc_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
+        \uFuncOuter_{t+1}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\uFuncOuter_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
+      k \uFuncOuter_{t+2}^{\prime}(k-\alpha \DiscFac) & = \Rfree\DiscFac[\uFuncOuter_{t+2}^{\prime}(k-\alpha \DiscFac)] \\
   k & = \Rfree\DiscFac
 \end{aligned}
 ```
 
 so marginal utility grows at rate {math}`1/\Rfree\DiscFac`. Note that if we assume {math}`\alpha=0` so that habits do not matter, we again obtain the standard result that {math}`\uFunc^{\prime}(c_{t}) = \Rfree\DiscFac \uFunc^{\prime}(c_{t+1})`.
 
-Now make the final assumption that {math}`\fFunc(z) = z^{1-\CRRA}/(1-\CRRA)`, implying of course that {math}`\fFunc^{\prime}(z) = z^{-\CRRA}`. Equation {eq}`eq:vpec` can be rewritten
+Now make the final assumption that {math}`\uFuncOuter(z) = z^{1-\CRRA}/(1-\CRRA)`, implying of course that {math}`\uFuncOuter^{\prime}(z) = z^{-\CRRA}`. Equation {eq}`eq:vpec` can be rewritten
 
 ```{math}
 :label: eq:zfoc

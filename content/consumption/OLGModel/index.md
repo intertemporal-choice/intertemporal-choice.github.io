@@ -27,7 +27,7 @@ Since {math}`2 \times 36 = 72`, the [rule of 72](#fact:ruleof72) does the compou
 
 6. The old in period {math}`t` own the entire capital stock and (because they have no bequest motive) will consume it all, so dissaving by the old in period {math}`t` will be {math}`\PopnLvl_{t-1}{\aNrm}_{1,t-1} = \KLvl_{t}` (it is {math}`\PopnLvl_{t-1}` because the old in {math}`t` were young in {math}`t-1`). The old do receive interest on their capital, so their consumption will be {math}`\KLvl_{t}` plus the interest income {math}`\rfree \KLvl_{t}`, but the {math}`\rfree \KLvl_{t}` component does not affect saving because it is part of both income and consumption.
 
-7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YLvl=\FFunc(\KLvl,\LLvl)` (recall that this implies that {math}`\FFunc(\KLvl,\LLvl) = \FFunc_{\LLvl}\LLvl + \FFunc_{\KLvl}\KLvl`, with {math}`\FFunc_{\LLvl}` and {math}`\FFunc_{\KLvl}` the derivatives of {math}`\FFunc` evaluated at {math}`(\KLvl,\LLvl)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
+7. Labor and capital markets are perfectly competitive and the aggregate production technology is CRS, {math}`\YLvl=\ProdFunc(\KLvl,\LLvl)` (recall that this implies that {math}`\ProdFunc(\KLvl,\LLvl) = \ProdFunc_{\LLvl}\LLvl + \ProdFunc_{\KLvl}\KLvl`, with {math}`\ProdFunc_{\LLvl}` and {math}`\ProdFunc_{\KLvl}` the derivatives of {math}`\ProdFunc` evaluated at {math}`(\KLvl,\LLvl)`, which is ["Euler's Theorem"](#fact:eulerstheorem)).
 
 ## Analysis
 
@@ -36,7 +36,7 @@ Let's normalize everything by the period-{math}`t` young population {math}`\Popn
 ```{math}
 :label: eq:fFromF
 
-\fFunc(\kNrm_{t}) \equiv \FFunc(\KLvl_{t},\PopnLvl_{t})/\PopnLvl_{t} = \FFunc(\KLvl_{t}/\PopnLvl_{t},1).
+\prodFunc(\kNrm_{t}) \equiv \ProdFunc(\KLvl_{t},\PopnLvl_{t})/\PopnLvl_{t} = \ProdFunc(\KLvl_{t}/\PopnLvl_{t},1).
 ```
 
 The perfect competition assumption implies that wages and net interest rates are equal to the marginal products of labor and capital, respectively:
@@ -45,12 +45,12 @@ The perfect competition assumption implies that wages and net interest rates are
 :label: eq:rEqfp
 
 \begin{aligned}
-\Wage_{t} & = \fFunc(\kNrm_{t}) - \kNrm_{t}\fFunc^{\prime}(\kNrm_{t}), \\
-\rfree_{t} & = \fFunc^{\prime}(\kNrm_{t}).
+\Wage_{t} & = \prodFunc(\kNrm_{t}) - \kNrm_{t}\prodFunc^{\prime}(\kNrm_{t}), \\
+\rfree_{t} & = \prodFunc^{\prime}(\kNrm_{t}).
 \end{aligned}
 ```
 
-To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\FFunc(\KLvl,\LLvl) = \KLvl^{\kapShare}\LLvl^{1-\kapShare} \Rightarrow \fFunc(\kNrm) = \kNrm^{\kapShare}`.
+To make further progress, we need to make specific assumptions about the utility function and the aggregate production function. Assume that utility is CRRA, {math}`\uFunc(\bullet) = \bullet^{1-\CRRA}/(1-\CRRA)` and assume a Cobb-Douglas aggregate production function {math}`\ProdFunc(\KLvl,\LLvl) = \KLvl^{\kapShare}\LLvl^{1-\kapShare} \Rightarrow \prodFunc(\kNrm) = \kNrm^{\kapShare}`.
 
 In this case we can solve for wages and interest rates:
 
@@ -150,7 +150,7 @@ subject to the economy's aggregate resource constraint
 ```{math}
 :label: eq:Bud
 
-\underbrace{\KLvl_{t} + \FFunc(\KLvl_{t},\PopnLvl_{t})}_{\text{Sources}} = \underbrace{\KLvl_{t+1} + \PopnLvl_{t} \cNrm_{1,t} + \PopnLvl_{t-1} \cNrm_{2,t}}_{\text{Uses}}
+\underbrace{\KLvl_{t} + \ProdFunc(\KLvl_{t},\PopnLvl_{t})}_{\text{Sources}} = \underbrace{\KLvl_{t+1} + \PopnLvl_{t} \cNrm_{1,t} + \PopnLvl_{t-1} \cNrm_{2,t}}_{\text{Uses}}
 ```
 
 where the Hebrew letter {math}`\beth` reflects the social planner's discount factor and the planner must allocate the society's resources ("Sources") between consumption of the two generations alive at time {math}`t` and the capital stock in period {math}`t+1` ("Uses").
@@ -160,7 +160,7 @@ The idea is that the social planner cares about every generation's lifetime happ
 It is possible to show (using methods not described in this section; see {cite:t}`blanchard&fischer:text` for details) that the socially optimal steady state is characterized by the equation
 
 ```{math}
-1+\fFunc^{\prime}(\Steady{\kNrm}^{*}) = \PopGroFac \beth^{-1}
+1+\prodFunc^{\prime}(\Steady{\kNrm}^{*}) = \PopGroFac \beth^{-1}
 ```
 
 In the case of our Cobb-Douglas production function, this becomes
@@ -191,7 +191,7 @@ To examine Pareto efficiency, start by dividing the aggregate resource constrain
 ```{math}
 :label: eq:OLG-resources-per-worker
 
-\kNrm_{t} + \fFunc(\kNrm_{t}) = \PopGroFac \kNrm_{t+1} + \cNrm_{1,t} + \cNrm_{2,t}/\PopGroFac
+\kNrm_{t} + \prodFunc(\kNrm_{t}) = \PopGroFac \kNrm_{t+1} + \cNrm_{1,t} + \cNrm_{2,t}/\PopGroFac
 ```
 
 Define an index of aggregate per capita consumption as
@@ -206,9 +206,9 @@ In steady state, {math}`\kNrm_{t+1}=\kNrm_{t}=\Steady{\kNrm}`, so if {math}`\Ste
 
 ```{math}
 \begin{aligned}
-\Steady{\kNrm} + \fFunc(\Steady{\kNrm}) & = \PopGroFac \Steady{\kNrm} + \Steady{\cNrm} \\
-\fFunc(\Steady{\kNrm}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\Steady{\kNrm}+\Steady{\cNrm} \\
-\fFunc(\Steady{\kNrm})-\popGroRte \Steady{\kNrm} & = \Steady{\cNrm}
+\Steady{\kNrm} + \prodFunc(\Steady{\kNrm}) & = \PopGroFac \Steady{\kNrm} + \Steady{\cNrm} \\
+\prodFunc(\Steady{\kNrm}) & = \underbrace{(\PopGroFac-1)}_{\approx\popGroRte}\Steady{\kNrm}+\Steady{\cNrm} \\
+\prodFunc(\Steady{\kNrm})-\popGroRte \Steady{\kNrm} & = \Steady{\cNrm}
 \end{aligned}
 ```
 
@@ -219,13 +219,13 @@ The population growth rate is written {math}`\PopnGroRte`: {math}`\PopnGroFac` i
 Now consider the effects of a change in {math}`\Steady{\kNrm}` on {math}`\Steady{\cNrm}`:
 
 ```{math}
-\left(\frac{d \Steady{\cNrm}}{d \Steady{\kNrm}}\right) = \fFunc^{\prime}(\Steady{\kNrm})-\popGroRte.
+\left(\frac{d \Steady{\cNrm}}{d \Steady{\kNrm}}\right) = \prodFunc^{\prime}(\Steady{\kNrm})-\popGroRte.
 ```
 
 There exists a {math}`\Steady{\kNrm}` which maximizes per-capita steady-state consumption:
 
 ```{math}
-\max_{\Steady{\kNrm}} ~ \fFunc(\Steady{\kNrm}) - \popGroRte \Steady{\kNrm}
+\max_{\Steady{\kNrm}} ~ \prodFunc(\Steady{\kNrm}) - \popGroRte \Steady{\kNrm}
 ```
 
 whose solution is obtained from the FOC
@@ -239,7 +239,7 @@ whose solution is obtained from the FOC
 
 and note that this means that for {math}`\Steady{\kNrm} > \GoldRule{\kNrm}` an extra bit of capital actually requires a *decline* in steady-state consumption. An economy in this circumstance of excessive saving is called "dynamically inefficient." It is Pareto inefficient: it can cut capital per worker to {math}`\GoldRule{\kNrm}` once, giving the capital released to the generations alive at the time, and every later generation then consumes more, because {math}`d\Steady{\cNrm}/d\Steady{\kNrm} < 0` beyond {math}`\GoldRule{\kNrm}`. Every generation can be made better off.
 
-Since {math}`\rfree = \fFunc^{\prime}(\Steady{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\fFunc^{\prime}(\Steady{\kNrm}) = \kapShare\Steady{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
+Since {math}`\rfree = \prodFunc^{\prime}(\Steady{\kNrm})`, the economy is dynamically inefficient exactly when its interest rate is below the population growth rate, {math}`\rfree < \popGroRte`. In this model {math}`\prodFunc^{\prime}(\Steady{\kNrm}) = \kapShare\Steady{\kNrm}^{\kapShare-1} = \kapShare/\mathcal{Q}`, so the steady-state interest rate is
 
 :::{margin}
 In [Blanchard's model of perpetual youth](#sec:BlanchardFiniteHorizon), [income that falls with age](#sec:BFH-FallingIncome) is a second route to an interest rate below the growth rate.

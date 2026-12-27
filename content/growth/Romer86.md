@@ -22,7 +22,7 @@ Every quantity is a function of time; we drop the subscript {math}`t`, except in
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \yNrm_{j} & =  \PtyAgg \FFunc(\kNrm_{j},\labor_{j}) ,
+  \yNrm_{j} & =  \PtyAgg \ProdFunc(\kNrm_{j},\labor_{j}) ,
 \end{aligned}\end{gathered}
 ```
 
@@ -38,7 +38,7 @@ where aggregate output-augmenting technological progress is captured by
 ```
 
 :::{margin}
-Progress here is Hicks-neutral: {math}`\PtyAgg` multiplies output, raising both marginal products in the same proportion. The [RCK model](#sec:RamseyCassKoopmans) assumes Harrod-neutral progress, {math}`\FFunc(\kLvl,\PtyLab\NLvl)`, which a steady state with constant growth requires unless production is Cobb-Douglas, as it is below: {math}`\PtyAgg\kNrm_{j}^{\kapShare}\labor_{j}^{1-\kapShare} = \kNrm_{j}^{\kapShare}(\PtyAgg^{1/(1-\kapShare)}\labor_{j})^{1-\kapShare}`.
+Progress here is Hicks-neutral: {math}`\PtyAgg` multiplies output, raising both marginal products in the same proportion. The [RCK model](#sec:RamseyCassKoopmans) assumes Harrod-neutral progress, {math}`\ProdFunc(\kLvl,\PtyLab\NLvl)`, which a steady state with constant growth requires unless production is Cobb-Douglas, as it is below: {math}`\PtyAgg\kNrm_{j}^{\kapShare}\labor_{j}^{1-\kapShare} = \kNrm_{j}^{\kapShare}(\PtyAgg^{1/(1-\kapShare)}\labor_{j})^{1-\kapShare}`.
 :::
 
 Firms and individuals are distributed along the unit interval with a total mass of 1,
@@ -157,7 +157,7 @@ because the social planner would take into account the fact that
 the externalities imply that there are higher returns to capital
 accumulation at the social level than at the individual level.
 
-Both growth rates are the RCK model's [Keynes-Ramsey rule](#eq:cdotOc) with no population growth, productivity growth or depreciation, and with a return to capital in place of {math}`\fFunc^{\prime}(\kNrm)`: the private return {math}`\kapShare` for the market, and the social return {math}`\kapShare+\extElas=1` for the planner, to whom the economy, {math}`\YNrm=\KNrm`, is the [Rebelo model](#sec:RebeloAK) with a marginal product of capital of one. As in the Rebelo model, each solution is well defined only if consumption grows more slowly than the return to capital, the [return impatience condition](#eq:PatR): {math}`\CRRA^{-1}(\kapShare-\discRte) < \kapShare` for the market, whose interest rate is {math}`\rfree=\kapShare`, and {math}`\CRRA^{-1}(1-\discRte) < 1` for the planner.
+Both growth rates are the RCK model's [Keynes-Ramsey rule](#eq:cdotOc) with no population growth, productivity growth or depreciation, and with a return to capital in place of {math}`\prodFunc^{\prime}(\kNrm)`: the private return {math}`\kapShare` for the market, and the social return {math}`\kapShare+\extElas=1` for the planner, to whom the economy, {math}`\YNrm=\KNrm`, is the [Rebelo model](#sec:RebeloAK) with a marginal product of capital of one. As in the Rebelo model, each solution is well defined only if consumption grows more slowly than the return to capital, the [return impatience condition](#eq:PatR): {math}`\CRRA^{-1}(\kapShare-\discRte) < \kapShare` for the market, whose interest rate is {math}`\rfree=\kapShare`, and {math}`\CRRA^{-1}(1-\discRte) < 1` for the planner.
 
 Thus, this model implies that capital accumulation should be subsidized
 if the social planner wants to induce the private economy to move toward

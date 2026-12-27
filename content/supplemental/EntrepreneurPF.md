@@ -6,7 +6,7 @@ Consider a firm characterized by the following:
 | Symbol | Description |
 |--------|-------------|
 | {math}`\kNrm_{t}` | Firm's capital stock at the beginning of period {math}`t` |
-| {math}`\fFunc(\kNrm)` | The firm's total output depends only on {math}`\kNrm` |
+| {math}`\prodFunc(\kNrm)` | The firm's total output depends only on {math}`\kNrm` |
 | {math}`\iNrm_{t}` | Investment in period {math}`t` |
 | {math}`\jFunc(\iNrm,\kNrm)` | Adjustment costs associated with investment {math}`\iNrm` given capital {math}`\kNrm` |
 | {math}`\invSpendNet_{t} = \iNrm_{t}+\jNrm_{t}` | Expenditures (purchases plus adjustment costs) on investment |
@@ -61,7 +61,7 @@ The first order condition for optimal investment implies:
 \end{aligned}\end{gathered}
 ```
 :::{margin}
-A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\jFunc^{\iNrm}_{t}` is the derivative of {math}`\jFunc` with respect to {math}`\iNrm` at {math}`(\iNrm_{t},\kNrm_{t})`, and {math}`\fFunc^{\kNrm}_{t+1}` is the derivative of {math}`\fFunc` with respect to {math}`\kNrm` at date {math}`t+1`'s capital.
+A superscript on a function names the variable it is differentiated with respect to, and a subscript dates the values at which it is evaluated: {math}`\jFunc^{\iNrm}_{t}` is the derivative of {math}`\jFunc` with respect to {math}`\iNrm` at {math}`(\iNrm_{t},\kNrm_{t})`, and {math}`\prodFunc^{\kNrm}_{t+1}` is the derivative of {math}`\prodFunc` with respect to {math}`\kNrm` at date {math}`t+1`'s capital.
 :::
 
 In words: The marginal cost of an additional unit of investment (the LHS) should be equal to the discounted marginal value of the resulting extra capital (the RHS).
@@ -72,8 +72,8 @@ The Envelope theorem says
 :label: eq:iEnvelope
 
 \begin{gathered}\begin{aligned}
-  \eFunc_{t}^{\kNrm}(\kNrm_{t}) & =  \fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \eFunc_{t+1}^{\kNrm}(\kNrm_{t+1})\overbrace{\left(\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right)}^{\DeprFac}
-\\  & =  \fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\underbrace{\DiscFac \DeprFac \eFunc_{t+1}^{\kNrm}(\kNrm_{t+1})}_{=(1+\jFunc_{t}^{\iNrm})}
+  \eFunc_{t}^{\kNrm}(\kNrm_{t}) & =  \prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \eFunc_{t+1}^{\kNrm}(\kNrm_{t+1})\overbrace{\left(\frac{\partial \kNrm_{t+1}}{\partial \kNrm_{t}}\right)}^{\DeprFac}
+\\  & =  \prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\underbrace{\DiscFac \DeprFac \eFunc_{t+1}^{\kNrm}(\kNrm_{t+1})}_{=(1+\jFunc_{t}^{\iNrm})}
 \end{aligned}\end{gathered}
 ```
 
@@ -83,7 +83,7 @@ where the underbraced term follows from {eq}`eq:Entrep-iFOC`. So the correspondi
 :label: eq:Entrep-iEuler
 
 \begin{gathered}\begin{aligned}
- (1+\jFunc_{t}^{\iNrm})  & = \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)\DeprFac\DiscFac
+ (1+\jFunc_{t}^{\iNrm})  & = \left( \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)\DeprFac\DiscFac
 \end{aligned}\end{gathered}
 ```
 
@@ -99,8 +99,8 @@ If {math}`\jFunc^{\iNrm}_{t} = \jFunc^{\iNrm}_{t+1} = \jFunc^{\kNrm}_{t+1}` then
 :label: eq:kSSimplicit
 
 \begin{gathered}\begin{aligned}
- 1 & = \overbrace{\DiscFac}^{=\Rfree^{-1}} \DeprFac\left[\fFunc^{\kNrm}(\Steady{\kNrm})+1\right]
-\\ \Rfree & =  \DeprFac (1+\fFunc^{\kNrm}(\Steady{\kNrm}))
+ 1 & = \overbrace{\DiscFac}^{=\Rfree^{-1}} \DeprFac\left[\prodFunc^{\kNrm}(\Steady{\kNrm})+1\right]
+\\ \Rfree & =  \DeprFac (1+\prodFunc^{\kNrm}(\Steady{\kNrm}))
 \end{aligned}\end{gathered}
 ```
 
@@ -114,10 +114,10 @@ Rewrite {eq}`eq:iEnvelope` as
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \vk_{t} & =  \fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \DeprFac (\vk_{t}+\vk_{t+1}-\vk_{t})
-\\ & =  \fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \DeprFac (\vk_{t}+\Delta \vk_{t+1})
-\\ (1-\DiscFac\DeprFac) \vk_{t} & =  \fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\Delta \vk_{t+1}
-\\ \vk_{t} & =  \frac{\fFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\Delta \vk_{t+1}}{(1-\DiscFac\DeprFac)}
+  \vk_{t} & =  \prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \DeprFac (\vk_{t}+\vk_{t+1}-\vk_{t})
+\\ & =  \prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\DiscFac \DeprFac (\vk_{t}+\Delta \vk_{t+1})
+\\ (1-\DiscFac\DeprFac) \vk_{t} & =  \prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\Delta \vk_{t+1}
+\\ \vk_{t} & =  \frac{\prodFunc^{\kNrm}(\kNrm_{t}) - \jFunc_{t}^{\kNrm}+\Delta \vk_{t+1}}{(1-\DiscFac\DeprFac)}
 \end{aligned}\end{gathered}
 ```
 
@@ -127,11 +127,11 @@ and the phase diagram is constructed using the {math}`\Delta \vk_{t+1} = 0` locu
 :label: eq:lamNearSS
 
 \begin{gathered}\begin{aligned}
- \vk_{t} & =  \frac{\fFunc^{\kNrm}(\kNrm_{t})}{(1-\DiscFac\DeprFac)}
+ \vk_{t} & =  \frac{\prodFunc^{\kNrm}(\kNrm_{t})}{(1-\DiscFac\DeprFac)}
 \end{aligned}\end{gathered}
 ```
 
-which implies (since {math}`\fFunc^{\kNrm}(\kNrm_{t})` is downward sloping in {math}`\kNrm_{t}`) that the {math}`\Delta \vk_{t}=0` locus (that is, the {math}`\vk_{t}(\kNrm_{t})` function that corresponds to {math}`\Delta \vk_{t}=0`) is downward sloping.
+which implies (since {math}`\prodFunc^{\kNrm}(\kNrm_{t})` is downward sloping in {math}`\kNrm_{t}`) that the {math}`\Delta \vk_{t}=0` locus (that is, the {math}`\vk_{t}(\kNrm_{t})` function that corresponds to {math}`\Delta \vk_{t}=0`) is downward sloping.
 
 The phase diagram is depicted in {numref}`fig:Entrep-lPhaseDiag`.
 
@@ -153,11 +153,11 @@ The steady state of the model will be the point at which {math}`\kNrm_{t+1}=\kNr
 \end{aligned}\end{gathered}
 ```
 
-and solving {eq}`eq:kSSimplicit` for {math}`\fFunc^{\kNrm}(\Steady{\kNrm})`
+and solving {eq}`eq:kSSimplicit` for {math}`\prodFunc^{\kNrm}(\Steady{\kNrm})`
 
 ```{math}
 \begin{gathered}\begin{aligned}
- \left(\frac{(1 - \DiscFac\DeprFac)}{\DiscFac \DeprFac}\right) & =   \fFunc^{\kNrm}(\Steady{\kNrm})
+ \left(\frac{(1 - \DiscFac\DeprFac)}{\DiscFac \DeprFac}\right) & =   \prodFunc^{\kNrm}(\Steady{\kNrm})
 \end{aligned}\end{gathered}
 ```
 
@@ -201,7 +201,7 @@ The entrepreneur's Bellman equation can now be written
 \end{aligned}\end{gathered}
 ```
 
-Assume that {math}`\fFunc` and {math}`\jFunc` do not depend directly on {math}`\mNrm_{t}`. That is, their partial derivatives with respect to {math}`\mNrm_{t}` are zero.
+Assume that {math}`\prodFunc` and {math}`\jFunc` do not depend directly on {math}`\mNrm_{t}`. That is, their partial derivatives with respect to {math}`\mNrm_{t}` are zero.
 
 ## Euler Equation for Dividends
 
@@ -260,7 +260,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\iNrm_{t}` is
 :label: eq:iFOCGen
 
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kNrm}
+  \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kNrm}
 \end{aligned}\end{gathered}
 ```
 
@@ -276,7 +276,7 @@ For the version in {eq}`eq:vOfmtp1` the FOC with respect to {math}`\iNrm_{t}` is
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-1-\jFunc_{t}^{\iNrm})+\DiscFac\DeprFac \vNum_{t+1}^{\kNrm}&=0
+  \uP(\cNrm_{t})(\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-1-\jFunc_{t}^{\iNrm})+\DiscFac\DeprFac \vNum_{t+1}^{\kNrm}&=0
 \end{aligned}\end{gathered}
 ```
 
@@ -290,7 +290,7 @@ Now we can use the envelope theorem with respect to {math}`\kNrm_{t}` to show th
 :label: eq:kEnvelopeGen
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kNrm} & =  \uP(\cNrm_t)(\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\DiscFac \DeprFac \vNum_{t+1}^{\kNrm}
+  \vNum_{t}^{\kNrm} & =  \uP(\cNrm_t)(\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\DiscFac \DeprFac \vNum_{t+1}^{\kNrm}
 \end{aligned}\end{gathered}
 ```
 
@@ -312,7 +312,7 @@ Now we can combine {eq}`eq:iFOCGen` and {eq}`eq:kEnvelopeGen` to derive the Eule
 :label: eq:iEulerGen
 
 \begin{gathered}\begin{aligned}
-   (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left[ \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right]
+   (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left[ \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right]
 .
 \end{aligned}\end{gathered}
 ```
@@ -323,8 +323,8 @@ Now we can combine {eq}`eq:iFOCGen` and {eq}`eq:kEnvelopeGen` to derive the Eule
 :label: eq:vkEqup
 
 \begin{gathered}\begin{aligned}
-  \vNum_{t}^{\kNrm} & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kNrm}}^{= \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\fFunc_{t+1}^{\kNrm}\DeprFac /\Rfree)}
-\\ & =  \uP(\cNrm_{t})(\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\fFunc_{t+1}^{\kNrm}\DeprFac /\Rfree)
+  \vNum_{t}^{\kNrm} & =  \uP(\cNrm_{t})(\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\overbrace{\DeprFac \DiscFac \vNum_{t+1}^{\kNrm}}^{= \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\prodFunc_{t+1}^{\kNrm}\DeprFac /\Rfree)}
+\\ & =  \uP(\cNrm_{t})(\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree-\jFunc_{t}^{\kNrm})+\uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\prodFunc_{t+1}^{\kNrm}\DeprFac /\Rfree)
 \\ & =  \uP(\cNrm_{t})\left(1+\jFunc_{t}^{\iNrm}-\jFunc_{t}^{\kNrm}\right)
 \end{aligned}\end{gathered}
 ```
@@ -333,9 +333,9 @@ which means that we can rewrite {eq}`eq:iFOCGen` substituting the rolled-forward
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\fFunc_{t+1}^{\kNrm}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kNrm}
+  \uP(\cNrm_{t})((1+\jFunc_{t}^{\iNrm})-\prodFunc_{t+1}^{\kNrm}\DeprFac/\Rfree)& =  \DeprFac\DiscFac \vNum_{t+1}^{\kNrm}
 \\  & =  \DeprFac\DiscFac \uP(\cNrm_{t+1})\left(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm}\right)
-\\   (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left[ \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right]
+\\   (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left[ \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right]
 \end{aligned}\end{gathered}
 ```
 
@@ -393,7 +393,7 @@ The cost-of-adjustment function differs slightly from the [marginal q model](#se
 :label: eq:fjFuncs
 
 \begin{gathered}\begin{aligned}
-\fFunc(\kNrm,\labor)&= \PtyAgg \kNrm^\kapShare \labor^{1-\kapShare} \\
+\prodFunc(\kNrm,\labor)&= \PtyAgg \kNrm^\kapShare \labor^{1-\kapShare} \\
 \jFunc(\iNrm,\kNrm)&=\frac{\AdjCostPar \kNrm}{2}\left(\frac{\iNrm}{\kNrm}-\frac{\deprRte}{\DeprFac}\right)^2
 \end{aligned}\end{gathered}
 ```
@@ -428,8 +428,8 @@ we can rewrite the investment Euler equation as
 
 ```{math}
 \begin{gathered}\begin{aligned}
- (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)\\
- \left(1+\AdjCostPar\left(\frac{\overbrace{\iNrm_t}^{\kapPreDepr_{t}-\kNrm_{t}}}{\kNrm_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)
+ (1+\jFunc_{t}^{\iNrm}) & = \DeprFac\DiscFac \left( \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)\\
+ \left(1+\AdjCostPar\left(\frac{\overbrace{\iNrm_t}^{\kapPreDepr_{t}-\kNrm_{t}}}{\kNrm_t}-\frac{\deprRte}{\DeprFac}\right)\right) & = \DeprFac\DiscFac \left( \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)
 \end{aligned}\end{gathered}
 ```
 
@@ -437,8 +437,8 @@ so that
 
 ```{math}
 \begin{gathered}\begin{aligned}
-\frac{\kapPreDepr_t}{\kNrm_t}-1 & =\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac\\
-\kNrm_t&=\frac{\kapPreDepr_t}{\DeprFac\DiscFac\left( \fFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac+1}.
+\frac{\kapPreDepr_t}{\kNrm_t}-1 & =\DeprFac\DiscFac\left( \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac\\
+\kNrm_t&=\frac{\kapPreDepr_t}{\DeprFac\DiscFac\left( \prodFunc^{\kNrm}(\kNrm_{t+1})+(1+\jFunc_{t+1}^{\iNrm}-\jFunc_{t+1}^{\kNrm})\right)/\AdjCostPar-1/\AdjCostPar+\deprRte/\DeprFac+1}.
 \end{aligned}\end{gathered}
 ```
 
@@ -458,7 +458,7 @@ The steady-state level of capital can be obtained from {eq}`eq:kSSimplicit`:
 :label: eq:Entrep-kSS
 
 \begin{gathered}\begin{aligned}
- \Rfree/\DeprFac -1 & =   \fFunc^{\kNrm}(\Steady{\kNrm})
+ \Rfree/\DeprFac -1 & =   \prodFunc^{\kNrm}(\Steady{\kNrm})
 \\ \frac{1}{\kapShare} \left(\Rfree/\DeprFac -1\right) & =   \Steady{\kNrm}^{\kapShare-1}
 \\ \left(\frac{1}{\kapShare} \left(\Rfree/\DeprFac -1\right)\right)^{1/(\kapShare-1)} & =   \Steady{\kNrm}
 \end{aligned}\end{gathered}
@@ -468,8 +468,8 @@ while the steady-state value of {math}`\vk` comes from substituting {math}`\Stea
 
 ```{math}
 \begin{gathered}\begin{aligned}
-  \eFunc(\Steady{\kNrm}) & =  \sum_{n=0}^{\infty} (\fFunc(\Steady{\kNrm})-\Steady{\iNrm})\DiscFac^{n}
-\\ & =  (\Rfree/\rfree)(\fFunc(\Steady{\kNrm}) - \Steady{\iNrm}).
+  \eFunc(\Steady{\kNrm}) & =  \sum_{n=0}^{\infty} (\prodFunc(\Steady{\kNrm})-\Steady{\iNrm})\DiscFac^{n}
+\\ & =  (\Rfree/\rfree)(\prodFunc(\Steady{\kNrm}) - \Steady{\iNrm}).
 \end{aligned}\end{gathered}
 ```
 
@@ -485,7 +485,7 @@ where the {math}`\Steady{~}` identifies variables at the steady state and {math}
 
 ```{math}
 \begin{gathered}\begin{aligned}
-    (\jFunc^{\iNrm\iNrm}_t \iNrm^{\kNrm}_t+\jFunc^{\iNrm\kNrm}_t) = \DeprFac\DiscFac\left(\fFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+\jFunc^{\iNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}}
+    (\jFunc^{\iNrm\iNrm}_t \iNrm^{\kNrm}_t+\jFunc^{\iNrm\kNrm}_t) = \DeprFac\DiscFac\left(\prodFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)+\jFunc^{\iNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}}
 -\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\iNrm^{\kNrm}_t)-\jFunc^{\kNrm\iNrm}_{\hat{t}}\iNrm^{\kNrm}_{\hat{t}})\right)
 \end{aligned}\end{gathered}
 ```
@@ -496,7 +496,7 @@ which at the steady-state where {math}`\iNrm^{\kNrm}_{\hat{t}}=\iNrm^{\kNrm}_{t}
 :label: eq:iEulerSS
 
 \begin{gathered}\begin{aligned}
-    (\jFunc^{\iNrm\iNrm}_t \Steady{\iNrm}^{\kNrm}+\jFunc^{\iNrm\kNrm}_t)=\DeprFac\DiscFac\left(\fFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+\jFunc^{\iNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm}-\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})
+    (\jFunc^{\iNrm\iNrm}_t \Steady{\iNrm}^{\kNrm}+\jFunc^{\iNrm\kNrm}_t)=\DeprFac\DiscFac\left(\prodFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+(\jFunc^{\iNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})+\jFunc^{\iNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm}-\jFunc^{\kNrm\kNrm}_{\hat{t}}\DeprFac(1+\Steady{\iNrm}^{\kNrm})
     -\jFunc^{\kNrm\iNrm}_{\hat{t}}\Steady{\iNrm}^{\kNrm})\right)
 \end{aligned}\end{gathered}
 ```
