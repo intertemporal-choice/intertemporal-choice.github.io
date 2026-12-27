@@ -380,17 +380,17 @@ so a higher {math}`\CRRA` raises the ratio only if {math}`(\CRRA-1/2)\sigma^{2} 
 
 The two cases just examined are the polar ones, and the interesting territory lies between them. Dividends that are IID have no memory at all, while dividends that follow a random walk never forget. Actual dividends fall somewhere in the middle, high this year if they were high last year, though not permanently so.
 
-We impose the persistence on the *log* of dividends rather than on their level, for two reasons. An AR(1) in levels, {math}`\dvdnd_{t+1} = \tau \dvdnd_{t} + \err_{t+1}` with normal {math}`\err`, would put positive probability on a negative dividend, which is not a thing a tree can produce. And in logs the value of each future dividend has a closed form, {eq}`eq:AR1strip`, which in levels it does not.
+We impose the persistence on the *log* of dividends rather than on their level, for two reasons. An AR(1) in levels, {math}`\dvdnd_{t+1} = \dvdndPrst \dvdnd_{t} + \err_{t+1}` with normal {math}`\err`, would put positive probability on a negative dividend, which is not a thing a tree can produce. And in logs the value of each future dividend has a closed form, {eq}`eq:AR1strip`, which in levels it does not.
 
 So write {math}`x_{t} \equiv \log \dvdnd_{t}` and assume
 
 ```{math}
 :label: eq:AR1logs
 
-x_{t+1} = \tau x_{t} + \err_{t+1}, \qquad \err_{t+1} \sim \mathcal{N}(-\sigma^{2}/2,\sigma^{2}),
+x_{t+1} = \dvdndPrst x_{t} + \err_{t+1}, \qquad \err_{t+1} \sim \mathcal{N}(-\sigma^{2}/2,\sigma^{2}),
 ```
 
-which contains both earlier cases: {math}`\tau=0` is the IID assumption and {math}`\tau=1` is the random walk.
+which contains both earlier cases: {math}`\dvdndPrst=0` is the IID assumption and {math}`\dvdndPrst=1` is the random walk.
 
 Rather than guess at a price-dividend ratio, we price each future dividend separately and add up (the guess-and-verify route of [When Dividends Follow a Random Walk](#When-Dividends-Follow-a-Random-Walk) needs a constant ratio, and there is not one to find here). The Lucas price is the present discounted value of the dividend stream evaluated at the consumer's own marginal utility, so with {math}`\cNrm=\dvdnd` and {math}`\uFunc^{\prime}(\cNrm)=\cNrm^{-\CRRA}`,
 
@@ -400,18 +400,18 @@ Rather than guess at a price-dividend ratio, we price each future dividend separ
 \left(\frac{\Price_{t}}{\dvdnd_{t}}\right) = \sum_{n=1}^{\infty} \DiscFac^{n} \Ex_{t}\left[\left(\frac{\dvdnd_{t+n}}{\dvdnd_{t}}\right)^{1-\CRRA}\right].
 ```
 
-Iterating {eq}`eq:AR1logs` gives {math}`x_{t+n}-x_{t} = (\tau^{n}-1)x_{t} + \sum_{j=1}^{n}\tau^{n-j}\err_{t+j}`, and because the {math}`\err` are independent and normal, each strip is the expectation of a lognormal variable and can be evaluated with [ELogNorm](#fact:elognorm). Writing {math}`S_{n} = \sum_{k=0}^{n-1}\tau^{k}` and {math}`Q_{n} = \sum_{k=0}^{n-1}\tau^{2k}`,
+Iterating {eq}`eq:AR1logs` gives {math}`x_{t+n}-x_{t} = (\dvdndPrst^{n}-1)x_{t} + \sum_{j=1}^{n}\dvdndPrst^{n-j}\err_{t+j}`, and because the {math}`\err` are independent and normal, each strip is the expectation of a lognormal variable and can be evaluated with [ELogNorm](#fact:elognorm). Writing {math}`S_{n} = \sum_{k=0}^{n-1}\dvdndPrst^{k}` and {math}`Q_{n} = \sum_{k=0}^{n-1}\dvdndPrst^{2k}`,
 
 ```{math}
 :label: eq:AR1strip
 
-\Ex_{t}\left[\left(\frac{\dvdnd_{t+n}}{\dvdnd_{t}}\right)^{1-\CRRA}\right] = \exp\left((1-\CRRA)(\tau^{n}-1)x_{t} - \frac{\sigma^{2}}{2}(1-\CRRA)S_{n} + \frac{\sigma^{2}}{2}(1-\CRRA)^{2}Q_{n}\right).
+\Ex_{t}\left[\left(\frac{\dvdnd_{t+n}}{\dvdnd_{t}}\right)^{1-\CRRA}\right] = \exp\left((1-\CRRA)(\dvdndPrst^{n}-1)x_{t} - \frac{\sigma^{2}}{2}(1-\CRRA)S_{n} + \frac{\sigma^{2}}{2}(1-\CRRA)^{2}Q_{n}\right).
 ```
 
-Substituting {eq}`eq:AR1strip` into {eq}`eq:strips` gives the price-dividend ratio for any {math}`\tau`. We know of no closed form for {math}`0<\tau<1`, since {math}`\tau^{n}` appears in an exponent and resists the geometric sum that rescues the polar cases, though the series itself converges geometrically and evaluating it costs a single line of code.
+Substituting {eq}`eq:AR1strip` into {eq}`eq:strips` gives the price-dividend ratio for any {math}`\dvdndPrst`. We know of no closed form for {math}`0<\dvdndPrst<1`, since {math}`\dvdndPrst^{n}` appears in an exponent and resists the geometric sum that rescues the polar cases, though the series itself converges geometrically and evaluating it costs a single line of code.
 
-The two polar cases fall out. Setting {math}`\tau=1` makes {math}`S_{n}=Q_{n}=n` and kills the {math}`x_{t}` term, so every strip is {math}`\edvdnd^{n}` and the sum collapses to the constant ratio of [When Dividends Follow a Random Walk](#When-Dividends-Follow-a-Random-Walk). Setting {math}`\tau=0` makes {math}`S_{n}=Q_{n}=1` for every {math}`n\geq 1`, leaving {math}`\dvdnd_{t}^{\CRRA-1}\edvdnd \DiscFac/(1-\DiscFac)`, which is {eq}`eq:PtCRRA` written as a price-dividend ratio.
+The two polar cases fall out. Setting {math}`\dvdndPrst=1` makes {math}`S_{n}=Q_{n}=n` and kills the {math}`x_{t}` term, so every strip is {math}`\edvdnd^{n}` and the sum collapses to the constant ratio of [When Dividends Follow a Random Walk](#When-Dividends-Follow-a-Random-Walk). Setting {math}`\dvdndPrst=0` makes {math}`S_{n}=Q_{n}=1` for every {math}`n\geq 1`, leaving {math}`\dvdnd_{t}^{\CRRA-1}\edvdnd \DiscFac/(1-\DiscFac)`, which is {eq}`eq:PtCRRA` written as a price-dividend ratio.
 
-Except in the random walk limit, the price-dividend ratio depends on {math}`\dvdnd_{t}`, through the {math}`(\tau^{n}-1)x_{t}` term, as it already does with IID dividends, where it is {math}`\dvdnd_{t}^{\CRRA-1}` times a constant. Only when {math}`\tau=1` does the level of dividends carry no information about their growth; only then is the ratio constant, except with logarithmic utility, which makes it constant for every {math}`\tau`. At {math}`\dvdnd_{t}=1`, where the term is zero, raising {math}`\tau` raises the ratio, steeply as {math}`\tau` nears one: at {math}`\CRRA=3`, {math}`\sigma=0.1` and {math}`\discRte=0.04` it runs 25.8, 26.4, 29.5, 47.6, 80.8 and 108 for {math}`\tau=0, 0.6, 0.9, 0.99, 0.999` and {math}`1`. Persistence lets the risk of distant dividends accumulate, and with {math}`\CRRA>1` risk raises a dividend's value, as with [IID dividends](#When-Dividends-are-IID); mean reversion is what stops the accumulation and keeps the ratio modest. The random walk is the end of that climb, not a break from it: the ratio is continuous in {math}`\tau` at one.
+Except in the random walk limit, the price-dividend ratio depends on {math}`\dvdnd_{t}`, through the {math}`(\dvdndPrst^{n}-1)x_{t}` term, as it already does with IID dividends, where it is {math}`\dvdnd_{t}^{\CRRA-1}` times a constant. Only when {math}`\dvdndPrst=1` does the level of dividends carry no information about their growth; only then is the ratio constant, except with logarithmic utility, which makes it constant for every {math}`\dvdndPrst`. At {math}`\dvdnd_{t}=1`, where the term is zero, raising {math}`\dvdndPrst` raises the ratio, steeply as {math}`\dvdndPrst` nears one: at {math}`\CRRA=3`, {math}`\sigma=0.1` and {math}`\discRte=0.04` it runs 25.8, 26.4, 29.5, 47.6, 80.8 and 108 for {math}`\dvdndPrst=0, 0.6, 0.9, 0.99, 0.999` and {math}`1`. Persistence lets the risk of distant dividends accumulate, and with {math}`\CRRA>1` risk raises a dividend's value, as with [IID dividends](#When-Dividends-are-IID); mean reversion is what stops the accumulation and keeps the ratio modest. The random walk is the end of that climb, not a break from it: the ratio is continuous in {math}`\dvdndPrst` at one.
 
-Away from {math}`\dvdnd_{t}=1`, persistence has a second effect. A dividend above its mean is expected to fall back, and with {math}`\CRRA>1` the income effect of that coming scarcity outweighs the substitution effect of the lower return, so the ratio is high; more persistence slows the expected fall, and so weakens the effect. At {math}`\dvdnd_{t}=2` this second effect wins until {math}`\tau` is close to one: the ratio falls from 103.0 at {math}`\tau=0` to 99.4, 89.3 and 73.2 at {math}`\tau=0.6, 0.9` and {math}`0.99`, before rising back toward 108 as {math}`\tau` approaches one.
+Away from {math}`\dvdnd_{t}=1`, persistence has a second effect. A dividend above its mean is expected to fall back, and with {math}`\CRRA>1` the income effect of that coming scarcity outweighs the substitution effect of the lower return, so the ratio is high; more persistence slows the expected fall, and so weakens the effect. At {math}`\dvdnd_{t}=2` this second effect wins until {math}`\dvdndPrst` is close to one: the ratio falls from 103.0 at {math}`\dvdndPrst=0` to 99.4, 89.3 and 73.2 at {math}`\dvdndPrst=0.6, 0.9` and {math}`0.99`, before rising back toward 108 as {math}`\dvdndPrst` approaches one.

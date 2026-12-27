@@ -182,19 +182,19 @@ The no-bubbles condition, however, was simply *assumed*; we did not justify it w
 :label: eq:pbubble
 
 \begin{aligned}
-\Price_{t} &= \Price_{t}^{*}+B_{t} \\
-\Ex_{t}[B_{t+1}] &= \Rfree B_{t}.
+\Price_{t} &= \Price_{t}^{*}+\Bubble_{t} \\
+\Ex_{t}[\Bubble_{t+1}] &= \Rfree \Bubble_{t}.
 \end{aligned}
 ```
 
-That is, the price is the fundamental price plus a "bubble" term {math}`B_{t}` that is expected to grow by the factor {math}`\Rfree` from period to period. The question at hand is whether this process satisfies the first order condition {eq}`eq:pteq`. We can show that it does by starting with the formula for {math}`\Price_{t+1}` and working backwards:
+That is, the price is the fundamental price plus a "bubble" term {math}`\Bubble_{t}` that is expected to grow by the factor {math}`\Rfree` from period to period. The question at hand is whether this process satisfies the first order condition {eq}`eq:pteq`. We can show that it does by starting with the formula for {math}`\Price_{t+1}` and working backwards:
 
 ```{math}
 \begin{aligned}
-\Price_{t+1} &= \Price_{t+1}^{*}+B_{t+1} \\
-\Ex_{t}[\Price_{t+1}] &= \Ex_{t}[\Price_{t+1}^{*}]+ \Rfree B_{t} \\
-\Ex_{t}[\Price_{t+1}] &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t+1-s}\dvdnd_{s}\right]+ \Rfree B_{t} \\
-\Ex_{t}[\Price_{t+1}]/\Rfree &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t}
+\Price_{t+1} &= \Price_{t+1}^{*}+\Bubble_{t+1} \\
+\Ex_{t}[\Price_{t+1}] &= \Ex_{t}[\Price_{t+1}^{*}]+ \Rfree \Bubble_{t} \\
+\Ex_{t}[\Price_{t+1}] &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t+1-s}\dvdnd_{s}\right]+ \Rfree \Bubble_{t} \\
+\Ex_{t}[\Price_{t+1}]/\Rfree &= \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ \Bubble_{t}
 \end{aligned}
 ```
 
@@ -202,31 +202,31 @@ and, adding the expected discounted dividend to both sides,
 
 ```{math}
 \begin{aligned}
-\underbrace{\Ex_{t}[\Price_{t+1}+\dvdnd_{t+1}]/\Rfree}_{= \Price_{t}} &= \Ex_{t}[\dvdnd_{t+1}/\Rfree] + \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t} \\
-\Price_{t} &= \Ex_{t}\left[\sum_{s=t+1}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ B_{t} \\
-\Price_{t} &= \Price_{t}^{*}+ B_{t}
+\underbrace{\Ex_{t}[\Price_{t+1}+\dvdnd_{t+1}]/\Rfree}_{= \Price_{t}} &= \Ex_{t}[\dvdnd_{t+1}/\Rfree] + \Ex_{t}\left[\sum_{s=t+2}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ \Bubble_{t} \\
+\Price_{t} &= \Ex_{t}\left[\sum_{s=t+1}^{\infty}\Rfree^{t-s}\dvdnd_{s}\right]+ \Bubble_{t} \\
+\Price_{t} &= \Price_{t}^{*}+ \Bubble_{t}
 \end{aligned}
 ```
 
-where the underbraced equality follows from {eq}`eq:pteq`, and the expected price {math}`\Ex_{t}[\Price_{t+1}]` uses only {math}`\Ex_{t}[B_{t+1}] = \Rfree B_{t}`.
+where the underbraced equality follows from {eq}`eq:pteq`, and the expected price {math}`\Ex_{t}[\Price_{t+1}]` uses only {math}`\Ex_{t}[\Bubble_{t+1}] = \Rfree \Bubble_{t}`.
 
-In words, the first order condition has infinitely many solutions of the form {math}`\Price_{t}= \Price_{t}^{*}+B_{t}` {cite:p}`floodGarberBubbles,blanchardWatsonBubbles`. Nothing in the logic of the problem so far rules out a *rational bubble*. In principle, then, any level of the stock price is possible at period {math}`t`; all the theory implies is that *if a bubble exists*, its value must be expected to rise by the factor {math}`\Rfree` every period. Two members of the family show the range of what that allows.
+In words, the first order condition has infinitely many solutions of the form {math}`\Price_{t}= \Price_{t}^{*}+\Bubble_{t}` {cite:p}`floodGarberBubbles,blanchardWatsonBubbles`. Nothing in the logic of the problem so far rules out a *rational bubble*. In principle, then, any level of the stock price is possible at period {math}`t`; all the theory implies is that *if a bubble exists*, its value must be expected to rise by the factor {math}`\Rfree` every period. Two members of the family show the range of what that allows.
 
-A *deterministic bubble* grows by exactly {math}`\Rfree` every period, {math}`B_{t+1} = \Rfree B_{t}`: its size grows at the rate of interest forever.
+A *deterministic bubble* grows by exactly {math}`\Rfree` every period, {math}`\Bubble_{t+1} = \Rfree \Bubble_{t}`: its size grows at the rate of interest forever.
 
 The *stochastically bursting bubble* of {cite:t}`blanchard:burstingbubbles` survives each period with probability {math}`\LivPrb` and otherwise collapses to zero:
 
 ```{math}
 :label: eq:pburst
 
-B_{t+1} =
+\Bubble_{t+1} =
 \begin{cases}
-(\Rfree/\LivPrb)B_{t} & \text{with probability } \LivPrb \\
+(\Rfree/\LivPrb)\Bubble_{t} & \text{with probability } \LivPrb \\
 0 & \text{with probability } \DiePrb = 1-\LivPrb,
 \end{cases}
 ```
 
-so that {math}`\Ex_{t}[B_{t+1}] = (\Rfree/\LivPrb)B_{t}\LivPrb + 0 \cdot \DiePrb = \Rfree B_{t}`. While it lasts, the bubble grows by the factor {math}`\Rfree/\LivPrb`, enough faster than {math}`\Rfree` to exactly compensate shareholders (in expected value terms) for their expected capital loss when the bubble collapses.
+so that {math}`\Ex_{t}[\Bubble_{t+1}] = (\Rfree/\LivPrb)\Bubble_{t}\LivPrb + 0 \cdot \DiePrb = \Rfree \Bubble_{t}`. While it lasts, the bubble grows by the factor {math}`\Rfree/\LivPrb`, enough faster than {math}`\Rfree` to exactly compensate shareholders (in expected value terms) for their expected capital loss when the bubble collapses.
 
 The probability that the bubble has burst by time {math}`t+s` adds the probability that it bursts in {math}`t+1`, the probability that it survives {math}`t+1` and bursts in {math}`t+2`, and so on:
 
@@ -274,14 +274,14 @@ Other members of the family {eq}`eq:pbubble` have been built to resemble the dat
 (WhyBubblesCannotExist)=
 ## Arguments for Why Bubbles Cannot Exist
 
-Note that the bubble term in equation {eq}`eq:pbubble` is expected to grow without bound in absolute value. It turns out that this fact rules out negative bubbles. To see why, note that if {math}`B_{t}` is negative and if the fundamental price {math}`\Price_{t}^{*}` is bounded, then eventually {math}`|\Ex_{t}[B_{t+s}]|` grows large enough so that the expected price of a share is negative, which cannot be unless the price itself is negative in some state. But if share prices were negative, people could make themselves better off by simply throwing away their stock certificates. Thus, the restriction that prices must be positive rules out negative bubbles.
+Note that the bubble term in equation {eq}`eq:pbubble` is expected to grow without bound in absolute value. It turns out that this fact rules out negative bubbles. To see why, note that if {math}`\Bubble_{t}` is negative and if the fundamental price {math}`\Price_{t}^{*}` is bounded, then eventually {math}`|\Ex_{t}[\Bubble_{t+s}]|` grows large enough so that the expected price of a share is negative, which cannot be unless the price itself is negative in some state. But if share prices were negative, people could make themselves better off by simply throwing away their stock certificates. Thus, the restriction that prices must be positive rules out negative bubbles.
 
-{cite:t}`dibaGrossmanTheory` turn this into a more striking result. If negative bubbles are impossible, then {math}`B_{t} \geq 0` always. Suppose that the bubble is zero at some date. Its expected value next period is then zero too, and a quantity that cannot be negative and is expected to be zero must be zero with probability one:
+{cite:t}`dibaGrossmanTheory` turn this into a more striking result. If negative bubbles are impossible, then {math}`\Bubble_{t} \geq 0` always. Suppose that the bubble is zero at some date. Its expected value next period is then zero too, and a quantity that cannot be negative and is expected to be zero must be zero with probability one:
 
 ```{math}
 :label: eq:dibaGrossman
 
-B_{t} = 0 \Rightarrow \Ex_{t}[B_{t+1}] = \Rfree B_{t} = 0 \Rightarrow B_{t+1} = 0,
+\Bubble_{t} = 0 \Rightarrow \Ex_{t}[\Bubble_{t+1}] = \Rfree \Bubble_{t} = 0 \Rightarrow \Bubble_{t+1} = 0,
 ```
 
 and the same holds in every later period. So a bubble cannot start: if one exists now, it has existed since the asset was first traded. Nor can a bubble that has burst restart. (The bubbles of {cite:t}`evansPitfalls` escape this by never collapsing all the way to zero.)
@@ -290,10 +290,10 @@ Bubbles can also be ruled out if there is a maximum possible price that the asse
 
 Two formal results make these arguments general. With finitely many traders, all rational and all sharing the same prior beliefs, there can be no bubble and no purely speculative trade {cite:p}`tiroleSpeculation`; that is the backward induction of the diamonds example in general form, and it rules out a Ponzi scheme in the same way, since with finitely many traders someone would have to be the last lender. With infinitely lived traders, {cite:t}`santosWoodfordBubbles` show that bubbles are impossible in a wide class of economies, in particular whenever the present value of the economy's aggregate endowment is finite, the infinite-horizon counterpart of an interest rate above the growth rate.
 
-These results were derived for risk-neutral investors, but none depends on it. With risk-averse investors every argument goes through with the stochastic discount factor {math}`\SDF_{t,t+1}` in place of {math}`1/\Rfree`. A bubble is then any {math}`B_{t}` with
+These results were derived for risk-neutral investors, but none depends on it. With risk-averse investors every argument goes through with the stochastic discount factor {math}`\SDF_{t,t+1}` in place of {math}`1/\Rfree`. A bubble is then any {math}`\Bubble_{t}` with
 
 ```{math}
-\Ex_{t}[\SDF_{t,t+1}B_{t+1}] = B_{t},
+\Ex_{t}[\SDF_{t,t+1}\Bubble_{t+1}] = \Bubble_{t},
 ```
 
 and the arguments against negative bubbles, against bubbles that start, and against bubbles on assets that can be reproduced are unchanged.

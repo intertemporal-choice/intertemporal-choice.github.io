@@ -67,7 +67,7 @@ def draw_paths(ax, paths, expected, top=None):
     ax.text(0.97, 0.05, f"{burst} of {paths.shape[1]} bubbles burst (x) by period {t[-1]}", transform=ax.transAxes,
             ha="right", fontsize=9, bbox=READOUT)
     ax.set_xlabel(r"$t$", loc="right")
-    ax.set_ylabel(r"$B_{t}/B_{0}$", loc="top", rotation=0)
+    ax.set_ylabel(notation.tex(r"$\Bubble_{t}/\Bubble_{0}$"), loc="top", rotation=0)
     ax.legend(loc="upper left", fontsize=8)
 
 

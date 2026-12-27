@@ -1,4 +1,4 @@
-<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.9.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
+<!-- AUTO-GENERATED from econark-shortcuts.sty (registry v15.11.0) by @resources/notation/gen/gen_shortcuts.py. DO NOT EDIT. -->
 {% raw %}
 
 \newcommand{\kapShare}{\alpha}
@@ -586,6 +586,7 @@
 \newcommand{\VInv}{{\Lambda}}
 \newcommand{\vInv}{{\scriptstyle \VInv \displaystyle}}
 \newcommand{\aVecMin}{{a}_{1}}
+\newcommand{\accel}{v}
 \newcommand{\AdjCostPar}{\omega}
 \newcommand{\aNrmNxt}{a\Nxt}
 \newcommand{\aNrmNow}{a\Now}
@@ -594,12 +595,17 @@
 \newcommand{\bNrmNow}{\bNrm\Now}
 \newcommand{\BoroCnstArt}{\underline{a}_{\mathrm{Art}}}
 \newcommand{\BoroCnstNat}{\underline{a}_{\mathrm{Nat}}}
+\newcommand{\Bubble}{B}
+\newcommand{\kapPreDepr}{z}
 \newcommand{\kapPrice}{\mathsf{P}}
 \newcommand{\kapPriceNet}{\mathscr{P}}
 \newcommand{\qLo}{q_{0}}
 \newcommand{\cNrmNxt}{c\Nxt}
 \newcommand{\cNrmNow}{c\Now}
 \newcommand{\deprAllow}{z}
+\newcommand{\dvdnd}{d}
+\newcommand{\dvdndPrst}{\tau}
+\newcommand{\edvdnd}{\grave{\dvdnd}}
 \newcommand{\qHi}{q_{\infty}}
 \newcommand{\hNrmOpt}{\bar{h}}
 \newcommand{\hNrmPes}{\underline{h}}
